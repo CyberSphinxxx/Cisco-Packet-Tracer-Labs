@@ -19,7 +19,7 @@ interface Props {
   path: LearningPath;
   labs: Lab[];
 }
-const { labs } = Astro.props;
+const { labs, path } = Astro.props;
 const n = labs.length;
 // Geometry, in viewBox units: 100 per column horizontally, pixels vertically.
 const BAND = 72;
@@ -41,7 +41,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <div class="bp-head">
       <h2 id="bp-title">New here? Follow the beginner path</h2>
       <p class="bp-sum">{n} {n === 1 ? 'LAB' : 'LABS'} · {totalTimeLabel(labs).toUpperCase()}</p>
-      <a class="bp-start" href={labs[0].route} aria-label="Start with lab 1">Start lab 01 <span aria-hidden="true">→</span></a>
+      <a class="bp-start" href={labs[0].route}>Start with lab 1 <span aria-hidden="true">→</span></a>
     </div>
     <div class="bp-track" style={`--n: ${n}; --band: ${BAND}px; --y-low: ${Y_LOW}px; --y-high: ${Y_HIGH}px;`} data-bp-track data-y-low={Y_LOW} data-y-high={Y_HIGH}>
       <svg class="bp-wire" viewBox={`0 0 ${W} ${BAND}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -66,6 +66,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       </ol>
       <div class="bp-motion" aria-hidden="true" data-bp-motion></div>
     </div>
+    <a class="bp-path-link" href={path.route}>View the {path.title.toLowerCase()}</a>
   </section>
 )}
 
@@ -190,6 +191,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .bp-start span { display: inline-block; transition: transform var(--dur) var(--ease); }
   .bp-start:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .bp-start:hover span { transform: translateX(3px); }
+  .bp-path-link { display: inline-block; margin-top: 1rem; color: var(--ink-2); font-size: .875rem; }
 
   .bp-track { position: relative; width: 95%; }
   .bp-wire { position: absolute; top: 0; left: 0; width: 100%; height: var(--band); overflow: visible; pointer-events: none; }

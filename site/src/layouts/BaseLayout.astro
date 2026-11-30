@@ -61,6 +61,23 @@ const robots = policy.indexable ? 'index, follow' : 'noindex, nofollow';
           var t = localStorage.getItem('ptl-theme');
           if (t === 'light' || t === 'dark') d.dataset.theme = t;
         } catch (e) {}
+        // Also explain failures when an extension/network blocks every module.
+        // This stays in the existing CSP-hashed pre-paint script.
+        if (location.pathname.indexOf('/network-explorer/') !== -1) {
+          setTimeout(function () {
+            var root = document.querySelector('[data-network-explorer]');
+            var notice = document.querySelector('[data-explorer-boot]');
+            if (root && root.getAttribute('data-ready') !== 'true' && notice) {
+              notice.hidden = false;
+              var message = notice.querySelector('[data-explorer-boot-message]');
+              if (message) message.textContent = 'The interactive controls have not loaded. Reload the explorer, or read the conversations below.';
+              var retry = new URL(location.href);
+              retry.searchParams.set('reload', String(Date.now()));
+              var link = notice.querySelector('[data-explorer-reload]');
+              if (link) link.href = retry.href;
+            }
+          }, 10000);
+        }
       })();
     </script>
     <slot name="head" />

@@ -215,6 +215,9 @@
 .nx-library-empty { padding: 1rem .4rem; }
 .nx-library-empty button, .nx-check-reset { background: none; color: var(--link); border: 0; padding: .4rem 0; font: 500 .875rem var(--font-sans); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .nx-current { margin-bottom: 1.4rem; }
+.nx-boot-notice { padding: 1rem 1.25rem; margin-bottom: 1rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink-2); }
+.nx-boot-notice p { margin: 0 0 .5rem; }
+.nx-boot-notice a { display: inline-block; margin-inline-end: 1rem; padding-block: .25rem; font-size: .875rem; }
 .nx-current-top { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-bottom: .7rem; color: var(--muted); font-size: .8125rem; }
 .nx-current-category { font: 500 .75rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--tag-blue); background: var(--tag-blue-bg); border-radius: 4px; padding: .2rem .45rem; }
 [data-category='Security'] .nx-current-category { color: var(--tag-orange); background: var(--tag-orange-bg); }

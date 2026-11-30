@@ -5,8 +5,8 @@ import { canonicalLabs, sha256, sourceSha } from './helpers';
 const labs = canonicalLabs();
 
 test.describe('lab detail pages', () => {
-  test('every lab page renders its guide, topology and both downloads', async ({ page, request }) => {
-    for (const lab of labs) {
+  for (const lab of labs) {
+    test(`${lab.id} renders its guide, topology and both downloads`, async ({ page, request }) => {
       const res = await page.goto(lab.route);
       expect(res?.status(), lab.id).toBe(200);
       await expect(page.locator('h1')).toHaveCount(1);
@@ -27,8 +27,8 @@ test.describe('lab detail pages', () => {
         expect(body.length, `${lab.id} ${role}`).toBeGreaterThan(0);
         expect(sha256(body), `${lab.id} ${role}`).toBe(sourceSha(`labs/${lab.category}/${lab.slug}/${asset}`));
       }
-    }
-  });
+    });
+  }
 
   test('PTL-0008 starter downloads as a real file with its original name and bytes', async ({ page }) => {
     const lab = labs.find((l) => l.id === 'PTL-0008')!;

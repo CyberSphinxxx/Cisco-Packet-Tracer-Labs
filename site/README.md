@@ -76,6 +76,8 @@ The model, original four conversations, and scene geometry live in `src/lib/netw
 
 Feature checks: `tests/unit/network-explorer.test.ts` and `tests/e2e/network-explorer.spec.ts`. The browser checks cover playback, device selection, seeking, broadcasts/denial, reduced motion, no-JS reading, keyboard focus, reflow, both themes, and the generated CSP.
 
+The shared site entry loads the explorer through `src/scripts/network-explorer-loader.ts` after the DOM is available and Chrome prerendering activates. Failed script loads show native reload/transcript links; browsers without packet-animation support still get timed route playback and manual controls. HTML revalidates on navigation so cached documents do not retain references to scripts from an older deployment; content-hashed assets remain cached as immutable files.
+
 ## Cloudflare Pages
 
 The site lives at **<https://itnetworking.pages.dev>**: the Pages project `itnetworking`, connected to this repository with these settings:

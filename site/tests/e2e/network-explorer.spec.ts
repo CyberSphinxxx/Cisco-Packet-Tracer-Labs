@@ -302,3 +302,68 @@ test('runs under the generated content security policy without violations', asyn
   await expect(page.locator('[data-packets] circle')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('initializes after a Chrome prerender becomes visible, without duplicate handlers', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(document, 'prerendering', { configurable: true, value: true }));
+  await page.goto(route);
+  await expect(page.locator('[data-next]')).toBeDisabled();
+  await expect(page.locator(model)).not.toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'prerendering', { configurable: true, value: false });
+    document.dispatchEvent(new Event('prerenderingchange'));
+  });
+  await expect(page.locator(model)).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  await page.locator('[data-next]').click();
+  await expect(page.locator(model)).toHaveAttribute('data-current-step', '1');
+  await expect(page.locator('[data-explorer-boot]')).toBeHidden();
+});
+
+test('a failed module load shows a working reload link and can recover', async ({ page }) => {
+  const chunk = '**/_astro/network-explorer.*.js';
+  await page.route(chunk, (r) => r.abort('failed'));
+  await page.goto(`${route}?scenario=pat`);
+  await expect(page.locator('[data-explorer-boot]')).toContainText('could not load');
+  const reload = page.locator('[data-explorer-reload]');
+  await expect(reload).toHaveAttribute('href', /scenario=pat.*reload=/);
+  await page.unroute(chunk);
+  await reload.click();
+  await expect(page.locator(model)).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator(model)).toHaveAttribute('data-current-scenario', 'pat');
+  await expect(page.locator('[data-next]')).toBeEnabled();
+  await page.locator('[data-play]').click();
+  await expect(page.locator(model)).toHaveAttribute('data-playing', 'true');
+});
+
+test('a blocked shared script still gives native recovery and reading links', async ({ page }) => {
+  await page.clock.install();
+  const scripts = '**/_astro/*.js';
+  await page.route(scripts, (r) => r.abort('failed'));
+  await page.goto(route);
+  await page.clock.fastForward(10_001);
+  await expect(page.locator('[data-explorer-boot]')).toContainText('have not loaded');
+  await expect(page.locator('[data-explorer-reload]')).toHaveAttribute('href', /reload=/);
+  await page.locator('[data-explorer-boot]').getByRole('link', { name: 'Read the conversations' }).click();
+  await expect(page).toHaveURL(/#reference-title$/);
+  await expect(page.locator('#reference-title')).toBeInViewport();
+});
+
+test('playback and step controls remain usable without animation or observer APIs', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Element.prototype, 'animate', { configurable: true, value: undefined });
+    Object.defineProperty(window, 'IntersectionObserver', { configurable: true, value: undefined });
+  });
+  await page.goto(route);
+  await expect(page.locator(model)).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('[data-play]')).toBeEnabled();
+  await expect(page.locator('[data-speed]')).toBeEnabled();
+  await expect(page.locator('[data-motion-note]')).toContainText('unavailable');
+  await page.locator('[data-next]').click();
+  await expect(page.locator('[data-step-protocol]')).toHaveText('DNS answer');
+  await page.locator('[data-speed]').selectOption('2');
+  await page.locator('[data-play]').click();
+  await expect(page.locator(model)).toHaveAttribute('data-current-step', '2', { timeout: 6_000 });
+  await expect(page.locator('[data-packets] circle')).toHaveCount(0);
+  await page.locator('[data-play]').click();
+  await expect(page.locator(model)).toHaveAttribute('data-playing', 'false');
+});
