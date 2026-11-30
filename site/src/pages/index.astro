@@ -29,6 +29,13 @@ const description = `${labCount} original Cisco Packet Tracer labs${capstone ? '
     </div>
   </section>
 
+  <section class="wrap explorer-invitation" aria-labelledby="explorer-invitation-title">
+    <div class="explorer-invitation-inner">
+      <div><span class="tag tag-blue">Interactive</span><h2 id="explorer-invitation-title">What happens between a click and a connection?</h2><p>Follow a packet through switches, routers, and servers. See DNS, DHCP, and more in motion.</p></div>
+      <a class="btn btn-primary" href={url('/network-explorer/')}>Open network explorer</a>
+    </div>
+  </section>
+
   {topics.length > 0 && (
     <section class="wrap topics" aria-labelledby="topics-title">
       <h2 id="topics-title">Browse by topic</h2>
@@ -76,6 +83,12 @@ const description = `${labCount} original Cisco Packet Tracer labs${capstone ? '
   .chip-more {
     border-style: dashed;
   }
+  .explorer-invitation { padding-top: 1.5rem; }
+  .explorer-invitation-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-block: 1px solid var(--line-strong); padding-block: 1.75rem; }
+  .explorer-invitation h2 { font-size: var(--fs-lg); margin-top: .65rem; }
+  .explorer-invitation p { color: var(--ink-2); margin: .5rem 0 0; max-width: 60ch; }
+  .explorer-invitation .btn { flex: none; }
+  @media (max-width: 48rem) { .explorer-invitation-inner { align-items: start; flex-direction: column; gap: 1rem; } }
 
   @media (max-width: 48rem) {
     .hero {

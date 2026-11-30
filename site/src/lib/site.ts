@@ -22,7 +22,7 @@ export interface NavItem {
 }
 
 /**
- * The header's three sections. The capstone project stays reachable from the
+ * The header's main sections. The capstone project stays reachable from the
  * footer, the labs catalogue and the learning paths.
  */
 export function navItems(): NavItem[] {
@@ -30,6 +30,7 @@ export function navItems(): NavItem[] {
     { label: 'Labs', href: url('/labs/'), match: url('/labs/') },
     { label: 'Learning paths', href: url('/learning-paths/'), match: url('/learning-paths/') },
     { label: 'Guides', href: url('/docs/'), match: url('/docs/') },
+    { label: 'Network explorer', href: url('/network-explorer/'), match: url('/network-explorer/') },
   ];
 }
 
@@ -178,7 +179,7 @@ export function totalTimeLabel(labs: Lab[]): string {
 
 /** One entry in the instant search index (search-index.json). */
 export interface SearchEntry {
-  kind: 'lab' | 'project' | 'path' | 'guide';
+  kind: 'lab' | 'project' | 'path' | 'guide' | 'tool';
   url: string;
   title: string;
   /** Lab ID, e.g. PTL-0009 (labs only). */
@@ -234,7 +235,13 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
   }));
   const start = startLab(repo);
   const featured = [...new Set([start?.route, ...popularLabs(repo).map((p) => p.lab.route)].filter((u): u is string => Boolean(u)))].slice(0, 6);
-  return { entries: [...labs, ...projects, ...paths, ...guides], featured };
+  const explorer: SearchEntry = {
+    kind: 'tool', url: url('/network-explorer/'), title: 'Network explorer', meta: 'Interactive networking tool',
+    summary: 'Explore animated HTTPS, Wi-Fi, DNS, DHCP, NAT, VLAN, IPv6, SSH, and operations conversations. Inspect packets and devices and check your understanding.',
+    covers: ['Packet flow', '18 conversations', 'Network devices'],
+    terms: 'network explorer animation animated packets visualization server switch router firewall wifi wi-fi https tls dns http dhcp relay arp ping icmp acl nat pat vlan ipv6 ssh ntp syslog tftp dmz interactive tool',
+  };
+  return { entries: [...labs, ...projects, ...paths, ...guides, explorer], featured };
 }
 
 /** Learning paths that include a lab, with the step number. */
