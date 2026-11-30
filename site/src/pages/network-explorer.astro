@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NetworkDeviceIcon from '../components/NetworkDeviceIcon.astro';
+import NetworkConceptIcon from '../components/NetworkConceptIcon.astro';
+import { networkDevices, networkLinks, networkScenarios, networkScenes, conversationCategories, scenarioCategory, scenarioCheck, routePoints, packetProfile } from '../lib/network-explorer';
+import { getRepository } from '../lib/content/repository';
+import { url } from '../lib/site';
+import '../styles/network-explorer.css';
+
+const repo = getRepository();
+const first = networkScenarios[0];
+const step = first.steps[0];
+const profile = packetProfile(step);
+const check = scenarioCheck(first);
+const sources = [...new Map(networkScenarios.filter((s) => s.source).map((s) => [s.source!.href, s.source!])).values()];
+const labFor = (slug: string) => repo.labs.find((lab) => lab.slug === slug);
+const points = (route: Parameters<typeof routePoints>[0]) => routePoints(route).map((p) => `${p.x},${p.y}`).join(' ');
+---
+<BaseLayout title="Network explorer" description={`Explore ${networkScenarios.length} animated network conversations: HTTPS, Wi-Fi, DHCP, DNS, NAT, VLANs, IPv6, SSH, and more. Inspect devices and packets, then practice in Packet Tracer.`}>
+  <div class="wrap network-explorer" data-network-explorer>
+    <header class="nx-intro">
+      <div>
+        <p class="nx-eyebrow"><span class="nx-eyebrow-square" aria-hidden="true"></span> THE INTERACTIVE NETWORK ATLAS</p>
+        <h1>See the network <br />in motion.</h1>
+      </div>
+      <div class="nx-intro-copy">
+        <p>A request leaves your computer. What happens next?</p>
+        <p>Follow the packets, meet the devices, and make sense of the conversations that keep a network working.</p>
+        <a href="#explorer">Explore a conversation</a>
+        <div class="nx-atlas-counts" aria-label="Explorer contents"><span><strong>{networkScenarios.length}</strong> conversations</span><span><strong>{networkDevices.length}</strong> components</span><span><strong>{Object.keys(networkScenes).length}</strong> network views</span></div>
+      </div>
+    </header>
+
+    <section id="explorer" aria-labelledby="conversation-heading">
+      <div class="nx-explorer-layout">
+      <details class="nx-library js-only" data-library open>
+        <summary><span id="conversation-heading">Conversations</span><span class="nx-library-total">{networkScenarios.length} lessons</span></summary>
+        <div class="nx-library-body">
+        <label class="nx-library-search"><span>Find a conversation</span><input type="search" data-lesson-search placeholder="Try NAT, Wi-Fi, SSH…" autocomplete="off" /></label>
+        <div class="nx-category-filters" role="group" aria-label="Filter conversations"><button type="button" data-category="all" aria-pressed="true">All</button>{conversationCategories.map((category) => <button type="button" data-category={category} aria-pressed="false">{category}</button>)}</div>
+        <p class="nx-library-status" data-library-status role="status">{networkScenarios.length} conversations</p>
+      <div class="nx-scenarios" role="group" aria-label="Network conversation">
+        {networkScenarios.map((scenario, i) => (
+          <button type="button" data-scenario={scenario.id} data-category-name={scenarioCategory(scenario)} data-lab-url={labFor(scenario.labSlug)?.route ?? url('/labs/')} aria-pressed={i === 0 ? 'true' : 'false'} disabled>
+            <span class="nx-lesson-icon"><NetworkConceptIcon category={scenarioCategory(scenario)} /></span><span class="nx-lesson-copy"><strong>{scenario.label}</strong><span>{scenario.concept ?? (scenario.id === 'web' ? 'DNS / TCP / HTTP' : scenario.id === 'dhcp' ? 'DHCP / DORA' : scenario.id === 'ping' ? 'ARP / ICMP' : 'IPv4 ACL')} <i aria-hidden="true">·</i> {scenario.steps.length} steps</span></span>
+          </button>
+        ))}
+      </div>
+       <div class="nx-library-empty" data-library-empty hidden><p>No matching conversations.</p><button type="button" data-clear-filter>Clear search and filters</button></div>
+       <p class="nx-library-foot">Choose a story. Follow a packet.<br />Connect it to a real lab.</p>
+       </div>
+      </details>
+      <div class="nx-session">
+      <header class="nx-current">
+        <div class="nx-current-top"><span class="nx-current-category" data-current-category>{scenarioCategory(first)}</span><span data-current-level>Start here</span><button type="button" class="nx-share js-only" data-share>Copy lesson link</button></div>
+        <h2 data-current-title tabindex="-1">{first.title}</h2><p data-current-summary>{first.summary}</p>
+      </header>
+      <noscript><p class="nx-nojs">JavaScript enables packet playback and device selection. The topology, device reference, and all {networkScenarios.length} conversation transcripts are available below.</p></noscript>
+
+      <div class="nx-workspace on-panel" tabindex="0" role="region" aria-label="Interactive network player">
+        <div class="nx-workspace-heading">
+          <div><span class="nx-topology-mark" aria-hidden="true"></span><strong data-scene-title>Small office network</strong><span class="nx-topology-type">Logical view</span></div>
+          <span class="nx-model-label">Teaching illustration</span>
+        </div>
+        <div class="nx-topology-layout">
+          <div class="nx-diagram-column">
+            <div class="nx-diagram" aria-label="Logical network topology. Select a device to inspect its role.">
+              <div class="nx-zone nx-zone-local" aria-hidden="true"></div><div class="nx-zone nx-zone-services" aria-hidden="true"></div>
+              <span class="nx-network-label nx-lan-label"><strong data-left-zone>LOCAL NETWORK</strong><span data-left-subnet>192.0.2.0/24</span></span>
+              <span class="nx-network-label nx-services-label"><strong data-right-zone>SERVICE NETWORK</strong><span data-right-subnet>198.51.100.0/24</span></span>
+              <svg class="nx-connections" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+                <path class="nx-boundary" d="M710 65V515" />
+                <g data-base-links>{networkLinks.map((link) => <polyline class="nx-link" points={points(link)} />)}</g>
+                <g data-active-routes>
+                  {step.routes.map((route) => <polyline class="nx-route" points={points(route)} />)}
+                </g>
+                <g data-packets></g>
+              </svg>
+              {networkDevices.map((device, i) => (
+                <button type="button" class={`nx-device nx-device-${device.id}`} data-device={device.id} style={`--node-x:${device.x}%;--node-y:${device.y}%`} aria-label={`Inspect ${device.diagramLabel ?? device.name} ${device.label}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="device-inspector" hidden={!networkScenes.office.nodes.includes(device.id)} disabled>
+                  <span class="nx-node-activity" data-node-activity={device.id} hidden></span>
+                  <span class="nx-device-art"><NetworkDeviceIcon kind={device.kind} /></span>
+                  <span class="nx-device-name">{device.diagramLabel ?? device.name}</span>
+                  <span class="nx-device-id">{device.label}</span>
+                </button>
+              ))}
+              <span class="nx-drop-marker" data-drop-marker hidden>× <span>DROP</span></span>
+            </div>
+            <div class="nx-diagram-key"><span><i class="nx-key-line" aria-hidden="true"></i>Link</span><span><i class="nx-key-route" aria-hidden="true"></i>Current route</span><span class="js-only">Select a component to look inside</span></div>
+            <div class="nx-run-progress js-only" role="progressbar" aria-label="Conversation progress" aria-valuemin="1" aria-valuemax={first.steps.length} aria-valuenow="1" data-progress><span data-progress-fill></span></div>
+            <div class="nx-playback js-only" role="group" aria-label="Playback controls">
+              <button class="nx-play" type="button" data-play disabled><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m6 3 11 7-11 7Z" fill="currentColor" /></svg><span data-play-label>Play conversation</span></button>
+              <div class="nx-transport">
+                <button type="button" data-previous disabled aria-label="Previous step">Previous</button>
+                <button type="button" data-next disabled aria-label="Next step">Next step</button>
+                <button type="button" data-restart disabled aria-label="Replay conversation">Replay</button>
+              </div>
+              <label class="nx-speed">Speed<select data-speed disabled><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+              <span class="nx-playback-state" data-playback-state>Ready to play</span>
+            </div>
+          </div>
+          <aside id="device-inspector" class="nx-inspector" aria-label="Device inspector">
+            <p class="nx-panel-label">COMPONENT INSPECTOR</p>
+            {networkDevices.map((device, i) => (
+              <section data-device-panel={device.id} hidden={i !== 0}>
+                <span class="nx-inspector-id">{device.label}</span>
+                <h3>{device.name}</h3>
+                <p class="nx-device-role">{device.role}</p>
+                <p class="nx-device-description">{device.description}</p>
+                <dl><dt>Configuration in this scene</dt><dd data-device-address={device.id}>{device.address}</dd><dd data-device-detail={device.id}>{device.detail}</dd></dl>
+                {labFor(device.labSlug) && <a class="nx-inspector-link" href={labFor(device.labSlug)!.route}>Try the related lab</a>}
+              </section>
+            ))}
+            <p class="nx-inspector-hint" data-scene-hint>6 components in this scene. Select one to inspect.</p>
+          </aside>
+        </div>
+      </div>
+      <p class="nx-shortcuts js-only">Playback: <kbd>Space</kbd> play / pause <span aria-hidden="true">·</span> <kbd>←</kbd> <kbd>→</kbd> previous / next step <span class="nx-shortcuts-note">when the player has focus</span></p>
+
+      <div class="nx-story" aria-live="polite" aria-atomic="true" data-story>
+        <div class="nx-story-heading"><p class="nx-eyebrow" data-step-counter>STEP 1 OF {first.steps.length}</p><h3 data-step-title>{step.title}</h3><span class="nx-protocol" data-step-protocol>{step.protocol}</span></div>
+        <div><p class="nx-step-description" data-step-description>{step.description}</p><p class="nx-packet"><span>ON THE WIRE</span><code data-step-packet>{step.packet}</code></p></div>
+      </div>
+      <p class="nx-motion-note js-only" data-motion-note hidden>Reduced motion is on. Routes stay highlighted; use Next step or the sequence below to move through the conversation.</p>
+      <p class="nx-completion" data-completion role="status" hidden></p>
+
+      <div class="nx-sequence js-only">
+        <div class="nx-section-head"><h3 data-scenario-title>{first.title}</h3><span class="nx-meta">Pick any step</span></div>
+        <ol class="nx-step-list" data-step-list>
+          {first.steps.map((item, i) => <li><button type="button" data-step={i} aria-current={i === 0 ? 'step' : undefined} disabled><span class="nx-step-number" aria-hidden="true">{i + 1}</span><span>{item.title}</span></button></li>)}
+        </ol>
+      </div>
+      <div class="nx-observation-grid js-only">
+        <details class="nx-observation" open><summary>Look inside the message <span data-profile-layer>{profile.layer}</span></summary><p class="nx-observation-note">A teaching view of the selected exchange.</p><dl class="nx-packet-fields"><div><dt>From</dt><dd data-packet-from>Workstation</dd></div><div><dt>To</dt><dd data-packet-to>DNS server</dd></div><div><dt>Delivery</dt><dd data-profile-delivery>{profile.delivery}</dd></div></dl><div class="nx-layer-stack"><div><span>Application / control</span><strong data-layer-application>{step.protocol}</strong></div><div><span>Transport</span><strong data-profile-transport>{profile.transport}</strong></div><div><span>Network / scope</span><strong data-profile-network>{profile.network}</strong></div><div><span>Link</span><strong data-profile-link>Ethernet · changes at each routed hop</strong></div></div></details>
+        <details class="nx-observation" open><summary>Conversation trail <span data-trail-count>1 event</span></summary><p class="nx-observation-note">The sequence up to the selected step.</p><ol class="nx-event-list" data-event-list><li><button type="button" data-event-step="0" aria-current="step"><span>01</span><strong>{step.protocol}</strong><span>Current</span></button></li></ol></details>
+      </div>
+      <section class="nx-knowledge js-only" aria-labelledby="knowledge-title"><div class="nx-knowledge-heading"><span class="nx-knowledge-symbol" aria-hidden="true">?</span><div><p class="nx-eyebrow">MAKE THE CONNECTION</p><h3 id="knowledge-title">Pause. Predict. Check.</h3></div><span class="nx-knowledge-topic" data-check-topic>{scenarioCategory(first)}</span></div><p class="nx-question" data-check-question>{check.question}</p><div class="nx-answers" data-check-choices>{check.choices.map((choice, i) => <button type="button" data-answer={i} aria-pressed="false"><span aria-hidden="true">{String.fromCharCode(65 + i)}</span>{choice}</button>)}</div><p class="nx-check-feedback" data-check-feedback role="status" hidden></p><button class="nx-check-reset" data-check-reset type="button" hidden>Try the question again</button></section>
+      <div class="nx-context">
+        <details><summary>Model notes and lab connection</summary><p data-assumptions>{first.assumptions}</p><p>Documentation addresses and reserved example hostnames are used throughout. Packet size and timing are illustrative. This is a guided model, not a live network or a Packet Tracer simulation. Physical equipment and selected protocol details are abstracted. A related lab practices the underlying topic; its topology may differ.</p><p data-command-note hidden>Try in the related lab: <code data-command></code></p><a data-source-reference hidden>Read the protocol reference</a></details>
+        <a class="btn btn-primary" data-practice href={labFor(first.labSlug)?.route ?? url('/labs/')}>Practice this in Packet Tracer</a>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="nx-reference" aria-labelledby="reference-title">
+      <div class="nx-section-head"><div><p class="nx-eyebrow">KEEP EXPLORING</p><h2 id="reference-title">The conversations, explained.</h2></div><a href={url('/labs/')}>Browse all labs</a></div>
+      <p class="nx-reference-intro">All {networkScenarios.length} conversations in a readable format. Every lesson includes its assumptions, outcome, and a connection to a hands-on lab.</p>
+      <div class="nx-reading-layout">
+        <div class="nx-transcripts">
+          {networkScenarios.map((scenario) => <details><summary>{scenario.label}<span>{scenario.steps.length} steps</span></summary><p>{scenario.summary}</p><ol>{scenario.steps.map((item) => <li><strong>{item.title}</strong><p>{item.description}</p><code>{item.packet}</code></li>)}</ol><p class="nx-reading-note">Model assumptions: {scenario.assumptions}</p><p><strong>{scenario.result}</strong></p>{labFor(scenario.labSlug) && <a href={labFor(scenario.labSlug)!.route}>Open the related lab</a>}</details>)}
+        </div>
+        <div class="nx-device-reference">
+          <h3>Meet the components</h3>
+          {networkDevices.map((device) => <details><summary>{device.name}</summary><p>{device.description}</p><p><code>{device.address}</code><br />{device.detail}</p>{labFor(device.labSlug) && <a href={labFor(device.labSlug)!.route}>Try the related lab</a>}</details>)}
+        </div>
+      </div>
+      <p class="nx-sources">Protocol references: <a href="https://www.rfc-editor.org/rfc/rfc826">ARP · RFC 826</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP · RFC 9110</a>{sources.map((source) => <><span>, </span><a href={source.href}>{source.label}</a></>)}.</p>
+    </section>
+  </div>
+  <script>
+    import { initNetworkExplorer } from '../scripts/network-explorer';
+    initNetworkExplorer();
+  </script>
+</BaseLayout>

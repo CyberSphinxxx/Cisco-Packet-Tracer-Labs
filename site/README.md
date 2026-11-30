@@ -68,6 +68,14 @@ python tools/audit_repo.py
 - Console blocks highlight Cisco IOS prompts in `--tag-green` and mute `!` comments (`markPrompts` in `src/lib/content/markdown.ts`). Each section's first prompt appears in the table of contents, and Copy copies the commands without prompts.
 - `AdSlot.astro` marks where ads may go later (homepage leaderboard between the door cards and the beginner path). It renders nothing unless `PTL_ADS` is set.
 
+## Network explorer
+
+`/network-explorer/` offers 18 guided conversations, 13 component roles, and 8 logical network scenes. A searchable lesson library covers DNS/HTTP, HTTPS/TLS, DHCP and relay, ARP/ping, IPv6 Neighbor Discovery, Wi-Fi, guest isolation, VLAN routing, NAT/PAT, SSH, NTP, syslog, TFTP, and DMZ policy. Inspect packet layers and the conversation trail, retry a knowledge check, or share a lesson with `?scenario=<id>`. The page is reachable from the header, footer, homepage, and search. These are original teaching illustrations, not live captures or Packet Tracer test results.
+
+The model, original four conversations, and scene geometry live in `src/lib/network-explorer.ts`; expanded conversations in `src/lib/network-conversations.ts`; original device art in `src/components/NetworkDeviceIcon.astro`; and the controller in `src/scripts/network-explorer.ts`. Scene-specific coordinates are shared by the devices, connections, and packet animation. Playback starts only on request, pauses when hidden or off-screen, and gives reduced-motion users manual stepping with static routes. Focus the player for Space and arrow-key shortcuts. Server-rendered transcripts and component references work without JavaScript. No dependencies or external asset requests were added.
+
+Feature checks: `tests/unit/network-explorer.test.ts` and `tests/e2e/network-explorer.spec.ts`. The browser checks cover playback, device selection, seeking, broadcasts/denial, reduced motion, no-JS reading, keyboard focus, reflow, both themes, and the generated CSP.
+
 ## Cloudflare Pages
 
 The site lives at **<https://itnetworking.pages.dev>**: the Pages project `itnetworking`, connected to this repository with these settings:

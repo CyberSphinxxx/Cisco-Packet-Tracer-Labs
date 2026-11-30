@@ -1,0 +1,72 @@
+---
+import type { DeviceKind } from '../lib/network-explorer';
+interface Props { kind: DeviceKind }
+const { kind } = Astro.props;
+---
+<svg viewBox="0 0 120 100" width="120" height="100" fill="none" aria-hidden="true">
+  <ellipse cx="60" cy="87" rx="46" ry="10" fill="#071012" opacity=".5" />
+  {kind === 'laptop' && <>
+    <path d="m24 19 53-10 14 10-53 11Z" fill="#c4d7dd" /><path d="m24 19 53-10v44L24 65Z" fill="#829faa" /><path d="m77 9 14 10v44L77 53Z" fill="#344e61" />
+    <path d="m29 24 43-8v32L29 58Z" fill="#102b3c" /><path d="m40 35 13-4m-13 10 23-6" stroke="#8bd4ff" stroke-width="2.5" stroke-linecap="round" />
+    <path d="m24 65 53-12 28 18-53 16Z" fill="#c1d1d4" /><path d="m24 65 28 18v5L24 70Z" fill="#65818d" /><path d="m52 83 53-12v5L52 88Z" fill="#3b5666" />
+    <path d="m37 67 36-8m-25 14 37-9m-26 14 13-4" stroke="#64828f" stroke-width="2" />
+  </>}
+  {kind === 'access-point' && <>
+    <path d="m20 61 47-14 34 19-47 16Z" fill="#cbd9da" /><path d="m20 61 34 21v7L20 69Z" fill="#7896a0" /><path d="m54 82 47-16v7L54 89Z" fill="#3c5965" />
+    <path d="M35 62V29m48 27V23" stroke="#8faab5" stroke-width="5" stroke-linecap="round" /><path d="M35 30v-8m48 2v-8" stroke="#d1e2e5" stroke-width="5" stroke-linecap="round" />
+    <path d="M44 28q15-18 31-8M49 35q11-11 21-7m-14 15 6-2" stroke="#89d5ff" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="60" cy="66" rx="9" ry="4" fill="#6d8d9b" /><path d="m66 81 17-5" stroke="#7ce8bd" stroke-width="2" />
+  </>}
+  {kind === 'firewall' && <>
+    <path d="m22 25 44-13 29 17-44 14Z" fill="#edb98e" /><path d="m22 25 29 18v43L22 68Z" fill="#b87854" /><path d="m51 43 44-14v43L51 86Z" fill="#815239" />
+    <path d="m24 40 25 15m-25 1 25 15m-10-39v16m-4 0v16m7 4v14M54 55l38-12M54 69l38-12m-25-6v14m13-18v14m-4 1v15" stroke="#f6cfaa" stroke-width="1.5" opacity=".55" />
+    <path d="m60 48 13-6 13 1v16c-2 8-7 13-13 16-7-1-12-4-13-10Z" fill="#10272a" /><path d="m66 58 5 4 9-12" stroke="#ffca9f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {kind === 'cloud' && <>
+    <path d="M24 70C3 67 7 44 23 42c-2-24 33-35 47-15 22-6 36 9 32 25 18 13 6 33-11 31l-57 3Z" fill="#416c86" />
+    <path d="M22 59C2 56 7 34 24 32 24 9 57 2 70 24c22-7 36 8 30 24 16 11 7 29-10 28l-57 1Z" fill="#b6d6e3" />
+    <path d="m36 48 17-5m-5-4 7 3-4 6m24 9-17 5m5 4-7-3 4-6" stroke="#38677b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M34 28c5-8 17-10 25-3" stroke="#e3f3f7" stroke-width="2.5" stroke-linecap="round" />
+  </>}
+  {kind === 'client' && <>
+    <path d="m27 65 43-10 27 17-43 13Z" fill="#a6b8bc" />
+    <path d="m27 65 27 17v5L27 70Z" fill="#6a858e" /><path d="m54 82 43-10v5L54 87Z" fill="#435e68" />
+    <path d="m52 53 13-3v18l-13 3Z" fill="#647e88" />
+    <path d="m17 14 62-9 20 12-62 11Z" fill="#c7d8d9" />
+    <path d="m17 14 62-9v47L17 63Z" fill="#8da8b1" />
+    <path d="m79 5 20 12v47L79 52Z" fill="#3d5866" />
+    <path d="m22 19 52-8v35L22 56Z" fill="#10292e" />
+    <path d="m30 31 12 7-12 11m20-7 15-3" stroke="#62e2b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="m38 68 36-8m-26 14 35-9" stroke="#4f6972" stroke-width="2" />
+  </>}
+  {kind === 'switch' && <>
+    <path d="m9 43 62-19 41 24-62 20Z" fill="#b2c5c8" />
+    <path d="m9 43 41 25v19L9 62Z" fill="#617f89" />
+    <path d="m50 68 62-20v19L50 87Z" fill="#385761" />
+    <path d="m27 43 25-8m8 16 29-9" stroke="#5c7880" stroke-width="2" />
+    {[0, 1, 2, 3, 4, 5].map((n) => <>
+      <path d={`m${55+n*8} ${71-n*2.5} 5-1.5v7l-5 1.5Z`} fill="#10292e" />
+      <path d={`m${56+n*8} ${70-n*2.5} 3-1`} stroke="#71e4b2" stroke-width="1.5" />
+    </>)}
+    <path d="m18 58 17 10" stroke="#9bb7bd" stroke-width="3" />
+  </>}
+  {kind === 'router' && <>
+    <path d="m11 42 57-19 42 24-57 21Z" fill="#a8c0c6" />
+    <path d="m11 42 42 26v17L11 60Z" fill="#587785" />
+    <path d="m53 68 57-21v17L53 85Z" fill="#335160" />
+    <path d="m34 43 30-9m-4-3 8 2-5 5M84 49l-29 9m4 3-8-2 4-5M48 36l30 18m1-5 3 7-10-1M64 53 36 37m-1 5-3-8 10 1" stroke="#e3f4ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="m64 70 8-3m8 0 8-3m8 0 6-2" stroke="#68e2aa" stroke-width="3" />
+  </>}
+  {kind === 'server' && <>
+    <path d="m30 16 36-10 28 16-36 11Z" fill="#c3d1d0" />
+    <path d="m30 16 28 17v58L30 73Z" fill="#76939c" />
+    <path d="m58 33 36-11v59L58 91Z" fill="#344f5c" />
+    {[0, 1, 2].map((n) => <>
+      <path d={`m34 ${25+n*16} 19 11v10l-19-11Z`} fill="#24434f" />
+      <path d={`m38 ${31+n*16} 8 4`} stroke="#a3bdc3" stroke-width="2" />
+      <path d={`m49 ${36+n*16} 2 1`} stroke="#75efb4" stroke-width="2.5" />
+      <path d={`m65 ${39+n*14} 21-7m-21 11 21-7`} stroke="#526f79" stroke-width="2" />
+    </>)}
+    <path d="m37 76 13 7" stroke="#a7bcbf" stroke-width="2" />
+  </>}
+</svg>

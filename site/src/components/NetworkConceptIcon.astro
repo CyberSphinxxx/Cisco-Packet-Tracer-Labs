@@ -1,0 +1,10 @@
+---
+interface Props { category?: string }
+const { category = 'Foundations' } = Astro.props;
+---
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {category === 'Foundations' && <><rect x="8" y="8" width="8" height="8" rx="2" /><path d="M12 3v5m0 8v5M3 12h5m8 0h5M6 3h12M6 21h12" /></>}
+  {category === 'Services' && <><rect x="4" y="3" width="16" height="7" rx="2" /><rect x="4" y="14" width="16" height="7" rx="2" /><path d="M8 6.5h.01M8 17.5h.01M12 6.5h4m-4 11h4M12 10v4" /></>}
+  {category === 'Security' && <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z" /><path d="m8 12 3 3 5-6" /></>}
+  {category === 'Operations' && <><path d="M3 12h4l3-7 4 14 3-7h4" /><path d="M3 4v16h18" opacity=".5" /></>}
+</svg>
