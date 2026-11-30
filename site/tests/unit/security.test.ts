@@ -68,8 +68,9 @@ describe('write-headers.mjs', () => {
     expect(r.status, r.stderr).toBe(0);
     // One rule per directory depth; placeholders are letters only (Cloudflare Pages syntax).
     for (const rule of ['/', '/:a/', '/:a/:b/:c/']) {
-      expect(headers).toContain(`\n${rule}\n  Cache-Control: public, max-age=60, stale-while-revalidate=86400\n  Speculation-Rules: "/speculation-rules.json"`);
+      expect(headers).toContain(`\n${rule}\n  Cache-Control: public, max-age=0, must-revalidate\n  Speculation-Rules: "/speculation-rules.json"`);
     }
+    expect(headers).not.toContain('stale-while-revalidate');
     expect(headers).not.toMatch(/\/:[a-z]*\d/);
     // The catch-all rule never sets Cache-Control, so it cannot combine with the immutable asset rule.
     const catchAll = /(?:^|\n)\/\*\n[\s\S]*?(?:\n\n|$)/.exec(headers)![0];

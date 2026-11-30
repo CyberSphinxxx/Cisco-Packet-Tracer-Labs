@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'refactor/**'
+      - 'codex/**'
   pull_request:
     branches:
       - main

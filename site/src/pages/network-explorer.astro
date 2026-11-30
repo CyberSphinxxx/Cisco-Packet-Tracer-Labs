@@ -51,6 +51,7 @@ const points = (route: Parameters<typeof routePoints>[0]) => routePoints(route).
        </div>
       </details>
       <div class="nx-session">
+      <div class="nx-boot-notice js-only" data-explorer-boot role="status" hidden><p data-explorer-boot-message>Loading interactive controls…</p><a data-explorer-reload href={url('/network-explorer/?reload=controls')}>Reload the explorer</a><a href="#reference-title">Read the conversations</a></div>
       <header class="nx-current">
         <div class="nx-current-top"><span class="nx-current-category" data-current-category>{scenarioCategory(first)}</span><span data-current-level>Start here</span><button type="button" class="nx-share js-only" data-share>Copy lesson link</button></div>
         <h2 data-current-title tabindex="-1">{first.title}</h2><p data-current-summary>{first.summary}</p>
@@ -158,8 +159,4 @@ const points = (route: Parameters<typeof routePoints>[0]) => routePoints(route).
       <p class="nx-sources">Protocol references: <a href="https://www.rfc-editor.org/rfc/rfc826">ARP · RFC 826</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP · RFC 9110</a>{sources.map((source) => <><span>, </span><a href={source.href}>{source.label}</a></>)}.</p>
     </section>
   </div>
-  <script>
-    import { initNetworkExplorer } from '../scripts/network-explorer';
-    initNetworkExplorer();
-  </script>
 </BaseLayout>

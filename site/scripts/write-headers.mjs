@@ -113,8 +113,9 @@ fs.writeFileSync(path.join(dist, 'speculation-rules.json'), `${JSON.stringify(sp
 
 // HTML pages get their own rules (one per directory depth) so their caching
 // never combines with the immutable rule for hashed assets: Cloudflare joins
-// repeated headers with a comma. Pages are reused for a minute and refreshed in
-// the background for a day, so revisits and the back button are instant.
+// repeated headers with a comma. Revalidate HTML so an older cached document
+// cannot keep requesting script hashes removed by a newer deployment. Hashed
+// assets remain immutable, and Pages can answer unchanged HTML with an ETag 304.
 const depths = new Set(
   walk(dist)
     .filter((f) => f.endsWith(`${path.sep}index.html`))
@@ -123,7 +124,7 @@ const depths = new Set(
 const htmlRules = [...depths]
   .sort((a, b) => a - b)
   .map((d) => `/${Array.from({ length: d }, (_, i) => `:${String.fromCharCode(97 + i)}/`).join('')}
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
   Speculation-Rules: "${base}speculation-rules.json"`)
   .join('\n\n');
 

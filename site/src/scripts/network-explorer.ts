@@ -2,8 +2,12 @@ import { networkDevices, networkScenarios, packetKeyframes, routePoints, scenari
 
 export function initNetworkExplorer() {
   const root = document.querySelector<HTMLElement>('[data-network-explorer]');
-  if (!root || root.dataset.ready) return;
+  if (!root || root.dataset.ready === 'true') return;
+  mountNetworkExplorer(root);
   root.dataset.ready = 'true';
+}
+
+function mountNetworkExplorer(root: HTMLElement) {
   const get = <T extends Element = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const all = <T extends Element = HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)];
   const playButton = get<HTMLButtonElement>('[data-play]');
@@ -14,6 +18,7 @@ export function initNetworkExplorer() {
   const routeGroup = get<SVGGElement>('[data-active-routes]');
   const packetGroup = get<SVGGElement>('[data-packets]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let canAnimate = typeof Element.prototype.animate === 'function';
   const svgNS = 'http://www.w3.org/2000/svg';
   let scenario = networkScenarios[0];
   let scene = scenarioScene(scenario);
@@ -44,10 +49,13 @@ export function initNetworkExplorer() {
     playButton.disabled = reducedMotion.matches;
     speedSelect.disabled = reducedMotion.matches;
     write('[data-play-label]', reducedMotion.matches ? 'Use step controls' : playing ? 'Pause' : completed ? 'Replay conversation' : 'Play conversation');
-    playButton.setAttribute('aria-label', playing ? 'Pause conversation' : completed ? 'Replay conversation' : 'Play conversation');
+    playButton.setAttribute('aria-label', reducedMotion.matches ? 'Use step controls' : playing ? 'Pause conversation' : completed ? 'Replay conversation' : 'Play conversation');
     playButton.querySelector('path')?.setAttribute('d', playing ? 'M5 3h4v14H5ZM12 3h4v14h-4Z' : 'm6 3 11 7-11 7Z');
     write('[data-playback-state]', reducedMotion.matches ? 'Manual stepping' : completed ? 'Complete' : playing ? `Playing · ${index + 1}/${scenario.steps.length}` : remaining > 0 ? 'Paused' : 'Ready to play');
-    get('[data-motion-note]').toggleAttribute('hidden', !reducedMotion.matches);
+    get('[data-motion-note]').toggleAttribute('hidden', !reducedMotion.matches && canAnimate);
+    write('[data-motion-note]', reducedMotion.matches
+      ? 'Reduced motion is on. Routes stay highlighted; use Next step or the sequence below to move through the conversation.'
+      : 'Packet animation is unavailable in this browser. Play still advances the highlighted routes and explanations; step controls also work.');
     root!.dataset.playing = String(playing);
     root!.dataset.currentStep = String(index);
     root!.dataset.currentScenario = scenario.id;
@@ -74,7 +82,8 @@ export function initNetworkExplorer() {
     }));
     get('[data-drop-marker]').hidden = !step.blocked;
     if (step.blocked) {
-      const endpoint = step.routes[0].at(-1)!;
+      const route = step.routes[0];
+      const endpoint = route[route.length - 1];
       const [x, y] = devicePosition(endpoint, scene);
       get('[data-drop-marker]').style.left = `${x + 4}%`;
       get('[data-drop-marker]').style.top = `${y + 9}%`;
@@ -84,7 +93,7 @@ export function initNetworkExplorer() {
       const active = step.routes.some((route) => route.includes(id));
       button.dataset.active = String(active);
       const sending = step.routes.some((route) => route[0] === id);
-      const receiving = step.routes.some((route) => route.at(-1) === id);
+      const receiving = step.routes.some((route) => route[route.length - 1] === id);
       const activity = get(`[data-node-activity="${id}"]`);
       activity.hidden = !sending && !receiving;
       activity.textContent = sending ? 'Source' : step.blocked && receiving ? 'Blocked' : 'Target';
@@ -103,7 +112,7 @@ export function initNetworkExplorer() {
     const profile = packetProfile(step);
     const deviceName = (id: DeviceId) => networkDevices.find((d) => d.id === id)!.name;
     write('[data-packet-from]', [...new Set(step.routes.map((route) => deviceName(route[0])))].join(', '));
-    write('[data-packet-to]', [...new Set(step.routes.map((route) => deviceName(route.at(-1)!)))].join(', '));
+    write('[data-packet-to]', [...new Set(step.routes.map((route) => deviceName(route[route.length - 1])))].join(', '));
     write('[data-profile-layer]', profile.layer);
     write('[data-profile-delivery]', profile.delivery);
     write('[data-profile-transport]', profile.transport);
@@ -220,15 +229,24 @@ export function initNetworkExplorer() {
     const routes = scenario.steps[index].routes;
     const lengths = routes.map((route) => routePoints(route, scene).reduce((total, p, i, points) => i === 0 ? total : total + Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y), 0));
     const maxLength = Math.max(...lengths);
-    animations = routes.map((route, i) => {
+    animations = [];
+    if (canAnimate) for (const [i, route] of routes.entries()) {
       const dot = document.createElementNS(svgNS, 'circle');
       dot.setAttribute('r', '6');
       dot.setAttribute('class', 'nx-packet-dot');
       const first = routePoints(route, scene)[0];
       dot.style.transform = `translate(${first.x}px, ${first.y}px)`;
       packetGroup.append(dot);
-      return dot.animate(packetKeyframes(route, scene), { duration: (3200 / speed) * (lengths[i] / maxLength), delay: 200 / speed, fill: 'both', easing: 'linear' });
-    });
+      try {
+        animations.push(dot.animate(packetKeyframes(route, scene), { duration: (3200 / speed) * (lengths[i] / maxLength), delay: 200 / speed, fill: 'both', easing: 'linear' }));
+      } catch {
+        canAnimate = false;
+        animations.forEach((animation) => animation.cancel());
+        animations = [];
+        packetGroup.replaceChildren();
+        break;
+      }
+    }
     schedule();
     updateControls();
   }
@@ -353,12 +371,15 @@ export function initNetworkExplorer() {
     goTo(index);
     if (wasPlaying) play();
   });
-  reducedMotion.addEventListener('change', () => goTo(index));
+  if (typeof reducedMotion.addEventListener === 'function') reducedMotion.addEventListener('change', () => goTo(index));
+  else reducedMotion.addListener(() => goTo(index));
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
   // No background playback; returning to the diagram leaves the user in control.
-  const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }, { threshold: 0 });
-  observer.observe(get('.nx-workspace'));
+  if (typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }, { threshold: 0 });
+    observer.observe(get('.nx-workspace'));
+  }
   get<HTMLDetailsElement>('[data-library]').open = !matchMedia('(max-width: 58rem)').matches;
   const requested = new URLSearchParams(location.search).get('scenario');
   chooseScenario(networkScenarios.some((item) => item.id === requested) ? requested! : networkScenarios[0].id, Boolean(requested));

@@ -17,7 +17,9 @@ test.describe('header', () => {
     const hrefs = await nav.locator('ul a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
     expect(hrefs.length).toBeGreaterThanOrEqual(3);
     for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
-    const start = page.getByRole('link', { name: 'Start with lab 1' }).filter({ visible: true });
+    const start = info.project.name === 'mobile'
+      ? nav.getByRole('link', { name: 'Start with lab 1' })
+      : page.locator('[data-beginner-path]').getByRole('link', { name: 'Start with lab 1' });
     await expect(start).toHaveCount(1);
     await expect(start).toHaveAttribute('href', beginnerRoutes[0]);
     await start.click();
@@ -80,12 +82,12 @@ test.describe('homepage', () => {
 test.describe('hero search', () => {
   test('typing shows live results; Enter goes to the search page with the query', async ({ page }) => {
     await page.goto('/');
-    const input = page.getByRole('searchbox', { name: 'Search labs, commands and guides' });
+    const input = page.getByRole('combobox', { name: 'Search labs, commands and guides' });
     await input.fill('OSPF');
     const panel = page.locator('[data-hero-panel]');
     await expect(panel).toBeVisible();
-    await expect(panel.locator('.search-result-title').first()).toBeVisible({ timeout: 10_000 });
-    const hrefs = await panel.locator('.search-result-title').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    await expect(panel.locator('.ls-opt').first()).toBeVisible({ timeout: 10_000 });
+    const hrefs = await panel.locator('.ls-opt').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
     expect(hrefs.some((h) => /single-area-ospfv2/.test(h))).toBe(true);
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
@@ -119,6 +121,7 @@ test.describe('hero search', () => {
 test.describe('hero background animation', () => {
   test('is decorative, animates only transform and opacity, and pauses off-screen', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'packets run on wide screens only');
+    await page.setViewportSize({ width: 1280, height: 600 });
     await page.goto('/');
     const layer = page.locator('[data-hero-backdrop]');
     await expect(layer).toHaveAttribute('aria-hidden', 'true');
@@ -135,7 +138,8 @@ test.describe('hero background animation', () => {
     expect([...new Set(props)].sort()).toEqual(['opacity', 'transform']);
     // no SMIL in the decorative SVG
     await expect(layer.locator('animate, animateMotion, animateTransform, set')).toHaveCount(0);
-    await page.locator('.topics').scrollIntoViewIfNeeded();
+    await page.locator('.site-footer').scrollIntoViewIfNeeded();
+    await expect.poll(() => layer.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
     await expect(layer).toHaveClass(/paused/);
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(layer).not.toHaveClass(/paused/);

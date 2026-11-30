@@ -4,6 +4,8 @@
  * and copy buttons on code blocks.
  */
 
+import { bootstrapNetworkExplorer } from './network-explorer-loader';
+
 const THEME_KEY = 'ptl-theme';
 
 function storedTheme(): string | null {
@@ -152,6 +154,7 @@ function initPrefetchFallback() {
   document.addEventListener('touchstart', onIntent, { passive: true });
 }
 
+bootstrapNetworkExplorer();
 initTheme();
 initMenu();
 initPrefetchFallback();
