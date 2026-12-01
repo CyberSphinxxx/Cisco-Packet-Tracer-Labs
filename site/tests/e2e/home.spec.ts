@@ -56,7 +56,7 @@ test.describe('header', () => {
 test.describe('homepage', () => {
   test('headline and beginner path come from the content', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toHaveText(/Learn networking by\s+configuring real topologies\./);
+    await expect(page.locator('h1')).toHaveText(/Small steps\.\s+Real connections\./);
     const ids = await page.locator('[data-beginner-path] [data-lab-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-lab-id')));
     expect(ids).toEqual(beginnerIds);
     for (const href of await page.locator('[data-beginner-path] .bp-steps a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {

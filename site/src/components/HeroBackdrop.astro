@@ -86,7 +86,8 @@ const packetStyles = packets.map(([from, to, color, dur, delay]) => {
     new ResizeObserver(fit).observe(root);
     motion.classList.add('ready');
     let onScreen = true;
-    const sync = () => root.classList.toggle('paused', !onScreen || document.hidden);
+    const sync = () => root.classList.toggle('paused', !onScreen || document.hidden || root.closest<HTMLElement>('.hero')?.dataset.motionPaused === 'true');
+    document.addEventListener('hero-motion-change', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         onScreen = e.isIntersecting;
@@ -94,6 +95,7 @@ const packetStyles = packets.map(([from, to, color, dur, delay]) => {
       }).observe(root);
     }
     document.addEventListener('visibilitychange', sync);
+    sync();
   }
 </script>
 
