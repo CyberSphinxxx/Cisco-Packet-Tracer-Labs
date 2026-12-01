@@ -53,6 +53,7 @@ test('status badges render without external images under the production CSP', as
 });
 
 test('guide paths wrap on desktop and wide tables remain keyboard scrollable on phones', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/docs/coverage-matrix/');
   const guideTable=page.locator('[data-guide-matrix]').first();
@@ -64,7 +65,23 @@ test('guide paths wrap on desktop and wide tables remain keyboard scrollable on 
   await guideTable.scrollIntoViewIfNeeded();
   await guideTable.press('ArrowRight');
   await expect.poll(()=>guideTable.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
-  await page.keyboard.press('ArrowDown');
+  // Native keyboard scrolling can animate independently of CSS. Finish the
+  // horizontal gesture before starting a different axis; an immediate second
+  // key can be consumed by the browser's ongoing scroll on slower CI workers.
+  await guideTable.evaluate(el=>new Promise<void>(resolve=>{
+    let previous=el.scrollLeft;
+    let stableFrames=0;
+    const settled=()=>{
+      const current=el.scrollLeft;
+      stableFrames=current===previous?stableFrames+1:0;
+      previous=current;
+      if(stableFrames>=4)resolve();
+      else requestAnimationFrame(settled);
+    };
+    requestAnimationFrame(settled);
+  }));
+  await expect(guideTable).toBeFocused();
+  await guideTable.press('ArrowDown');
   await expect.poll(()=>guideTable.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
   // Measure both boxes together: focus can still be smoothly scrolling the
   // document, so readings in separate frames can differ even for a sticky head.
