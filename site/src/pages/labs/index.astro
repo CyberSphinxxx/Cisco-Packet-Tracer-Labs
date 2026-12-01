@@ -113,13 +113,16 @@ const topicCounts = repo.topics;
   label, legend, summary { font-weight: 600; font-size: var(--fs-sm); }
   input[type='search'], select {
     font: inherit; font-size: var(--fs-sm); min-height: 2.5rem; padding: var(--sp-2) var(--sp-3);
-    border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: var(--surface); color: var(--ink); width: 100%;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background-color: var(--surface); color: var(--ink); width: 100%;
   }
   input[type='search']::placeholder { color: var(--muted); }
+  select { padding-right: 2.5rem; }
+  @supports (appearance:base-select) { select { padding-right: .85rem; } }
   fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
   legend { margin-bottom: var(--sp-2); padding: 0; }
   .check { display: flex; align-items: center; gap: var(--sp-2); font-weight: 400; min-height: 2rem; cursor: pointer; }
   .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); flex: none; margin: 0; }
+  @media (pointer: coarse) { input[type='search'], select { font-size: 1rem; min-height: 2.75rem; } .check { min-height: 2.75rem; } }
   .n { margin-left: auto; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: var(--fs-xs); }
   .topics summary { cursor: pointer; display: flex; gap: var(--sp-2); min-height: 2rem; align-items: center; }
   .topics fieldset { margin-top: var(--sp-2); }

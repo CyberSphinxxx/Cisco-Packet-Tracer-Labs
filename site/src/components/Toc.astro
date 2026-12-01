@@ -14,33 +14,40 @@ for (const e of extra) tree.push({ h: e, children: [] });
 {tree.length > 0 && (variant === 'sidebar' ? (
   <nav class="toc toc-sidebar" aria-label="On this page" data-pagefind-ignore>
     <p class="toc-title">On this page</p>
-    <TocList tree={tree} />
+    <div class="toc-scroll"><TocList tree={tree} idPrefix="toc-sidebar" /></div>
   </nav>
 ) : (
   <details class="toc toc-inline" data-pagefind-ignore>
     <summary>On this page</summary>
-    <nav aria-label="On this page (collapsed)"><TocList tree={tree} /></nav>
+    <nav aria-label="On this page (collapsed)"><TocList tree={tree} idPrefix="toc-inline" /></nav>
   </details>
 ))}
 <style>
   .toc { font-size: var(--fs-sm); }
   .toc :global(ol) { list-style: none; margin: 0; padding: 0; }
-  .toc :global(ol ol) { padding-left: var(--sp-4); margin-block: var(--sp-1); }
+  .toc :global(ol ol) { padding-left: .75rem; margin: .2rem 0 .5rem .65rem; border-left: 1px solid var(--line); }
+  .toc :global(.toc-row) { display: flex; align-items: start; gap: .15rem; }
+  .toc :global(.toc-row > a) { flex: 1; min-width: 0; }
+  .toc :global(.toc-expand) { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; color: var(--ink-2); background: transparent; cursor: pointer; }
+  .toc :global(.toc-expand:hover) { background: var(--chip-active); color: var(--ink); }
+  .toc :global(.toc-expand > span) { width: 6px; height: 6px; border-bottom: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(-45deg); }
+  .toc :global(.toc-expand[aria-expanded='true'] > span) { transform: translateY(-2px) rotate(45deg); }
   .toc :global(a) {
     position: relative;
     display: block;
-    padding: 0.28rem var(--sp-2) 0.28rem 1.35rem;
+    padding: .4rem .45rem .4rem 1.15rem;
     color: var(--ink-2);
     text-decoration: none;
     border-radius: 8px;
     line-height: 1.35;
+    overflow-wrap: anywhere;
   }
   /* each entry has a link light, lit once you reach it */
   .toc :global(a)::before {
     content: '';
     position: absolute;
     left: 0.45rem;
-    top: 0.72em;
+    top: .85em;
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 50%;
@@ -50,16 +57,21 @@ for (const e of extra) tree.push({ h: e, children: [] });
   .toc :global(a[aria-current='true']) { color: var(--ink); font-weight: 600; background: var(--chip-active); }
   .toc :global(a[aria-current='true'])::before { background: var(--accent); box-shadow: 0 0 0 3px var(--tag-green-bg); }
   .toc :global(.toc-prompt) {
-    display: block;
+    display: none;
     margin-top: 0.1rem;
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
     color: var(--muted);
   }
+  .toc :global(a[aria-current='true'] .toc-prompt) { display: block; }
+  .toc :global(.toc-group[data-current='true'] > .toc-row > a) { color: var(--ink); }
   .toc-title { margin: 0 0 var(--sp-2); font-weight: 650; font-size: var(--fs-base); letter-spacing: -0.015em; color: var(--ink); }
-  .toc-sidebar { position: sticky; top: calc(var(--header-h) + var(--sp-5)); max-height: calc(100vh - var(--header-h) - var(--sp-7)); overflow-y: auto; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+  .toc-sidebar { position: sticky; top: calc(var(--header-h) + var(--sp-5)); max-height: calc(100dvh - var(--header-h) - var(--sp-7)); display: flex; flex-direction: column; overflow: hidden; padding: var(--sp-4) .4rem .5rem; border: 1px solid var(--line); border-radius: var(--radius-code); background: var(--surface); }
+  .toc-sidebar .toc-title { padding-inline: .6rem; margin-bottom: .65rem; flex: none; }
+  .toc-scroll { overflow-y: auto; padding: .15rem .35rem .35rem; min-height: 0; overscroll-behavior-y: contain; scrollbar-gutter: stable; }
   .toc-inline { border: 1px solid var(--line); border-radius: var(--radius-code); background: var(--surface); }
   .toc-inline summary { padding: var(--sp-3) var(--sp-4); cursor: pointer; font-weight: 600; min-height: 2.75rem; }
   .toc-inline nav { padding: 0 var(--sp-3) var(--sp-3); }
+  @media (pointer:coarse) { .toc :global(.toc-expand) { width: 44px; height: 44px; } .toc :global(a) { min-height: 44px; } }
   @media (forced-colors: active) { .toc :global(a)::before { forced-color-adjust: none; border: 1px solid CanvasText; } }
 </style>

@@ -55,8 +55,9 @@ const { title, description, crumbs, html, toc, tocExtra = [], sourceUrl, sourceP
   .article-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); margin-top: var(--sp-5); }
   .article-aside { display: none; }
   .article-main > :global(* + *) { margin-top: var(--sp-5); }
+  .article-main { min-width: 0; }
   @media (min-width: 75rem) {
-    .article-grid { grid-template-columns: minmax(0, 1fr) 16rem; }
+    .article-grid { grid-template-columns: minmax(0, 1fr) 17.5rem; gap: 2rem; }
     .article-aside { display: block; }
     .toc-inline-wrap { display: none; }
   }

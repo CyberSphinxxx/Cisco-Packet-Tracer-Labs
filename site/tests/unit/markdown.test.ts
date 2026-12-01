@@ -131,6 +131,29 @@ describe('task lists', () => {
   });
 });
 
+describe('native status labels and responsive tables', () => {
+  it('renders badge alternatives as escaped text without external image requests', () => {
+    const { html } = render('![Build status: Ready](https://img.shields.io/badge/Build_Status-Ready-success) ![Track: Foundation](https://img.shields.io/badge/Track-Foundation-blue)');
+    expect(html).toContain('class="metadata-badges"');
+    expect(html).toContain('<span class="content-badge">Build status: Ready</span>');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('https://img.shields.io');
+  });
+  it('preserves ordinary images and linked badge destinations', () => {
+    const { html } = render('[![Status](https://img.shields.io/badge/a-b-blue)](https://example.org/)\n\n![Topology](assets/topology.png)');
+    expect(html).toContain('href="https://example.org/"');
+    expect(html).toContain('<span class="content-badge">Status</span>');
+    expect(html).toContain('src="/RESOLVED/assets/topology.png"');
+  });
+  it('adds unique table hints, column counts and a wide-data marker', () => {
+    const { html } = render('| A | B | C | D | E | F |\n|---|---|---|---|---|---|\n|1|2|3|4|5|6|\n\n| A | B |\n|---|---|\n|x|y|');
+    expect(html).toContain('id="table-hint-1" hidden');
+    expect(html).toContain('id="table-hint-2" hidden');
+    expect(html).toContain('data-columns="6" data-wide');
+    expect(html).toContain('data-columns="2"');
+  });
+});
+
 describe('Cisco IOS prompts in console blocks', () => {
   const md = [
     '# Lab',

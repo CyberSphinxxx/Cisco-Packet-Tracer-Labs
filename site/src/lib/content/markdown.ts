@@ -229,6 +229,15 @@ function el(tagName: string, properties: Element['properties'], children: Elemen
   return { type: 'element', tagName, properties, children };
 }
 
+/** Remote badge pixels cannot load under the site's self-only image policy. */
+function isStatusBadge(node: Element): boolean {
+  if (node.tagName !== 'img' || !node.properties.alt) return false;
+  try {
+    const url = new URL(String(node.properties.src));
+    return url.hostname === 'img.shields.io' && url.pathname.startsWith('/badge/');
+  } catch { return false; }
+}
+
 /**
  * Wrap IOS prompts at the start of each line of a console block in
  * `<span class="ios-prompt">`. Returns the first prompt found, or null.
@@ -263,6 +272,12 @@ function enhance(tree: HastRoot): Map<string, string> {
   const prompts = new Map<string, string>();
   let tableCount = 0;
   visit(tree, 'element', (node: Element, index, parent) => {
+    if (isStatusBadge(node)) {
+      node.tagName = 'span';
+      node.children = [{ type: 'text', value: String(node.properties.alt) }];
+      node.properties = { className: ['content-badge'] };
+      return SKIP;
+    }
     if (/^h[2-4]$/.test(node.tagName) && typeof node.properties?.id === 'string') {
       lastHeading = hastToString(node).trim();
       if (node.tagName !== 'h4') lastTocId = node.properties.id;
@@ -293,12 +308,19 @@ function enhance(tree: HastRoot): Map<string, string> {
     if (!parent || index === undefined) return;
     if (node.tagName === 'table') {
       tableCount += 1;
+      const header = node.children.find((c): c is Element => c.type === 'element' && c.tagName === 'thead');
+      const row = header?.children.find((c): c is Element => c.type === 'element' && c.tagName === 'tr');
+      const columns = row?.children.filter((c) => c.type === 'element' && c.tagName === 'th').length ?? 0;
+      const guideMatrix = columns === 5 && /lab.*(?:location|path)/i.test(hastToString(row!));
       const wrapper = el(
         'div',
-        { className: ['table-scroll'], role: 'region', tabIndex: 0, ariaLabel: `Table ${tableCount}: ${lastHeading}` },
+        { className: ['table-scroll'], role: 'region', tabIndex: 0, ariaLabel: `Table ${tableCount}: ${lastHeading}`, dataColumns: columns, ...(columns >= 6 ? { dataWide: '' } : {}), ...(guideMatrix ? { dataGuideMatrix: '' } : {}) },
         [node],
       );
-      parent.children[index] = wrapper;
+      parent.children[index] = el('div', { className: ['table-block'] }, [
+        el('p', { className: ['table-hint'], id: `table-hint-${tableCount}`, hidden: true }, [{ type: 'text', value: 'More columns off-screen · swipe, scroll, or focus the table and use the arrow keys.' }]),
+        wrapper,
+      ]);
       return SKIP;
     }
     if (node.tagName === 'pre') {
@@ -319,6 +341,10 @@ function enhance(tree: HastRoot): Map<string, string> {
     // A paragraph that only contains one image becomes a captioned figure.
     if (node.tagName === 'p') {
       const meaningful = node.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
+      if (meaningful.length && meaningful.every((c) => c.type === 'element' && isStatusBadge(c))) {
+        node.properties.className = ['metadata-badges'];
+        return undefined;
+      }
       const only = meaningful[0];
       if (meaningful.length === 1 && only.type === 'element' && only.tagName === 'img') {
         const src = String(only.properties?.src ?? '');

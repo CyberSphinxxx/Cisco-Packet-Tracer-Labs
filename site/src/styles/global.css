@@ -5,6 +5,7 @@
 @import '@fontsource/dm-mono/400.css';
 @import '@fontsource/dm-mono/500.css';
 @import './tokens.css';
+@import './ui-controls.css';
 
 /* Metric-matched local fallbacks, so text barely moves if a web font arrives
    after first paint (no layout shift on slow connections). Values measured
@@ -377,7 +378,7 @@ a.chip:hover {
 }
 
 /* Text keeps a readable measure; tables, code and figures may use the full column. */
-.prose > :not(.table-scroll, .code-block, .md-figure) {
+.prose > :not(.table-scroll, .table-block, .code-block, .md-figure) {
   max-width: var(--measure);
 }
 
@@ -385,13 +386,7 @@ a.chip:hover {
   max-width: min(100%, 60rem);
 }
 
-.prose p,
-.prose ul,
-.prose ol,
-.prose blockquote,
-.prose figure,
-.prose .code-block,
-.prose .table-scroll {
+.prose :where(p, ul, ol, blockquote, figure, .code-block, .table-scroll, .table-block) {
   margin-block: 0;
 }
 
@@ -614,15 +609,36 @@ a.chip:hover {
 }
 
 .prose td code {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .prose th {
   background: var(--bg);
   border-bottom-color: var(--line);
   font-weight: 650;
-  white-space: nowrap;
+  white-space: normal;
 }
+
+.prose .table-block { max-width: 100%; min-width: 0; }
+.prose .table-hint { margin: 0 0 .5rem; color: var(--ink-2); font-size: var(--fs-xs); }
+.prose .table-scroll { padding-bottom: .25rem; max-height: min(70vh,48rem); overflow: auto; overscroll-behavior-x: contain; }
+.prose .table-scroll table { min-width: 36rem; }
+.prose .table-scroll[data-columns='2'] table { min-width: min(100%,28rem); }
+.prose .table-scroll[data-wide] table { min-width: 58rem; }
+.prose .table-scroll[data-guide-matrix] table { table-layout: fixed; min-width: 48rem; }
+.prose [data-guide-matrix] th:nth-child(1) { width: 20%; }
+.prose [data-guide-matrix] th:nth-child(2) { width: 18%; }
+.prose [data-guide-matrix] th:nth-child(3) { width: 32%; }
+.prose [data-guide-matrix] th:nth-child(4) { width: 12%; }
+.prose [data-guide-matrix] th:nth-child(5) { width: 18%; }
+.prose th { padding-block: .8rem; position: sticky; top: 0; z-index: 1; box-shadow: 0 1px 0 var(--line); }
+.prose td { padding-block: .75rem; }
+.prose .metadata-badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+.prose .content-badge { display: inline-block; padding: .25rem .6rem; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-2); background: var(--surface); font-size: var(--fs-xs); line-height: 1.5; }
+.prose .contains-task-list { list-style: none; padding-inline-start: 0; }
+.prose .task-list-item input { margin-inline-end: .5rem; vertical-align: -.15em; }
+@media(max-width:47.99rem) { .prose .table-scroll[data-guide-matrix] table { min-width: 60rem; } }
 
 .prose tr:last-child td {
   border-bottom: 0;

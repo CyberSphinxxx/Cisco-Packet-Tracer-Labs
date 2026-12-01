@@ -4,32 +4,44 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getRepository } from '../../lib/content/repository';
 import { url } from '../../lib/site';
 const repo = getRepository();
-// Order: the order the root README's Quick Navigation lists them is not encoded
-// in metadata, so docs are shown alphabetically by title.
 const docs = [...repo.docs].sort((a, b) => a.title.localeCompare(b.title, 'en'));
+const setup = new Set(['installation', 'getting-started', 'cisco-ios-cheatsheet', 'troubleshooting']);
+const library = new Set(['coverage-matrix', 'lab-index', 'migration-map', 'provenance-and-licensing']);
+const groups = [
+  { id: 'start', title: 'Set up & get unstuck', description: 'Install Packet Tracer, find your way around, and keep useful commands close.', items: docs.filter((d) => setup.has(d.slug)) },
+  { id: 'concepts', title: 'Understand the network', description: 'Build the mental models behind the cables, addresses, frames, and packets.', items: docs.filter((d) => !setup.has(d.slug) && !library.has(d.slug)) },
+  { id: 'library', title: 'Navigate the library', description: 'Find a lab, review curriculum coverage, and understand the collection’s sources.', items: docs.filter((d) => library.has(d.slug)) },
+];
 ---
 <BaseLayout title="Reference guides" description="Packet Tracer setup, IOS command cheatsheet, troubleshooting method, lab index, curriculum coverage and licensing." noSearchIndex>
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Reference guides' }]} />
     <h1>Reference guides</h1>
-    <p class="intro">Setup help, command references and background on how the library is organized.</p>
+    <p class="intro">Practical references for the moments before, during, and after a lab.</p>
+    <nav class="guide-jumps" aria-label="Guide groups">{groups.map((group) => <a href={`#${group.id}`}>{group.title} <span aria-hidden="true">↓</span></a>)}</nav>
   </div>
   <div class="wrap">
-    <ul class="docs">
-      {docs.map((d) => (
-        <li>
-          <h2><a href={d.route}>{d.title}</a></h2>
-          {d.summary && <p>{d.summary}</p>}
-        </li>
-      ))}
-    </ul>
+    {groups.map((group, index) => <section class="guide-group" aria-labelledby={group.id}><div class="guide-group-head"><span class="guide-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h2 id={group.id}>{group.title}</h2><p>{group.description}</p></div><span class="guide-count">{group.items.length} guides</span></div><ul class:list={['docs', group.items.length === 4 && 'docs-pairs']}>{group.items.map((d) => <li><h3><a href={d.route}>{d.title}<span aria-hidden="true">↗</span></a></h3>{d.summary && <p>{d.summary}</p>}</li>)}</ul></section>)}
   </div>
 </BaseLayout>
 <style>
-  .docs { list-style: none; margin: var(--sp-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+  .guide-jumps { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 1.5rem; }
+  .guide-jumps a { font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; }
+  .guide-jumps a:hover { color: var(--link); text-decoration: underline; }
+  .guide-jumps span { margin-left: .4rem; color: var(--muted); }
+  .guide-group { margin-top: 3rem; }
+  .guide-group-head { display: flex; align-items: start; gap: 1rem; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; margin-bottom: 1.25rem; }
+  .guide-number { font: 400 var(--fs-sm) var(--font-mono); color: var(--tag-green); padding-top: .3rem; }
+  .guide-group h2 { font-size: var(--fs-lg); }
+  .guide-group-head p { margin: .4rem 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+  .guide-count { margin-left: auto; white-space: nowrap; font-size: var(--fs-xs); color: var(--muted); padding-top: .3rem; }
+  .docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
+  @media(min-width:48rem) { .docs-pairs { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   .docs li { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
-  .docs h2 { font-size: var(--fs-md); letter-spacing: -0.02em; }
-  .docs h2 a { text-decoration: none; }
-  .docs h2 a:hover { text-decoration: underline; }
+  .docs h3 { font-size: var(--fs-md); letter-spacing: -0.02em; }
+  .docs h3 a { text-decoration: none; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  .docs h3 a span { color: var(--muted); font-size: 1rem; flex: none; }
+  .docs h3 a:hover { text-decoration: underline; }
   .docs p { margin: var(--sp-2) 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+  @media(max-width:35rem) { .guide-group-head { flex-wrap: wrap; } .guide-group-head > div { flex: 1; min-width: 0; } .guide-count { display: none; } }
 </style>

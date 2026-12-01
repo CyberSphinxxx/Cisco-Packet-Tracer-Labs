@@ -1,4 +1,23 @@
-/** Highlight the TOC entry for the section currently being read. */
+/** Compact nested outlines, with scrollspy revealing the current subsection. */
+function setExpanded(group: HTMLElement, expanded: boolean) {
+  const button = group.querySelector<HTMLButtonElement>('[data-toc-expand]');
+  const children = group.querySelector<HTMLOListElement>('[data-toc-children]');
+  if (!button || !children) return;
+  button.setAttribute('aria-expanded', String(expanded));
+  button.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} subsections: ${button.dataset.sectionLabel}`);
+  children.hidden = !expanded;
+}
+document.querySelectorAll<HTMLElement>('[data-toc-group]').forEach((group) => {
+  const button = group.querySelector<HTMLButtonElement>('[data-toc-expand]');
+  if (!button) return;
+  button.hidden = false;
+  setExpanded(group, false);
+  button.addEventListener('click', () => {
+    const expand = button.getAttribute('aria-expanded') !== 'true';
+    group.dataset.manual = String(expand);
+    setExpanded(group, expand);
+  });
+});
 const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-sidebar a[href^="#"]')];
 const targets = links
   .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
@@ -19,6 +38,19 @@ if (targets.length) {
     currentLink?.removeAttribute('aria-current');
     current.a.setAttribute('aria-current', 'true');
     currentLink = current.a;
+    const group = current.a.closest<HTMLElement>('[data-toc-group]');
+    document.querySelectorAll<HTMLElement>('.toc-sidebar [data-toc-group]').forEach((other) => {
+      other.dataset.current = String(other === group);
+      if (other.dataset.manual !== undefined) return;
+      setExpanded(other, other === group);
+    });
+    const scroller = current.a.closest<HTMLElement>('.toc-scroll');
+    if (scroller && !scroller.contains(document.activeElement)) {
+      const outer = scroller.getBoundingClientRect();
+      const entry = current.a.getBoundingClientRect();
+      if (entry.bottom > outer.bottom) scroller.scrollTop += entry.bottom - outer.bottom + 8;
+      else if (entry.top < outer.top) scroller.scrollTop -= outer.top - entry.top + 8;
+    }
   };
   const onScroll = () => {
     if (!scheduled) {

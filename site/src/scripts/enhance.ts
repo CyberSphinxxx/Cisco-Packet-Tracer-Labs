@@ -5,6 +5,7 @@
  */
 
 import { bootstrapNetworkExplorer } from './network-explorer-loader';
+import { initScrollRegions } from './scroll-regions';
 
 const THEME_KEY = 'ptl-theme';
 
@@ -159,3 +160,4 @@ initTheme();
 initMenu();
 initPrefetchFallback();
 initCopyButtons();
+initScrollRegions();

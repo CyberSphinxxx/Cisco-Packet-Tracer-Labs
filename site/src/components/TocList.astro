@@ -1,14 +1,14 @@
 ---
 import type { HeadingInfo } from '../lib/content/markdown';
 export type TocNode = { h: { id: string; text: string; prompt?: string }; children: HeadingInfo[] };
-interface Props { tree: TocNode[] }
-const { tree } = Astro.props;
+interface Props { tree: TocNode[]; idPrefix: string }
+const { tree, idPrefix } = Astro.props;
 ---
 <ol>
-  {tree.map((n) => (
-    <li>
-      <a href={`#${n.h.id}`}>{n.h.text}{n.h.prompt && <span class="toc-prompt"><span class="visually-hidden">, starts at </span>{n.h.prompt}</span>}</a>
-      {n.children.length > 0 && <ol>{n.children.map((c) => <li><a href={`#${c.id}`}>{c.text}{c.prompt && <span class="toc-prompt"><span class="visually-hidden">, starts at </span>{c.prompt}</span>}</a></li>)}</ol>}
+  {tree.map((n, i) => (
+    <li class="toc-group" data-toc-group>
+      <div class="toc-row"><a href={`#${n.h.id}`}>{n.h.text}{n.h.prompt && <span class="toc-prompt"><span class="visually-hidden">, starts at </span>{n.h.prompt}</span>}</a>{n.children.length > 0 && <button type="button" class="toc-expand js-only" data-toc-expand aria-label={`Show subsections: ${n.h.text}`} data-section-label={n.h.text} aria-expanded="true" aria-controls={`${idPrefix}-${i}`} hidden><span aria-hidden="true"></span></button>}</div>
+      {n.children.length > 0 && <ol id={`${idPrefix}-${i}`} data-toc-children>{n.children.map((c) => <li><a href={`#${c.id}`}>{c.text}{c.prompt && <span class="toc-prompt"><span class="visually-hidden">, starts at </span>{c.prompt}</span>}</a></li>)}</ol>}
     </li>
   ))}
 </ol>
