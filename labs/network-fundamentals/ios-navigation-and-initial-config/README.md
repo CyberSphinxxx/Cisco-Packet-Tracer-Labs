@@ -58,8 +58,9 @@ The topology models an initial out-of-band management connection using an RS-232
 6. Configure virtual terminal lines (`line vty 0 15`) with a password for future remote sessions.
 7. Configure a legal Message of the Day (MOTD) warning banner.
 8. Enable global password encryption for legacy cleartext passwords (`service password-encryption`).
-9. Save the running configuration to NVRAM (`copy running-config startup-config`).
-10. Reload the switch to verify that configurations persist across a system reboot.
+9. Configure the management IP addressing on interface VLAN 1 and the switch default gateway, using the values in the Addressing Table.
+10. Save the running configuration to NVRAM (`copy running-config startup-config`).
+11. Reload the switch to verify that configurations persist across a system reboot.
 
 ---
 
