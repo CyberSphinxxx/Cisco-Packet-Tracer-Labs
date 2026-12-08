@@ -42,7 +42,7 @@ The topology models an initial out-of-band management connection using an RS-232
 
 | Device | Interface | IPv4 Address | Subnet Mask | Default Gateway | Purpose |
 |---|---|---|---|---|---|
-| **S1** | VLAN 1 (SVI) | `192.168.1.5` | `255.255.255.0` | `192.168.1.1` | Management IP (Configured in Task 4) |
+| **S1** | VLAN 1 (SVI) | `192.168.1.5` | `255.255.255.0` | `192.168.1.1` | Management IP (Configured in Task 9) |
 | **PC-Admin** | FastEthernet0 | `192.168.1.10` | `255.255.255.0` | `192.168.1.1` | Management Workstation |
 
 > **Architectural Note on Default Gateway:** Because PC-Admin and S1 VLAN 1 SVI both reside on the same local Layer 2 broadcast domain (`192.168.1.0/24`), local management communication does not require an active default gateway router. The default gateway (`192.168.1.1`) is configured on both devices as a standard enterprise configuration practice to allow remote management access across routed network segments when an upstream gateway router is subsequently introduced.
