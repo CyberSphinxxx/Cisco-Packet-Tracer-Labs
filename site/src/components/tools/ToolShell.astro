@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import RelatedLabs from './RelatedLabs.astro';
+import { categoryMeta } from '../../lib/tools/registry';
+import type { ToolDefinition } from '../../lib/tools/types';
+import { url } from '../../lib/site';
+
+interface Props {
+  tool: ToolDefinition;
+}
+const { tool } = Astro.props;
+const cat = categoryMeta(tool.category);
+---
+<BaseLayout title={tool.name} description={tool.shortDescription}>
+  <div class="wrap tool-page" data-pagefind-weight="0.05">
+    <div data-pagefind-ignore>
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Tools', href: url('/tools/') },
+          { label: cat.label, href: url(`/tools/?category=${tool.category}`) },
+          { label: tool.name },
+        ]}
+      />
+    </div>
+
+    <header class="tool-head">
+      <div class="tool-head-main">
+        <p class="tool-head-tags" data-pagefind-ignore>
+          <span class={`tag ${cat.tagClass}`}>{cat.label}</span>
+          <span class="tag">{tool.id}</span>
+        </p>
+        <h1 data-pagefind-ignore>{tool.name}</h1>
+        <span data-pagefind-meta={`title:${tool.name}`} aria-hidden="true"></span>
+        <p class="tool-lead" data-pagefind-weight="0.1">{tool.shortDescription}</p>
+      </div>
+      <div class="tool-head-actions" data-pagefind-ignore>
+        <a class="btn" href={url('/tools/')}>All tools</a>
+      </div>
+    </header>
+
+    <noscript>
+      <div class="tool-noscript" role="note">
+        <strong>JavaScript is disabled.</strong> Interactive calculation and validation require JavaScript in your browser. You can still read the reference notes, formulas, and linked Packet Tracer labs below.
+      </div>
+    </noscript>
+
+    <div
+      class="tool-workspace"
+      data-tool-workspace
+      data-tool-slug={tool.slug}
+      data-tool-category={tool.category}
+      data-tool-id={tool.id}
+    >
+      <slot />
+    </div>
+
+    <div class="tool-bottom-grid">
+      <section class="tool-explain" aria-labelledby="how-it-works-title" data-pagefind-ignore>
+        <h2 id="how-it-works-title">How it works</h2>
+        <ul class="tool-explain-list">
+          {tool.howItWorks.map((point) => <li>{point}</li>)}
+        </ul>
+        {tool.sources.length > 0 && (
+          <div class="tool-sources">
+            <h3>Standards & references</h3>
+            <ul>
+              {tool.sources.map((s) => (
+                <li>
+                  <a href={s.href} rel="noopener noreferrer">{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <RelatedLabs labIds={tool.relatedLabIds} includeCapstone={tool.includeCapstone} />
+    </div>
+  </div>
+</BaseLayout>

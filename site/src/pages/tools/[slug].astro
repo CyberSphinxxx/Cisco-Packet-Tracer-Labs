@@ -1,0 +1,26 @@
+---
+import ToolShell from '../../components/tools/ToolShell.astro';
+import { IMPLEMENTED_TOOLS } from '../../lib/tools/registry';
+import type { ToolDefinition } from '../../lib/tools/types';
+import '../../styles/tools.css';
+
+export function getStaticPaths() {
+  return IMPLEMENTED_TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolDefinition;
+}
+const { tool } = Astro.props;
+---
+<ToolShell tool={tool}>
+  <div class="js-only" data-tool-mount>
+    <p class="tool-help">Loading interactive tool…</p>
+  </div>
+  <script>
+    import '../../scripts/tools/loader.ts';
+  </script>
+</ToolShell>

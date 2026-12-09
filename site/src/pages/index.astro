@@ -4,6 +4,7 @@ import HeroBackdrop from '../components/HeroBackdrop.astro';
 import HeroSearch from '../components/HeroSearch.astro';
 import BeginnerPath from '../components/BeginnerPath.astro';
 import { getRepository, labelFromSlug } from '../lib/content/repository';
+import { IMPLEMENTED_TOOLS, featuredTools } from '../lib/tools/registry';
 import { SITE_NAME, TAGLINE, beginnerPath, labTopics, pathLabs, url } from '../lib/site';
 
 const repo = getRepository();
@@ -12,6 +13,8 @@ const capstone = repo.projects[0];
 const beginner = beginnerPath(repo);
 const beginnerLabs = pathLabs(beginner, repo);
 const topics = labTopics(repo).slice(0, 18);
+const homeTools = featuredTools(IMPLEMENTED_TOOLS);
+const toolCount = IMPLEMENTED_TOOLS.length;
 const description = `${labCount} original Cisco Packet Tracer labs${capstone ? ' and a capstone project' : ''} with starter topologies, step-by-step guides, verification checks and solution files.`;
 ---
 <BaseLayout title={`${SITE_NAME}: ${TAGLINE}`} description={description} noSearchIndex>
@@ -35,6 +38,29 @@ const description = `${labCount} original Cisco Packet Tracer labs${capstone ? '
       <a class="btn btn-primary" href={url('/network-explorer/')}>Open network explorer</a>
     </div>
   </section>
+
+  {toolCount > 0 && (
+    <section class="wrap tools-invitation" aria-labelledby="tools-invitation-title">
+      <div class="tools-invitation-head">
+        <div>
+          <span class="tag tag-blue">Browser tools</span>
+          <h2 id="tools-invitation-title">Calculate, configure and practice</h2>
+          <p>Run IPv4/IPv6 subnetting, Cisco IOS templates, and drills right in your browser.</p>
+        </div>
+        <a class="btn" href={url('/tools/')}>View all {toolCount} {toolCount === 1 ? 'tool' : 'tools'}</a>
+      </div>
+      <ul class="home-tools-list">
+        {homeTools.map((t) => (
+          <li>
+            <a class="home-tool-link" href={url(`/tools/${t.slug}/`)}>
+              <strong>{t.name}</strong>
+              <span>{t.shortDescription}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {topics.length > 0 && (
     <section class="wrap topics" aria-labelledby="topics-title">
@@ -93,6 +119,15 @@ const description = `${labCount} original Cisco Packet Tracer labs${capstone ? '
   .explorer-invitation h2 { font-size: var(--fs-lg); margin-top: .65rem; }
   .explorer-invitation p { color: var(--ink-2); margin: .5rem 0 0; max-width: 60ch; }
   .explorer-invitation .btn { flex: none; }
+  .tools-invitation { padding-top: 2rem; }
+  .tools-invitation-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .tools-invitation-head h2 { font-size: var(--fs-lg); margin-top: .65rem; }
+  .tools-invitation-head p { color: var(--ink-2); margin: .4rem 0 0; max-width: 60ch; }
+  .home-tools-list { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .home-tool-link { display: grid; gap: .35rem; padding: var(--sp-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); text-decoration: none; color: var(--ink); transition: border-color var(--dur) var(--ease); }
+  .home-tool-link:hover { border-color: var(--line-strong); }
+  .home-tool-link strong { font-size: var(--fs-base); font-weight: 650; }
+  .home-tool-link span { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.45; }
   @media (max-width: 48rem) { .explorer-invitation-inner { align-items: start; flex-direction: column; gap: 1rem; } }
 
   @media (max-width: 48rem) {

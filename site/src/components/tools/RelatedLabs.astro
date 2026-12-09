@@ -1,0 +1,38 @@
+---
+import { getRepository } from '../../lib/content/repository';
+import { categoryLabel, difficultyLabel, labById, minutesLabel } from '../../lib/site';
+
+interface Props {
+  labIds: string[];
+  includeCapstone?: boolean;
+}
+const { labIds, includeCapstone = false } = Astro.props;
+const repo = getRepository();
+const labs = labIds.map((id) => labById(id, repo)).filter((l): l is NonNullable<typeof l> => Boolean(l));
+const capstone = includeCapstone ? repo.projects[0] : undefined;
+---
+{(labs.length > 0 || capstone) && (
+  <section class="tool-related" aria-labelledby="related-labs-title" data-pagefind-ignore>
+    <h2 id="related-labs-title">Related Packet Tracer labs</h2>
+    <ul class="tool-related-list">
+      {labs.map((lab) => (
+        <li>
+          <a href={lab.route} class="tool-related-link">
+            <span class="tag tag-green">{lab.id}</span>
+            <strong>{lab.title}</strong>
+            <span class="tool-related-meta">{categoryLabel(lab.category, repo)} · {difficultyLabel(lab.difficulty)} · {minutesLabel(lab.minutes)}</span>
+          </a>
+        </li>
+      ))}
+      {capstone && (
+        <li>
+          <a href={capstone.route} class="tool-related-link">
+            <span class="tag tag-blue">Capstone</span>
+            <strong>{capstone.title}</strong>
+            <span class="tool-related-meta">Full multi-subnet design project</span>
+          </a>
+        </li>
+      )}
+    </ul>
+  </section>
+)}

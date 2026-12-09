@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ToolCard from '../../components/tools/ToolCard.astro';
+import {
+  IMPLEMENTED_TOOLS,
+  featuredTools,
+  toolsByCategory,
+} from '../../lib/tools/registry';
+import { url } from '../../lib/site';
+import '../../styles/tools.css';
+
+const total = IMPLEMENTED_TOOLS.length;
+const featured = featuredTools(IMPLEMENTED_TOOLS);
+const groups = toolsByCategory(IMPLEMENTED_TOOLS);
+const description = `Calculate, configure and practice networking right in your browser with ${total} interactive tools covering IPv4, IPv6, Cisco IOS templates, utilities, and subnetting practice.`;
+---
+<BaseLayout title="Networking tools" description={description} noSearchIndex>
+  <div class="wrap tools-hub" data-tools-hub>
+    <header class="tools-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Tools' }]} />
+      <h1>Networking tools</h1>
+      <p class="intro">Calculate, configure and practice networking. Right in your browser—no accounts, tracking, or external servers.</p>
+    </header>
+
+    <section class="tools-controls js-only" aria-label="Filter networking tools">
+      <div class="tools-search-row">
+        <div class="tools-search-field">
+          <label for="tools-q">Find a tool</label>
+          <input
+            id="tools-q"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="80"
+            placeholder="Try subnet, VLSM, wildcard, IPv6, OSPF, ACL…"
+            data-tools-search
+          />
+        </div>
+        <button type="button" class="btn tool-btn-sm" data-tools-reset hidden>Clear filter</button>
+      </div>
+
+      <div class="tools-chips" role="group" aria-label="Filter by category">
+        <button type="button" class="tools-chip" data-tools-chip="all" aria-pressed="true">
+          <span>All</span>
+          <span class="tools-chip-count">{total}</span>
+        </button>
+        {groups.map(({ meta, tools }) => (
+          <button type="button" class="tools-chip" data-tools-chip={meta.id} aria-pressed="false">
+            <span>{meta.label}</span>
+            <span class="tools-chip-count">{tools.length}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <p class="tools-hub-status" role="status" aria-live="polite" data-tools-status>
+      Showing all {total} networking {total === 1 ? 'tool' : 'tools'}
+    </p>
+
+    {featured.length > 0 && (
+      <section class="tools-section" aria-labelledby="featured-tools-title" data-tools-featured>
+        <div class="tools-section-head">
+          <h2 id="featured-tools-title">Start here</h2>
+          <p>Core calculators and drills</p>
+        </div>
+        <div class="tools-grid">
+          {featured.map((tool) => <ToolCard tool={tool} headingLevel="h3" />)}
+        </div>
+      </section>
+    )}
+
+    {groups.map(({ meta, tools }) => (
+      <section class="tools-section" aria-labelledby={`cat-${meta.id}`} data-tools-group={meta.id}>
+        <div class="tools-section-head">
+          <h2 id={`cat-${meta.id}`}>{meta.label}</h2>
+          <p>{meta.description}</p>
+        </div>
+        <div class="tools-grid">
+          {tools.map((tool) => <ToolCard tool={tool} headingLevel="h3" />)}
+        </div>
+      </section>
+    ))}
+
+    <div class="tools-empty" data-tools-empty hidden>
+      <p><strong>No tools match that search or category.</strong> Clear the filters to browse every tool.</p>
+      <button type="button" class="btn" data-tools-empty-reset>Reset filters</button>
+    </div>
+  </div>
+
+  <script>
+    import '../../scripts/tools/hub.ts';
+  </script>
+</BaseLayout>

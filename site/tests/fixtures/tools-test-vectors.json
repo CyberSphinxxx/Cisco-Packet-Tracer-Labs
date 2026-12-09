@@ -1,0 +1,354 @@
+{
+  "notes": "Expected IP arithmetic computed independently with Python ipaddress; /31 and /32 display semantics explicitly adapted to requirements. Additional fixtures manually specified. Strings used for exact counts. Translate field names to local API, do not change expected behavior to pass.",
+  "ipv4Subnet": [
+    {
+      "input": "192.168.1.130/26",
+      "network": "192.168.1.128",
+      "mask": "255.255.255.192",
+      "wildcard": "0.0.0.63",
+      "broadcast": "192.168.1.191",
+      "first": "192.168.1.129",
+      "last": "192.168.1.190",
+      "total": "64",
+      "usable": "62"
+    },
+    {
+      "input": "0.0.0.0/0",
+      "network": "0.0.0.0",
+      "mask": "0.0.0.0",
+      "wildcard": "255.255.255.255",
+      "broadcast": "255.255.255.255",
+      "first": "0.0.0.1",
+      "last": "255.255.255.254",
+      "total": "4294967296",
+      "usable": "4294967294"
+    },
+    {
+      "input": "128.0.0.1/1",
+      "network": "128.0.0.0",
+      "mask": "128.0.0.0",
+      "wildcard": "127.255.255.255",
+      "broadcast": "255.255.255.255",
+      "first": "128.0.0.1",
+      "last": "255.255.255.254",
+      "total": "2147483648",
+      "usable": "2147483646"
+    },
+    {
+      "input": "255.255.255.255/32",
+      "network": "255.255.255.255",
+      "mask": "255.255.255.255",
+      "wildcard": "0.0.0.0",
+      "broadcast": null,
+      "first": "255.255.255.255",
+      "last": "255.255.255.255",
+      "total": "1",
+      "usable": "1"
+    },
+    {
+      "input": "192.0.2.10/31",
+      "network": "192.0.2.10",
+      "mask": "255.255.255.254",
+      "wildcard": "0.0.0.1",
+      "broadcast": null,
+      "first": "192.0.2.10",
+      "last": "192.0.2.11",
+      "total": "2",
+      "usable": "2"
+    },
+    {
+      "input": "10.0.0.1/30",
+      "network": "10.0.0.0",
+      "mask": "255.255.255.252",
+      "wildcard": "0.0.0.3",
+      "broadcast": "10.0.0.3",
+      "first": "10.0.0.1",
+      "last": "10.0.0.2",
+      "total": "4",
+      "usable": "2"
+    },
+    {
+      "input": "255.255.255.254/31",
+      "network": "255.255.255.254",
+      "mask": "255.255.255.254",
+      "wildcard": "0.0.0.1",
+      "broadcast": null,
+      "first": "255.255.255.254",
+      "last": "255.255.255.255",
+      "total": "2",
+      "usable": "2"
+    }
+  ],
+  "ipv6CIDR": [
+    {
+      "input": "2001:db8:abcd:1234::1/64",
+      "network": "2001:db8:abcd:1234::",
+      "last": "2001:db8:abcd:1234:ffff:ffff:ffff:ffff",
+      "total": "18446744073709551616"
+    },
+    {
+      "input": "::/0",
+      "network": "::",
+      "last": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "total": "340282366920938463463374607431768211456"
+    },
+    {
+      "input": "::1/128",
+      "network": "::1",
+      "last": "::1",
+      "total": "1"
+    },
+    {
+      "input": "2001:db8::3/127",
+      "network": "2001:db8::2",
+      "last": "2001:db8::3",
+      "total": "2"
+    },
+    {
+      "input": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128",
+      "network": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "last": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "total": "1"
+    },
+    {
+      "input": "2001:db8:abcd:1234:5678::1/73",
+      "network": "2001:db8:abcd:1234:5600::",
+      "last": "2001:db8:abcd:1234:567f:ffff:ffff:ffff",
+      "total": "36028797018963968"
+    }
+  ],
+  "rangeToCIDR": [
+    {
+      "start": "192.0.2.5",
+      "end": "192.0.2.10",
+      "exact": [
+        "192.0.2.5/32",
+        "192.0.2.6/31",
+        "192.0.2.8/31",
+        "192.0.2.10/32"
+      ]
+    },
+    {
+      "start": "0.0.0.0",
+      "end": "255.255.255.255",
+      "exact": [
+        "0.0.0.0/0"
+      ]
+    },
+    {
+      "start": "255.255.255.255",
+      "end": "255.255.255.255",
+      "exact": [
+        "255.255.255.255/32"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "inputs": [
+        "192.0.2.0/24",
+        "192.0.3.0/24"
+      ],
+      "exact": [
+        "192.0.2.0/23"
+      ],
+      "covering": "192.0.2.0/23",
+      "extraAddresses": "0"
+    },
+    {
+      "inputs": [
+        "192.0.0.0/24",
+        "192.0.2.0/24"
+      ],
+      "exact": [
+        "192.0.0.0/24",
+        "192.0.2.0/24"
+      ],
+      "covering": "192.0.0.0/22",
+      "extraAddresses": "512"
+    },
+    {
+      "inputs": [
+        "10.0.0.0/8",
+        "10.1.0.0/16",
+        "10.0.0.0/8"
+      ],
+      "exact": [
+        "10.0.0.0/8"
+      ],
+      "covering": "10.0.0.0/8",
+      "extraAddresses": "0"
+    }
+  ],
+  "ipv4Convert": [
+    {
+      "input": "192.168.1.130",
+      "integer": "3232235906",
+      "hex": "C0A80182",
+      "binary": "11000000.10101000.00000001.10000010"
+    },
+    {
+      "input": "255.255.255.255",
+      "integer": "4294967295",
+      "hex": "FFFFFFFF",
+      "binary": "11111111.11111111.11111111.11111111"
+    }
+  ],
+  "flsm": [
+    {
+      "parent": "192.168.1.0/24",
+      "requestedSubnets": 3,
+      "childPrefix": 26,
+      "availableSubnets": "4",
+      "first": "192.168.1.0/26",
+      "last": "192.168.1.192/26"
+    },
+    {
+      "parent": "0.0.0.0/0",
+      "requestedSubnets": 1073741824,
+      "childPrefix": 30,
+      "availableSubnets": "1073741824",
+      "last": "255.255.255.252/30"
+    }
+  ],
+  "vlsm": [
+    {
+      "parent": "192.168.1.0/24",
+      "hosts": [
+        100,
+        50,
+        25,
+        10
+      ],
+      "allocation": [
+        "192.168.1.0/25",
+        "192.168.1.128/26",
+        "192.168.1.192/27",
+        "192.168.1.224/28"
+      ],
+      "remainingAddresses": "16"
+    },
+    {
+      "parent": "192.168.1.0/24",
+      "hosts": [
+        200,
+        100
+      ],
+      "error": "insufficient address space"
+    }
+  ],
+  "masks": [
+    {
+      "prefix": 27,
+      "mask": "255.255.255.224",
+      "wildcard": "0.0.0.31"
+    },
+    {
+      "mask": "255.0.255.0",
+      "error": "noncontiguous"
+    }
+  ],
+  "ipv6Compression": [
+    {
+      "input": "2001:0DB8:0000:0000:0001:0000:0000:0001",
+      "compressed": "2001:db8::1:0:0:1"
+    },
+    {
+      "input": "2001:db8:0:1:2:3:4:5",
+      "compressed": "2001:db8:0:1:2:3:4:5"
+    },
+    {
+      "input": "::ffff:192.0.2.1",
+      "expanded": "0000:0000:0000:0000:0000:ffff:c000:0201",
+      "compressed": "::ffff:192.0.2.1"
+    }
+  ],
+  "ipv6Subnets": [
+    {
+      "parent": "2001:db8::/48",
+      "childPrefix": 64,
+      "count": "65536",
+      "last": "2001:db8:0:ffff::/64"
+    },
+    {
+      "parent": "::/0",
+      "childPrefix": 128,
+      "count": "340282366920938463463374607431768211456",
+      "last": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128"
+    }
+  ],
+  "overlap": [
+    {
+      "a": "192.0.2.0/25",
+      "b": "192.0.2.128/25",
+      "overlap": false
+    },
+    {
+      "a": "10.0.0.0/8",
+      "b": "10.1.0.0/16",
+      "overlap": true
+    },
+    {
+      "a": "2001:db8::/32",
+      "b": "2001:db8:1::/48",
+      "overlap": true
+    }
+  ],
+  "eui64": [
+    {
+      "mac": "00:1a:2b:3c:4d:5e",
+      "iid": "021a:2bff:fe3c:4d5e"
+    }
+  ],
+  "ospf": [
+    {
+      "referenceMbps": 100,
+      "interfaceMbps": 10,
+      "cost": 10
+    },
+    {
+      "referenceMbps": 100,
+      "interfaceMbps": 1000,
+      "cost": 1
+    },
+    {
+      "referenceMbps": 100,
+      "interfaceMbps": 30,
+      "cost": 3
+    }
+  ],
+  "transfer": [
+    {
+      "size": 1,
+      "sizeUnit": "GB",
+      "bandwidth": 100,
+      "bandwidthUnit": "Mbps",
+      "efficiency": 100,
+      "seconds": 80
+    },
+    {
+      "size": 1,
+      "sizeUnit": "GiB",
+      "bandwidth": 100,
+      "bandwidthUnit": "Mbps",
+      "efficiency": 100,
+      "seconds": 85.89934592
+    }
+  ],
+  "invalidIPv4": [
+    "256.1.1.1",
+    "1.2.3",
+    "1.2.3.4.5",
+    "1e2.0.0.1",
+    "-1.2.3.4",
+    "01.2.3.4"
+  ],
+  "invalidIPv6": [
+    "1::2::3",
+    "1:2:3:4:5:6:7:8:9",
+    "1:2:3:4:5:6:7",
+    "2001:db8::gggg",
+    "::ffff:192.0.2.256",
+    "fe80::1%eth0"
+  ]
+}

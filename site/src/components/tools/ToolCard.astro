@@ -1,0 +1,31 @@
+---
+import { categoryMeta } from '../../lib/tools/registry';
+import type { ToolDefinition } from '../../lib/tools/types';
+import { url } from '../../lib/site';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props {
+  tool: ToolDefinition;
+  headingLevel?: 'h2' | 'h3';
+}
+const { tool, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const cat = categoryMeta(tool.category);
+const href = url(`/tools/${tool.slug}/`);
+const terms = [tool.name, tool.shortDescription, cat.label, ...tool.keywords].join(' ').toLowerCase();
+---
+<a
+  class="tool-card"
+  href={href}
+  data-tool-card
+  data-tool-category={tool.category}
+  data-tool-terms={terms}
+>
+  <div class="tool-card-top">
+    <span class="tool-card-icon"><ToolIcon icon={tool.icon} /></span>
+    <span class={`tag ${cat.tagClass}`}>{cat.label}</span>
+  </div>
+  <H class="tool-card-title">{tool.name}</H>
+  <p class="tool-card-desc">{tool.shortDescription}</p>
+  <span class="tool-card-go" aria-hidden="true">Open tool →</span>
+</a>

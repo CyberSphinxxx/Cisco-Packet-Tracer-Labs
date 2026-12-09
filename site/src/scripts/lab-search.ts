@@ -83,7 +83,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return n;
 }
 
-const KIND_ACTION: Record<Entry['kind'], string> = { lab: 'Open lab', project: 'Open project', path: 'Open path', guide: 'Open guide', tool: 'Open explorer' };
+const KIND_ACTION: Record<Entry['kind'], string> = { lab: 'Open lab', project: 'Open project', path: 'Open path', guide: 'Open guide', tool: 'Open tool' };
 const KIND_NOUN: Record<Entry['kind'], [string, string]> = { lab: ['lab', 'labs'], project: ['project', 'projects'], path: ['path', 'paths'], guide: ['guide', 'guides'], tool: ['tool', 'tools'] };
 
 export interface LabSearch {
@@ -145,7 +145,7 @@ export function mountLabSearch(root: HTMLElement, opts: { limit?: number; sugges
       preview.append(c);
     }
     const actions = el('div', 'ls-pv-actions');
-    const open = el('a', 'btn btn-primary ls-pv-open', KIND_ACTION[e.kind]);
+    const open = el('a', 'btn btn-primary ls-pv-open', e.url.includes('network-explorer') ? 'Open explorer' : KIND_ACTION[e.kind]);
     open.href = e.url;
     actions.append(open);
     if (e.starter) {

@@ -3,6 +3,7 @@
  * is derived from the repository view models.
  */
 import { getRepository, type Lab, type Repository } from './content/repository';
+import { IMPLEMENTED_TOOLS, categoryMeta } from './tools/registry';
 
 export const SITE_NAME = 'itnetworking';
 export const SHORT_NAME = 'itnetworking';
@@ -30,6 +31,7 @@ export function navItems(): NavItem[] {
     { label: 'Labs', href: url('/labs/'), match: url('/labs/') },
     { label: 'Learning paths', href: url('/learning-paths/'), match: url('/learning-paths/') },
     { label: 'Guides', href: url('/docs/'), match: url('/docs/') },
+    { label: 'Tools', href: url('/tools/'), match: url('/tools/') },
     { label: 'Network explorer', href: url('/network-explorer/'), match: url('/network-explorer/') },
   ];
 }
@@ -241,7 +243,28 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
     covers: ['Packet flow', '18 conversations', 'Network devices'],
     terms: 'network explorer animation animated packets visualization server switch router firewall wifi wi-fi https tls dns http dhcp relay arp ping icmp acl nat pat vlan ipv6 ssh ntp syslog tftp dmz interactive tool',
   };
-  return { entries: [...labs, ...projects, ...paths, ...guides, explorer], featured };
+  const toolsHub: SearchEntry = {
+    kind: 'tool',
+    url: url('/tools/'),
+    title: 'Networking tools',
+    meta: `Tools hub · ${IMPLEMENTED_TOOLS.length} interactive tools`,
+    summary: 'Browser-based IPv4, IPv6, Cisco IOS configuration, utility, practice, and addressing planner tools.',
+    covers: ['Subnet calculators', 'Cisco IOS templates', 'Practice drills'],
+    terms: 'networking tools subnet calculator vlsm flsm ipv4 ipv6 wildcard cidr cisco acl vlan dhcp practice planner',
+  };
+  const toolEntries: SearchEntry[] = IMPLEMENTED_TOOLS.map((t) => {
+    const catLabel = categoryMeta(t.category).label;
+    return {
+      kind: 'tool',
+      url: url(`/tools/${t.slug}/`),
+      title: t.name,
+      meta: `${catLabel} · Tool`,
+      summary: t.shortDescription,
+      covers: t.keywords.slice(0, 3),
+      terms: join(t.id, t.slug.replace(/-/g, ' '), t.name, t.shortDescription, catLabel, ...t.keywords),
+    };
+  });
+  return { entries: [...labs, ...projects, ...paths, ...guides, explorer, toolsHub, ...toolEntries], featured };
 }
 
 /** Learning paths that include a lab, with the step number. */

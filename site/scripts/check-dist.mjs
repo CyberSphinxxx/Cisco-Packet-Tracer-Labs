@@ -70,6 +70,11 @@ for (const f of fs.readdirSync(path.join(repoRoot, 'learning-paths')).filter((f)
 for (const f of fs.readdirSync(path.join(repoRoot, 'docs')).filter((f) => f.endsWith('.md'))) {
   expected.push(`docs/${f.replace(/\.md$/, '')}/index.html`);
 }
+expected.push('tools/index.html');
+const registrySrc = fs.readFileSync(path.join(siteRoot, 'src/lib/tools/registry.ts'), 'utf8');
+for (const m of registrySrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)) {
+  expected.push(`tools/${m[1]}/index.html`);
+}
 // Astro writes output to dist/ itself; the base path only prefixes URLs.
 const inDist = (r) => path.join(dist, ...r.split('/'));
 for (const e of expected) if (!fs.existsSync(inDist(e))) fail(`missing page for canonical source: /${e.replace(/index\.html$/, '')}`);
@@ -169,6 +174,8 @@ for (const [repoRel, { sha256 }] of Object.entries(baseline)) {
 const forbidden = [
   [/(^|\/)AI_AGENT_GUIDE(\/|$)/i, 'agent state'],
   [/(^|\/)WEBSITE_AGENT_KIT(\/|$)/i, 'agent kit'],
+  [/(^|\/)itnetworking-tools-pack(\/|$)/i, 'tools planning pack'],
+  [/(^|\/)(PROGRESS|FINAL_IMPLEMENTATION_REPORT)\.md$/i, 'agent report'],
   [/\.pka$/i, 'Packet Tracer assessment package'],
   [/\.mdx?$/i, 'Markdown source copy'],
   [/(^|\/)(scratch|downloads|private_archive|archive|node_modules)(\/|$)/i, 'non-public folder'],
