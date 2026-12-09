@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "ccna-v2-0-domain-5",
   "slug": "ccna-v2-0-domain-5",
@@ -117,7 +117,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
       "sourceIds": ["bp-v2-0"],
       "explanation": "'ansible-playbook -i inventory.ini deploy-vlans.yml --check' executes in check (dry-run) mode to preview changes without modifying target device state.",
       "options": [
@@ -153,7 +153,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
       "sourceIds": ["rfc5424"],
       "exhibit": {
         "kind": "code",
@@ -176,7 +176,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
       "sourceIds": ["bp-v2-0"],
       "relatedLabIds": ["PTL-0023"],
       "explanation": "Using Loopback0 ensures all syslog packets from that router carry one consistent, stable source IP regardless of which physical WAN link forwards the packet.",
@@ -232,7 +232,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
       "sourceIds": ["bp-v2-0"],
       "exhibit": {
         "kind": "code",
@@ -255,7 +255,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
       "sourceIds": ["bp-v2-0"],
       "explanation": "'logging buffered' writes syslog events to a circular memory buffer in RAM inspected via 'show logging'.",
       "options": [
@@ -273,7 +273,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
       "sourceIds": ["bp-v2-0"],
       "explanation": "Console sessions display logs by default ('logging console'), whereas remote SSH/VTY sessions require entering 'terminal monitor' in privileged EXEC mode (alongside 'logging monitor').",
       "options": [
@@ -309,7 +309,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
       "sourceIds": ["bp-v2-0"],
       "explanation": "Version control provides audit history, peer review before deployment, automated linting/CI validation, and clean rollback to prior known-good templates.",
       "options": [
@@ -345,7 +345,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
       "sourceIds": ["bp-v2-0"],
       "explanation": "YAML (YAML Ain't Markup Language) relies on consistent space indentation and hyphens for lists, and is the standard format for Ansible playbooks and variable files.",
       "options": [
@@ -399,7 +399,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
       "sourceIds": ["bp-v2-0"],
       "explanation": "The 'ansible <group> -i <inventory> -m <module> -a \"...\"' CLI runs a single ad-hoc module directly against the targeted inventory group.",
       "options": [

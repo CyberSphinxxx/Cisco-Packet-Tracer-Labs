@@ -44,7 +44,7 @@ export const BLUEPRINTS: Record<QuizBlueprintId, BlueprintSpec> = {
     label: 'CCNA 200-301 v2.0',
     shortLabel: 'v2.0',
     availableFrom: '2027-02-03',
-    officialTopicsUrl: 'https://learningnetwork.cisco.com/s/ccna-exam-topics',
+    officialTopicsUrl: 'https://learningnetwork.cisco.com/s/ccna-v2-exam-topics',
     officialPdfUrl: 'https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf',
     mockItems: 80,
     mockMinutes: 120,
@@ -57,6 +57,32 @@ export const BLUEPRINTS: Record<QuizBlueprintId, BlueprintSpec> = {
     ],
   },
 };
+
+// Objective numbers in Cisco's published PDFs, including optional subtopics.
+const objectiveParents = {
+  'ccna-v1.1': [13, 9, 5, 9, 10, 7],
+  'ccna-v2.0': [7, 5, 4, 7, 6],
+};
+const objectiveChildren: Record<QuizBlueprintId, Record<string, string>> = {
+  'ccna-v1.1': {
+    '1.1': 'abcdefgh', '1.2': 'abcdef', '1.3': 'ab', '1.9': 'abcd',
+    '1.11': 'abcd', '1.13': 'abcd', '2.1': 'abc', '2.2': 'abc',
+    '2.5': 'abcd', '3.1': 'abcdefg', '3.2': 'abc', '3.3': 'abcd',
+    '3.4': 'abcd', '6.3': 'ab',
+  },
+  'ccna-v2.0': {
+    '1.5': 'abcd', '2.1': 'abcd', '2.2': 'abcde', '2.5': 'abcd',
+    '3.2': 'abcd', '3.3': 'abcd', '4.7': 'abcde',
+  },
+};
+
+export function hasBlueprintObjective(blueprint: QuizBlueprintId, objective: string): boolean {
+  const match = /^([1-9])\.([1-9][0-9]*)(?:\.([a-z]))?$/.exec(objective);
+  if (!match) return false;
+  const [, domain, section, child] = match;
+  if (!(Number(section) <= objectiveParents[blueprint][Number(domain) - 1])) return false;
+  return child === undefined || (objectiveChildren[blueprint][`${domain}.${section}`]?.includes(child) ?? false);
+}
 
 export function defaultBlueprintForDate(isoDate: string = new Date().toISOString().slice(0, 10)): QuizBlueprintId {
   return isoDate >= '2027-02-03' ? 'ccna-v2.0' : 'ccna-v1.1';

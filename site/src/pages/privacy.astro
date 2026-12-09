@@ -2,10 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { resolveAdConfig } from '../lib/ads/config';
-import { getRepository } from '../lib/content/repository';
-import { SITE_NAME, url } from '../lib/site';
+import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
-const repo = getRepository();
 const adConfig = resolveAdConfig(process.env, Astro.site);
 
 const modeLabel =
@@ -18,7 +16,7 @@ const modeLabel =
 <BaseLayout
   title="Privacy Policy"
   seoTitle="Privacy Policy & Browser Storage Disclosure | itnetworking"
-  description="How itnetworking handles local browser storage, Cloudflare Pages hosting, and future advertising/consent disclosures."
+  description="How itnetworking uses browser storage and Cloudflare Pages, how to request access or deletion, and what would change if advertising is enabled."
   routeKind="legal"
 >
   <div class="wrap page-head">
@@ -27,10 +25,10 @@ const modeLabel =
   </div>
   <div class="wrap prose about">
     <p>
-      This Privacy Policy explains what browser storage and technical network data are involved when you use
-      <strong>{SITE_NAME}</strong> (<code>https://itnetworking.pages.dev</code>), an independent open-source educational
-      website maintained through its <a href={repo.config.repoUrl} rel="noopener noreferrer">public GitHub repository</a>.
+      <strong>{SITE_MAINTAINER}</strong> operates {SITE_NAME}, an independent networking education website at <code>https://itnetworking.pages.dev</code>.
+      For privacy questions or requests, email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a>.
     </p>
+    <p>Effective and revised <time datetime="2026-12-09">9 December 2026</time>. This revision adds the maintainer’s contact details, explains hosting and search requests, and describes how to exercise your privacy rights.</p>
 
     <h2 id="current-status">1. Current advertising status</h2>
     <p>{modeLabel}</p>
@@ -56,7 +54,7 @@ const modeLabel =
             <td>Theme preference (<code>ptl-theme</code>)</td>
             <td>Browser <code>localStorage</code></td>
             <td>Selected theme (<code>light</code> or <code>dark</code>)</td>
-            <td>Preserves visual theme across pages until cleared by you in browser settings</td>
+            <td>Preserves visual theme until changed or browser site data is cleared. The homepage animation preference uses <code>sessionStorage</code> for the browser tab.</td>
           </tr>
           <tr>
             <td>Practice Center preferences &amp; offline ledger (<code>ptl-practice:prefs:v1</code>, <code>ptl-practice:offline-sets:v1</code>)</td>
@@ -68,40 +66,49 @@ const modeLabel =
             <td>Practice Center history (<code>ptl-practice</code>)</td>
             <td>Browser <code>IndexedDB</code></td>
             <td>Active/completed quiz attempts, domain scores, bookmarks, spaced-review queue, manual lab checklists</td>
-            <td>Local study tracking and JSON backup export/import; stays on your device until you reset or clear site data</td>
+            <td>Local study tracking and JSON backup export/import. Records remain until you reset, clear site data or the browser removes it. If storage is unavailable, the Practice Center can use temporary memory.</td>
           </tr>
           <tr>
             <td>Practice Center offline cache (<code>ptl-practice-offline-v1</code> via <code>/practice/sw.js</code>)</td>
             <td>Browser Cache Storage</td>
-            <td>Same-origin HTML, scripts, fonts, and set JSON files explicitly saved by you for offline study</td>
-            <td>Scoped strictly to <code>/practice/</code>; ignores cross-origin requests; removable via the Practice Center</td>
+            <td>Same-origin pages, assets and public question files needed for offline study after you choose to save a set</td>
+            <td>The service worker controls pages under <code>/practice/</code>. Remove saved sets in the Practice Center or clear the site’s stored data in your browser.</td>
           </tr>
           <tr>
-            <td>Interactive tools &amp; search (Pagefind / Password generator)</td>
+            <td>Calculator inputs and generated passwords</td>
             <td>In-memory browser execution</td>
-            <td>Calculator inputs, search queries, and Web Crypto random values</td>
-            <td>Processed temporarily in page memory; passwords are never written to URLs, <code>localStorage</code>, or logs</td>
+            <td>Values you enter and results generated locally, including Web Crypto passwords</td>
+            <td>Used to produce the result in your current page. Copying a result puts it on your device clipboard.</td>
+          </tr>
+          <tr>
+            <td>Search</td>
+            <td>Browser search with a same-origin index</td>
+            <td>Terms can appear in the <code data-pagefind-ignore>q</code> query parameter on the search page</td>
+            <td>Matching runs in the browser. Requests for a search URL may include the query in hosting request metadata and browser history. Avoid entering personal information or secrets.</td>
           </tr>
           <tr>
             <td>Static web hosting (Cloudflare Pages)</td>
             <td>Cloudflare edge infrastructure</td>
-            <td>Standard HTTP request metadata (IP address, requested URL, user-agent, security/TLS signals)</td>
-            <td>Delivering static HTML/assets and network security; governed by <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare&apos;s Privacy Policy</a></td>
+            <td>IP address, requested URL and query, request time, browser details, and connection and security signals</td>
+            <td>Delivery, troubleshooting and abuse prevention. Retention depends on the hosting service and configured features. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare’s Privacy Policy</a>.</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p>
+      The site uses request data to provide pages and protect the service from abuse. If you email the maintainer, your email address, message and any attachments are processed by the email providers involved and used to answer and resolve the request. Correspondence is kept as needed for follow-up, security or legal obligations. If you open an issue or follow an external link, the destination’s privacy practices apply.
+    </p>
 
     <h2 id="your-controls">3. Managing or deleting your local data</h2>
     <ul>
       <li>
-        <strong>Practice Center export &amp; reset:</strong> Visit <a href={url('/practice/progress/')}>Practice progress &amp; backups</a> to export a JSON backup, import an earlier backup, clear attempt history, or reset all Practice Center data.
+        <strong>Practice Center export &amp; reset:</strong> Visit <a href={url('/practice/progress/')}>Practice progress &amp; backups</a> to export or import a JSON backup, clear attempt history, or reset study records and preferences. Manage saved offline sets separately and delete any downloaded backup files you no longer want.
       </li>
       <li>
         <strong>Browser controls:</strong> You can clear <code>localStorage</code>, <code>IndexedDB</code>, Cache Storage, and cookies for this site at any time using your browser&apos;s site data settings.
       </li>
       <li>
-        <strong>Separation from ad preferences:</strong> Changing or withdrawing any future advertising consent preferences will never erase your local Practice Center study records.
+        <strong>Advertising choices:</strong> Any future consent settings will be separate from your learning records.
       </li>
     </ul>
 
@@ -112,27 +119,28 @@ const modeLabel =
     </p>
     <ul>
       <li>
-        <strong>Third-party vendors &amp; cookies:</strong> Third-party vendors, including Google, may use cookies, web beacons, IP addresses, or device identifiers to serve and measure advertisements when advertising is active and permitted. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
+        <strong>Third-party vendors &amp; cookies:</strong> When advertising is active and permitted, Google and other advertising vendors may place or read cookies and use web beacons, IP addresses or device identifiers to serve and measure advertisements. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
       </li>
       <li>
-        <strong>Ad personalization controls:</strong> Users can manage Google ad personalization settings through <a href="https://myadcenter.google.com/" rel="noopener noreferrer">Google My Ad Center</a>.
+        <strong>Ad personalization:</strong> Google and the vendors identified in a future consent notice may use past visits to this or other sites to personalize ads, where permitted. Non-personalized ads can still use storage or device information for measurement, frequency limits or fraud prevention. See <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">Google’s advertising information</a>, <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google’s Privacy Policy</a> and <a href="https://support.google.com/My-Ad-Center-Help/answer/12155656" rel="noopener noreferrer">Google’s ad personalization controls</a>.
       </li>
       <li>
-        <strong>Certified Consent Management Platform (CMP):</strong> Before any future live ads are activated, a Google-certified CMP (supporting TCF for the EEA/UK/Switzerland, applicable US state privacy/GPP signals, and other regional requirements) must be configured and verified by the site owner. Consent choices remain fail-closed: unknown, denied, error, or withdrawn consent states prevent advertising requests.
+        <strong>Regional privacy choices:</strong> Before launch, the site will configure and test a <a href="https://support.google.com/adsense/answer/13554116" rel="noopener noreferrer">Google-certified consent management platform</a> for applicable EEA, UK and Swiss requirements. A site privacy settings link will let you reject or withdraw consent and exercise applicable U.S. state opt-outs. Requests will be blocked when required permission is missing, refused or withdrawn, or cannot be determined.
       </li>
       <li>
         <strong>Permanently ad-free routes:</strong> Active Practice Center assessment sessions (<code>/practice/session/</code>), results (<code>/practice/results/</code>), personal progress dashboards (<code>/practice/progress/</code>), the password generator (<code>/tools/password-generator/</code>), Network Explorer, search, error, and legal/contact pages never load advertising scripts or display ads. No quiz answers, scores, passwords, or tool inputs are shared with advertising partners.
       </li>
       <li>
-        <strong>Younger learners &amp; age-restricted treatment:</strong> Because networking students may include younger learners, the site owner must evaluate audience applicability and Google&apos;s age-restricted ad treatment rules prior to any future activation.
+        <strong>Younger learners:</strong> The site does not ask for age or a date of birth. Younger learners should ask a parent or guardian for help before sharing personal information. Before any future advertising, the maintainer will assess child-directed and age-restricted treatment and block ads where age protections cannot be applied reliably.
       </li>
     </ul>
 
-    <h2 id="contact-and-rights">5. Privacy questions &amp; corrections</h2>
+    <h2 id="contact-and-rights">5. Privacy requests and rights</h2>
     <p>
-      For privacy inquiries, copyright concerns, or technical corrections, please review our <a href={url('/contact/')}>Contact &amp; corrections</a> page.
-      <strong>Do not post personal, private, or sensitive information in public GitHub issues.</strong>
-      A dedicated private privacy contact address is pending configuration by the site owner; regional legal compliance (including Philippine Data Privacy Act and international obligations) remains under owner review prior to enabling live advertising.
+      Under the Philippine Data Privacy Act and where applicable, you may ask to be informed about processing, access or correct your personal data, object to processing, or request erasure, blocking or portability. You may also seek damages or <a href="https://privacy.gov.ph/filing-a-complaint/" rel="noopener noreferrer">file a complaint with the National Privacy Commission</a>. See the <a href="https://privacy.gov.ph/data-subject-rights/" rel="noopener noreferrer">Commission’s guide to data subject rights</a>.
+    </p>
+    <p>
+      Email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a> with the request and enough information to locate the relevant data. The maintainer may ask for proportionate verification before releasing or correcting information. Please keep credentials and identity documents out of your initial message. For records stored only in your browser, use the local controls above. For other concerns, see <a href={url('/contact/')}>Contact &amp; Corrections</a>.
     </p>
   </div>
 </BaseLayout>

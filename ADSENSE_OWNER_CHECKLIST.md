@@ -1,95 +1,23 @@
-# Google AdSense Owner Application, Verification & Activation Checklist
+# AdSense owner checklist
 
-**Target Property:** `https://itnetworking.pages.dev`  
-**Repository:** `https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs`  
-**Current Build State:** Advertising hard-disabled (`PTL_AD_MODE=off` by default; zero live ad scripts, zero third-party ad requests).
+For `https://itnetworking.pages.dev` · [Independent audit](./ADSENSE_FINAL_AUDIT_REPORT.md)
 
-All external account actions, legal reviews, Google AdSense dashboard operations, Cloudflare environment updates, and future ad activation decisions remain strictly owner-controlled.
+## Before requesting review
 
----
+- [ ] Review the local patch and the open content and provenance findings. Confirm the rights to publish the preserved historical `PTL-0001` reference and its supporting records. Review the audience and the privacy policy against the actual Cloudflare settings and mailbox retention.
+- [ ] Deploy the reviewed source in `off` mode with `PTL_SITE_URL=https://itnetworking.pages.dev` and `PTL_REQUIRE_PRODUCTION_SEO=true`. Verify the maintainer, mailto links, public GitHub Issues, and revised Privacy Policy on the live pages.
+- [ ] Check live HTTPS, canonical URLs, sitemap and robots directives. Confirm that Cloudflare Access, WAF or bot settings allow the verified Google crawlers. Browser user-agent tests cannot establish Google crawler access. [AdSense crawler help](https://support.google.com/adsense/answer/99376)
+- [ ] In the owner's AdSense account, add `itnetworking.pages.dev` and follow the ownership prompts. Platform subdomains listed on the Public Suffix List may qualify. Dashboard acceptance is Google's decision. [AdSense Sites rules](https://support.google.com/adsense/answer/12170421)
 
-## Stage 1 — Pre-Application Review & Clean Deployment
+## Ownership proof and submission
 
-1. **Review local audit artifacts**
-   - Inspect `AD_SENSE_READINESS_REPORT.md` and `AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json`.
-   - Review the `41` routes flagged for security/defensive networking scope (`labs/network-security/*`, `tools/password-generator`, `tools/cisco-acl-generator`, security-related practice sets/topics/references) — all are currently denied from advertising (`site/src/lib/ads/policy.ts`).
-2. **Audience & legal compliance review**
-   - Evaluate intended audience age applicability (networking/BSIT/CCNA students may include minors) and Google's age-restricted ad treatment rules before enabling ads.
-   - Review `site/src/pages/privacy.astro`, `site/src/pages/terms.astro`, and `site/src/pages/contact.astro` against applicable regional privacy laws (including Philippines Data Privacy Act and international regulations).
-   - **Optional but recommended:** Add a dedicated private privacy/legal contact email address to `site/src/pages/contact.astro` and `site/src/pages/privacy.astro` (currently only verified public GitHub issue/advisory channels are listed; no placeholder email was fabricated).
-3. **Commit & deploy ad-free canonical site**
-   - Review `git status` and commit your approved changes manually on `main`.
-   - Deploy to Cloudflare Pages (`main` branch) with production SEO variables set:
-     - `PTL_SITE_URL=https://itnetworking.pages.dev`
-     - `PTL_REQUIRE_PRODUCTION_SEO=true`
-     - `PTL_AD_MODE=off` (or unset; defaults to `off`)
-4. **Verify live deployment before applying**
-   - Confirm HTTP `200` on `/`, `/robots.txt`, `/sitemap.xml`, `/about/`, `/privacy/`, `/terms/`, `/contact/`, `/tools/`, `/labs/`, `/practice/`.
-   - Confirm `/ads.txt` is absent (`404` while `off`), no Cloudflare bot/WAF challenge blocks `Mediapartners-Google` or `Google-Display-Ads-Bot` on public pages, and browser DevTools Network tab shows zero third-party ad requests.
-   - *(Optional)* Verify domain ownership in Google Search Console using `PTL_GOOGLE_VERIFICATION` if desired.
+- [ ] Copy the actual publisher ID from AdSense. In the itnetworking Cloudflare Pages **Production** environment, set `PTL_AD_MODE=verify` and `PTL_ADSENSE_CLIENT` to that ID. Keep previews off. The gate checks the canonical HTTPS origin and root path, `main`, and Cloudflare's `CF_PAGES` and `CF_PAGES_URL` values.
+- [ ] If using `ads.txt`, set `PTL_ADSENSE_ADS_TXT=true` to generate the record or set `PTL_ADSENSE_ADS_TXT_LINE` to the exact matching single seller record provided by Google. Verify the public root file returns plain text, the homepage carries the correct ownership tag, and neither output initializes ads. [Connect your site](https://support.google.com/adsense/answer/7584263)
+- [ ] Request review in AdSense after the live acceptance checks pass. Allow time for Google to assess the site and resolve any dashboard findings. Keep Auto ads disabled.
 
----
+## After approval, before any ad requests
 
-## Stage 2 — AdSense Account Onboarding & Ownership Proof (`verify` mode)
-
-1. **Sign in / create an eligible AdSense account**
-   - Visit `https://adsense.google.com/start/` using an eligible Google account (never create duplicate accounts; follow actual country, identity, payment, and tax verification prompts).
-2. **Add the site in AdSense**
-   - Under **Sites**, add `itnetworking.pages.dev`.
-   - Note: `pages.dev` is listed on the Public Suffix List (`https://publicsuffix.org/list/public_suffix_list.dat`), which Google's platform-subdomain documentation supports, though actual dashboard acceptance is decided by Google at submission time. Do not purchase a custom domain unless Google explicitly rejects the subdomain and you decide to migrate.
-3. **Copy your real publisher details from the AdSense dashboard**
-   - Copy your real publisher client ID (`ca-pub-<16 digits>`) and, if offered/desired, the exact `ads.txt` seller record (`google.com, pub-<16 digits>, DIRECT, f08c47fec0942fa0`).
-4. **Enable verification-only build in Cloudflare Pages production (`main` only)**
-   - In Cloudflare Pages **Production** environment variables (keep **Preview** deployments `off` or unset):
-     - `PTL_SITE_URL=https://itnetworking.pages.dev`
-     - `PTL_REQUIRE_PRODUCTION_SEO=true`
-     - `PTL_AD_MODE=verify`
-     - `PTL_ADSENSE_CLIENT=ca-pub-<your-16-digits>`
-     - `PTL_ADSENSE_ADS_TXT=true` *(or `PTL_ADSENSE_ADS_TXT_LINE` with the exact dashboard line)*
-   - Trigger a production rebuild/deployment.
-5. **Verify live ownership proof before clicking Request Review**
-   - Inspect live source of `https://itnetworking.pages.dev/` for:
-     `<meta name="google-adsense-account" content="ca-pub-<your-16-digits>">`
-   - Verify no `<script>` tags or requests to `googlesyndication.com` appear anywhere.
-   - Verify `https://itnetworking.pages.dev/ads.txt` returns HTTP `200`, `Content-Type: text/plain; charset=utf-8`, and your exact publisher record, and is NOT listed in `/sitemap.xml`.
-   - Confirm `noindex` private routes (`/practice/session/`, `/practice/results/`, `/practice/progress/`, `/search/`) do NOT contain the verification meta tag.
-6. **Request site review in AdSense**
-   - Select the corresponding verification method (AdSense meta tag / `ads.txt`) and click **Request review**.
-   - Wait for Google's review outcome. Do not submit repeated blind reviews or generate synthetic traffic. If Google reports **Needs attention**, inspect the exact issue in Policy center and remediate substantively.
-
----
-
-## Stage 3 — Post-Approval Consent & Future Activation (Not Yet Enabled)
-
-> **CRITICAL:** Even after Google marks `itnetworking.pages.dev` **Ready**, live ads remain **hard-disabled** in `site/src/lib/ads/config-core.mjs` (`allowLiveAds: false`) and `site/src/lib/ads/consent.ts` (`LIVE_ADS_HARD_DISABLED = true`).
-
-Before writing or deploying a separate future activation patch:
-
-1. **Wait for Google `Ready` status** and confirm `ads.txt` shows **Authorized** in AdSense Sites.
-2. **Disable Auto ads** in AdSense account/site settings so automated placements never appear on active quizzes, results, progress dashboards, password tools, or legal pages.
-3. **Configure a Google-certified CMP** in AdSense **Privacy & messaging**:
-   - Create and publish European regulations (EEA, UK, Switzerland TCF) messages.
-   - Configure applicable US state privacy regulations / opt-out messages and other regional rules.
-   - Configure age-restricted ad treatment if younger learners are in scope.
-   - Configure a persistent privacy/consent settings entry link in the footer/Privacy page if required by your CMP setup.
-4. **Update `site/src/pages/privacy.astro`** to reflect live ad serving, active vendor/CMP details, and an accurate effective date.
-5. **Implement a separate, reviewed activation patch** containing:
-   - Official Google AdSense display snippet with real manual ad unit slot IDs (`data-ad-slot` from AdSense) restricted strictly to allowlisted routes in `site/src/lib/ads/policy.ts`.
-   - Real certified CMP integration wired into `site/src/lib/ads/consent.ts` (replacing the disabled guard only after verifying `unknown`/`denied`/`error`/`withdrawn` states block requests and withdrawal removes ad containers cleanly).
-   - Narrowly scoped CSP updates in `site/scripts/write-headers.mjs` verified against observed authorized staging requests (never blanket wildcards or `'unsafe-eval'`).
-   - Full E2E + Core Web Vitals (CLS/LCP) + protected-route isolation verification without clicking live ads.
-
----
-
-## Stage 4 — Ongoing Monitoring & Immediate Rollback
-
-- **Ongoing monitoring:**
-  - Check AdSense **Policy center**, crawler access errors, invalid traffic reports, `ads.txt` status, and Core Web Vitals regularly.
-  - Never click your own ads, ask students/users to click ads, or place ads near interactive buttons/downloads/CLI blocks.
-  - Consider blocking sensitive or unsuitable ad categories in AdSense **Brand safety / Blocking controls** for an educational networking audience.
-  - Keep `AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json` updated whenever new tools, labs, or guides are added.
-- **Immediate rollback to ad-free (`off`):**
-  1. In Cloudflare Pages environment variables, set `PTL_AD_MODE=off` (or remove `PTL_AD_MODE` and `PTL_ADSENSE_*`) and redeploy `main`.
-  2. Optionally disable ad units or remove the site in AdSense if halting serving immediately.
-  3. Confirm live HTML contains zero `[data-ad-slot]` elements, zero `adsbygoogle` scripts, zero `ads.txt` (if disabled), and zero third-party ad requests.
-  4. **Never wipe user `localStorage` or `IndexedDB`** during rollback—Practice Center study history (`ptl-practice`), preferences (`ptl-practice:prefs:v1`), and theme (`ptl-theme`) remain intact.
+- [ ] Select and configure a Google-certified CMP through Privacy & messaging or a certified vendor. Verify EU consent and IAB TCF handling for the EEA, UK and Switzerland, U.S. state privacy choices and applicable GPP and Global Privacy Control handling. Record the vendor list, disclosures, retention, regional defaults and proof of consent. [Certified CMP requirements](https://support.google.com/adsense/answer/13554116) · [U.S. state messages](https://support.google.com/adsense/answer/10961479) · [Google EU user consent policy](https://www.google.com/about/company/user-consent-policy/)
+- [ ] Assess child-directed and teen eligibility, age uncertainty, and Google’s current Tag for Age Treatment (TFAT) support for the selected integration. Suppress requests where age or permission cannot safely be determined. Review the privacy notice with the selected vendors, purposes, and usable opt-out and withdrawal controls. [Google age treatment](https://support.google.com/adsense/answer/9007197) · [NPC child-oriented transparency](https://privacy.gov.ph/wp-content/uploads/2024/12/Advisory-2024.12.17-Guidelines-on-Child-Oriented-Transparency-w-SGD.pdf)
+- [ ] Review a separate activation patch. Gate scripts and requests by route, consent, age and browser state. Test rejection, grant, withdrawal and regional opt-outs, unavailable CMP, offline use, prerender, back/forward navigation, and request suppression on protected routes. Non-personalized ads may still use local storage and require permission. Keep learning data and search or tool inputs outside the ad integration. Review the minimum CSP changes against real, documented endpoints.
+- [ ] Confirm clear labeling, suitable placement, no request or layout regressions, and a quick rollback to `off` before deciding whether to activate.

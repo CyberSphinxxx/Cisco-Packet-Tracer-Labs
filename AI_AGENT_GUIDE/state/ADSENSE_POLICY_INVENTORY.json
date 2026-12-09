@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "95ae93a516f2418282f981523771e250d50719ad",
+  "reviewDate": "2026-12-09",
+  "defaultDecision": "deny",
+  "reviewAppliesTo": "Local inert mock placements only. There is no live advertising mode.",
+  "reviewedRoutes": [
+    {
+      "pathname": "/docs/binary-subnet-math/",
+      "routeKind": "guide",
+      "placementId": "doc-after-guide",
+      "status": "reviewed",
+      "notes": "Standalone IPv4 subnetting guide with independently checked worked example, knowledge checks, RFC references and an end-of-article placement. No sensitive data entry or third-party media.",
+      "sources": [
+        {
+          "path": "docs/binary-subnet-math.md",
+          "sha256": "20072b097fb7a27185cb5a159180c61dc31b59cf84b41330ba1193a56277b7d3"
+        }
+      ]
+    }
+  ]
+}

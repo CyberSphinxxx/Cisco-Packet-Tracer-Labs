@@ -1,6 +1,6 @@
 import { parseIpv4, parseIpv4Cidr } from '../tools/ipv4';
 import { parseIpv6, parseIpv6Cidr } from '../tools/ipv6';
-import { BLUEPRINTS } from './blueprints';
+import { BLUEPRINTS, hasBlueprintObjective } from './blueprints';
 import type {
   InputAnswer,
   InputFormat,
@@ -314,8 +314,12 @@ export function validateSet(raw: unknown, opts: ValidateSetOptions = {}): Valida
         item.objectiveRefs.forEach((ref, ri) => {
           if (!isPlainObject(ref) || (ref.blueprint !== 'ccna-v1.1' && ref.blueprint !== 'ccna-v2.0')) {
             issues.push({ level: 'error', path: `${p}.objectiveRefs[${ri}]`, message: 'Invalid objectiveRef blueprint.' });
-          } else {
-            checkText(ref.objective, `${p}.objectiveRefs[${ri}].objective`, issues);
+          } else if (checkText(ref.objective, `${p}.objectiveRefs[${ri}].objective`, issues) &&
+                     !hasBlueprintObjective(ref.blueprint, ref.objective)) {
+            issues.push({
+              level: 'error', path: `${p}.objectiveRefs[${ri}].objective`,
+              message: `Unknown objective "${ref.objective}" for ${ref.blueprint}.`,
+            });
           }
         });
       }

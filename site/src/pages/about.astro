@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getRepository } from '../lib/content/repository';
-import { SITE_NAME, url } from '../lib/site';
+import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 const repo = getRepository();
 const licenseUrl = `${repo.config.repoUrl}/blob/${repo.config.sourceRef}/LICENSE`;
 const provenance = repo.docs.find((d) => d.slug === 'provenance-and-licensing');
@@ -11,7 +11,7 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
 <BaseLayout
   title="About and licensing"
   seoTitle="About & Licensing — Independent Educational Project | itnetworking"
-  description="Who makes this library, how it is licensed, and what it is not: an independent educational project, not affiliated with Cisco."
+  description={`Learn about ${SITE_NAME}, an independent networking education project maintained by ${SITE_MAINTAINER}, and its open licenses.`}
   routeKind="about"
 >
   <div class="wrap page-head">
@@ -20,9 +20,8 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
   </div>
   <div class="wrap prose about">
     <p>
-      {SITE_NAME} is an open collection of original Cisco Packet Tracer labs for students and independent learners.
-      Every page on this site is built automatically from the Markdown guides and metadata in the
-      <a href={repo.config.repoUrl} rel="noopener noreferrer">public GitHub repository</a>, so the website and the repository always say the same thing.
+      {SITE_NAME} is an open collection of Cisco Packet Tracer labs, networking tools and practice exercises for students and independent learners.
+      <strong>{SITE_MAINTAINER}</strong> maintains the project with contributors to the <a href={repo.config.repoUrl} rel="noopener noreferrer">public GitHub repository</a>.
     </p>
 
     <h2 id="independence">Independent, not affiliated with Cisco</h2>

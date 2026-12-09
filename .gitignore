@@ -85,11 +85,12 @@ legacy_coursework_backup.zip
 /.claude/
 /CLAUDE.md
 /WEBSITE_AGENT_KIT/
-# AI_AGENT_GUIDE: only the Packet Tracer simulator results that labs cite stay public
+# AI_AGENT_GUIDE: keep cited simulator results and the placement policy inventory public
 /AI_AGENT_GUIDE/*
 !/AI_AGENT_GUIDE/state/
 /AI_AGENT_GUIDE/state/*
 !/AI_AGENT_GUIDE/state/PTL-*-SIMULATOR-RESULTS.md
+!/AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json
 
 # Local agent kit (not published)
 /Cisco_Packet_Tracer_Astro_Claude_Opus_55_Agent_Kit/

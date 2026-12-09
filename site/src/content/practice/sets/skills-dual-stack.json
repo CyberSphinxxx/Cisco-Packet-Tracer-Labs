@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "skills-dual-stack",
   "slug": "skills-dual-stack",
@@ -38,7 +38,7 @@
       "id": "sk-ds-01",
       "type": "structured",
       "scenarioId": "sk-ds",
-      "prompt": "Task 1: Carve the largest VLSM subnet from parent block 172.18.10.0/24 for Engineering LAN (needs 100 usable host IPv4 addresses). Fill in the network CIDR, gateway (first usable), and broadcast address.",
+      "prompt": "Task 1: Allocate the first available block in 172.18.10.0/24 for the Engineering LAN. Choose the smallest block that supports 100 usable IPv4 host addresses. Fill in the network CIDR, gateway (first usable), and broadcast address.",
       "points": 3,
       "difficulty": "intermediate",
       "sourceIds": [

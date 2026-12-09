@@ -1,3 +1,7 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import inventory from '../../../../AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json';
 import type { RouteKind } from '../seo';
 import type { AdConfig } from './config';
 
@@ -22,6 +26,7 @@ export interface PlacementEvaluationInput {
   base?: string;
   contentFlags?: ContentSafetyFlags;
   adConfig: AdConfig;
+  repoRoot?: string;
 }
 
 export interface PlacementDecision {
@@ -72,17 +77,12 @@ const PLACEMENT_TO_ROUTE_KIND: Record<AdPlacementId, RouteKind> = {
   'practice-hub-after-tracks': 'practice-hub',
 };
 
-export function stripBasePath(pathname: string, base = '/'): string {
-  const clean = pathname.split('?')[0].split('#')[0] || '/';
+function stripBasePath(pathname: string, base: string): string {
+  const clean = pathname.split(/[?#]/, 1)[0];
   const normBase = (base || '/').replace(/\/?$/, '/');
-  let rel = clean;
-  if (normBase !== '/' && rel.startsWith(normBase)) {
-    rel = `/${rel.slice(normBase.length)}`;
-  } else if (normBase !== '/' && rel === normBase.slice(0, -1)) {
-    rel = '/';
-  }
-  const collapsed = rel.replace(/\/+/g, '/');
-  return collapsed.endsWith('/') ? collapsed : `${collapsed}/`;
+  if (!clean.startsWith(normBase)) return '';
+  const route = `/${clean.slice(normBase.length)}`;
+  return route.endsWith('/') ? route : `${route}/`;
 }
 
 /**
@@ -92,7 +92,7 @@ export function stripBasePath(pathname: string, base = '/'): string {
  * protected routes always return `allowed: false`.
  */
 export function evaluateAdPlacement(input: PlacementEvaluationInput): PlacementDecision {
-  const { placementId, routeKind, pathname, base = '/', contentFlags, adConfig } = input;
+  const { placementId, routeKind, pathname, base = '/', contentFlags, adConfig, repoRoot = process.env.PTL_REPO_ROOT } = input;
 
   if (adConfig.error || adConfig.mode !== 'mock' || !adConfig.allowMockSlots) {
     return { allowed: false, reason: `ads-disabled-in-mode:${adConfig.mode}` };
@@ -116,50 +116,29 @@ export function evaluateAdPlacement(input: PlacementEvaluationInput): PlacementD
 
   const path = stripBasePath(pathname, base);
 
-  switch (placementId) {
-    case 'home-below-features':
-      return path === '/'
-        ? { allowed: true, reason: 'allowlisted-home' }
-        : { allowed: false, reason: `unexpected-home-path:${path}` };
-
-    case 'tools-hub-after-grid':
-      return path === '/tools/'
-        ? { allowed: true, reason: 'allowlisted-tools-hub' }
-        : { allowed: false, reason: `denied-hub-path:${path}` };
-
-    case 'practice-hub-after-tracks':
-      return path === '/practice/'
-        ? { allowed: true, reason: 'allowlisted-practice-hub' }
-        : { allowed: false, reason: `denied-practice-path:${path}` };
-
-    case 'tool-below-guide': {
-      const m = /^\/tools\/([a-z0-9-]+)\/$/.exec(path);
-      if (!m) return { allowed: false, reason: `unrecognized-tool-path:${path}` };
-      if (DENIED_TOOL_SLUGS.has(m[1])) {
-        return { allowed: false, reason: `denied-tool:${m[1]}` };
-      }
-      return { allowed: true, reason: 'allowlisted-tool' };
-    }
-
-    case 'lab-after-guide': {
-      const m = /^\/labs\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/.exec(path);
-      if (!m) return { allowed: false, reason: `unrecognized-lab-path:${path}` };
-      if (DENIED_LAB_CATEGORIES.has(m[1])) {
-        return { allowed: false, reason: `denied-lab-category:${m[1]}` };
-      }
-      return { allowed: true, reason: 'allowlisted-lab' };
-    }
-
-    case 'doc-after-guide': {
-      const m = /^\/docs\/([a-z0-9-]+)\/$/.exec(path);
-      if (!m) return { allowed: false, reason: `unrecognized-doc-path:${path}` };
-      if (DENIED_DOC_SLUGS.has(m[1])) {
-        return { allowed: false, reason: `denied-doc:${m[1]}` };
-      }
-      return { allowed: true, reason: 'allowlisted-doc' };
-    }
-
-    default:
-      return { allowed: false, reason: 'unclassified-placement' };
+  const [, section, firstSlug] = path.split('/');
+  if ((section === 'tools' && DENIED_TOOL_SLUGS.has(firstSlug)) ||
+      (section === 'docs' && DENIED_DOC_SLUGS.has(firstSlug)) ||
+      (section === 'labs' && DENIED_LAB_CATEGORIES.has(firstSlug))) {
+    return { allowed: false, reason: 'excluded-content' };
   }
+
+  const review = inventory.reviewedRoutes.find((route) => route.pathname === path);
+  if (!review || review.status !== 'reviewed' || review.routeKind !== routeKind || review.placementId !== placementId) {
+    return { allowed: false, reason: 'route-not-reviewed' };
+  }
+  if (!repoRoot || review.sources.length === 0) {
+    return { allowed: false, reason: 'missing-reviewed-content' };
+  }
+  try {
+    for (const source of review.sources) {
+      const text = readFileSync(resolve(repoRoot, source.path), 'utf8').replace(/\r\n/g, '\n');
+      if (createHash('sha256').update(text).digest('hex') !== source.sha256) {
+        return { allowed: false, reason: 'content-review-outdated' };
+      }
+    }
+  } catch {
+    return { allowed: false, reason: 'missing-reviewed-content' };
+  }
+  return { allowed: true, reason: 'reviewed-route-and-placement' };
 }

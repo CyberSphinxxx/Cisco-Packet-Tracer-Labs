@@ -15,13 +15,13 @@ Please report the issue promptly.
 
 ## Reporting Process
 
-To report a vulnerability, proprietary asset disclosure, or PII leak:
-- **Open a private security advisory** via GitHub Security Advisories tab if enabled on this repository, or
-- Open a GitHub Issue labeled `confidential-review` detailing the specific file path, commit hash, and reason for concern.
+Report a vulnerability, proprietary asset disclosure, or personal data exposure by [emailing John Lemar Gonzales](mailto:johnlemargonzales@gmail.com) or opening a private GitHub security advisory if that feature is available. Reserve public GitHub Issues for non-sensitive bugs and corrections.
 
 Please include:
 - A clear description of the issue.
 - Specific file paths, line numbers, or commit SHAs involved.
-- Expected corrective action (e.g., quarantine, redaction, or removal).
+- Expected impact and any suggested corrective action.
+
+Limit testing to systems you are authorized to assess. Keep credentials and personal records out of the report and allow time for investigation before publishing details.
 
 We will investigate and respond promptly to review the content, quarantine affected assets, and take appropriate remediation measures.

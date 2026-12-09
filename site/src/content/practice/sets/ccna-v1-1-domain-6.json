@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "ccna-v1-1-domain-6",
   "slug": "ccna-v1-1-domain-6",
@@ -35,7 +35,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.2" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3.b" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "The Southbound Interface (SBI, e.g., NETCONF, RESTCONF, OpenFlow, SSH) connects the SDN controller down to managed network devices; the Northbound Interface (NBI) exposes REST APIs upward to applications.",
       "options": [
@@ -71,7 +71,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
       "sourceIds": ["rfc9110"],
       "explanation": "In RESTful HTTP APIs: GET retrieves (Read), POST creates (Create), PUT replaces/updates (Update), and DELETE removes (Delete).",
       "left": [
@@ -143,7 +143,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
       "sourceIds": ["rfc9110"],
       "explanation": "HTTP 201 Created indicates resource creation succeeded. 200 OK is general success, 401 is Unauthorized, and 404 is Not Found.",
       "options": [
@@ -161,7 +161,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.8" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "Ansible is agentless—connecting to network devices over SSH or REST/NETCONF APIs from a control node—and writes playbooks in YAML.",
       "options": [
@@ -180,7 +180,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.8" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "An idempotent operation produces the same desired end state whether run once or many times, applying changes only if drift is detected.",
       "options": [
@@ -198,7 +198,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.8" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "HashiCorp Terraform uses declarative HashiCorp Configuration Language (HCL) and maintains a state file comparing desired vs actual infrastructure.",
       "options": [
@@ -216,7 +216,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.2" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "Catalyst Center uses centralized intent-based automation, templates, and assurance telemetry across sites, rather than per-device manual SSH CLI editing.",
       "options": [
@@ -234,7 +234,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "Supervised learning trains on labeled input-output pairs. Unsupervised learning finds clusters/anomalies in unlabeled data, while reinforcement learning learns via rewards.",
       "options": [
@@ -252,7 +252,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "Generative AI can draft troubleshooting hypotheses or configuration templates, but engineers must review outputs, avoid pasting secrets/PII into unapproved tools, and verify changes before deployment.",
       "options": [
@@ -270,7 +270,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
       "sourceIds": ["rfc9110"],
       "explanation": "'Content-Type: application/json' tells the server the media type of the request body. 'Accept' tells the server what response format the client prefers.",
       "options": [
@@ -288,7 +288,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
       "sourceIds": ["rfc9110"],
       "explanation": "2xx = Success, 3xx = Redirection, 4xx = Client Error (e.g., 400 Bad Request, 401 Unauthorized, 404 Not Found), 5xx = Server Error.",
       "options": [
@@ -324,7 +324,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
       "sourceIds": ["rfc9110"],
       "explanation": "Token-based authentication (such as Bearer JWT tokens or controller session tokens like X-Auth-Token) avoids sending raw user passwords on every API request.",
       "options": [
@@ -342,7 +342,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.8" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "The Ansible Inventory file defines target hosts, groups, and host/group connection variables.",
       "options": [

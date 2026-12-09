@@ -2,6 +2,8 @@
 
 Complete these steps when ready to commit, deploy, and connect external webmaster tools for `https://itnetworking.pages.dev`.
 
+For ownership verification and submission to Google AdSense, use the [AdSense owner checklist](./ADSENSE_OWNER_CHECKLIST.md).
+
 ---
 
 ## 1. Pre-Commit Local Verification (Optional Quick Check)

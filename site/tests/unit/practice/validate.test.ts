@@ -72,6 +72,21 @@ describe('practice set validator', () => {
     expect(issues.some((i) => i.message.includes('domain 3'))).toBe(true);
   });
 
+  it('requires each objective to exist in the cited Cisco blueprint version', () => {
+    const set = structuredClone(exampleMixed);
+    set.items[0].objectiveRefs = [
+      { blueprint: 'ccna-v2.0', objective: '4.7.d' },
+      { blueprint: 'ccna-v2.0', objective: '4.12' },
+      { blueprint: 'ccna-v1.1', objective: '6.8' },
+      { blueprint: 'ccna-v1.1', objective: '1.3.c' },
+    ];
+    expect(validateSet(set).filter((issue) => issue.path.includes('objectiveRefs')).map((issue) => issue.path)).toEqual([
+      'items[0].objectiveRefs[1].objective',
+      'items[0].objectiveRefs[2].objective',
+      'items[0].objectiveRefs[3].objective',
+    ]);
+  });
+
   it('rejects unknown lab IDs or tool slugs when provided', () => {
     const s = structuredClone(exampleMixed);
     s.items[0].relatedLabIds = ['PTL-9999'];

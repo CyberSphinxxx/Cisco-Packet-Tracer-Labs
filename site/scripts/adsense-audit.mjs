@@ -17,10 +17,13 @@ const opt = (name, dflt) => {
 };
 
 const siteRoot = fileURLToPath(new URL('..', import.meta.url));
+const inventory = JSON.parse(fs.readFileSync(new URL('../../AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json', import.meta.url), 'utf8'));
+const approvedSlots = new Map(inventory.reviewedRoutes.filter((review) => review.status === 'reviewed')
+  .map((review) => [`${review.pathname.slice(1)}index.html`, review.placementId]));
 const distDir = path.resolve(siteRoot, opt('dist', 'dist'));
 const mode = opt('mode', process.env.PTL_AD_MODE || 'off');
 const expectClient = opt('expect-client', process.env.PTL_ADSENSE_CLIENT || '');
-const expectAdsTxt = opt('expect-ads-txt', process.env.PTL_ADSENSE_ADS_TXT || 'false') === 'true';
+const expectAdsTxt = opt('expect-ads-txt', process.env.PTL_ADSENSE_ADS_TXT_LINE ? 'true' : process.env.PTL_ADSENSE_ADS_TXT || 'false') === 'true';
 const reportPath = opt('report', '');
 
 const walk = (d) =>
@@ -35,6 +38,9 @@ if (!fs.existsSync(distDir)) {
 
 const errors = [];
 const addError = (msg) => errors.push(msg);
+const validClient = parseAdSenseClient(expectClient);
+if (!['off', 'mock', 'verify'].includes(mode)) addError(`invalid audit mode: ${mode}`);
+if (mode === 'verify' && !validClient) addError('verify audit requires a valid --expect-client');
 
 const allFiles = walk(distDir);
 const rel = (f) => path.relative(distDir, f).split(path.sep).join('/');
@@ -90,7 +96,6 @@ if (!fs.existsSync(headersPath)) {
 // 3. Verify ads.txt rules
 const adsTxtPath = path.join(distDir, 'ads.txt');
 if (mode === 'verify' && expectAdsTxt) {
-  const validClient = parseAdSenseClient(expectClient);
   if (!validClient) {
     addError(`adsense-audit verify mode requires valid --expect-client, got "${expectClient}"`);
   } else if (!fs.existsSync(adsTxtPath)) {
@@ -147,6 +152,7 @@ let adSlotPages = 0;
 let totalAdSlots = 0;
 let verifyMetaCount = 0;
 let protectedVerifyMetaCount = 0;
+const renderedReviews = new Set();
 
 const parseMeta = (html) => {
   const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]);
@@ -179,6 +185,7 @@ for (const file of htmlFiles) {
       addError(`${r}: unexpected [data-ad-slot] rendered in mode=${mode}`);
     }
   } else if (mode === 'mock') {
+    if (!isNoIndex) addError(`${r}: mock build page must be noindex`);
     if (slotMatches.length > 0) {
       if (PROTECTED_ROUTE_RE.some((re) => re.test(r))) {
         addError(`${r}: ad slot rendered on protected/excluded route in mock mode`);
@@ -186,26 +193,24 @@ for (const file of htmlFiles) {
       if (!html.includes('data-ad-mode="mock"') || !html.includes('Advertisement preview (no live ads)')) {
         addError(`${r}: mock ad slot missing explicit non-live label`);
       }
+      if (approvedSlots.get(r) !== slotMatches[0][2]) {
+        addError(`${r}: mock placement is absent from the completed review inventory`);
+      } else {
+        renderedReviews.add(r);
+      }
     }
   }
 
   // Verification meta checks
-  if (mode === 'verify') {
-    const validClient = parseAdSenseClient(expectClient);
-    if (isNoIndex) {
-      if (adsAccountVal !== null) {
-        protectedVerifyMetaCount += 1;
-        addError(`${r}: google-adsense-account meta must not appear on noindex/protected route`);
-      }
-    } else if (validClient) {
-      if (adsAccountVal !== validClient) {
-        addError(`${r}: expected google-adsense-account="${validClient}", got "${adsAccountVal}"`);
-      } else {
-        verifyMetaCount += 1;
-      }
+  if (mode === 'verify' && r === 'index.html') {
+    if (isNoIndex || !validClient || adsAccountVal !== validClient) {
+      addError('verify homepage must be indexable and include the expected ownership tag');
+    } else {
+      verifyMetaCount += 1;
     }
   } else if (adsAccountVal !== null) {
-    addError(`${r}: google-adsense-account meta must not appear in mode=${mode}`);
+    if (isNoIndex || PROTECTED_ROUTE_RE.some((re) => re.test(r))) protectedVerifyMetaCount += 1;
+    addError(`${r}: google-adsense-account is allowed only on the verify homepage`);
   }
 
   // Trust footer links check on every standard page (except 404 still has BaseLayout footer)
@@ -231,6 +236,13 @@ for (const file of htmlFiles) {
         addError('privacy/index.html does not disclose verify mode accurately');
       }
     }
+  }
+}
+
+if (mode === 'verify' && verifyMetaCount !== 1) addError('verify build requires one homepage ownership tag');
+if (mode === 'mock') {
+  for (const route of approvedSlots.keys()) {
+    if (!renderedReviews.has(route)) addError(`${route}: reviewed slot missing; check that the route and its source review are current`);
   }
 }
 

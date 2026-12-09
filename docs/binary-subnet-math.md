@@ -1,6 +1,6 @@
 # Bits, Prefixes, and IPv4 Subnet Masks Explained
 
-This lesson covers the binary mechanics of IPv4 addressing: **Subnet Masks**, **Prefix Lengths (CIDR)**, **Bitwise ANDing**, and **Subnet Calculations**. This lesson aligns with **USTP IT222 Module 05 & 11** and **CCNA 200-301 Domain 1.0**.
+This lesson covers subnet masks, CIDR prefix lengths, bitwise AND and IPv4 subnet calculations. It supports IPv4 addressing and subnetting practice under objective 1.6 of the CCNA 200-301 v1.1 blueprint.
 
 ---
 
@@ -10,7 +10,7 @@ Every 32-bit IPv4 address consists of two continuous hierarchical components:
 1. **Network Portion:** Identifies the specific IP subnet or broadcast domain to which the host belongs. All hosts residing on the same physical or logical local segment must share the identical network prefix.
 2. **Host Portion:** Uniquely identifies a specific network interface card (NIC) within that subnet.
 
-An IP address alone (e.g., `192.168.10.55`) is ambiguous because routers cannot determine where the network portion ends and the host portion begins without an accompanying **Subnet Mask**.
+An IP address such as `192.168.10.55` does not describe its own subnet. The configured mask or a route’s prefix length marks where the network portion ends.
 
 ---
 
@@ -21,9 +21,9 @@ A subnet mask is a 32-bit sequence composed strictly of consecutive binary `1`s 
 - Every `0` bit designates that the corresponding bit belongs to the **Host** portion.
 
 ### Classless Inter-Domain Routing (CIDR) Notation
-Rather than writing four dotted-decimal octets (e.g., `255.255.255.0`), network engineers use **CIDR prefix notation** (`/n`), where $n$ represents the total count of consecutive binary `1` bits.
+Rather than writing four dotted-decimal octets (e.g., `255.255.255.0`), network engineers use **CIDR prefix notation** (`/n`), where `n` is the number of consecutive `1` bits.
 
-| Prefix Length | Binary Representation (4 Octets) | Dotted-Decimal Mask | Total IP Addresses ($2^h$) | Usable Hosts ($2^h - 2$) |
+| Prefix length | Binary representation (4 octets) | Dotted-decimal mask | Total addresses | Usable addresses |
 |---|---|---|---|---|
 | **/24** | `11111111.11111111.11111111.00000000` | `255.255.255.0` | 256 | 254 |
 | **/25** | `11111111.11111111.11111111.10000000` | `255.255.255.128` | 128 | 126 |
@@ -35,17 +35,19 @@ Rather than writing four dotted-decimal octets (e.g., `255.255.255.0`), network 
 | **/31** | `11111111.11111111.11111111.11111110` | `255.255.255.254` | 2 | 2 (RFC 3021 Point-to-Point) |
 | **/32** | `11111111.11111111.11111111.11111111` | `255.255.255.255` | 1 | 1 (Host Route / Loopback) |
 
+With `h` host bits, a prefix contains `2^h` addresses. Conventional IPv4 subnets reserve the network and broadcast addresses, leaving `2^h - 2`. A `/31` on a point-to-point link and a `/32` host prefix have the special uses shown above.
+
 ---
 
 ## 3. Bitwise ANDing: How Devices Determine Their Subnet
 
-When an operating system prepares to send an IP packet, it must determine whether the destination IP address is **local** (on the same subnet) or **remote** (requiring transmission to a default gateway router). To find the network address, the host executes a bitwise Boolean **AND** operation between its configured IP address and its subnet mask.
+The operating system uses its routing table to choose a next hop. To check whether a destination matches a directly connected subnet, compare the results of ANDing the source interface address and the destination address separately with the interface’s mask. In a simple network with one connected subnet and a default route, matching prefixes mean direct delivery. Other destinations use the gateway if a default route is configured.
 
 ### Boolean AND Logic Truth Table
-- $1 	ext{ AND } 1 = 1$
-- $1 	ext{ AND } 0 = 0$
-- $0 	ext{ AND } 1 = 0$
-- $0 	ext{ AND } 0 = 0$
+- `1 AND 1 = 1`
+- `1 AND 0 = 0`
+- `0 AND 1 = 0`
+- `0 AND 0 = 0`
 
 ### Worked Example
 Host IP: `192.168.10.75`  
@@ -62,7 +64,7 @@ Network (AND):       11000000.10101000.00001010.01000000  (192.168.10.64)
 - **First Usable Host:** `192.168.10.65` (Network address + 1).
 - **Broadcast Address:** `192.168.10.127` (All 6 host bits set to `1`: `01111111 = 127`; cannot be assigned to an individual host).
 - **Last Usable Host:** `192.168.10.126` (Broadcast address - 1).
-- **Usable Host Formula:** $2^h - 2 = 2^6 - 2 = 64 - 2 = \mathbf{62}$ hosts.
+- **Usable hosts:** `2^6 - 2 = 62`.
 
 ---
 
@@ -84,7 +86,7 @@ How many total IP addresses and how many usable host addresses are provided by a
 - D) 8 total, 6 usable
 
 **Answer:** A  
-**Explanation:** A `/28` prefix leaves $32 - 28 = 4$ host bits. Total IP addresses = $2^4 = 16$. Subtracting 2 (one for the network ID and one for the directed broadcast address) yields $16 - 2 = 14$ usable host addresses.
+**Explanation:** A `/28` leaves 4 host bits, giving `2^4 = 16` addresses. The network and broadcast addresses leave 14 usable host addresses.
 
 ### Question 2
 What is the dotted-decimal representation of a `/27` subnet mask?
@@ -124,12 +126,12 @@ Which prefix length is traditionally used on point-to-point router WAN links to 
 - D) `/26`
 
 **Answer:** C  
-**Explanation:** A `/30` mask ($2^2 = 4$ total addresses, $4 - 2 = 2$ usable hosts) is the standard point-to-point link prefix, allocating exactly two host addresses (one for each router interface) without wasting address space.
+**Explanation:** A traditional `/30` provides four addresses, two of which can be assigned to the link interfaces. Where supported, an RFC 3021 `/31` saves two more addresses by using both addresses on the link.
 
 ---
 
 ## 6. Official References
 
-- IETF RFC 1519: [Classless Inter-domain Routing (CIDR): an Address Assignment and Aggregation Strategy](https://datatracker.ietf.org/doc/html/rfc1519)
+- IETF RFC 4632: [Classless Inter-domain Routing (CIDR)](https://datatracker.ietf.org/doc/html/rfc4632)
 - IETF RFC 3021: [Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://datatracker.ietf.org/doc/html/rfc3021)
 - Cisco Systems: [IP Addressing and Subnetting for New Users](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html)

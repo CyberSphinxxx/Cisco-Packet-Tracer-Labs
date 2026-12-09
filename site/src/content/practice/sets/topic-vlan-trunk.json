@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-vlan-trunk",
   "slug": "topic-vlan-trunk",
@@ -33,7 +33,7 @@
     {
       "id": "t-vt-02",
       "type": "input",
-      "prompt": "What two-byte EtherType value (TPID) in hexadecimal identifies an IEEE 802.1Q tagged Ethernet frame (e.g., 0x8100)?",
+      "prompt": "Enter the two-byte TPID in hexadecimal for a standard IEEE 802.1Q customer VLAN tag.",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": ["ieee8021q"],

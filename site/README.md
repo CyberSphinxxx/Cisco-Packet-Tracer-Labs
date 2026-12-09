@@ -53,7 +53,7 @@ python tools/audit_repo.py
 | `PTL_SOURCE_REF` | `CF_PAGES_COMMIT_SHA`, then `GITHUB_SHA`, then `main` | Git ref in GitHub links, so preview builds link to the commit they were built from. |
 | `PTL_REPO_ROOT` | parent of `site/` | Content root (tests point it at fixtures). |
 | `PTL_REDIRECT_TO` | unset | Moved address. When set (e.g. `https://itnetworking.pages.dev`), the build writes `dist/_redirects` containing `/* <origin>/:splat 301`, so every path on this deployment redirects to the same path there. Must be a plain `http(s)` origin; anything else fails the build. |
-| `PTL_ADS` | unset | Future ads switch. **Unset (the default) means `AdSlot` renders nothing at all.** When set, each slot reserves its exact height and shows an "Advertisement" label; loading an ad network, its CSP additions and a consent banner are not built yet. |
+| `PTL_AD_MODE` | `off` | `off` disables ads. `mock` produces reviewed inert slots in a local noindex build. `verify` produces ownership proof on the canonical production build. |
 
 ## Design
 
@@ -68,7 +68,7 @@ python tools/audit_repo.py
 - Beginner journey (`BeginnerPath.astro`, `scripts/beginner-path.ts`): numbered stations preview actual lab objectives on hover, focus, or selection. Device setup, addressing, and connectivity group the curriculum. The signal follows the rendered route on desktop and the vertical route on phones; selection highlights a preview and does not represent course completion. One session-persistent pause control stops both the signal and hero background. Hidden/offscreen pages pause motion, reduced-motion/forced-color preferences retain static previews, and real lab links work without JavaScript or animation APIs.
 - Hero background (`HeroBackdrop.astro`): a dot grid, thin links between node squares at the edges, and a few packets. Packets are HTML elements animated only with `transform` and `opacity`, fitted to a 1440x760 design space with a ResizeObserver and paused off-screen or in a hidden tab. Reduced motion, screens below 48rem and forced colours get the static layer (or none).
 - Console blocks highlight Cisco IOS prompts in `--tag-green` and mute `!` comments (`markPrompts` in `src/lib/content/markdown.ts`). Each section's first prompt appears in the table of contents, and Copy copies the commands without prompts.
-- `AdSlot.astro` marks where ads may go later (homepage leaderboard between the door cards and the beginner path). It renders nothing unless `PTL_ADS` is set.
+- `AdSlot.astro` renders inert mock previews on routes with a current, completed review. See the [AdSense readiness notes](../AD_SENSE_READINESS_REPORT.md) for the placement review process and [owner checklist](../ADSENSE_OWNER_CHECKLIST.md) for verification configuration.
 
 ## Network explorer
 

@@ -12,6 +12,7 @@ const BASE_PATH = ${JSON.stringify(base)};
 const PRACTICE_SCOPE = ${JSON.stringify(practiceScope)};
 const ASTRO_PREFIX = BASE_PATH + '_astro/';
 const FONTS_PREFIX = BASE_PATH + 'fonts/';
+const FAVICON_PATH = BASE_PATH + 'favicon.svg';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -43,7 +44,7 @@ self.addEventListener('fetch', (event) => {
 
   const p = url.pathname;
   const inPractice = p.startsWith(PRACTICE_SCOPE);
-  const inAssets = p.startsWith(ASTRO_PREFIX) || p.startsWith(FONTS_PREFIX);
+  const inAssets = p.startsWith(ASTRO_PREFIX) || p.startsWith(FONTS_PREFIX) || p === FAVICON_PATH;
 
   if (req.mode === 'navigate') {
     if (!inPractice) return;

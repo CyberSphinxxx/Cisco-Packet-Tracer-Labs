@@ -67,7 +67,7 @@ const meta = resolvePageMetadata({
 });
 const validLastmod = lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : null;
 const adConfig = resolveAdConfig(process.env, Astro.site);
-const emitAdSenseVerificationMeta = Boolean(adConfig.emitVerificationMeta && adConfig.clientId && meta.indexable);
+const emitAdSenseVerificationMeta = Boolean(adConfig.emitVerificationMeta && adConfig.clientId && meta.indexable && routeKind === 'home');
 ---
 <!doctype html>
 <html lang="en" class="no-js" data-base={import.meta.env.BASE_URL}>

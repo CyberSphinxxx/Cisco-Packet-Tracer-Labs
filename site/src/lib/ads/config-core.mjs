@@ -26,7 +26,7 @@ function parseOriginSafe(raw) {
     return null;
   }
   if (!/^https?:$/.test(parsed.protocol)) return null;
-  if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
+  if (parsed.username || parsed.password || parsed.search || parsed.hash || parsed.pathname !== '/') return null;
   return new URL(parsed.origin);
 }
 
@@ -35,9 +35,8 @@ function parseOriginSafe(raw) {
  * @returns {string | null}
  */
 export function parseAdSenseClient(raw) {
-  if (raw == null) return null;
-  const trimmed = String(raw).trim();
-  if (!trimmed || /[\r\n\t<>'"\\]/.test(trimmed)) return null;
+  if (raw == null || /[\r\n\t<>'"\\]/.test(raw)) return null;
+  const trimmed = raw.trim();
   if (!CLIENT_ID_RE.test(trimmed)) return null;
   if (trimmed === ZERO_CLIENT_ID) return null;
   return trimmed;
@@ -62,9 +61,8 @@ export function formatAdsTxtLine(clientId) {
  * @returns {string | null}
  */
 export function validateAdsTxtLine(raw, clientId) {
-  if (raw == null) return null;
-  const trimmed = String(raw).trim();
-  if (!trimmed || /[\r\n]/.test(trimmed)) return null;
+  if (raw == null || /[\r\n]/.test(raw)) return null;
+  const trimmed = raw.trim();
   const match = ADS_TXT_LINE_RE.exec(trimmed);
   if (!match) return null;
   const expectedPub = clientId.slice(3);
@@ -78,19 +76,21 @@ export function validateAdsTxtLine(raw, clientId) {
  */
 function evaluateCanonicalProduction(env, site) {
   const origin = parseOriginSafe(site ?? env.PTL_SITE_URL);
-  const expectedOrigin = parseOriginSafe(env.PTL_CANONICAL_ORIGIN ?? CANONICAL_ORIGIN)?.origin ?? CANONICAL_ORIGIN;
   if (!origin) {
     return { ok: false, reason: 'PTL_SITE_URL is unset or invalid' };
   }
-  if (origin.protocol !== 'https:' || origin.origin !== expectedOrigin) {
-    return { ok: false, reason: `origin ${origin.origin} does not match canonical ${expectedOrigin}` };
+  if (origin.origin !== CANONICAL_ORIGIN ||
+      (env.PTL_SITE_URL !== undefined && ![CANONICAL_ORIGIN, CANONICAL_ORIGIN + '/'].includes(env.PTL_SITE_URL))) {
+    return { ok: false, reason: `site must match canonical ${CANONICAL_ORIGIN} at the root` };
   }
   if (env.PTL_INDEXING === 'false') {
     return { ok: false, reason: 'PTL_INDEXING=false' };
   }
-  const productionBranch = env.PTL_PRODUCTION_BRANCH ?? 'main';
-  if (env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== productionBranch) {
-    return { ok: false, reason: `preview branch ${env.CF_PAGES_BRANCH} !== ${productionBranch}` };
+  if ((env.PTL_PRODUCTION_BRANCH ?? 'main') !== 'main') {
+    return { ok: false, reason: 'the production branch must be main' };
+  }
+  if (env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== 'main') {
+    return { ok: false, reason: 'preview branch cannot publish verification' };
   }
   const base = (env.PTL_BASE || '/').replace(/\/?$/, '/');
   if (base !== '/') {
@@ -98,6 +98,10 @@ function evaluateCanonicalProduction(env, site) {
   }
   if ((env.PTL_REDIRECT_TO ?? '').trim()) {
     return { ok: false, reason: 'redirect deployment (PTL_REDIRECT_TO is set)' };
+  }
+  if (env.CF_PAGES !== '1' || env.CF_PAGES_BRANCH !== 'main' ||
+      !/^https:\/\/(?:[0-9a-f]{8}\.)?itnetworking\.pages\.dev\/?$/.test(env.CF_PAGES_URL ?? '')) {
+    return { ok: false, reason: 'the itnetworking Cloudflare Pages production project and main branch are required' };
   }
   return { ok: true, reason: 'canonical production build' };
 }
@@ -108,7 +112,7 @@ function evaluateCanonicalProduction(env, site) {
  */
 export function resolveAdConfig(env = process.env, site = undefined) {
   const prod = evaluateCanonicalProduction(env, site);
-  const rawMode = env.PTL_AD_MODE?.trim() ?? '';
+  const rawMode = env.PTL_AD_MODE ?? '';
   const legacyAdsIgnored = Boolean(env.PTL_ADS && env.PTL_ADS.trim() !== '' && env.PTL_ADS.trim() !== 'false');
 
   if (rawMode && rawMode !== 'off' && rawMode !== 'mock' && rawMode !== 'verify') {
@@ -147,19 +151,19 @@ export function resolveAdConfig(env = process.env, site = undefined) {
   }
 
   if (mode === 'mock') {
-    if (prod.ok) {
+    if (site || env.PTL_SITE_URL?.trim() || env.CF_PAGES || env.CF_PAGES_BRANCH || env.CF_PAGES_URL || env.PTL_REDIRECT_TO?.trim()) {
       return {
         mode: /** @type {'off'} */ ('off'),
         requestedMode: 'mock',
         clientId: null,
-        isCanonicalProduction: true,
+        isCanonicalProduction: prod.ok,
         productionReason: prod.reason,
         emitVerificationMeta: false,
         adsTxtLine: null,
         allowMockSlots: false,
         allowLiveAds: /** @type {false} */ (false),
         legacyAdsIgnored,
-        error: 'PTL_AD_MODE=mock is forbidden on canonical production builds.',
+        error: 'PTL_AD_MODE=mock requires a local build with no site origin or deployment settings.',
       };
     }
     return {
@@ -213,7 +217,7 @@ export function resolveAdConfig(env = process.env, site = undefined) {
     };
   }
 
-  const rawAdsTxtLine = env.PTL_ADSENSE_ADS_TXT_LINE?.trim() ?? '';
+  const rawAdsTxtLine = env.PTL_ADSENSE_ADS_TXT_LINE ?? '';
   let adsTxtLine = null;
   if (rawAdsTxtLine) {
     adsTxtLine = validateAdsTxtLine(rawAdsTxtLine, clientId);
@@ -234,6 +238,22 @@ export function resolveAdConfig(env = process.env, site = undefined) {
     }
   } else if (env.PTL_ADSENSE_ADS_TXT === 'true') {
     adsTxtLine = formatAdsTxtLine(clientId);
+  }
+
+  if (![undefined, '', 'true', 'false'].includes(env.PTL_ADSENSE_ADS_TXT)) {
+    return {
+      mode: /** @type {'off'} */ ('off'),
+      requestedMode: 'verify',
+      clientId: null,
+      isCanonicalProduction: true,
+      productionReason: prod.reason,
+      emitVerificationMeta: false,
+      adsTxtLine: null,
+      allowMockSlots: false,
+      allowLiveAds: /** @type {false} */ (false),
+      legacyAdsIgnored,
+      error: 'PTL_ADSENSE_ADS_TXT must be true or false.',
+    };
   }
 
   return {

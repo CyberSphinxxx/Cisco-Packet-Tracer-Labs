@@ -15,7 +15,7 @@ Binary:     11000000   .  10101000   .   00001010  .   00000001
 
 ### The Three IP Communication Types
 - **Unicast:** One-to-one delivery from a single source host to a specific destination host interface.
-- **Broadcast:** One-to-all delivery from a source host to every endpoint on the local broadcast domain (e.g., `255.255.255.255` or subnet directed broadcast `192.168.10.255`). Routers strictly do not forward Layer 3 broadcasts.
+- **Broadcast:** One-to-all delivery on an IPv4 subnet. The limited broadcast `255.255.255.255` stays on the local link. A subnet-directed broadcast such as `192.168.10.255` for `192.168.10.0/24` is different. Routers disable forwarding of directed broadcasts by default (RFC 2644).
 - **Multicast:** One-to-many delivery from a source host to a dynamically subscribed group of endpoints (IPv4 range `224.0.0.0` to `239.255.255.255`).
 
 ---
@@ -56,21 +56,13 @@ To prolong IPv4 availability, RFC 1918 designated three private address blocks t
 
 ## 4. How End Devices Make Gateway Forwarding Decisions
 
-When an operating system prepares to transmit an IP packet, it executes a deterministic local routing decision:
+The host uses its routing table to choose a next hop. In this example, it has one directly connected subnet and one default route:
 
-```
-[ Destination IP in Packet ]
-             |
-             v
-[ Bitwise AND with Local Subnet Mask ]
-             |
-             v
-Is calculated network ID == Local configured subnet ID?
-       /                                  YES                              NO
-      |                                |
-  [ LOCAL ]                       [ REMOTE ]
-Send directly to destination    Send to Default Gateway MAC
-Resolve Dest IP via ARP         Resolve Gateway IP via ARP
+```text
+Does the destination match the directly connected prefix?
+        YES                                      NO
+Resolve destination MAC via ARP           Resolve default gateway MAC via ARP
+Send Ethernet frame to destination       Send Ethernet frame to default gateway
 ```
 
 1. **Local Traffic:** The destination host resides on the same IP subnet. The sender broadcasts an ARP request for the *destination host's* MAC address and delivers the frame directly across the local switch.
@@ -96,7 +88,7 @@ Which RFC defines the private IPv4 address ranges reserved for internal enterpri
 - D) RFC 3021
 
 **Answer:** B  
-**Explanation:** RFC 1918 allocates the three private address spaces: `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`. Private addresses cannot be routed across the public Internet without Network Address Translation (NAT).
+**Explanation:** RFC 1918 allocates the three private address spaces: `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`. These prefixes can be routed internally. When a host uses NAT to reach the public Internet, packets cross the public network with the translated address.
 
 ### Question 2
 A Windows client workstation fails to contact a DHCP server and self-assigns the IP address `169.254.12.88`. What type of IPv4 address is this?
@@ -143,5 +135,6 @@ What is the default subnet mask for a legacy Class B IPv4 network?
 ## 7. Official References
 
 - IETF RFC 1918: [Address Allocation for Private Internets](https://datatracker.ietf.org/doc/html/rfc1918)
+- IETF RFC 2644: [Default behavior for IPv4 directed broadcasts](https://datatracker.ietf.org/doc/html/rfc2644)
 - IETF RFC 3927: [Dynamic Configuration of IPv4 Link-Local Addresses](https://datatracker.ietf.org/doc/html/rfc3927)
 - Cisco Systems: [Default Gateway Configuration and Troubleshooting Fundamentals](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html)

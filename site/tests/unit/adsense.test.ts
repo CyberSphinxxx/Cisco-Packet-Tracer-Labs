@@ -1,3 +1,7 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import {
   assertAdConfig,
@@ -15,7 +19,8 @@ import {
 import { evaluateAdPlacement } from '../../src/lib/ads/policy';
 
 const PROD_SITE = 'https://itnetworking.pages.dev';
-const VALID_ID = 'ca-pub-1234567890123456';
+const VALID_ID = 'ca-pub-1234567890123456'; // Local test fixture only.
+const DEPLOYMENT = { CF_PAGES: '1', CF_PAGES_BRANCH: 'main', CF_PAGES_URL: 'https://a1b2c3d4.itnetworking.pages.dev' };
 
 describe('AdSense config & verification parsing (cases 1-13)', () => {
   it('defaults to off mode with zero verification meta or ads.txt (case 1)', () => {
@@ -38,7 +43,7 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
   });
 
   it('fails closed on unknown or unsupported PTL_AD_MODE including live (case 3)', () => {
-    for (const badMode of ['live', 'on', 'true', 'production', 'staging']) {
+    for (const badMode of ['live', 'on', 'true', 'production', 'staging', 'mock\n']) {
       const cfg = resolveAdConfig({ PTL_AD_MODE: badMode }, PROD_SITE);
       expect(cfg.mode).toBe('off');
       expect(cfg.allowLiveAds).toBe(false);
@@ -50,6 +55,7 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
   it('emits verification meta and exact ads.txt in canonical verify mode with valid synthetic ID (cases 4-5)', () => {
     const cfg = assertAdConfig(
       {
+        ...DEPLOYMENT,
         PTL_AD_MODE: 'verify',
         PTL_ADSENSE_CLIENT: `  ${VALID_ID}  `,
         PTL_ADSENSE_ADS_TXT: 'true',
@@ -75,12 +81,13 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
       'ca-pub-12345678901234567',
       'ca-pub-123456789012345a',
       `${VALID_ID}\n<script>`,
+      `${VALID_ID}\n`,
       'https://evil.example/ca-pub-1234567890123456',
     ];
     for (const bad of badIds) {
       expect(parseAdSenseClient(bad)).toBeNull();
       expect(() =>
-        assertAdConfig({ PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: bad, PTL_SITE_URL: PROD_SITE }, PROD_SITE),
+        assertAdConfig({ ...DEPLOYMENT, PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: bad, PTL_SITE_URL: PROD_SITE }, PROD_SITE),
       ).toThrow(/Ad configuration gate failed/);
     }
     expect(validateAdsTxtLine('google.com, pub-9999999999999999, DIRECT, f08c47fec0942fa0', VALID_ID)).toBeNull();
@@ -88,13 +95,13 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
   });
 
   it('fails verify mode when client ID is missing (case 7)', () => {
-    expect(() => assertAdConfig({ PTL_AD_MODE: 'verify', PTL_SITE_URL: PROD_SITE }, PROD_SITE)).toThrow(
+    expect(() => assertAdConfig({ ...DEPLOYMENT, PTL_AD_MODE: 'verify', PTL_SITE_URL: PROD_SITE }, PROD_SITE)).toThrow(
       /requires PTL_ADSENSE_CLIENT/,
     );
   });
 
   it('denies verify mode on preview, sub-base, wrong origin, indexing=false, and redirect deployments (cases 8-11)', () => {
-    const baseEnv = { PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID };
+    const baseEnv = { ...DEPLOYMENT, PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID };
     expect(() =>
       assertAdConfig({ ...baseEnv, PTL_SITE_URL: PROD_SITE, CF_PAGES_BRANCH: 'preview' }, PROD_SITE),
     ).toThrow(/preview branch/);
@@ -103,7 +110,7 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
     ).toThrow(/non-root PTL_BASE/);
     expect(() =>
       assertAdConfig({ ...baseEnv, PTL_SITE_URL: 'https://example.org' }, 'https://example.org'),
-    ).toThrow(/does not match canonical/);
+    ).toThrow(/must match canonical/);
     expect(() =>
       assertAdConfig({ ...baseEnv, PTL_SITE_URL: PROD_SITE, PTL_REDIRECT_TO: 'https://other.example' }, PROD_SITE),
     ).toThrow(/redirect deployment/);
@@ -120,158 +127,68 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
 
     expect(() =>
       assertAdConfig({ PTL_AD_MODE: 'mock', PTL_SITE_URL: PROD_SITE, CF_PAGES_BRANCH: 'main' }, PROD_SITE),
-    ).toThrow(/forbidden on canonical production/);
+    ).toThrow(/requires a local build/);
+  });
+
+  it('rejects deployed mock output and verification on unproven or mismatched projects', () => {
+    const verify = { PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID };
+    expect(() => assertAdConfig(verify, PROD_SITE)).toThrow(/Cloudflare Pages production project/);
+    expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, CF_PAGES_URL: 'https://other-project.pages.dev' }, PROD_SITE)).toThrow(/Cloudflare Pages production project/);
+    expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_SITE_URL: `${PROD_SITE}/elsewhere` }, PROD_SITE)).toThrow(/must match canonical/);
+    expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_PRODUCTION_BRANCH: 'preview' }, PROD_SITE)).toThrow(/production branch must be main/);
+    expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_CANONICAL_ORIGIN: 'https://other-project.pages.dev' }, 'https://other-project.pages.dev')).toThrow(/must match canonical/);
+    expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_ADSENSE_ADS_TXT: 'yes' }, PROD_SITE)).toThrow(/must be true or false/);
+    expect(parseAdSenseClient(`${VALID_ID}\n`)).toBeNull();
+    expect(() => assertAdConfig({ PTL_AD_MODE: 'mock', CF_PAGES_BRANCH: 'preview' })).toThrow(/requires a local build/);
   });
 });
 
-describe('Placement allowlist & protected routes (cases 14-17)', () => {
-  const mockCfg = assertAdConfig({ PTL_AD_MODE: 'mock' }, undefined);
-  const offCfg = assertAdConfig({}, undefined);
-  const verifyCfg = assertAdConfig(
-    { PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID, PTL_SITE_URL: PROD_SITE },
-    PROD_SITE,
-  );
+describe('Completed placement reviews', () => {
+  const mockCfg = assertAdConfig({ PTL_AD_MODE: 'mock' });
+  const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
+  const reviewedGuide = {
+    placementId: 'doc-after-guide',
+    routeKind: 'guide',
+    pathname: '/docs/binary-subnet-math/',
+    repoRoot,
+    adConfig: mockCfg,
+  } as const;
 
-  it('never renders ad slots in off or verify modes', () => {
-    for (const cfg of [offCfg, verifyCfg]) {
-      expect(
-        evaluateAdPlacement({ placementId: 'home-below-features', routeKind: 'home', pathname: '/', adConfig: cfg })
-          .allowed,
-      ).toBe(false);
+  it('renders only the reviewed placement in mock mode', () => {
+    expect(evaluateAdPlacement(reviewedGuide).allowed).toBe(true);
+    expect(evaluateAdPlacement({ ...reviewedGuide, adConfig: assertAdConfig({}) }).allowed).toBe(false);
+    const verify = assertAdConfig({ ...DEPLOYMENT, PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID }, PROD_SITE);
+    expect(evaluateAdPlacement({ ...reviewedGuide, adConfig: verify }).allowed).toBe(false);
+  });
+
+  it('denies valid-looking new guides, tools and labs and keeps protected and flagged routes excluded', () => {
+    for (const assessment of [
+      { ...reviewedGuide, pathname: '/docs/newly-published-guide/' },
+      { ...reviewedGuide, pathname: '//docs/binary-subnet-math/' },
+      { ...reviewedGuide, base: '/fixture/' },
+      { ...reviewedGuide, pathname: '/tools/new-calculator/', placementId: 'tool-below-guide', routeKind: 'tool' },
+      { ...reviewedGuide, pathname: '/labs/routing/new-routing-lab/', placementId: 'lab-after-guide', routeKind: 'lab' },
+      { ...reviewedGuide, pathname: '/tools/password-generator/', placementId: 'tool-below-guide', routeKind: 'tool' },
+      { ...reviewedGuide, pathname: '/labs/network-security/port-security/', placementId: 'lab-after-guide', routeKind: 'lab' },
+      { ...reviewedGuide, pathname: '/practice/progress/', routeKind: 'personal' },
+      { ...reviewedGuide, pathname: '/privacy/', routeKind: 'legal' },
+      { ...reviewedGuide, contentFlags: { securityFlag: true } },
+      { ...reviewedGuide, contentFlags: { thin: true } },
+    ] as const) {
+      expect(evaluateAdPlacement(assessment).allowed, assessment.pathname).toBe(false);
     }
   });
 
-  it('allows allowlisted placements in mock mode and denies protected/unknown/flagged routes', () => {
-    expect(
-      evaluateAdPlacement({ placementId: 'home-below-features', routeKind: 'home', pathname: '/', adConfig: mockCfg })
-        .allowed,
-    ).toBe(true);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'tools-hub-after-grid',
-        routeKind: 'hub',
-        pathname: '/tools/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(true);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'tool-below-guide',
-        routeKind: 'tool',
-        pathname: '/tools/ipv4-subnet-calculator/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(true);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'lab-after-guide',
-        routeKind: 'lab',
-        pathname: '/labs/routing/single-area-ospfv2/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(true);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'doc-after-guide',
-        routeKind: 'guide',
-        pathname: '/docs/binary-subnet-math/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(true);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'practice-hub-after-tracks',
-        routeKind: 'practice-hub',
-        pathname: '/practice/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(true);
-
-    // Denied protected routes (cases 14-16)
-    expect(
-      evaluateAdPlacement({
-        placementId: 'tool-below-guide',
-        routeKind: 'tool',
-        pathname: '/tools/password-generator/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'tool-below-guide',
-        routeKind: 'tool',
-        pathname: '/tools/cisco-acl-generator/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'lab-after-guide',
-        routeKind: 'lab',
-        pathname: '/labs/network-security/port-security/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'doc-after-guide',
-        routeKind: 'guide',
-        pathname: '/docs/provenance-and-licensing/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'practice-hub-after-tracks',
-        routeKind: 'session',
-        pathname: '/practice/session/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'practice-hub-after-tracks',
-        routeKind: 'personal',
-        pathname: '/practice/progress/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'tools-hub-after-grid',
-        routeKind: 'hub',
-        pathname: '/labs/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'home-below-features',
-        routeKind: 'home',
-        pathname: '/new-unclassified-page/',
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-
-    // Content flag denials (case 17)
-    expect(
-      evaluateAdPlacement({
-        placementId: 'lab-after-guide',
-        routeKind: 'lab',
-        pathname: '/labs/routing/single-area-ospfv2/',
-        contentFlags: { securityFlag: true },
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
-    expect(
-      evaluateAdPlacement({
-        placementId: 'doc-after-guide',
-        routeKind: 'guide',
-        pathname: '/docs/binary-subnet-math/',
-        contentFlags: { thin: true },
-        adConfig: mockCfg,
-      }).allowed,
-    ).toBe(false);
+  it('requires re-review of source changes or missing review input', () => {
+    const tempDir = mkdtempSync(join(tmpdir(), 'ptl-ad-review-'));
+    try {
+      expect(evaluateAdPlacement({ ...reviewedGuide, repoRoot: tempDir }).reason).toBe('missing-reviewed-content');
+      mkdirSync(join(tempDir, 'docs'));
+      writeFileSync(join(tempDir, 'docs', 'binary-subnet-math.md'), 'Edited after review');
+      expect(evaluateAdPlacement({ ...reviewedGuide, repoRoot: tempDir }).reason).toBe('content-review-outdated');
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
   });
 });
 

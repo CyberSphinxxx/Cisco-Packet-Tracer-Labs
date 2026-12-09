@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getRepository } from '../lib/content/repository';
-import { SITE_NAME, url } from '../lib/site';
+import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
 const repo = getRepository();
 const repoUrl = repo.config.repoUrl;
@@ -12,7 +12,7 @@ const contributingUrl = `${repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.m
 <BaseLayout
   title="Contact & Corrections"
   seoTitle="Contact, Bug Reports & Content Corrections | itnetworking"
-  description="How to report broken labs, technical errors, copyright questions, or security concerns for itnetworking via verified public repository channels."
+  description="Contact the itnetworking maintainer privately or use GitHub Issues for public technical feedback and educational corrections."
   routeKind="legal"
 >
   <div class="wrap page-head">
@@ -21,8 +21,7 @@ const contributingUrl = `${repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.m
   </div>
   <div class="wrap prose about">
     <p>
-      <strong>{SITE_NAME}</strong> is maintained as an open-source educational repository. All verified bug reports, technical
-      corrections, and lab improvements are tracked transparently through GitHub.
+      <strong>{SITE_MAINTAINER}</strong> maintains {SITE_NAME}. Email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a> for private requests. Use GitHub Issues for public technical feedback.
     </p>
 
     <h2 id="public-channels">1. Verified public feedback channels</h2>
@@ -47,17 +46,15 @@ const contributingUrl = `${repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.m
       student ID, passwords, or private network credentials in a public issue or comment.</strong>
     </p>
 
-    <h2 id="security-copyright">3. Security, copyright, or private requests</h2>
+    <h2 id="security-copyright">3. Private requests</h2>
     <p>
-      To report a copyright concern, accidental personal data exposure in repository files, or a security vulnerability, follow the
-      process documented in <a href={securityUrl} rel="noopener noreferrer">SECURITY.md</a> (use GitHub Security Advisories when
-      enabled on the repository, or flag the file path for review without posting sensitive data).
+      Use the email above for privacy requests, copyright complaints, security concerns or other sensitive matters. Include the relevant page or file URL and enough detail to find the issue. Omit passwords, credentials and personal records.
     </p>
-    <p>
-      <em>Owner status note:</em> A dedicated private privacy or legal contact email address is not yet configured for this static
-      site. Until the site owner publishes a verified private contact channel, please use GitHub Security Advisories or public
-      issue channels for non-sensitive corrections only.
-    </p>
+    <ul>
+      <li><strong>Privacy:</strong> See the <a href={url('/privacy/#contact-and-rights')}>privacy request process</a>.</li>
+      <li><strong>Copyright:</strong> Identify the work, the page or file that concerns you, and your relationship to the rights holder.</li>
+      <li><strong>Security:</strong> Report vulnerabilities privately and allow time for investigation before disclosure. See the <a href={securityUrl} rel="noopener noreferrer">repository security policy</a>.</li>
+    </ul>
 
     <h2 id="related-pages">4. Related transparency pages</h2>
     <p>

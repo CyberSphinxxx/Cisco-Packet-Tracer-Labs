@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-nat-pat",
   "slug": "topic-nat-pat",
@@ -15,7 +15,7 @@
   "provenance": "Independently authored NAT/PAT drill verified against RFC 3022 (NAPT), RFC 2663 (NAT terminology), and Cisco IOS NAT Configuration Guide.",
   "sources": {
     "rfc3022": { "title": "RFC 3022 Traditional IP Network Address Translator", "url": "https://www.rfc-editor.org/info/rfc3022" },
-    "cisco-nat": { "title": "Cisco IOS IP Addressing Services: Configuring NAT", "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/iadnat-xe-16-book.html" }
+    "cisco-nat": { "title": "Cisco IOS IP Addressing Services: Configuring NAT", "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html" }
   },
   "relatedLabIds": ["PTL-0039", "PTL-0040", "PTL-0041"],
   "relatedToolSlugs": ["cisco-acl-generator"],

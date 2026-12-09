@@ -268,6 +268,10 @@ test.describe('Progress analytics, JSON backup/import/reset, and scoped offline 
     await page.goto('/practice/sets/topic-binary-hex/');
     await page.locator('[data-offline-save]').click();
     await expect(page.locator('[data-offline-status]')).toContainText('Available offline', { timeout: 20_000 });
+    expect(await page.evaluate(async () => {
+      const cache = await caches.open('ptl-practice-offline-v1');
+      return (await cache.match('/favicon.svg'))?.ok;
+    })).toBe(true);
 
     await context.setOffline(true);
     await page.reload();

@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { gradeItem, gradeSet } from '../../../src/lib/practice/grade';
 import type { QuizItem, QuizResponse, QuizSet } from '../../../src/lib/practice/types';
+import { compressIpv6, expandIpv6, parseIpv6 } from '../../../src/lib/tools/ipv6';
+import { calculateFlsm, calculateVlsm } from '../../../src/lib/tools/subnet-allocation';
 
 const FIXTURES_DIR = fileURLToPath(new URL('../../fixtures/practice/', import.meta.url));
 const exampleMixed = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'example-mixed.json'), 'utf8')) as QuizSet;
@@ -18,6 +20,46 @@ const sets: Record<string, QuizSet> = {
 };
 
 describe('practice deterministic grader', () => {
+  it.each([
+    ['ccna-v1-1-domain-1', 'v11d1-07', '2001:db8::42:0:0:1', 'compressed'],
+    ['ccna-v1-1-mock-1', 'm11a-10', '2001:db8::40:0:0:a', 'compressed'],
+    ['ccna-v1-1-mock-2', 'm11b-09', 'fd00:10::a2:1', 'compressed'],
+    ['ccna-v2-0-mock-2', 'm20b-09', '2001:db8:5::1a', 'expanded'],
+    ['itn-practice-2', 'itn2-06', '2001:db8:1::a5', 'expanded'],
+  ])('grades the requested IPv6 spelling in %s/%s', (slug, id, address, representation) => {
+    const source = new URL(`../../../src/content/practice/sets/${slug}.json`, import.meta.url);
+    const set = JSON.parse(fs.readFileSync(source, 'utf8')) as QuizSet;
+    const item = set.items.find((candidate) => candidate.id === id)!;
+    const parsed = parseIpv6(address);
+    if (!parsed.ok) throw new Error(`Invalid IPv6 test vector: ${address}`);
+    const compressed = compressIpv6(parsed.data);
+    const expanded = expandIpv6(parsed.data);
+    expect(set.setVersion).toBeGreaterThan(1);
+    expect(gradeItem(item, representation === 'compressed' ? compressed : expanded).correct).toBe(true);
+    expect(gradeItem(item, representation === 'compressed' ? expanded : compressed).correct).toBe(false);
+  });
+
+  it('matches the maximum equal subnet count and the first aligned VLSM allocations', () => {
+    const source = new URL('../../../src/content/practice/sets/topic-flsm-vlsm.json', import.meta.url);
+    const set = JSON.parse(fs.readFileSync(source, 'utf8')) as QuizSet;
+    const flsm = calculateFlsm({ parentCidr: '10.80.0.0/24', mode: 'hosts', minHosts: '20' });
+    const vlsm = calculateVlsm('192.168.10.0/24', [
+      { id: 'a', name: 'A', hosts: 62, kind: 'lan' },
+      { id: 'b', name: 'B', hosts: 25, kind: 'lan' },
+      { id: 'c', name: 'C', hosts: 10, kind: 'lan' },
+    ]);
+    if (!flsm.ok || !vlsm.ok) throw new Error('Subnet audit vectors must be valid');
+    expect(flsm.data.childPrefix).toBe(27);
+    const item = set.items.find((candidate) => candidate.id === 't-fv-04')!;
+    const expectedOption = item.options?.find((choice) => choice.text === `${2 ** (flsm.data.childPrefix - 24)} subnets (/${flsm.data.childPrefix})`);
+    expect(item.prompt).toMatch(/maximum number/);
+    expect(gradeItem(item, { optionId: expectedOption!.id }).correct).toBe(true);
+    for (const [id, index] of [['t-fv-05', 1], ['t-fv-06', 2]] as const) {
+      const candidate = set.items.find((question) => question.id === id)!;
+      expect(gradeItem(candidate, vlsm.data.allocations[index].cidr).correct).toBe(true);
+    }
+  });
+
   it('matches every fixture grading vector in grading-vectors.json', () => {
     for (const v of vectorsDoc.vectors) {
       const set = sets[v.set];

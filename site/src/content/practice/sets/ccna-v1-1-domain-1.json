@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "ccna-v1-1-domain-1",
   "slug": "ccna-v1-1-domain-1",
@@ -55,7 +55,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2a" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2.b" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "The core layer acts as the high-speed backbone interconnecting distribution switches. Access switches connect end hosts, while distribution switches aggregate access uplinks and enforce policy.",
       "options": [
@@ -73,7 +73,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.3b" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.3.a" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "Copper twisted-pair Ethernet (such as 1000BASE-T) is limited to 100 meters and can suffer electromagnetic interference. Single-mode or multimode optical fiber exceeds 100 m and is immune to EMI.",
       "options": [
@@ -134,7 +134,7 @@
     {
       "id": "v11d1-06",
       "type": "single",
-      "prompt": "Which IPv4 block is reserved by RFC 1918 for private internal addressing?",
+      "prompt": "Which IPv4 block falls entirely within an RFC 1918 private range?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
@@ -161,7 +161,7 @@
       "sourceIds": ["rfc4291"],
       "relatedToolSlugs": ["ipv6-address-converter"],
       "explanation": "Remove leading zeros in each hextet and compress the leftmost longest run of consecutive zero hextets (here both zero runs have length 2, so the leftmost pair becomes ::): 2001:db8::42:0:0:1.",
-      "answer": { "format": "ipv6", "value": "2001:db8::42:0:0:1" }
+      "answer": { "format": "text-exact", "value": "2001:db8::42:0:0:1" }
     },
     {
       "id": "v11d1-08",
@@ -202,7 +202,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.12" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.13.c" }],
       "sourceIds": ["bp-v1-1"],
       "relatedLabIds": ["PTL-0016"],
       "explanation": "An unknown unicast frame is flooded out all other active ports in the same VLAN except the ingress port (Fa0/3).",
@@ -244,7 +244,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2c" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2.c" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "In a spine-and-leaf fabric, every leaf switch connects to every spine switch (no leaf-to-leaf or spine-to-spine links), yielding predictable equal-cost east-west latency.",
       "options": [
@@ -280,7 +280,6 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.5" }],
       "sourceIds": ["iana-ports"],
       "relatedToolSlugs": ["tcp-udp-port-reference"],
       "explanation": "IANA assigns TCP 22 to SSH, UDP 69 to TFTP, UDP 161 to SNMP queries, and TCP 443 to HTTPS.",
@@ -312,7 +311,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.3c" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.1.h" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "IEEE 802.3af/at/bt PoE delivers DC electrical power alongside Ethernet data over twisted-pair cabling to powered devices like IP phones, cameras, and wireless APs.",
       "options": [
@@ -330,7 +329,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.11" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.12" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "A Type 1 (bare-metal) hypervisor runs directly on server hardware without a general-purpose host OS underneath, whereas Type 2 runs as an application on top of a host OS.",
       "options": [
@@ -348,7 +347,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.10" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.11" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "802.11 wireless networks are shared half-duplex RF media using CSMA/CA collision avoidance. Non-overlapping 20 MHz channels in the 2.4 GHz band are 1, 6, and 11.",
       "options": [
@@ -363,7 +362,7 @@
     {
       "id": "v11d1-17",
       "type": "ordering",
-      "prompt": "Order the four steps of the TCP connection establishment and initial host-to-host ARP resolution when PC-A opens a new TCP session to a server on the same subnet (ARP cache empty), from first to last.",
+      "prompt": "Order the four listed events as PC-A starts a TCP connection to a server on its IPv4 subnet with an empty ARP cache.",
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
@@ -398,7 +397,7 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.8" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.9.d" }],
       "sourceIds": ["rfc4291"],
       "relatedLabIds": ["PTL-0026"],
       "relatedToolSlugs": ["ipv6-eui-64-generator"],
@@ -418,7 +417,7 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2" }],
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3.a" }],
       "sourceIds": ["bp-v1-1"],
       "explanation": "The data plane forwards transit traffic using hardware/CEF tables, while the control plane builds routing/MAC tables and the management plane handles administrative access (SSH, SNMP, syslog).",
       "options": [

@@ -21,7 +21,7 @@ const PROTECTED_ROUTES = [
   '/contact/',
   '/search/?q=VLAN',
 ];
-const ALLOWLISTED_ROUTES = [
+const REPRESENTATIVE_ROUTES = [
   '/',
   '/tools/',
   '/tools/ipv4-subnet-calculator/',
@@ -29,6 +29,7 @@ const ALLOWLISTED_ROUTES = [
   '/docs/binary-subnet-math/',
   '/practice/',
 ];
+const REVIEWED_MOCK_ROUTE = '/docs/binary-subnet-math/';
 
 const AD_MODE = process.env.PTL_AD_MODE || 'off';
 
@@ -63,6 +64,29 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
       expect(textLen, routePath).toBeGreaterThan(250);
     }
     await ctx.close();
+  });
+
+  test('trust pages identify the operator and provide private and public contact channels', async ({ page }) => {
+    await page.goto('/about/');
+    await expect(page.locator('main')).toContainText('John Lemar Gonzales');
+    for (const route of ['/privacy/', '/contact/']) {
+      await page.goto(route);
+      await expect(page.locator('main a[href="mailto:johnlemargonzales@gmail.com"]').first()).toBeVisible();
+      await expect(page.locator('main')).not.toContainText(/pending configuration|not yet configured/i);
+    }
+    await expect(page.getByRole('link', { name: 'Open a GitHub Issue' })).toBeVisible();
+    await page.goto('/privacy/');
+    await expect(page.locator('time[datetime="2026-12-09"]')).toBeVisible();
+    await expect(page.locator('main')).toContainText('hosting request metadata');
+  });
+
+  test('related resources use readable headings on reviewed educational pages', async ({ page }) => {
+    await page.goto(REVIEWED_MOCK_ROUTE);
+    await expect(page.getByRole('heading', { name: 'Practice, tools & related labs' })).toBeVisible();
+    await page.goto('/labs/routing/single-area-ospfv2/');
+    await expect(page.getByRole('heading', { name: 'Related tools, practice & topic hubs' })).toBeVisible();
+    await page.goto('/practice/sets/ccna-v1-1-domain-1/');
+    await expect(page.getByRole('heading', { name: 'Topic hubs & printable cheat sheets' })).toBeVisible();
   });
 
   for (const scheme of ['light', 'dark'] as const) {
@@ -104,7 +128,7 @@ test.describe('Ad-free guarantees, third-party network isolation & local data pe
       }
     });
 
-    for (const routePath of [...ALLOWLISTED_ROUTES, ...PROTECTED_ROUTES]) {
+    for (const routePath of [...REPRESENTATIVE_ROUTES, ...PROTECTED_ROUTES]) {
       await page.goto(routePath);
       if (AD_MODE !== 'mock') {
         await expect(page.locator('[data-ad-slot]'), routePath).toHaveCount(0);
@@ -136,14 +160,14 @@ test.describe('Ad-free guarantees, third-party network isolation & local data pe
     test.skip(AD_MODE !== 'mock', 'mock-mode verification runs during PTL_AD_MODE=mock matrix pass');
     test.skip(info.project.name !== 'desktop', 'runs across explicit viewports on desktop project');
 
-    for (const routePath of PROTECTED_ROUTES) {
+    for (const routePath of [...PROTECTED_ROUTES, ...REPRESENTATIVE_ROUTES.filter((route) => route !== REVIEWED_MOCK_ROUTE)]) {
       await page.goto(routePath);
       await expect(page.locator('[data-ad-slot]'), `protected ${routePath}`).toHaveCount(0);
     }
 
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const routePath of ALLOWLISTED_ROUTES) {
+      for (const routePath of [REVIEWED_MOCK_ROUTE]) {
         await page.goto(routePath);
         const slots = page.locator('[data-ad-slot]');
         await expect(slots, `allowlisted ${routePath}`).toHaveCount(1);
@@ -153,11 +177,10 @@ test.describe('Ad-free guarantees, third-party network isolation & local data pe
         expect(pointerEvents).toBe('none');
         const scroll = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(scroll, `mock ${routePath} @${width}px`).toBeLessThanOrEqual(0);
-        if (SCREENSHOT_DIR && (routePath === '/' || routePath === '/tools/ipv4-subnet-calculator/') && (width === 320 || width === 1440)) {
+        if (SCREENSHOT_DIR && (width === 320 || width === 1440)) {
           fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-          const slug = routePath === '/' ? 'home' : 'tool';
           await slots.first().scrollIntoViewIfNeeded();
-          await page.screenshot({ path: path.join(SCREENSHOT_DIR, `mock_${slug}_${width}.png`), fullPage: false });
+          await page.screenshot({ path: path.join(SCREENSHOT_DIR, `mock_guide_${width}.png`), fullPage: false });
         }
       }
     }

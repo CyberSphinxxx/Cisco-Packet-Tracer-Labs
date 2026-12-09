@@ -9,6 +9,9 @@ import { TOPIC_HUBS } from './seo/topics-data';
 import { IMPLEMENTED_TOOLS, categoryMeta } from './tools/registry';
 
 export const SITE_NAME = 'itnetworking';
+export const SITE_MAINTAINER = 'John Lemar Gonzales';
+export const SITE_CONTACT_EMAIL = 'johnlemargonzales@gmail.com';
+export const SITE_CONTACT_URL = `mailto:${SITE_CONTACT_EMAIL}`;
 export const SHORT_NAME = 'itnetworking';
 export const TAGLINE = 'Packet Tracer labs and networking tools';
 

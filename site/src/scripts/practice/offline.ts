@@ -42,7 +42,7 @@ function collectAssetUrlsFromText(text: string, sourceUrl: string): string[] {
     if (!raw || raw.startsWith('data:')) continue;
     try {
       const resolved = new URL(raw, originUrl).pathname;
-      if (resolved.startsWith(astroPrefix) || resolved.startsWith(fontsPrefix)) {
+      if (resolved.startsWith(astroPrefix) || resolved.startsWith(fontsPrefix) || resolved === appUrl('/favicon.svg')) {
         found.add(resolved);
       }
     } catch {
