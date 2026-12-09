@@ -219,5 +219,5 @@ Result: Connection refused / closed immediately because `transport input ssh` di
   - Edge Gateway Router: [`configs/R1-Edge.txt`](configs/R1-Edge.txt)
   - Core Management Switch: [`configs/SW-Core.txt`](configs/SW-Core.txt)
   - Access Switch: [`configs/SW-Access.txt`](configs/SW-Access.txt)
-- Simulator Evidence: [`AI_AGENT_GUIDE/state/PTL-0053-SIMULATOR-RESULTS.md`](../../../AI_AGENT_GUIDE/state/PTL-0053-SIMULATOR-RESULTS.md)
+- Simulator Evidence: [`verification/simulator/PTL-0053-SIMULATOR-RESULTS.md`](../../../verification/simulator/PTL-0053-SIMULATOR-RESULTS.md)
 

@@ -47,7 +47,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0033-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0033-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-server.html",

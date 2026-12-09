@@ -323,6 +323,6 @@ Verify that `10.1.1.0/24` appears in the IPv4 routing table via `209.165.200.226
 - Preserved Reference File: [dual-stack-static-routing.pkt](dual-stack-static-routing.pkt) (Original reference project, verified bit-identical)
 - Configuration Scripts: [configs/R1.txt](configs/R1.txt), [configs/R2.txt](configs/R2.txt), [configs/S1.txt](configs/S1.txt), [configs/S2.txt](configs/S2.txt)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against official Cisco documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete dual-stack static routing, cross-router IPv4 and IPv6 ICMP ping, route table inspection, and negative route withdrawal recorded in [PTL-0001-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0001-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete dual-stack static routing, cross-router IPv4 and IPv6 ICMP ping, route table inspection, and negative route withdrawal recorded in [PTL-0001-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0001-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Lab passwords are provided for educational simulation purposes only and do not reflect secure production configurations.

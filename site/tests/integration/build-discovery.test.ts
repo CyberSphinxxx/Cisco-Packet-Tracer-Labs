@@ -26,9 +26,10 @@ afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 function copyContent() {
   for (const d of ['labs', 'projects', 'learning-paths', 'docs']) fs.cpSync(path.join(REAL_ROOT, d), path.join(repo, d), { recursive: true });
   fs.copyFileSync(path.join(REAL_ROOT, 'README.md'), path.join(repo, 'README.md'));
+  fs.copyFileSync(path.join(REAL_ROOT, 'CONTRIBUTING.md'), path.join(repo, 'CONTRIBUTING.md'));
   fs.copyFileSync(path.join(REAL_ROOT, 'LICENSE'), path.join(repo, 'LICENSE'));
   // tested_pass labs require their (repo-root-relative) evidence files to exist
-  fs.cpSync(path.join(REAL_ROOT, 'AI_AGENT_GUIDE', 'state'), path.join(repo, 'AI_AGENT_GUIDE', 'state'), { recursive: true });
+  fs.cpSync(path.join(REAL_ROOT, 'verification', 'simulator'), path.join(repo, 'verification', 'simulator'), { recursive: true });
 }
 
 function build(outDir: string) {

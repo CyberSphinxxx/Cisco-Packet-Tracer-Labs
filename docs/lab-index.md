@@ -94,5 +94,5 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 ---
 
 ## Lab Expansion Roadmap
-Additional capstone labs (including enterprise multi-area OSPF and WLAN controller topologies) are slated for ongoing expansion per `AI_AGENT_GUIDE/12_CONTENT_ROADMAP.md`.
+Additional capstone labs (including enterprise multi-area OSPF and WLAN controller topologies) are planned for future curriculum expansion — see [CONTRIBUTING.md](../CONTRIBUTING.md) and [docs/coverage-matrix.md](coverage-matrix.md).
 

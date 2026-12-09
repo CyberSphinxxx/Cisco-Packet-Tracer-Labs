@@ -14,6 +14,7 @@ export const CONTENT_ROOTS = ['labs', 'projects', 'learning-paths', 'docs'] as c
 /** Folders that must never be linked or published, even if they exist locally. */
 const DENIED_PREFIXES = [
   '.git/',
+  '.local-state/',
   'site/',
   'scratch/',
   'downloads/',
@@ -21,6 +22,9 @@ const DENIED_PREFIXES = [
   'archive/',
   'node_modules/',
   'tmp/',
+  'maintenance/',
+  'ai_agent_guide/',
+  'autonomous_lab_factory/',
 ];
 
 export function toPosix(p: string): string {

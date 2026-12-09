@@ -217,5 +217,5 @@ All ping operations should complete with a 0% packet loss rate.
   - Central DHCP Server: [`configs/R1-HQ.txt`](configs/R1-HQ.txt)
   - Relay Agent & Branch Router: [`configs/R2-Branch.txt`](configs/R2-Branch.txt)
   - Branch Access Switch: [`configs/SW-Branch.txt`](configs/SW-Branch.txt)
-- Simulator Evidence: [`AI_AGENT_GUIDE/state/PTL-0052-SIMULATOR-RESULTS.md`](../../../AI_AGENT_GUIDE/state/PTL-0052-SIMULATOR-RESULTS.md)
+- Simulator Evidence: [`verification/simulator/PTL-0052-SIMULATOR-RESULTS.md`](../../../verification/simulator/PTL-0052-SIMULATOR-RESULTS.md)
 

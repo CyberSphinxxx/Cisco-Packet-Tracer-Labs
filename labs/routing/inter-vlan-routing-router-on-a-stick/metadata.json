@@ -42,7 +42,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0010-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0010-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-interVLANrouting.html",

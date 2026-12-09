@@ -210,6 +210,6 @@ The routes immediately reappear.
 - Topology Diagram: [assets/topology.png](assets/topology.png)
 - Configuration Scripts: [configs/R1.txt](configs/R1.txt), [configs/S1.txt](configs/S1.txt), [configs/S2.txt](configs/S2.txt)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete IPv4/IPv6 C and L route installation, route purge upon shutdown, and inter-LAN host ping recorded in [PTL-0005-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0005-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete IPv4/IPv6 C and L route installation, route purge upon shutdown, and inter-LAN host ping recorded in [PTL-0005-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0005-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Passwords shown are educational examples and should not be used in production networks.

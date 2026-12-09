@@ -2,24 +2,24 @@
 # itnetworking (Cisco Packet Tracer labs) - Git Ignore Configuration
 # ==============================================================================
 
-# Python bytecode and execution caches
+# Python bytecode, packaging, and root-scoped build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
+/build/
+/develop-eggs/
+/dist/
+/downloads/
+/eggs/
+/.eggs/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+/wheels/
 *.egg-info/
 .installed.cfg
 *.egg
@@ -63,11 +63,17 @@ ehthumbs.db
 Thumbs.db
 Desktop.ini
 
-# Diagnostics, logs, and agent scratch space
+# Diagnostics, logs, local state, and scratch space
 *.log
+/.local-state/
 scratch/
 tmp/
 .temp/
+
+# Local environment secrets (keep example templates)
+.env
+.env.*
+!.env.example
 
 # Private coursework archives (local backups kept outside public Git)
 private_archive/
@@ -81,17 +87,10 @@ legacy_coursework_backup.zip
 !*.pkt
 !*.pka
 
-# Agent tooling and planning files (kept locally, not published)
+# Retired or local-only agent tooling and planning kits
 /.claude/
 /CLAUDE.md
 /WEBSITE_AGENT_KIT/
-# AI_AGENT_GUIDE: keep cited simulator results and the placement policy inventory public
-/AI_AGENT_GUIDE/*
-!/AI_AGENT_GUIDE/state/
-/AI_AGENT_GUIDE/state/*
-!/AI_AGENT_GUIDE/state/PTL-*-SIMULATOR-RESULTS.md
-!/AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json
-
-# Local agent kit (not published)
+/AI_AGENT_GUIDE/
+/AUTONOMOUS_LAB_FACTORY/
 /Cisco_Packet_Tracer_Astro_Claude_Opus_55_Agent_Kit/
-AUTONOMOUS_LAB_FACTORY/

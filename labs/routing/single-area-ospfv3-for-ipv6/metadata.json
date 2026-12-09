@@ -49,7 +49,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0034-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0034-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-mt/iro-15-mt-book/ip6-route-ospfv3.html",

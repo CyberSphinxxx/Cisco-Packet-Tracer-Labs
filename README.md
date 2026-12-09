@@ -36,7 +36,9 @@ Choose a structured sequence tailored to your learning goals:
 
 ## 📚 Active Lab Catalog
 
-All lab guides follow a rigorous **11-section standard** (Objectives, Prerequisites, Topology, Addressing Table, Tasks, Step-by-Step Walkthrough, Verification, Troubleshooting, Key Takeaways, References, and Validation Status).
+All **55 labs (`PTL-0001`–`PTL-0055`)** follow an **11-section standard** (Objectives, Prerequisites, Topology, Addressing Table, Tasks, Step-by-Step Walkthrough, Verification, Troubleshooting, Key Takeaways, References, and Validation Status) and include starter/completed `.pkt` binaries, topology PNGs, device configs, and Packet Tracer verification records under `verification/simulator/`.
+
+See **[docs/lab-index.md](docs/lab-index.md)** for the complete catalog across all categories (`network-fundamentals`, `ip-addressing`, `switching`, `routing`, `network-services`, `network-security`, `wireless-wan`). Highlighted foundational labs:
 
 ### 1. Network Fundamentals (`network-fundamentals`)
 - **[PTL-0008: Cisco IOS Navigation and Initial Device Configuration](labs/network-fundamentals/ios-navigation-and-initial-config/README.md)**
@@ -91,10 +93,11 @@ All lab guides follow a rigorous **11-section standard** (Objectives, Prerequisi
 
 ## 🔬 Quality and Simulation Verification Standard
 
-To uphold the highest academic integrity, this repository maintains an explicit policy regarding simulation verification:
+To uphold technical accuracy and academic integrity, this repository maintains strict verification rules:
 - **`documentation: reviewed`**: All syntax, commands, topology specifications, and diagnostic procedures are reviewed against official Cisco IOS documentation and IETF RFC standards.
-- **`simulator: not_tested`**: In headless continuous integration or command-line environments without a running Packet Tracer GUI, labs are accurately marked `not_tested`.
-- **Zero Fabrication Guarantee**: We never fabricate Packet Tracer `.pkt` binaries, simulated outputs, or test results. Contributed binary topologies require documented physical execution traces before receiving `tested_pass` status.
+- **`simulator: tested_pass`**: Existing published labs (`PTL-0001`–`PTL-0055`) carry Packet Tracer verification logs under `verification/simulator/`.
+- **`simulator: not_tested`**: In headless continuous integration or command-line environments without a running Packet Tracer GUI, newly contributed labs without simulator traces must be marked `not_tested`.
+- **Zero Fabrication Guarantee**: We never fabricate Packet Tracer `.pkt` binaries, simulated outputs, or test results. Contributed binary topologies require documented execution traces using [`templates/simulator-evidence.md`](templates/simulator-evidence.md) before receiving `tested_pass` status.
 
 ---
 
@@ -107,10 +110,11 @@ To uphold the highest academic integrity, this repository maintains an explicit 
 
 ---
 
-## 🤝 Contributing
+## 🤝 Contributing & Maintenance
 
 We welcome contributions of original lab guides, technical bug fixes, and documentation improvements!
 - Review [CONTRIBUTING.md](CONTRIBUTING.md) for lab authoring standards and validation requirements.
+- Maintainer guides live in [maintenance/README.md](maintenance/README.md); release history is summarized in [CHANGELOG.md](CHANGELOG.md).
 - Adhere to our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - Report technical errors or security concerns via [SECURITY.md](SECURITY.md).
 - Original educational guides are licensed under **CC-BY-SA-4.0** and automation tools under the **MIT License**. See [LICENSE](LICENSE) for details.
@@ -119,4 +123,5 @@ Before opening a pull request, ensure all tests pass:
 ```bash
 python tools/validate_repo.py --root .
 python -m unittest discover -s tests -p "test_*.py" -v
+python tools/scan_public_release_hygiene.py --root .
 ```

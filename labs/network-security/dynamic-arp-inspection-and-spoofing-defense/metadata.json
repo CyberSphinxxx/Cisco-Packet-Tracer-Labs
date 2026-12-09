@@ -48,7 +48,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0039-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0039-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://datatracker.ietf.org/doc/html/rfc826",

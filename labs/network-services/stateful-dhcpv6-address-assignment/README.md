@@ -157,6 +157,6 @@ For detailed test logs, see [verification.md](verification.md).
 - **Core-R2 Running Config:** [configs/Core-R2.txt](configs/Core-R2.txt)
 - **Switch-S1 Running Config:** [configs/Switch-S1.txt](configs/Switch-S1.txt)
 - **Switch-S2 Running Config:** [configs/Switch-S2.txt](configs/Switch-S2.txt)
-- **Simulator Results Evidence:** [PTL-0033-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0033-SIMULATOR-RESULTS.md)
+- **Simulator Results Evidence:** [PTL-0033-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0033-SIMULATOR-RESULTS.md)
 - **Validation Status:** Simulator tested and verified in Packet Tracer 9.0.1. All positive and negative test cases passing.
 

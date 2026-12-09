@@ -41,7 +41,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0001-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0001-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/xe-16/ip6b-xe-16-book/ip6-stat-routes.html",

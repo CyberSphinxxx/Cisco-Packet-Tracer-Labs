@@ -73,8 +73,17 @@ test.describe('learning paths, capstone and docs', () => {
     await expect(page).toHaveURL(/\/labs\/$/);
   });
 
-  test('no agent-only files are reachable', async ({ request }) => {
-    for (const p of ['/AI_AGENT_GUIDE/state/PTL-0008-SIMULATOR-RESULTS.md', '/WEBSITE_AGENT_KIT/README.md', '/labs/network-fundamentals/ios-navigation-and-initial-config/README.md', '/labs/network-fundamentals/ios-navigation-and-initial-config/metadata.json']) {
+  test('no internal, maintenance, or agent files are reachable', async ({ request }) => {
+    for (const p of [
+      '/AI_AGENT_GUIDE/state/PTL-0008-SIMULATOR-RESULTS.md',
+      '/AUTONOMOUS_LAB_FACTORY/README.md',
+      '/WEBSITE_AGENT_KIT/README.md',
+      '/verification/simulator/PTL-0008-SIMULATOR-RESULTS.md',
+      '/maintenance/README.md',
+      '/maintenance/policies/advertising-inventory.json',
+      '/labs/network-fundamentals/ios-navigation-and-initial-config/README.md',
+      '/labs/network-fundamentals/ios-navigation-and-initial-config/metadata.json',
+    ]) {
       expect((await request.get(p)).status(), p).toBe(404);
     }
   });

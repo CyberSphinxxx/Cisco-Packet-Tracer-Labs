@@ -145,9 +145,15 @@ describe('build fails loudly on broken content', () => {
   it('links into non-public folders even when the file exists locally', () => {
     fx.write('scratch/notes.md', 'private\n');
     fx.write('Downloads/personal.pdf', 'private');
+    fx.write('maintenance/deployment.md', 'internal\n');
+    fx.write('.local-state/seo-manifest.json', '{}');
     fx.write('docs/guide.md', '# Guide\n\n[x](../scratch/notes.md)\n');
     expectFail(/non-public folder/);
     fx.write('docs/guide.md', '# Guide\n\n[x](../Downloads/personal.pdf)\n');
+    expectFail(/non-public folder/);
+    fx.write('docs/guide.md', '# Guide\n\n[x](../maintenance/deployment.md)\n');
+    expectFail(/non-public folder/);
+    fx.write('docs/guide.md', '# Guide\n\n[x](../.local-state/seo-manifest.json)\n');
     expectFail(/non-public folder/);
   });
 

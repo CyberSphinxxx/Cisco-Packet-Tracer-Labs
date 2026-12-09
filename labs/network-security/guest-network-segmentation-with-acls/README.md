@@ -200,7 +200,7 @@ C:\> ping 203.0.113.53
 - Topology Diagram: [assets/topology.png](assets/topology.png)
 - Configuration Scripts: [configs/R1-Edge.txt](configs/R1-Edge.txt)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete positive/negative traffic matrix recorded in [PTL-0050-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0050-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete positive/negative traffic matrix recorded in [PTL-0050-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0050-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Lab passwords are provided for educational simulation purposes only.
 

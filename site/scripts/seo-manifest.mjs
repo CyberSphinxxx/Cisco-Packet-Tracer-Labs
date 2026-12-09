@@ -5,7 +5,7 @@
  * against a previous manifest to list added, modified, and deleted public URLs.
  *
  * Usage:
- *   node scripts/seo-manifest.mjs [--dist dist] [--origin https://itnetworking.pages.dev] [--prev ../AI_AGENT_GUIDE/state/seo-manifest.json] [--out ../AI_AGENT_GUIDE/state/seo-manifest.json] [--write]
+ *   node scripts/seo-manifest.mjs [--dist dist] [--origin https://itnetworking.pages.dev] [--prev ../.local-state/seo-manifest.json] [--out ../.local-state/seo-manifest.json] [--write]
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -72,8 +72,8 @@ if (isCli) {
   const siteRoot = fileURLToPath(new URL('..', import.meta.url));
   const distDir = path.resolve(siteRoot, opt('dist', 'dist'));
   const origin = opt('origin', process.env.PTL_SITE_URL || 'https://itnetworking.pages.dev');
-  const prevPath = path.resolve(siteRoot, opt('prev', '../AI_AGENT_GUIDE/state/seo-manifest.json'));
-  const outPath = path.resolve(siteRoot, opt('out', '../AI_AGENT_GUIDE/state/seo-manifest.json'));
+  const prevPath = path.resolve(siteRoot, opt('prev', '../.local-state/seo-manifest.json'));
+  const outPath = path.resolve(siteRoot, opt('out', '../.local-state/seo-manifest.json'));
 
   const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf8')).entries ?? {} : {};
   const curr = buildManifestFromDist(distDir, origin);

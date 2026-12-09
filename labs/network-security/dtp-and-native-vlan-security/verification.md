@@ -103,4 +103,4 @@
 ## 3. Simulator Evidence Reference
 
 The complete, unabridged Cisco Packet Tracer CLI session capture is preserved in:
-[AI_AGENT_GUIDE/state/PTL-0018-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0018-SIMULATOR-RESULTS.md)
+[verification/simulator/PTL-0018-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0018-SIMULATOR-RESULTS.md)

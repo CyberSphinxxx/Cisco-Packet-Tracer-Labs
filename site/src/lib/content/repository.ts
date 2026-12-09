@@ -257,7 +257,7 @@ export function loadRepository(options: LoadOptions = {}): Repository {
       ids.set(meta.id, metaRel);
       slugs.set(meta.slug, metaRel);
       if (meta.source.type === 'restricted') {
-        throw new ContentError('restricted content must not live in public labs/ (see AI_AGENT_GUIDE rights policy)', metaRel);
+        throw new ContentError('restricted content must not live in public labs/ (see docs/provenance-and-licensing.md)', metaRel);
       }
       if (meta.source.type === 'external_reference' || meta.status.documentation === 'draft') {
         excluded.push({ sourcePath: dir, reason: `${meta.source.type}/${meta.status.documentation} is not published` });

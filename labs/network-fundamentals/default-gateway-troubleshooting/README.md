@@ -240,4 +240,4 @@ C:\>arp -a
 | **Switch 1 Configuration** | [configs/S1.txt](configs/S1.txt) | Catalyst management and default-gateway setup for S1 |
 | **Switch 2 Configuration** | [configs/S2.txt](configs/S2.txt) | Catalyst management and default-gateway setup for S2 |
 | **Verification Guide** | [verification.md](verification.md) | Step-by-step diagnostic verification instructions |
-| **Simulator Evidence** | [PTL-0014 Simulator Results](../../../AI_AGENT_GUIDE/state/PTL-0014-SIMULATOR-RESULTS.md) | Authentic live simulator console traces |
+| **Simulator Evidence** | [PTL-0014 Simulator Results](../../../verification/simulator/PTL-0014-SIMULATOR-RESULTS.md) | Authentic live simulator console traces |

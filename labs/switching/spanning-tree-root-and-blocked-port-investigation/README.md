@@ -429,5 +429,5 @@ This laboratory provides verified Cisco Packet Tracer files and configuration ar
 - **`configs/SW-3.txt`:** Full sanitized Cisco IOS running configuration for access switch `SW-3`.
 - **`metadata.json`:** Machine-readable catalog metadata and learning objectives.
 - **`verification.md`:** Complete positive and negative test acceptance matrix.
-- **`AI_AGENT_GUIDE/state/PTL-0045-SIMULATOR-RESULTS.md`:** Live simulator verification evidence recorded in Packet Tracer 9.0.1.
+- **`verification/simulator/PTL-0045-SIMULATOR-RESULTS.md`:** Live simulator verification evidence recorded in Packet Tracer 9.0.1.
 

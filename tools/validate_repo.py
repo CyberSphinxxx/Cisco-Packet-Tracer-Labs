@@ -56,9 +56,9 @@ def validate(root: Path) -> list[tuple[str, str, str]]:
         elif not target.exists():
             add('ERROR', mdfile, f'broken local link: {href}')
 
-    # Validate root docs, documentation library, learning paths, and projects
-    extra_mds = [root/'README.md', root/'CONTRIBUTING.md', root/'SECURITY.md', root/'LICENSE']
-    for folder in ['docs', 'learning-paths', 'projects']:
+    # Validate root docs, documentation library, learning paths, projects, and maintenance docs
+    extra_mds = [root/'README.md', root/'CONTRIBUTING.md', root/'SECURITY.md', root/'AGENTS.md', root/'LICENSE']
+    for folder in ['docs', 'learning-paths', 'projects', 'maintenance']:
         fpath = root / folder
         if fpath.exists():
             extra_mds.extend(sorted(fpath.rglob('*.md')))

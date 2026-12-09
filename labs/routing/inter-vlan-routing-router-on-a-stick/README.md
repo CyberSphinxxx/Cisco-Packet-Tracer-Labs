@@ -239,6 +239,6 @@ Notice the packet traveled up to R1 on VLAN 10 and was forwarded back down the s
 - Topology Diagram: [assets/topology.png](assets/topology.png)
 - Configuration Scripts: [configs/R1.txt](configs/R1.txt), [configs/S1.txt](configs/S1.txt)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; router subinterfaces, switch 802.1Q trunking, inter-VLAN routed ICMP ping, and negative mismatch isolation recorded in [PTL-0010-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0010-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; router subinterfaces, switch 802.1Q trunking, inter-VLAN routed ICMP ping, and negative mismatch isolation recorded in [PTL-0010-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0010-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Lab passwords are provided for educational simulation purposes only.

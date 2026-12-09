@@ -91,4 +91,4 @@ Reply from 203.0.113.1: bytes=32 time<1ms TTL=254 (100% success)
 ## 3. Simulator Evidence Reference
 
 The complete unabridged Cisco Packet Tracer CLI session capture is preserved in:
-[AI_AGENT_GUIDE/state/PTL-0019-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0019-SIMULATOR-RESULTS.md)
+[verification/simulator/PTL-0019-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0019-SIMULATOR-RESULTS.md)

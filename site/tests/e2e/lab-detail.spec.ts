@@ -78,6 +78,6 @@ test.describe('lab detail pages', () => {
     await page.goto('/labs/network-fundamentals/ios-navigation-and-initial-config/');
     await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', '/labs/ip-addressing/router-interface-configuration/');
     await expect(page.locator('a[rel="prev"]')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Tested in Packet Tracer' })).toHaveAttribute('href', /github\.com\/CyberSphinxxx\/Cisco-Packet-Tracer-Labs\/blob\/.+\/AI_AGENT_GUIDE\/state\/PTL-0008-SIMULATOR-RESULTS\.md$/);
+    await expect(page.getByRole('link', { name: 'Tested in Packet Tracer' })).toHaveAttribute('href', /github\.com\/CyberSphinxxx\/Cisco-Packet-Tracer-Labs\/blob\/.+\/verification\/simulator\/PTL-0008-SIMULATOR-RESULTS\.md$/);
   });
 });

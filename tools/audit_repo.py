@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Independent comprehensive repository audit script."""
+from __future__ import annotations
+
+import argparse
 import hashlib
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
 
-def main():
-    if hasattr(sys.stdout, 'reconfigure'):
-        sys.stdout.reconfigure(encoding='utf-8')
 
-    root = Path(__file__).parent.parent.resolve()
+def run_audit(root: Path) -> int:
+    root = root.resolve()
+    errors = 0
     print("=" * 60)
     print("INDEPENDENT REPOSITORY AUDIT REPORT")
     print(f"Workspace: {root}")
@@ -27,48 +28,51 @@ def main():
         status = subprocess.check_output(['git', 'status', '--short'], cwd=root, text=True).strip()
         print(f"Worktree status lines: {len(status.splitlines()) if status else 0}")
     except Exception as e:
-        print(f"Git inspection error: {e}")
+        print(f"Git inspection note: {e}")
 
-    # 2. Migrated Asset Integrity
-    print("\n--- 2. MIGRATED BINARY ASSET INTEGRITY ---")
+    # 2. Preserved Historical PTL-0001 Binary Asset Integrity
+    print("\n--- 2. PRESERVED HISTORICAL BINARY ASSET INTEGRITY ---")
     pkt = root / 'labs' / 'routing' / 'dual-stack-static-routing' / 'dual-stack-static-routing.pkt'
     if pkt.exists():
         calc_sha = hashlib.sha256(pkt.read_bytes()).hexdigest()
         expected_sha = '8d7f62a8b4e36ef0a6efb613b92e84dbed3f1c34cb5d268b9d2b7db487680b31'
-        print(f"Path: {pkt.relative_to(root)}")
+        print(f"Path: {pkt.relative_to(root).as_posix()}")
         print(f"Size: {pkt.stat().st_size} bytes")
         print(f"SHA-256: {calc_sha}")
-        print(f"Bit-identical to legacy original: {calc_sha == expected_sha}")
+        match = calc_sha == expected_sha
+        print(f"Matches recorded baseline SHA-256: {match}")
+        if not match:
+            errors += 1
     else:
-        print(f"ERROR: Migrated asset not found at {pkt}")
+        print(f"ERROR: Historical PTL-0001 asset not found at {pkt}")
+        errors += 1
 
     # 3. Lab Catalog Enumeration
     print("\n--- 3. LAB CATALOG ENUMERATION ---")
     labs_dir = root / 'labs'
     labs = []
-    cat_counts = {}
-    diff_counts = {}
-    doc_counts = {}
-    sim_counts = {}
+    cat_counts: dict[str, int] = {}
+    diff_counts: dict[str, int] = {}
+    doc_counts: dict[str, int] = {}
+    sim_counts: dict[str, int] = {}
 
-    for cat_dir in sorted(p for p in labs_dir.iterdir() if p.is_dir()):
-        for lab_dir in sorted(p for p in cat_dir.iterdir() if p.is_dir()):
-            meta_file = lab_dir / 'metadata.json'
-            readme_file = lab_dir / 'README.md'
-            if meta_file.exists():
-                with open(meta_file, 'r', encoding='utf-8') as f:
-                    meta = json.load(f)
-                labs.append((meta['id'], cat_dir.name, lab_dir.name, meta))
-                cat_counts[cat_dir.name] = cat_counts.get(cat_dir.name, 0) + 1
-                diff = meta.get('difficulty', 'unknown')
-                diff_counts[diff] = diff_counts.get(diff, 0) + 1
-                doc = meta.get('status', {}).get('documentation', 'unknown')
-                doc_counts[doc] = doc_counts.get(doc, 0) + 1
-                sim = meta.get('status', {}).get('simulator', 'unknown')
-                sim_counts[sim] = sim_counts.get(sim, 0) + 1
+    if labs_dir.is_dir():
+        for cat_dir in sorted(p for p in labs_dir.iterdir() if p.is_dir()):
+            for lab_dir in sorted(p for p in cat_dir.iterdir() if p.is_dir()):
+                meta_file = lab_dir / 'metadata.json'
+                if meta_file.exists():
+                    meta = json.loads(meta_file.read_text(encoding='utf-8'))
+                    labs.append((meta['id'], cat_dir.name, lab_dir.name, meta, lab_dir))
+                    cat_counts[cat_dir.name] = cat_counts.get(cat_dir.name, 0) + 1
+                    diff = meta.get('difficulty', 'unknown')
+                    diff_counts[diff] = diff_counts.get(diff, 0) + 1
+                    doc = meta.get('status', {}).get('documentation', 'unknown')
+                    doc_counts[doc] = doc_counts.get(doc, 0) + 1
+                    sim = meta.get('status', {}).get('simulator', 'unknown')
+                    sim_counts[sim] = sim_counts.get(sim, 0) + 1
 
     print(f"Total Active Labs in labs/: {len(labs)}")
-    for lid, cat, slug, m in labs:
+    for lid, cat, slug, m, _ in labs:
         print(f"  [{lid}] {cat}/{slug:<40} | Diff: {m.get('difficulty'):<12} | Doc: {m.get('status',{}).get('documentation'):<10} | Sim: {m.get('status',{}).get('simulator')}")
 
     print("\nBreakdown by Category:")
@@ -87,21 +91,31 @@ def main():
     for s, count in sorted(sim_counts.items()):
         print(f"  {s:<12}: {count}")
 
-    # 4. Quarantined Files
-    print("\n--- 4. QUARANTINED LEGACY ASSETS AUDIT ---")
-    quarantine_count = 0
-    restricted_pka = 0
-    for folder in ['2ndYear_Networking1', '3rdYear_Networking2']:
+    # 4. Simulator Verification Evidence & Restricted Asset Audit
+    print("\n--- 4. SIMULATOR VERIFICATION EVIDENCE & RESTRICTED ASSET AUDIT ---")
+    tested_labs = [entry for entry in labs if entry[3].get('status', {}).get('simulator') == 'tested_pass']
+    evidence_resolved = 0
+    missing_evidence = []
+    for lid, _, _, m, lab_dir in tested_labs:
+        ev = m.get('status', {}).get('simulator_evidence')
+        if ev and ((root / ev).is_file() or (lab_dir / ev).is_file()):
+            evidence_resolved += 1
+        else:
+            missing_evidence.append(f"{lid}: {ev}")
+            errors += 1
+    sim_reports = sorted((root / 'verification' / 'simulator').glob('PTL-*-SIMULATOR-RESULTS.md')) if (root / 'verification' / 'simulator').is_dir() else []
+    pka_files = []
+    for folder in ['labs', 'projects']:
         fpath = root / folder
-        if fpath.exists():
-            for p in fpath.rglob('*'):
-                if p.is_file() and p.name != 'README.md':
-                    quarantine_count += 1
-                    if p.suffix == '.pka':
-                        restricted_pka += 1
-    print(f"Total Quarantined Files in legacy directories: {quarantine_count}")
-    print(f"Restricted NetAcad .pka packages quarantined:   {restricted_pka}")
-    print("Quarantined files promoted to public labs/:      0 (Zero promotion; quarantine maintained)")
+        if fpath.is_dir():
+            pka_files.extend(p.relative_to(root).as_posix() for p in fpath.rglob('*.pka'))
+    if pka_files:
+        errors += len(pka_files)
+    print(f"Simulator reports in verification/simulator/: {len(sim_reports)}")
+    print(f"tested_pass labs with resolved evidence:      {evidence_resolved}/{len(tested_labs)}")
+    if missing_evidence:
+        print(f"ERROR missing evidence: {missing_evidence}")
+    print(f"Restricted .pka files in labs/ or projects/:  {len(pka_files)}")
 
     # 5. Capstone Project Check
     print("\n--- 5. CAPSTONE PROJECTS AUDIT ---")
@@ -119,6 +133,8 @@ def main():
     if proj_starter.exists() and proj_completed.exists():
         diff = proj_starter.stat().st_size != proj_completed.stat().st_size or proj_starter.read_bytes() != proj_completed.read_bytes()
         print(f"  Starter != Completed:  {diff}")
+        if not diff:
+            errors += 1
 
     # 6. Simulator Assets Verification
     print("\n--- 6. SIMULATOR DELIVERABLES AUDIT ---")
@@ -126,7 +142,7 @@ def main():
     total_completed = 0
     total_topos = 0
     non_identical_pairs = 0
-    all_entities = [ent for ent in list(labs_dir.glob('*/*')) + [proj_dir] if ent.is_dir()]
+    all_entities = [ent for ent in list(labs_dir.glob('*/*')) + ([proj_dir] if proj_dir.is_dir() else []) if ent.is_dir()]
     expected_total = len(all_entities)
     for ent in all_entities:
         s = ent / 'assets' / 'starter.pkt'
@@ -146,15 +162,29 @@ def main():
     print(f"Verified topology.png captures:      {total_topos}/{expected_total}")
     print(f"Non-identical starter/completed:     {non_identical_pairs}/{expected_total}")
 
-    # 7. Learning Paths Check
-    print("\n--- 7. LEARNING PATHS AUDIT ---")
+    # 7. Learning Paths & Policies Check
+    print("\n--- 7. LEARNING PATHS & POLICIES AUDIT ---")
     paths_dir = root / 'learning-paths'
-    paths = list(paths_dir.glob('*.md'))
-    print(f"Learning paths present ({len(paths)}): {[p.name for p in paths]}")
+    paths = sorted(p.name for p in paths_dir.glob('*.md')) if paths_dir.is_dir() else []
+    print(f"Learning paths present ({len(paths)}): {paths}")
+    inv = root / 'maintenance' / 'policies' / 'advertising-inventory.json'
+    print(f"AdSense policy inventory present: {inv.is_file()}")
 
     print("\n" + "=" * 60)
-    print("AUDIT SUMMARY: Complete and Consistent")
+    verdict = "Complete and Consistent" if errors == 0 else f"FAILED ({errors} error(s))"
+    print(f"AUDIT SUMMARY: {verdict}")
     print("=" * 60)
+    return 1 if errors else 0
+
+
+def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent, help='Repository root path')
+    args = parser.parse_args()
+    return run_audit(args.root)
+
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -47,7 +47,7 @@ test.describe('Pagefind search on the built site', () => {
 
   test('results never include agent-only or private files and excerpts contain only text and mark', async ({ page }) => {
     const { hrefs } = await resultsFor(page, 'simulator results');
-    for (const h of hrefs) expect(h).not.toMatch(/AI_AGENT_GUIDE|WEBSITE_AGENT_KIT|\.md$/);
+    for (const h of hrefs) expect(h).not.toMatch(/AI_AGENT_GUIDE|WEBSITE_AGENT_KIT|AUTONOMOUS_LAB_FACTORY|^\/maintenance\/|^\/verification\/simulator\/|\.md$/);
     const tags = await page.locator('.search-page .search-result-excerpt *').evaluateAll((els) => [...new Set(els.map((e) => e.tagName))]);
     expect(tags.every((t) => t === 'MARK')).toBe(true);
   });

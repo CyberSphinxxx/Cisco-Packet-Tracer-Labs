@@ -1,6 +1,6 @@
 # Contributing to Cisco Packet Tracer Labs
 
-Thank you for your interest in improving the **itnetworking**! This repository provides open, accurate, high-quality educational guides and topologies for BSIT students and independent networking learners.
+Thank you for your interest in improving **itnetworking**! This repository provides open, accurate, high-quality educational guides and topologies for BSIT students and independent networking learners.
 
 ---
 
@@ -70,7 +70,7 @@ We maintain strict technical honesty regarding simulator testing:
     "simulator_evidence": null
   }
   ```
-- **Never claim `tested_pass` without verifiable evidence.** Fabricated test results or false pass claims will result in immediate PR rejection.
+- **Never claim `tested_pass` without verifiable evidence.** Genuine simulator runs must include distinct `starter.pkt`/`completed.pkt`, a valid `topology.png`, and a verification report in `verification/simulator/PTL-XXXX-SIMULATOR-RESULTS.md` using [`templates/simulator-evidence.md`](templates/simulator-evidence.md). Fabricated test results or false pass claims will result in immediate PR rejection.
 
 ---
 
@@ -84,9 +84,12 @@ python tools/validate_repo.py --root .
 
 # 2. Run the automated unit test suite
 python -m unittest discover -s tests -p "test_*.py" -v
+
+# 3. Run the release hygiene scanner
+python tools/scan_public_release_hygiene.py --root .
 ```
 
-Both commands must exit with code `0`.
+All commands must exit with code `0`. See [maintenance/content-review.md](maintenance/content-review.md) for detailed review criteria.
 
 ---
 

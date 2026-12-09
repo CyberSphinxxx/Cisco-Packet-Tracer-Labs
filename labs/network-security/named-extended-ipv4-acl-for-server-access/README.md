@@ -400,5 +400,5 @@ This laboratory provides verified Cisco Packet Tracer files and configuration ar
 - **`configs/R1.txt`:** Full sanitized Cisco IOS running configuration for router `R1`.
 - **`metadata.json`:** Machine-readable catalog metadata and learning objectives.
 - **`verification.md`:** Complete positive and negative test acceptance matrix.
-- **`AI_AGENT_GUIDE/state/PTL-0042-SIMULATOR-RESULTS.md`:** Live simulator verification evidence recorded in Packet Tracer 9.0.1.
+- **`verification/simulator/PTL-0042-SIMULATOR-RESULTS.md`:** Live simulator verification evidence recorded in Packet Tracer 9.0.1.
 

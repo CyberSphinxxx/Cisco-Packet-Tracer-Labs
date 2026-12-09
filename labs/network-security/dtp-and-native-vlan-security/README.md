@@ -353,7 +353,7 @@ The operational link type between two connected Cisco switch ports depends on th
 - Switch S1 Configuration: [configs/S1.txt](configs/S1.txt)
 - Switch S2 Configuration: [configs/S2.txt](configs/S2.txt)
 - Verification Protocol & Test Results: [verification.md](verification.md)
-- Authentic Simulator Test Capture: [AI_AGENT_GUIDE/state/PTL-0018-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0018-SIMULATOR-RESULTS.md)
+- Authentic Simulator Test Capture: [verification/simulator/PTL-0018-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0018-SIMULATOR-RESULTS.md)
 
 | Metric | Status |
 |---|---|

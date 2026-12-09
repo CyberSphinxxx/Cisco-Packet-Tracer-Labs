@@ -262,4 +262,4 @@ S       192.168.1.112/28 [1/0] via 192.168.1.98
 | **Switch 1 Configuration** | [configs/S1.txt](configs/S1.txt) | Catalyst management setup for S1 |
 | **Switch 2 Configuration** | [configs/S2.txt](configs/S2.txt) | Catalyst management setup for S2 |
 | **Verification Guide** | [verification.md](verification.md) | Step-by-step diagnostic verification instructions |
-| **Simulator Evidence** | [PTL-0015 Simulator Results](../../../AI_AGENT_GUIDE/state/PTL-0015-SIMULATOR-RESULTS.md) | Authentic live simulator console traces |
+| **Simulator Evidence** | [PTL-0015 Simulator Results](../../../verification/simulator/PTL-0015-SIMULATOR-RESULTS.md) | Authentic live simulator console traces |

@@ -17,7 +17,7 @@ const opt = (name, dflt) => {
 };
 
 const siteRoot = fileURLToPath(new URL('..', import.meta.url));
-const inventory = JSON.parse(fs.readFileSync(new URL('../../AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json', import.meta.url), 'utf8'));
+const inventory = JSON.parse(fs.readFileSync(new URL('../../maintenance/policies/advertising-inventory.json', import.meta.url), 'utf8'));
 const approvedSlots = new Map(inventory.reviewedRoutes.filter((review) => review.status === 'reviewed')
   .map((review) => [`${review.pathname.slice(1)}index.html`, review.placementId]));
 const distDir = path.resolve(siteRoot, opt('dist', 'dist'));

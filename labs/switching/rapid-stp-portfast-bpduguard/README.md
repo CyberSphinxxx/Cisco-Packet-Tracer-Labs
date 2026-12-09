@@ -331,7 +331,7 @@ Verify that the port returns to `connected` and `PC1` ping to `PC2` succeeds wit
 ## Files and Validation Status
 
 - **Status**: `tested_pass`
-- **Simulator Evidence**: [AI_AGENT_GUIDE/state/PTL-0017-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0017-SIMULATOR-RESULTS.md)
+- **Simulator Evidence**: [verification/simulator/PTL-0017-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0017-SIMULATOR-RESULTS.md)
 - **Verified Deliverables**:
   - `assets/starter.pkt`: Baseline redundant triangle topology with default PVST+.
   - `assets/completed.pkt`: Verified Rapid PVST+, Root priority 4096, PortFast, and BPDU Guard.

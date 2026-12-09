@@ -244,7 +244,7 @@ R1#
 - Configuration Scripts: [configs/R1.txt](configs/R1.txt), [configs/ISP.txt](configs/ISP.txt), [configs/S1.txt](configs/S1.txt)
 - Verification Guide: [verification.md](verification.md)
 - Documentation Quality: **REVIEWED** (Follows canonical 11-heading structure; technically validated against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; authentic starter/completed `.pkt` generated and reopened; telemetry recorded in [PTL-0020-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0020-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; authentic starter/completed `.pkt` generated and reopened; telemetry recorded in [PTL-0020-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0020-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Lab configurations are provided for educational simulation purposes only.
 

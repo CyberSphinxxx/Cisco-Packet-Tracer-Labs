@@ -45,7 +45,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0044-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0044-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://standards.ieee.org/ieee/802.1Q/6844/",

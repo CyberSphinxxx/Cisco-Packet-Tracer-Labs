@@ -6,7 +6,7 @@
  *   - a generated route (published Markdown documents),
  *   - a published static file (exact bytes copied into the build),
  *   - a public GitHub URL (tracked files the site does not publish, such as
- *     AI_AGENT_GUIDE/ evidence or LICENSE),
+ *     verification/simulator/ evidence or LICENSE),
  *   - or an unchanged external http(s)/mailto URL.
  * Anything else (unsafe scheme, traversal, missing target, missing heading
  * fragment, denied folder, .pka) throws a ContentError and fails the build.

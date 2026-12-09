@@ -258,6 +258,6 @@ Pool HQ_POOL :
 - Configuration Scripts: [configs/R1.txt](configs/R1.txt), [configs/R2.txt](configs/R2.txt), [configs/S1.txt](configs/S1.txt), [configs/S2.txt](configs/S2.txt)
 - Verification Guide: [verification.md](verification.md)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; centralized DHCP server pools, address exclusion protection, DHCP relay agent forwarding, DORA lease acquisition, and negative helper failure recorded in [PTL-0012-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0012-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; centralized DHCP server pools, address exclusion protection, DHCP relay agent forwarding, DORA lease acquisition, and negative helper failure recorded in [PTL-0012-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0012-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Lab passwords are provided for educational simulation purposes only.

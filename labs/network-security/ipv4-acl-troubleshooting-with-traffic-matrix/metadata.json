@@ -47,7 +47,7 @@
   "status": {
     "documentation": "reviewed",
     "simulator": "tested_pass",
-    "simulator_evidence": "AI_AGENT_GUIDE/state/PTL-0041-SIMULATOR-RESULTS.md"
+    "simulator_evidence": "verification/simulator/PTL-0041-SIMULATOR-RESULTS.md"
   },
   "references": [
     "https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html",

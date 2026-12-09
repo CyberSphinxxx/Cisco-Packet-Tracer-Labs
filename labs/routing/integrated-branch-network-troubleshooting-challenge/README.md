@@ -205,5 +205,5 @@ Execute the following verification commands to confirm all faults have been reso
 - Topology Diagram: `assets/topology.png`
 - Test Verification Evidence: `assets/test_evidence.json`
 - Router Configurations: `configs/HQ-R1.txt`, `configs/Branch-R2.txt`, `configs/Branch-SW1.txt`
-- Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete multi-domain fault remediation and 100% bidirectional connectivity recorded in [PTL-0055-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0055-SIMULATOR-RESULTS.md)).
+- Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete multi-domain fault remediation and 100% bidirectional connectivity recorded in [PTL-0055-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0055-SIMULATOR-RESULTS.md)).
 

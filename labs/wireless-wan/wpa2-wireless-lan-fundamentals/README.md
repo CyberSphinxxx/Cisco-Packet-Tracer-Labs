@@ -223,5 +223,5 @@ For complete automated test evidence, see [verification.md](verification.md).
 - **Topology Diagram:** [assets/topology.png](assets/topology.png)
 - **Edge-R1 Running Config:** [configs/Edge-R1.txt](configs/Edge-R1.txt)
 - **Switch-S1 Running Config:** [configs/Switch-S1.txt](configs/Switch-S1.txt)
-- **Simulator Results Evidence:** [PTL-0035-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0035-SIMULATOR-RESULTS.md)
+- **Simulator Results Evidence:** [PTL-0035-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0035-SIMULATOR-RESULTS.md)
 - **Validation Status:** Simulator tested and verified in Packet Tracer 9.0.1. All positive and negative test cases passing.

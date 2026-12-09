@@ -250,4 +250,4 @@ Vlan    Mac Address       Type        Ports
 | **Router Configuration** | [configs/R1.txt](configs/R1.txt) | Cisco IOS configuration for router R1 gateway interface |
 | **Switch Configuration** | [configs/S1.txt](configs/S1.txt) | Cisco IOS configuration for switch S1 |
 | **Verification Guide** | [verification.md](verification.md) | Step-by-step diagnostic verification and test procedures |
-| **Simulator Evidence** | [PTL-0016 Simulator Results](../../../AI_AGENT_GUIDE/state/PTL-0016-SIMULATOR-RESULTS.md) | Authentic live simulator console traces |
+| **Simulator Evidence** | [PTL-0016 Simulator Results](../../../verification/simulator/PTL-0016-SIMULATOR-RESULTS.md) | Authentic live simulator console traces |

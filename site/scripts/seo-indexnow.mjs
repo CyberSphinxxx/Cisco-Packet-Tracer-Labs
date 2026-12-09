@@ -6,7 +6,7 @@
  * verified canonical host when --live is passed with an owner-supplied key.
  *
  * Usage:
- *   node scripts/seo-indexnow.mjs [--dry-run] [--live] [--dist dist] [--origin https://itnetworking.pages.dev] [--prev ../AI_AGENT_GUIDE/state/seo-manifest.json]
+ *   node scripts/seo-indexnow.mjs [--dry-run] [--live] [--dist dist] [--origin https://itnetworking.pages.dev] [--prev ../.local-state/seo-manifest.json]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -134,7 +134,7 @@ if (isCli) {
   const distDir = path.resolve(siteRoot, opt('dist', 'dist'));
   const origin = opt('origin', process.env.PTL_SITE_URL || 'https://itnetworking.pages.dev');
   const base = (opt('base', process.env.PTL_BASE ?? '/') || '/').replace(/\/?$/, '/');
-  const prevPath = path.resolve(siteRoot, opt('prev', '../AI_AGENT_GUIDE/state/seo-manifest.json'));
+  const prevPath = path.resolve(siteRoot, opt('prev', '../.local-state/seo-manifest.json'));
 
   const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf8')).entries ?? {} : {};
   const curr = buildManifestFromDist(distDir, origin);

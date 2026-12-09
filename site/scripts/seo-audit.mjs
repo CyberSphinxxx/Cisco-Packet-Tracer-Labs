@@ -420,9 +420,9 @@ if (orphans.length > 0) {
 
 // 5. Ensure no SEO pack, reports, or private files leaked into dist
 const forbiddenPatterns = [
-  /(^|\/)(SEO_PROGRESS|SEO_IMPLEMENTATION_REPORT|OWNER_RELEASE_CHECKLIST)\.md$/i,
-  /(^|\/)(SEO_ROUTE_INVENTORY|seo-audit-report|seo-manifest)\.json$/i,
-  /(^|\/)itnetworking-seo-pack(\/|$)/i,
+  /(^|\/)(SEO_PROGRESS|SEO_IMPLEMENTATION_REPORT|OWNER_RELEASE_CHECKLIST|ADSENSE_FINAL_AUDIT_REPORT|ADSENSE_OWNER_CHECKLIST|AD_SENSE_READINESS_REPORT)\.md$/i,
+  /(^|\/)(SEO_ROUTE_INVENTORY|advertising-inventory|seo-audit-report|seo-manifest)\.json$/i,
+  /(^|\/)(maintenance|\.local-state|AI_AGENT_GUIDE|AUTONOMOUS_LAB_FACTORY|itnetworking-seo-pack)(\/|$)/i,
 ];
 for (const f of allFiles) {
   const r = rel(f);

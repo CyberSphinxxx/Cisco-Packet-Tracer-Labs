@@ -11,7 +11,7 @@ Static [Astro](https://astro.build/) website for **itnetworking** (Packet Tracer
 
 Do not copy guide text into `site/`. To add a lab, add a valid lab folder at the repository root; the catalog, category page, search index and routes pick it up on the next build with no site code changes. The build fails, naming the source file, on invalid metadata, duplicate IDs or slugs, missing or empty declared `.pkt` files, broken relative links or `#fragments`, unsafe URL schemes, path traversal, and links into non-public folders.
 
-`.pkt`, topology and config files are copied into the output **byte-for-byte** at the same path they have in the repository. `AI_AGENT_GUIDE/` is never published; links to it point at GitHub.
+`.pkt`, topology and config files are copied into the output **byte-for-byte** at the same path they have in the repository. `verification/simulator/` and `maintenance/` are never published into `dist/`; simulator evidence links point at GitHub.
 
 ## Requirements
 
@@ -38,7 +38,8 @@ The repository's original checks still run from the repository root:
 ```sh
 python tools/validate_repo.py --root .
 python -m unittest discover -s tests -p "test_*.py" -v
-python tools/audit_repo.py
+python tools/audit_repo.py --root .
+python tools/scan_public_release_hygiene.py --root .
 ```
 
 ## Configuration (environment variables)
@@ -68,7 +69,7 @@ python tools/audit_repo.py
 - Beginner journey (`BeginnerPath.astro`, `scripts/beginner-path.ts`): numbered stations preview actual lab objectives on hover, focus, or selection. Device setup, addressing, and connectivity group the curriculum. The signal follows the rendered route on desktop and the vertical route on phones; selection highlights a preview and does not represent course completion. One session-persistent pause control stops both the signal and hero background. Hidden/offscreen pages pause motion, reduced-motion/forced-color preferences retain static previews, and real lab links work without JavaScript or animation APIs.
 - Hero background (`HeroBackdrop.astro`): a dot grid, thin links between node squares at the edges, and a few packets. Packets are HTML elements animated only with `transform` and `opacity`, fitted to a 1440x760 design space with a ResizeObserver and paused off-screen or in a hidden tab. Reduced motion, screens below 48rem and forced colours get the static layer (or none).
 - Console blocks highlight Cisco IOS prompts in `--tag-green` and mute `!` comments (`markPrompts` in `src/lib/content/markdown.ts`). Each section's first prompt appears in the table of contents, and Copy copies the commands without prompts.
-- `AdSlot.astro` renders inert mock previews on routes with a current, completed review. See the [AdSense readiness notes](../AD_SENSE_READINESS_REPORT.md) for the placement review process and [owner checklist](../ADSENSE_OWNER_CHECKLIST.md) for verification configuration.
+- `AdSlot.astro` renders inert mock previews only on routes with a current, completed review. See [maintenance/adsense.md](../maintenance/adsense.md) for the placement review process, ownership verification setup, and activation gates.
 
 ## Network explorer
 

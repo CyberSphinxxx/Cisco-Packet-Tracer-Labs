@@ -229,6 +229,6 @@ The port resets and returns to `Secure-up`.
 - Configuration Scripts: [configs/S1.txt](configs/S1.txt)
 - Verification Guide: [verification.md](verification.md)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified in Cisco Packet Tracer 9.0.1; see [PTL-0004-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0004-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified in Cisco Packet Tracer 9.0.1; see [PTL-0004-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0004-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Passwords shown are educational examples and should not be used in production networks.

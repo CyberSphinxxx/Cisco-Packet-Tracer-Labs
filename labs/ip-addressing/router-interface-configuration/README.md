@@ -180,6 +180,6 @@ From PC-Admin command prompt:
 - Topology Diagram: [assets/topology.png](assets/topology.png)
 - Configuration Scripts: [configs/R1.txt](configs/R1.txt), [configs/S1.txt](configs/S1.txt), [configs/S2.txt](configs/S2.txt)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete dual-stack IPv4/IPv6 ping and interface status verification recorded in [PTL-0002-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0002-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete dual-stack IPv4/IPv6 ping and interface status verification recorded in [PTL-0002-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0002-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Passwords shown are for isolated simulation practice only.

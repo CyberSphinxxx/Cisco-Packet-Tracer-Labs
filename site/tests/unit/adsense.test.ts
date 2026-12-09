@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -159,6 +159,11 @@ describe('Completed placement reviews', () => {
     expect(evaluateAdPlacement({ ...reviewedGuide, adConfig: assertAdConfig({}) }).allowed).toBe(false);
     const verify = assertAdConfig({ ...DEPLOYMENT, PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID }, PROD_SITE);
     expect(evaluateAdPlacement({ ...reviewedGuide, adConfig: verify }).allowed).toBe(false);
+  });
+
+  it('tracks the advertising policy inventory under maintenance/policies/', () => {
+    const invPath = join(repoRoot, 'maintenance', 'policies', 'advertising-inventory.json');
+    expect(() => readFileSync(invPath, 'utf8')).not.toThrow();
   });
 
   it('denies valid-looking new guides, tools and labs and keeps protected and flagged routes excluded', () => {

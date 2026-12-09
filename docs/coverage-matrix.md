@@ -1,6 +1,6 @@
 # Curriculum Coverage Matrix
 
-This matrix tracks the coverage of networking competencies outlined in the content roadmap (`AI_AGENT_GUIDE/12_CONTENT_ROADMAP.md`).
+This matrix tracks the coverage of networking competencies across the active curriculum in [docs/lab-index.md](lab-index.md) and [learning-paths/](../learning-paths/).
 
 ## Status Taxonomy
 - **Covered (Reviewed):** Canonical lab guide authored, evaluated against the 12-section rubric (>=18/20), statically verified against official Cisco documentation.

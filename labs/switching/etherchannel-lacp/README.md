@@ -242,6 +242,6 @@ Notice `Po1(SU)` remains in use with `Fa0/2(P)` carrying all traffic without dro
 - Topology Diagram: [assets/topology.png](assets/topology.png)
 - Configuration Scripts: [configs/S1.txt](configs/S1.txt), [configs/S2.txt](configs/S2.txt)
 - Documentation Quality: **REVIEWED** (Meets all 12 rubric standards; verified against Cisco IOS documentation).
-- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete EtherChannel LACP bundle formation, 802.1Q trunking, host ping, and member link failover recorded in [PTL-0006-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0006-SIMULATOR-RESULTS.md)).
+- Packet Tracer Simulator Status: **TESTED PASS** (Verified on Cisco Packet Tracer 9.0.1; complete EtherChannel LACP bundle formation, 802.1Q trunking, host ping, and member link failover recorded in [PTL-0006-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0006-SIMULATOR-RESULTS.md)).
 
 > Independent educational project, not affiliated with or endorsed by Cisco. Lab passwords are provided for educational simulation purposes only.

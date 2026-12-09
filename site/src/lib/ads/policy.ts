@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import inventory from '../../../../AI_AGENT_GUIDE/state/ADSENSE_POLICY_INVENTORY.json';
+import inventory from '../../../../maintenance/policies/advertising-inventory.json';
 import type { RouteKind } from '../seo';
 import type { AdConfig } from './config';
 

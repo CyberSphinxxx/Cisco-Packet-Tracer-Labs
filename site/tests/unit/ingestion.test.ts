@@ -51,11 +51,18 @@ describe('canonical ingestion (real repository)', () => {
     expect(lab.doc.html).toContain(`href="${PTL8}assets/starter.pkt"`);
     expect(lab.doc.html).toContain(`href="${PTL8}assets/completed.pkt"`);
     expect(lab.doc.html).toContain(`href="${PTL8}configs/S1.txt"`);
-    // agent evidence is linked on GitHub, never published
+    // simulator evidence is linked on GitHub, never published
     expect(lab.doc.html).toContain(
-      'href="https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs/blob/main/AI_AGENT_GUIDE/state/PTL-0008-SIMULATOR-RESULTS.md"',
+      'href="https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs/blob/main/verification/simulator/PTL-0008-SIMULATOR-RESULTS.md"',
     );
-    expect(lab.simulatorEvidenceUrl).toMatch(/\/blob\/main\/AI_AGENT_GUIDE\/state\/PTL-0008-SIMULATOR-RESULTS\.md$/);
+    expect(lab.simulatorEvidenceUrl).toMatch(/\/blob\/main\/verification\/simulator\/PTL-0008-SIMULATOR-RESULTS\.md$/);
+    // every tested_pass lab resolves to the relocated simulator evidence directory
+    const testedLabs = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass');
+    expect(testedLabs.length).toBe(55);
+    for (const tested of testedLabs) {
+      expect(tested.simulatorEvidenceUrl, tested.id).toMatch(/\/blob\/main\/verification\/simulator\/PTL-\d{4}-SIMULATOR-RESULTS\.md$/);
+      expect(tested.simulatorEvidenceUrl, tested.id).not.toContain('AI_AGENT_GUIDE');
+    }
     // view-model downloads point at the exact source bytes
     expect(lab.starter).toMatchObject({ fileName: 'starter.pkt', url: `${PTL8}assets/starter.pkt`, role: 'starter' });
     expect(lab.completed).toMatchObject({ fileName: 'completed.pkt', url: `${PTL8}assets/completed.pkt`, role: 'completed' });

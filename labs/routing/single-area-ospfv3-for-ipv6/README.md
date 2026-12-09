@@ -199,6 +199,6 @@ For detailed test logs, see [verification.md](verification.md).
 - **Remote-R3 Running Config:** [configs/Remote-R3.txt](configs/Remote-R3.txt)
 - **Switch-HQ Running Config:** [configs/Switch-HQ.txt](configs/Switch-HQ.txt)
 - **Switch-Remote Running Config:** [configs/Switch-Remote.txt](configs/Switch-Remote.txt)
-- **Simulator Results Evidence:** [PTL-0034-SIMULATOR-RESULTS.md](../../../AI_AGENT_GUIDE/state/PTL-0034-SIMULATOR-RESULTS.md)
+- **Simulator Results Evidence:** [PTL-0034-SIMULATOR-RESULTS.md](../../../verification/simulator/PTL-0034-SIMULATOR-RESULTS.md)
 - **Validation Status:** Simulator tested and verified in Packet Tracer 9.0.1. All positive and negative test cases passing.
 
