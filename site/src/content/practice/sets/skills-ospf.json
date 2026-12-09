@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-ospf",
+  "slug": "skills-ospf",
+  "title": "OSPF configuration",
+  "description": "Five structured single-area OSPFv2 tasks covering process ID/Router ID, wildcard network statements, reference bandwidth tuning, passive LAN interfaces, and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured OSPFv2 tasks verified against RFC 2328 and Cisco IOS OSPF guides.",
+  "sources": {
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "cisco-ospf": {
+      "title": "Cisco IOS IP Routing — OSPF Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0011",
+    "PTL-0029",
+    "PTL-0030"
+  ],
+  "relatedToolSlugs": [
+    "ospf-cost-calculator",
+    "subnet-wildcard-mask-calculator"
+  ],
+  "items": [
+    {
+      "id": "sk-os-01",
+      "type": "structured",
+      "scenarioId": "sk-os",
+      "prompt": "Task 1: Initialize single-area OSPFv2 process 10 on R1 with explicit Router ID 1.1.1.1 and reference bandwidth 10000 Mbps (10 Gbps).",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedLabIds": [
+        "PTL-0011"
+      ],
+      "relatedToolSlugs": [
+        "ospf-cost-calculator"
+      ],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Single-area OSPFv2 campus triangle",
+        "alt": "R1 (RID 1.1.1.1) connects to R2 over 10.0.12.0/30 and hosts LAN 192.168.10.0/26 on Gi0/1.",
+        "nodes": [
+          {
+            "id": "lan",
+            "label": "LAN .10.0/26",
+            "kind": "pc"
+          },
+          {
+            "id": "r1",
+            "label": "R1",
+            "kind": "router"
+          },
+          {
+            "id": "r2",
+            "label": "R2",
+            "kind": "router"
+          }
+        ],
+        "links": [
+          {
+            "from": "lan",
+            "to": "r1",
+            "label": "Gi0/1 (192.168.10.1/26)"
+          },
+          {
+            "from": "r1",
+            "to": "r2",
+            "label": "Gi0/0 (10.0.12.1/30)"
+          }
+        ]
+      },
+      "explanation": "Use 'router ospf 10', set 'router-id 1.1.1.1', and configure 'auto-cost reference-bandwidth 10000' consistently on all OSPF routers.",
+      "fields": [
+        {
+          "id": "proc",
+          "label": "Global command to start OSPF process 10",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "rid",
+          "label": "OSPF subcommand setting Router ID 1.1.1.1",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "ref",
+          "label": "OSPF subcommand setting 10 Gbps reference bandwidth",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "proc": "router ospf 10",
+          "rid": "router-id 1.1.1.1",
+          "ref": "auto-cost reference-bandwidth 10000"
+        }
+      }
+    },
+    {
+      "id": "sk-os-02",
+      "type": "structured",
+      "scenarioId": "sk-os",
+      "prompt": "Task 2: Compute the wildcard masks and advertise WAN link 10.0.12.0/30 and LAN 192.168.10.0/26 into Area 0.",
+      "points": 4,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc2328",
+        "cisco-ospf"
+      ],
+      "relatedToolSlugs": [
+        "subnet-wildcard-mask-calculator"
+      ],
+      "explanation": "/30 has mask 255.255.255.252 -> wildcard 0.0.0.3. /26 has mask 255.255.255.192 -> wildcard 0.0.0.63.",
+      "fields": [
+        {
+          "id": "wan-net",
+          "label": "OSPF network command for 10.0.12.0/30 in Area 0",
+          "format": "cli-exact",
+          "points": 2
+        },
+        {
+          "id": "lan-net",
+          "label": "OSPF network command for 192.168.10.0/26 in Area 0",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "wan-net": "network 10.0.12.0 0.0.0.3 area 0",
+          "lan-net": "network 192.168.10.0 0.0.0.63 area 0"
+        }
+      }
+    },
+    {
+      "id": "sk-os-03",
+      "type": "structured",
+      "scenarioId": "sk-os",
+      "prompt": "Task 3: Suppress unnecessary OSPF Hellos on end-user LAN interface Gi0/1 while continuing to advertise 192.168.10.0/26.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedLabIds": [
+        "PTL-0030"
+      ],
+      "explanation": "'passive-interface GigabitEthernet0/1' stops sending Hellos onto the LAN while keeping 192.168.10.0/26 in R1's Type 1 Router LSA.",
+      "fields": [
+        {
+          "id": "passive",
+          "label": "OSPF subcommand making Gi0/1 passive",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "passive": "passive-interface GigabitEthernet0/1"
+        },
+        "alternatives": {
+          "passive": [
+            "passive-interface Gi0/1",
+            "passive-interface g0/1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-os-04",
+      "type": "structured",
+      "scenarioId": "sk-os",
+      "prompt": "Task 4: Tune Gi0/0 on the two-router Ethernet link to skip DR/BDR election and compute the resulting 1 Gbps OSPF cost under 10000 Mbps reference bandwidth.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc2328",
+        "cisco-ospf"
+      ],
+      "relatedToolSlugs": [
+        "ospf-cost-calculator"
+      ],
+      "explanation": "'ip ospf network point-to-point' bypasses DR/BDR election. With reference 10000 and 1000 Mbps link, cost = 10000 / 1000 = 10.",
+      "fields": [
+        {
+          "id": "p2p",
+          "label": "Interface command on Gi0/0 to set point-to-point network type",
+          "format": "cli-exact",
+          "points": 2
+        },
+        {
+          "id": "cost",
+          "label": "Calculated OSPF cost for 1 Gbps link",
+          "format": "integer",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "p2p": "ip ospf network point-to-point",
+          "cost": "10"
+        }
+      }
+    },
+    {
+      "id": "sk-os-05",
+      "type": "structured",
+      "scenarioId": "sk-os",
+      "prompt": "Task 5: Verify OSPFv2 neighbor adjacencies and confirm OSPF-learned routes on R1.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedLabIds": [
+        "PTL-0011",
+        "PTL-0031"
+      ],
+      "explanation": "'show ip ospf neighbor' checks neighbor state (FULL) and 'show ip route ospf' confirms learned 'O' prefixes.",
+      "fields": [
+        {
+          "id": "nbr",
+          "label": "EXEC command to verify OSPF neighbor table",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "rib",
+          "label": "EXEC command to display OSPF routes",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "nbr": "show ip ospf neighbor",
+          "rib": "show ip route ospf"
+        }
+      }
+    }
+  ]
+}

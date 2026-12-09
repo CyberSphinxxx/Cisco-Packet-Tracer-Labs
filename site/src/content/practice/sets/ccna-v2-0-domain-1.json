@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccna-v2-0-domain-1",
+  "slug": "ccna-v2-0-domain-1",
+  "title": "CCNA 200-301 v2.0: Network infrastructure and connectivity",
+  "description": "Twenty original items aligned to CCNA v2.0 Domain 1 covering physical cabling, speed/duplex diagnostics, virtualization, IPv4/IPv6 troubleshooting, RF wireless, client OS networking, and DHCP.",
+  "track": "ccna",
+  "kind": "domain",
+  "blueprint": "ccna-v2.0",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored from CCNA 200-301 v2.0 Exam Topics, RFC 4632, RFC 4862, and RFC 2131.",
+  "sources": {
+    "bp-v2-0": {
+      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    },
+    "rfc4632": {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    "rfc4862": {
+      "title": "RFC 4862 IPv6 Stateless Address Autoconfiguration",
+      "url": "https://www.rfc-editor.org/info/rfc4862"
+    },
+    "rfc2131": {
+      "title": "RFC 2131 DHCP",
+      "url": "https://www.rfc-editor.org/info/rfc2131"
+    }
+  },
+  "items": [
+    {
+      "id": "v20d1-01",
+      "type": "single",
+      "prompt": "A technician inspects 'show interfaces Gi0/2' on a switch connected to a legacy printer and observes rising FCS/CRC errors on the full-duplex switchport alongside late collisions on the printer side. What mismatch caused this?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "When one end is hardcoded to full duplex and the peer falls back to half duplex (because auto-negotiation was disabled on one side), the full-duplex side logs CRC/FCS errors while the half-duplex side logs late collisions.",
+      "options": [
+        { "id": "a", "text": "Switchport forced to full duplex while the printer operates at half duplex" },
+        { "id": "b", "text": "Both ends enabled IEEE 802.3u auto-negotiation" },
+        { "id": "c", "text": "The Cat 6a cable is shorter than 5 meters" },
+        { "id": "d", "text": "IPv6 SLAAC is disabled on the printer" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-02",
+      "type": "single",
+      "prompt": "Which SFP+ fiber optic transceiver standard is designed for 10 Gbps links over single-mode fiber spanning up to 10 km between campus buildings?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "10GBASE-LR uses 1310 nm lasers over single-mode fiber for distances up to 10 km. 10GBASE-SR uses multimode fiber up to ~300–400 m.",
+      "options": [
+        { "id": "a", "text": "10GBASE-LR" },
+        { "id": "b", "text": "10GBASE-SR" },
+        { "id": "c", "text": "1000BASE-SX" },
+        { "id": "d", "text": "100BASE-TX" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-03",
+      "type": "input",
+      "prompt": "A host is configured with 192.168.72.140/25. Enter the first usable host IPv4 address in that subnet.",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "explanation": "With /25 (block size 128), .140 falls in 192.168.72.128/25 (.128 network, .255 broadcast). The first usable host is 192.168.72.129.",
+      "answer": { "format": "ipv4", "value": "192.168.72.129" }
+    },
+    {
+      "id": "v20d1-04",
+      "type": "single",
+      "prompt": "A Windows workstation receives IPv4 address 169.254.88.14/16 without a default gateway after connecting to an office switchport. What does this indicate?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
+      "sourceIds": ["rfc2131"],
+      "relatedLabIds": ["PTL-0012"],
+      "explanation": "169.254.0.0/16 is RFC 3927 APIPA link-local auto-addressing assigned when a client OS fails to receive a response from any DHCPv4 server.",
+      "options": [
+        { "id": "a", "text": "The client failed to reach a DHCPv4 server and fell back to APIPA" },
+        { "id": "b", "text": "The client received a valid private corporate lease from VLAN 169" },
+        { "id": "c", "text": "DNS resolution succeeded, but HTTP is blocked" },
+        { "id": "d", "text": "The NIC driver is running in IPv6-only mode" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-05",
+      "type": "single",
+      "prompt": "On a Linux workstation, which CLI utility displays active network interface addresses and routing table entries using the modern iproute2 suite?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "'ip addr' (or 'ip a') and 'ip route' (or 'ip r') are the modern Linux iproute2 commands for inspecting interface IP addresses and kernel routes.",
+      "options": [
+        { "id": "a", "text": "ip addr and ip route" },
+        { "id": "b", "text": "ipconfig /all and route print" },
+        { "id": "c", "text": "show ip interface brief" },
+        { "id": "d", "text": "netsh wlan show profiles" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-06",
+      "type": "multi",
+      "prompt": "A laptop user reports poor Wi-Fi throughput near a brick elevator shaft. Select two RF phenomena that commonly degrade 5 GHz indoor wireless signals.",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.4" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Dense barriers cause attenuation/absorption, and metal shafts cause reflection/multipath distortion. 5 GHz attenuates faster through walls than 2.4 GHz.",
+      "options": [
+        { "id": "a", "text": "Signal attenuation through dense masonry and metal structures" },
+        { "id": "b", "text": "Multipath reflection off metallic surfaces" },
+        { "id": "c", "text": "STP BPDU loop suppression on the client NIC" },
+        { "id": "d", "text": "ARP cache expiration every 100 milliseconds" }
+      ],
+      "selectCount": 2,
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "v20d1-07",
+      "type": "single",
+      "prompt": "A Linux client receives an ICMPv6 Router Advertisement with the Managed Address Configuration (M) flag = 0 and Other Configuration (O) flag = 1, plus prefix 2001:db8:40::/64 (A=1). How does the client configure IPv6?",
+      "points": 1,
+      "difficulty": "advanced",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
+      "sourceIds": ["rfc4862"],
+      "relatedLabIds": ["PTL-0026"],
+      "explanation": "M=0, O=1, A=1 triggers Stateless DHCPv6: the host generates its own IPv6 address via SLAAC from the /64 prefix and contacts a DHCPv6 server only for extra options such as DNS servers.",
+      "options": [
+        { "id": "a", "text": "Uses SLAAC for its IPv6 address and Stateless DHCPv6 for DNS/other options" },
+        { "id": "b", "text": "Obtains both its IPv6 address and DNS exclusively from Stateful DHCPv6" },
+        { "id": "c", "text": "Refuses to configure any global unicast address" },
+        { "id": "d", "text": "Falls back to IPv4 APIPA addressing" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-08",
+      "type": "single",
+      "prompt": "When comparing virtual machines (VMs) and containers on a single Linux server host, what distinguishes container virtualization?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.2" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Containers share the underlying host OS kernel using isolated namespaces and cgroups, making them lighter and faster to start than full VMs that each boot a separate guest OS kernel.",
+      "options": [
+        { "id": "a", "text": "Containers share the host OS kernel while isolating user-space processes" },
+        { "id": "b", "text": "Containers emulate separate BIOS firmware and guest kernels per app" },
+        { "id": "c", "text": "VMs cannot connect to virtual switches" },
+        { "id": "d", "text": "Containers only run on bare-metal switches without an OS" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-09",
+      "type": "single",
+      "prompt": "Refer to the exhibit. PC-1 (10.8.1.25/24) cannot ping remote server 10.8.50.10, even though PC-1 can ping PC-2 (10.8.1.30/24). Based on PC-1's configuration output, what is wrong?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
+      "sourceIds": ["bp-v2-0"],
+      "relatedLabIds": ["PTL-0014"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative client IP configuration",
+        "text": "IPv4 Address. . . . . . . . . . . : 10.8.1.25\nSubnet Mask . . . . . . . . . . . : 255.255.255.0\nDefault Gateway . . . . . . . . . : 10.8.2.1"
+      },
+      "explanation": "PC-1's default gateway 10.8.2.1 lies outside its local subnet 10.8.1.0/24, so PC-1 cannot ARP for its gateway and cannot reach remote subnets.",
+      "options": [
+        { "id": "a", "text": "The configured default gateway is not in PC-1's local 10.8.1.0/24 subnet" },
+        { "id": "b", "text": "PC-1 has an invalid host IP ending in .25" },
+        { "id": "c", "text": "Subnet mask 255.255.255.0 blocks all ICMP echo replies" },
+        { "id": "d", "text": "PC-2 is occupying the broadcast address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-10",
+      "type": "input",
+      "prompt": "A point-to-point WAN link uses RFC 3021 subnet 203.0.113.18/31. What is the peer router's usable IPv4 address on this same /31 link?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "explanation": "A /31 block at .18 consists of two usable endpoint addresses: 203.0.113.18 and 203.0.113.19 (no separate network/broadcast reservation under RFC 3021).",
+      "answer": { "format": "ipv4", "value": "203.0.113.19" }
+    },
+    {
+      "id": "v20d1-11",
+      "type": "single",
+      "prompt": "When deploying 802.11ax (Wi-Fi 6) in a high-density lecture hall, what channel width is recommended in the 5 GHz band to maximize the number of non-overlapping channels and minimize co-channel interference?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.4" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Narrower 20 MHz (or at most 40 MHz) channels provide far more non-overlapping channels for dense multi-AP cell planning than 80 MHz or 160 MHz bonded channels.",
+      "options": [
+        { "id": "a", "text": "20 MHz" },
+        { "id": "b", "text": "160 MHz" },
+        { "id": "c", "text": "80 + 80 MHz bonded" },
+        { "id": "d", "text": "5 MHz" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-12",
+      "type": "single",
+      "prompt": "In a DHCPv4 deployment where clients are on VLAN 30 (172.22.30.0/24) and the centralized DHCP server is on VLAN 90 (172.22.90.10), how does the DHCP server determine which IP pool to lease from when it receives a relayed request?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
+      "sourceIds": ["rfc2131"],
+      "relatedLabIds": ["PTL-0012", "PTL-0052"],
+      "explanation": "The relay agent inserts its receiving interface's IP address (from 172.22.30.0/24) into the DHCP GIADDR field, which the DHCP server uses to select the matching 172.22.30.0/24 pool.",
+      "options": [
+        { "id": "a", "text": "It matches the relay agent's GIADDR field against configured subnet pools" },
+        { "id": "b", "text": "It inspects the client's 802.1Q VLAN tag inside the unicast packet" },
+        { "id": "c", "text": "It leases from the first pool alphabetically" },
+        { "id": "d", "text": "It sends an ARP broadcast across the router boundary" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-13",
+      "type": "single",
+      "prompt": "Which IPv6 address must a host use when sending Neighbor Solicitation messages during Duplicate Address Detection (DAD) before its interface IP is confirmed unique?",
+      "points": 1,
+      "difficulty": "advanced",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
+      "sourceIds": ["rfc4862"],
+      "explanation": "During DAD, the tentative address cannot be used as a source yet, so the host sends Neighbor Solicitation with source address :: (the unspecified IPv6 address).",
+      "options": [
+        { "id": "a", "text": ":: (the unspecified address)" },
+        { "id": "b", "text": "::1 (loopback)" },
+        { "id": "c", "text": "ff02::1 (all-nodes multicast)" },
+        { "id": "d", "text": "fe80::ffff" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-14",
+      "type": "single",
+      "prompt": "An administrator connects two Cisco switches using a standard straight-through Cat 6 cable on 1000BASE-T GigabitEthernet ports without manually enabling Auto-MDIX. Why does the link come up reliably on GigabitEthernet?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "1000BASE-T transmits and receives simultaneously across all four wire pairs and includes automatic crossover detection (Auto-MDIX) in normal Gigabit negotiation.",
+      "options": [
+        { "id": "a", "text": "1000BASE-T uses all four pairs bidirectionally with Auto-MDIX support" },
+        { "id": "b", "text": "Straight-through cables automatically invert pins 1-2 and 3-6 inside RJ-45 plugs" },
+        { "id": "c", "text": "Switches only transmit on pair 4-5 at 1 Gbps" },
+        { "id": "d", "text": "Auto-negotiation disables link integrity pulses" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-15",
+      "type": "matching",
+      "prompt": "Match each Windows or macOS/Linux client diagnostic tool to its primary function.",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "nslookup/dig queries DNS records; arp -a displays the local IP-to-MAC cache; tracert/traceroute traces Layer 3 hops; netstat/ss lists active sockets and listening ports.",
+      "left": [
+        { "id": "dns", "text": "nslookup / dig" },
+        { "id": "arp", "text": "arp -a" },
+        { "id": "tr", "text": "tracert / traceroute" },
+        { "id": "ss", "text": "ss / netstat" }
+      ],
+      "right": [
+        { "id": "qdns", "text": "Query DNS name resolution records" },
+        { "id": "qarp", "text": "Inspect local IP-to-MAC neighbor table" },
+        { "id": "qtr", "text": "Trace Layer 3 router hops to a destination" },
+        { "id": "qss", "text": "List open TCP/UDP sockets and listening ports" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "dns", "rightId": "qdns" },
+          { "leftId": "arp", "rightId": "qarp" },
+          { "leftId": "tr", "rightId": "qtr" },
+          { "leftId": "ss", "rightId": "qss" }
+        ]
+      }
+    },
+    {
+      "id": "v20d1-16",
+      "type": "single",
+      "prompt": "A cloud engineer spins up a Kubernetes pod network overlay on top of virtualized compute hosts. Which virtual switch component connects virtual NICs (vNICs) inside a hypervisor host to physical uplink NICs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.2" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "A virtual switch (vSwitch) inside the hypervisor bridges VM/pod virtual NICs with physical server uplink NICs and enforces VLAN tagging.",
+      "options": [
+        { "id": "a", "text": "Hypervisor virtual switch (vSwitch)" },
+        { "id": "b", "text": "Hardware CSU/DSU" },
+        { "id": "c", "text": "PoE midspan injector" },
+        { "id": "d", "text": "Console rollover adapter" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-17",
+      "type": "single",
+      "prompt": "Which DHCPv4 message does a client send as a unicast directly to its current DHCP server at T1 (50% of lease time) to extend an active lease?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
+      "sourceIds": ["rfc2131"],
+      "explanation": "At T1 (50% of the lease duration), the client sends a unicast DHCPREQUEST directly to the server that granted the lease. Broadcast DHCPREQUEST occurs during initial DORA or at T2 (87.5%) if T1 failed.",
+      "options": [
+        { "id": "a", "text": "Unicast DHCPREQUEST" },
+        { "id": "b", "text": "Broadcast DHCPDISCOVER" },
+        { "id": "c", "text": "Unicast DHCPOFFER" },
+        { "id": "d", "text": "Broadcast DHCPRELEASE" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-18",
+      "type": "input",
+      "prompt": "An enterprise site receives the IPv6 allocation 2001:db8:cafe::/48. How many standard /64 LAN subnets can be carved from this /48 block?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
+      "sourceIds": ["bp-v2-0"],
+      "relatedToolSlugs": ["ipv6-subnet-calculator"],
+      "explanation": "Borrowing from /48 to /64 gives 64 - 48 = 16 subnet bits, yielding 2^16 = 65536 /64 subnets.",
+      "answer": { "format": "integer", "value": "65536" }
+    },
+    {
+      "id": "v20d1-19",
+      "type": "single",
+      "prompt": "A wireless client measures -67 dBm RSSI and -92 dBm noise floor from its connected AP. What is the resulting Signal-to-Noise Ratio (SNR) in dB?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.4" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "SNR (dB) = Signal (dBm) - Noise Floor (dBm) = -67 - (-92) = 25 dB, which is healthy for enterprise voice and data Wi-Fi.",
+      "options": [
+        { "id": "a", "text": "25 dB" },
+        { "id": "b", "text": "159 dB" },
+        { "id": "c", "text": "-25 dB" },
+        { "id": "d", "text": "15 dB" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d1-20",
+      "type": "single",
+      "prompt": "When troubleshooting connectivity on a dual-stack Windows PC, 'ping 2001:db8:1::10' succeeds while 'ping app.example.test' fails with 'Ping request could not find host'. Which subsystem should you check next?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "relatedLabIds": ["PTL-0037"],
+      "explanation": "IP reachability works (ping by literal IP succeeds), while hostname resolution fails—pointing directly to DNS client configuration, DNS server availability, or missing A/AAAA records.",
+      "options": [
+        { "id": "a", "text": "DNS resolver configuration and DNS server records" },
+        { "id": "b", "text": "Physical Ethernet patch cable pinout" },
+        { "id": "c", "text": "STP root bridge priority" },
+        { "id": "d", "text": "Default gateway MAC address" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

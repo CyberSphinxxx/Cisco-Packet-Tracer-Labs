@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-dual-stack",
+  "slug": "skills-dual-stack",
+  "title": "IPv4/IPv6 addressing",
+  "description": "Five structured dual-stack addressing and VLSM calculation tasks covering subnet sizing, router interface allocation, link-local gateways, and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured addressing tasks verified against RFC 4632 and RFC 4291.",
+  "sources": {
+    "rfc4632": {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IPv6 Addressing",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0002",
+    "PTL-0015",
+    "PTL-0054"
+  ],
+  "relatedToolSlugs": [
+    "vlsm-calculator",
+    "ipv4-subnet-calculator",
+    "ipv6-subnet-calculator"
+  ],
+  "items": [
+    {
+      "id": "sk-ds-01",
+      "type": "structured",
+      "scenarioId": "sk-ds",
+      "prompt": "Task 1: Carve the largest VLSM subnet from parent block 172.18.10.0/24 for Engineering LAN (needs 100 usable host IPv4 addresses). Fill in the network CIDR, gateway (first usable), and broadcast address.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "100 usable hosts requires 7 host bits (2^7 - 2 = 126 usable -> /25). The first /25 from 172.18.10.0/24 is 172.18.10.0/25, first usable .1, broadcast .127.",
+      "exhibit": {
+        "kind": "topology",
+        "title": "Dual-stack branch office",
+        "alt": "R-BRANCH connects Engineering LAN (100 hosts), Sales LAN (25 hosts), and WAN link to R-HQ (2 endpoints).",
+        "nodes": [
+          {
+            "id": "eng",
+            "label": "Eng-LAN",
+            "kind": "pc"
+          },
+          {
+            "id": "sls",
+            "label": "Sales-LAN",
+            "kind": "pc"
+          },
+          {
+            "id": "rb",
+            "label": "R-BRANCH",
+            "kind": "router"
+          },
+          {
+            "id": "rhq",
+            "label": "R-HQ",
+            "kind": "router"
+          }
+        ],
+        "links": [
+          {
+            "from": "eng",
+            "to": "rb",
+            "label": "Gi0/0 (100 hosts)"
+          },
+          {
+            "from": "sls",
+            "to": "rb",
+            "label": "Gi0/1 (25 hosts)"
+          },
+          {
+            "from": "rb",
+            "to": "rhq",
+            "label": "Gi0/2 (P2P)"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "cidr",
+          "label": "Engineering LAN CIDR prefix",
+          "format": "ipv4-cidr",
+          "points": 1
+        },
+        {
+          "id": "gw",
+          "label": "R-BRANCH Gi0/0 gateway (first usable IP)",
+          "format": "ipv4",
+          "points": 1
+        },
+        {
+          "id": "bcast",
+          "label": "Engineering LAN broadcast IP",
+          "format": "ipv4",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "cidr": "172.18.10.0/25",
+          "gw": "172.18.10.1",
+          "bcast": "172.18.10.127"
+        }
+      }
+    },
+    {
+      "id": "sk-ds-02",
+      "type": "structured",
+      "scenarioId": "sk-ds",
+      "prompt": "Task 2: Allocate the next contiguous VLSM block from 172.18.10.0/24 (immediately after .0/25) for Sales LAN needing 25 usable hosts.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "25 usable hosts requires 5 host bits (2^5 - 2 = 30 usable -> /27). Starting right after .127, the Sales block is 172.18.10.128/27 (usable .129–.158, broadcast .159).",
+      "fields": [
+        {
+          "id": "cidr",
+          "label": "Sales LAN CIDR prefix",
+          "format": "ipv4-cidr",
+          "points": 1
+        },
+        {
+          "id": "gw",
+          "label": "R-BRANCH Gi0/1 gateway (first usable IP)",
+          "format": "ipv4",
+          "points": 1
+        },
+        {
+          "id": "last",
+          "label": "Last usable host IP on Sales LAN",
+          "format": "ipv4",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "cidr": "172.18.10.128/27",
+          "gw": "172.18.10.129",
+          "last": "172.18.10.158"
+        }
+      }
+    },
+    {
+      "id": "sk-ds-03",
+      "type": "structured",
+      "scenarioId": "sk-ds",
+      "prompt": "Task 3: Allocate a traditional /30 WAN subnet immediately following Sales LAN (172.18.10.128/27) for the R-BRANCH to R-HQ link.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "Sales LAN ends at .159, so the next /30 starts at 172.18.10.160/30 with usable endpoints .161 and .162 (broadcast .163).",
+      "fields": [
+        {
+          "id": "wan-cidr",
+          "label": "WAN /30 CIDR prefix",
+          "format": "ipv4-cidr",
+          "points": 1
+        },
+        {
+          "id": "rb-ip",
+          "label": "R-BRANCH Gi0/2 IP (first usable)",
+          "format": "ipv4",
+          "points": 1
+        },
+        {
+          "id": "rhq-ip",
+          "label": "R-HQ WAN IP (second usable)",
+          "format": "ipv4",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "wan-cidr": "172.18.10.160/30",
+          "rb-ip": "172.18.10.161",
+          "rhq-ip": "172.18.10.162"
+        }
+      }
+    },
+    {
+      "id": "sk-ds-04",
+      "type": "structured",
+      "scenarioId": "sk-ds",
+      "prompt": "Task 4: Plan the matching IPv6 subnets from 2001:db8:44::/48 using subnet ID :10::/64 for Engineering and :20::/64 for Sales, plus shared link-local gateway fe80::1 on R-BRANCH.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4291"
+      ],
+      "relatedLabIds": [
+        "PTL-0002",
+        "PTL-0054"
+      ],
+      "relatedToolSlugs": [
+        "ipv6-cidr-calculator"
+      ],
+      "explanation": "Subnet :10::/64 gives router GUA 2001:db8:44:10::1/64 and :20::/64 gives 2001:db8:44:20::1/64, with link-local gateway fe80::1.",
+      "fields": [
+        {
+          "id": "eng-v6",
+          "label": "Engineering LAN IPv6 prefix",
+          "format": "ipv6-cidr",
+          "points": 1
+        },
+        {
+          "id": "sls-v6",
+          "label": "Sales LAN IPv6 prefix",
+          "format": "ipv6-cidr",
+          "points": 1
+        },
+        {
+          "id": "ll-cmd",
+          "label": "IOS interface command to set link-local fe80::1",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "eng-v6": "2001:db8:44:10::/64",
+          "sls-v6": "2001:db8:44:20::/64",
+          "ll-cmd": "ipv6 address fe80::1 link-local"
+        }
+      }
+    },
+    {
+      "id": "sk-ds-05",
+      "type": "structured",
+      "scenarioId": "sk-ds",
+      "prompt": "Task 5: Verify dual-stack interface addressing on R-BRANCH.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632",
+        "rfc4291"
+      ],
+      "relatedLabIds": [
+        "PTL-0002",
+        "PTL-0005"
+      ],
+      "explanation": "'show ip interface brief' and 'show ipv6 interface brief' display IPv4 and IPv6 interface assignments alongside Layer 1/Layer 2 status.",
+      "fields": [
+        {
+          "id": "v4-ver",
+          "label": "EXEC command to list IPv4 interface summary",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "v6-ver",
+          "label": "EXEC command to list IPv6 interface summary",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "v4-ver": "show ip interface brief",
+          "v6-ver": "show ipv6 interface brief"
+        },
+        "alternatives": {
+          "v4-ver": [
+            "sh ip int br"
+          ],
+          "v6-ver": [
+            "sh ipv6 int br"
+          ]
+        }
+      }
+    }
+  ]
+}

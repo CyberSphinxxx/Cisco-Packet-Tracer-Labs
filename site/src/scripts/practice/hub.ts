@@ -1,0 +1,227 @@
+import { createAttempt, buildVirtualReviewSet } from '../../lib/practice/attempt';
+import { latestAttemptBySet } from '../../lib/practice/analytics';
+import { selectDueReviewItems } from '../../lib/practice/review';
+import { getPracticeStore, loadPrefs } from '../../lib/practice/storage';
+import type { PublicSetPayload, SetSnapshot } from '../../lib/practice/types';
+import { appUrl, el, formatShortDate, newAttemptId, newSeed } from './ui-shared';
+
+async function initHub() {
+  const root = document.querySelector<HTMLElement>('[data-practice-hub]');
+  if (!root) return;
+
+  // Filter controls
+  const qInput = root.querySelector<HTMLInputElement>('[data-prac-q]');
+  const trackSel = root.querySelector<HTMLSelectElement>('[data-prac-track]');
+  const bpSel = root.querySelector<HTMLSelectElement>('[data-prac-blueprint]');
+  const diffSel = root.querySelector<HTMLSelectElement>('[data-prac-difficulty]');
+  const durSel = root.querySelector<HTMLSelectElement>('[data-prac-duration]');
+  const statusEl = root.querySelector<HTMLElement>('[data-prac-status]');
+  const emptyBox = root.querySelector<HTMLElement>('[data-prac-empty]');
+  const resetBtn = root.querySelector<HTMLButtonElement>('[data-prac-reset]');
+  const emptyResetBtn = root.querySelector<HTMLButtonElement>('[data-prac-empty-reset]');
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-set-card]')];
+
+  const applyFilters = () => {
+    const q = (qInput?.value ?? '').trim().toLowerCase();
+    const tr = trackSel?.value ?? 'all';
+    const bp = bpSel?.value ?? 'all';
+    const diff = diffSel?.value ?? 'all';
+    const dur = durSel?.value ?? 'all';
+    const hasFilter = q !== '' || tr !== 'all' || bp !== 'all' || diff !== 'all' || dur !== 'all';
+
+    let visible = 0;
+    for (const card of cards) {
+      const title = card.dataset.title ?? '';
+      const cTrack = card.dataset.track ?? '';
+      const cBp = card.dataset.blueprint ?? 'none';
+      const cDiff = card.dataset.difficulty ?? '';
+      const cMin = Number(card.dataset.minutes ?? '0');
+
+      const okQ = !q || title.includes(q) || (card.textContent ?? '').toLowerCase().includes(q);
+      const okTr = tr === 'all' || cTrack === tr;
+      const okBp = bp === 'all' || cBp === bp;
+      const okDiff = diff === 'all' || cDiff === diff;
+      const okDur =
+        dur === 'all' ||
+        (dur === 'short' && cMin <= 25) ||
+        (dur === 'medium' && cMin > 25 && cMin <= 45) ||
+        (dur === 'long' && cMin > 45);
+
+      const show = okQ && okTr && okBp && okDiff && okDur;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+
+    if (statusEl) {
+      statusEl.textContent =
+        cards.length === 0
+          ? 'No published sets yet.'
+          : hasFilter
+            ? `Showing ${visible} of ${cards.length} published sets`
+            : `Showing all ${cards.length} published sets`;
+    }
+    if (emptyBox) emptyBox.hidden = visible > 0 || cards.length === 0;
+    if (resetBtn) resetBtn.hidden = !hasFilter;
+  };
+
+  const resetFilters = () => {
+    if (qInput) qInput.value = '';
+    if (trackSel) trackSel.value = 'all';
+    if (bpSel) bpSel.value = 'all';
+    if (diffSel) diffSel.value = 'all';
+    if (durSel) durSel.value = 'all';
+    applyFilters();
+  };
+
+  qInput?.addEventListener('input', applyFilters);
+  trackSel?.addEventListener('change', applyFilters);
+  bpSel?.addEventListener('change', applyFilters);
+  diffSel?.addEventListener('change', applyFilters);
+  durSel?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', resetFilters);
+  emptyResetBtn?.addEventListener('click', resetFilters);
+  applyFilters();
+
+  // Local hydration: resume banner, daily review, set badges
+  const store = await getPracticeStore();
+  const [attempts, reviewItems, snapshotsList] = await Promise.all([
+    store.listAttempts(),
+    store.listReview(),
+    store.listSnapshots(),
+  ]);
+
+  const activeAttempt = attempts.find((a) => a.status === 'active');
+  const resumeMount = root.querySelector<HTMLElement>('[data-hub-resume]');
+  const starterMount = root.querySelector<HTMLElement>('[data-hub-starter]');
+  if (resumeMount && activeAttempt) {
+    resumeMount.replaceChildren();
+    const info = el('div');
+    info.append(
+      el('span', 'tag tag-orange', 'In progress'),
+      el('h2', undefined, `Resume: ${activeAttempt.setTitle}`),
+    );
+    const h2 = info.querySelector('h2')!;
+    h2.style.fontSize = 'var(--fs-md)';
+    h2.style.marginTop = '0.35rem';
+    const meta = el(
+      'p',
+      undefined,
+      `Question ${activeAttempt.cursor + 1} of ${activeAttempt.questionOrder.length} · Last saved ${formatShortDate(activeAttempt.lastSavedAt)}`,
+    );
+    meta.style.margin = '0.25rem 0 0';
+    meta.style.fontSize = 'var(--fs-sm)';
+    meta.style.color = 'var(--ink-2)';
+    info.append(meta);
+
+    const actions = el('div');
+    actions.style.display = 'flex';
+    actions.style.gap = 'var(--sp-2)';
+    const resumeLink = el('a', 'btn btn-primary', 'Resume session');
+    resumeLink.href = appUrl(`/practice/session/?attempt=${encodeURIComponent(activeAttempt.id)}`);
+    actions.append(resumeLink);
+
+    resumeMount.append(info, actions);
+    resumeMount.hidden = false;
+    if (starterMount) starterMount.hidden = true;
+  }
+
+  // Daily due review (up to 5 items)
+  const due = selectDueReviewItems(reviewItems, Date.now());
+  const dueMount = root.querySelector<HTMLElement>('[data-hub-daily-review]');
+  if (dueMount && due.length > 0) {
+    const snapBySetVer = new Map<string, SetSnapshot>();
+    for (const s of snapshotsList) {
+      snapBySetVer.set(`${s.setId}@v${s.setVersion}`, s);
+    }
+    const picked = due.slice(0, 5);
+    dueMount.replaceChildren();
+    const left = el('div');
+    left.append(el('span', 'tag tag-blue', 'Daily review'));
+    const h = el('h2', undefined, `${due.length} due ${due.length === 1 ? 'item' : 'items'} ready for spaced review`);
+    h.style.fontSize = 'var(--fs-md)';
+    h.style.marginTop = '0.35rem';
+    left.append(h);
+
+    const btn = el('button', 'btn btn-primary prac-btn-sm', `Practice ${picked.length} due`);
+    btn.type = 'button';
+    btn.addEventListener('click', async () => {
+      const entries: { sourceSet: PublicSetPayload; item: PublicSetPayload['items'][number] }[] = [];
+      for (const r of picked) {
+        let snap = snapBySetVer.get(`${r.setId}@v${r.setVersion}`);
+        if (!snap) {
+          try {
+            const resp = await fetch(appUrl(`/practice/data/${encodeURIComponent(r.setSlug)}.json`));
+            if (resp.ok) {
+              const payload = (await resp.json()) as PublicSetPayload;
+              snap = {
+                snapshotKey: `${payload.id}@${payload.setVersion}:${payload.contentHash}`,
+                setId: payload.id,
+                setVersion: payload.setVersion,
+                contentHash: payload.contentHash,
+                savedAt: Date.now(),
+                set: payload,
+              };
+              await store.saveSnapshot(snap);
+            }
+          } catch {
+            // skip unreachable
+          }
+        }
+        const item = snap?.set.items.find((i) => i.id === r.itemId);
+        if (snap && item) {
+          entries.push({ sourceSet: snap.set as PublicSetPayload, item });
+        }
+      }
+      if (entries.length === 0) return;
+      const { set, refs } = buildVirtualReviewSet(
+        'Quick daily review',
+        'Due items assembled locally from your completed sets.',
+        entries,
+        'daily-review',
+      );
+      const hash = `virtual-${Date.now()}`;
+      const prefs = loadPrefs();
+      const attempt = createAttempt(set, hash, {
+        id: newAttemptId(),
+        mode: 'review',
+        seed: newSeed(),
+        shuffleQuestions: false,
+        shuffleOptions: true,
+        virtualSourceRefs: refs,
+        accommodatedMultiplier: prefs.accommodatedMultiplier,
+      });
+      await store.saveSnapshot({
+        snapshotKey: attempt.snapshotKey,
+        setId: set.id,
+        setVersion: set.setVersion,
+        contentHash: hash,
+        savedAt: Date.now(),
+        set,
+      });
+      await store.saveAttempt(attempt, true);
+      location.href = appUrl(`/practice/session/?attempt=${encodeURIComponent(attempt.id)}`);
+    });
+
+    dueMount.append(left, btn);
+    dueMount.hidden = false;
+  }
+
+  // Hydrate set status badges from local attempts
+  const latest = latestAttemptBySet(attempts);
+  for (const badge of root.querySelectorAll<HTMLElement>('[data-set-local-status]')) {
+    const sid = badge.dataset.setLocalStatus ?? '';
+    const att = latest.get(sid);
+    if (!att) continue;
+    if (att.status === 'active') {
+      badge.textContent = 'In progress';
+      badge.className = 'tag tag-orange';
+      badge.hidden = false;
+    } else if (att.summary) {
+      badge.textContent = `Last: ${att.summary.percent}%`;
+      badge.className = att.summary.percent >= loadPrefs().targetPercent ? 'tag tag-green' : 'tag tag-blue';
+      badge.hidden = false;
+    }
+  }
+}
+
+void initHub();

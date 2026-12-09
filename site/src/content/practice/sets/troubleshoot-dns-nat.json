@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-dns-nat",
+  "slug": "troubleshoot-dns-nat",
+  "title": "DNS or NAT failure",
+  "description": "Five incident diagnosis tasks isolating broken DNS A/CNAME records, missing client DNS settings, NAT ACL scope errors, and inside/outside port reversals.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored DNS and NAT troubleshooting case based on RFC 1034 and Cisco IOS NAT documentation.",
+  "sources": {
+    "rfc1034": {
+      "title": "RFC 1034 Domain Names",
+      "url": "https://www.rfc-editor.org/info/rfc1034"
+    },
+    "cisco-nat": {
+      "title": "Cisco IOS NAT and PAT Troubleshooting Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-ipv4-addr-0.html"
+    }
+  },
+  "relatedLabIds": ["PTL-0022", "PTL-0037", "PTL-0043"],
+  "items": [
+    {
+      "id": "tr-dn-01",
+      "type": "single",
+      "scenarioId": "tr-dn",
+      "prompt": "Incident: Internal users on 10.10.0.0/24 can ping public IP 198.51.100.80, but browsing 'https://portal.corp.test' fails. On a workstation, 'nslookup portal.corp.test 10.10.0.53' returns 'Non-existent domain' even though 'web1.corp.test' resolves to 198.51.100.80. What DNS record is missing on 10.10.0.53?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc1034"],
+      "relatedLabIds": ["PTL-0022", "PTL-0037"],
+      "explanation": "Because 'web1.corp.test' resolves and 198.51.100.80 is reachable, the authoritative DNS server is missing a CNAME alias (portal -> web1.corp.test) or an A record for portal.corp.test.",
+      "options": [
+        { "id": "a", "text": "An A or CNAME record for portal.corp.test on the DNS server" },
+        { "id": "b", "text": "An MX mail record for 198.51.100.80" },
+        { "id": "c", "text": "A default route on the workstation" },
+        { "id": "d", "text": "Static NAT for TCP port 53 on the workstation" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dn-02",
+      "type": "single",
+      "scenarioId": "tr-dn",
+      "prompt": "Users in a second VLAN (10.20.0.0/24) cannot reach 198.51.100.80 at all, even by IP address. Inspect R-EDGE's NAT config in the exhibit. Why are 10.20.0.0/24 hosts failing outbound internet access while 10.10.0.0/24 works?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0043"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative R-EDGE PAT configuration",
+        "text": "interface Gi0/0\n ip address 10.0.0.1 255.255.255.252\n ip nat inside\n!\ninterface Gi0/1\n ip address 203.0.113.10 255.255.255.252\n ip nat outside\n!\nip nat inside source list 1 interface Gi0/1 overload\naccess-list 1 permit 10.10.0.0 0.0.0.255"
+      },
+      "explanation": "ACL 1 only permits 10.10.0.0/24 for PAT translation. Packets from 10.20.0.0/24 do not match ACL 1, so they leave untranslated with private RFC 1918 source IPs (dropped by the ISP).",
+      "options": [
+        { "id": "a", "text": "ACL 1 omits 10.20.0.0/24 so its traffic is never translated by PAT" },
+        { "id": "b", "text": "Gi0/0 and Gi0/1 NAT directions are reversed" },
+        { "id": "c", "text": "Overload supports only one subnet" },
+        { "id": "d", "text": "203.0.113.10 is a private IP address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dn-03",
+      "type": "single",
+      "scenarioId": "tr-dn",
+      "prompt": "Which ACE added to ACL 1 enables PAT for 10.20.0.0/24 on R-EDGE?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0043"],
+      "explanation": "'access-list 1 permit 10.20.0.0 0.0.0.255' permits the second subnet to be overloaded behind Gi0/1.",
+      "options": [
+        { "id": "a", "text": "access-list 1 permit 10.20.0.0 0.0.0.255" },
+        { "id": "b", "text": "access-list 1 permit 10.20.0.0 255.255.255.0" },
+        { "id": "c", "text": "ip nat outside source list 1" },
+        { "id": "d", "text": "access-list 1 deny 10.10.0.0 0.0.0.255" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dn-04",
+      "type": "single",
+      "scenarioId": "tr-dn",
+      "prompt": "External clients report they cannot reach published internal DMZ server 10.30.0.80 via public IP 203.0.113.12. 'show running-config' on R-EDGE shows 'ip nat inside source static 203.0.113.12 10.30.0.80'. What is wrong with this static NAT rule?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0021"],
+      "explanation": "The syntax is 'ip nat inside source static <inside-local> <inside-global>'. Here the local and global IPs were swapped.",
+      "options": [
+        { "id": "a", "text": "The Inside Local (10.30.0.80) and Inside Global (203.0.113.12) arguments are reversed" },
+        { "id": "b", "text": "Static NAT requires the 'overload' keyword" },
+        { "id": "c", "text": "DMZ servers cannot use static NAT" },
+        { "id": "d", "text": "Static NAT only translates UDP traffic" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dn-05",
+      "type": "single",
+      "scenarioId": "tr-dn",
+      "prompt": "Which command on R-EDGE confirms that both the static DMZ mapping and dynamic PAT sessions are actively translating packets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0021", "PTL-0043"],
+      "explanation": "'show ip nat statistics' shows total active translations, inside/outside interfaces, and translation hits/misses; 'show ip nat translations' shows the live table entries.",
+      "options": [
+        { "id": "a", "text": "show ip nat translations and show ip nat statistics" },
+        { "id": "b", "text": "show ip dns view" },
+        { "id": "c", "text": "show ip dhcp conflict" },
+        { "id": "d", "text": "show vlan brief" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

@@ -1,0 +1,1493 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccna-v1-1-mock-2",
+  "slug": "ccna-v1-1-mock-2",
+  "title": "CCNA 200-301 v1.1 mock exam 2",
+  "description": "Second independent 80-item practice exam matching CCNA 200-301 v1.1 domain weights (20/20/25/10/15/10%) with distinct subnetting, switching, routing, services, security, and automation scenarios.",
+  "track": "ccna",
+  "kind": "mock",
+  "blueprint": "ccna-v1.1",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 120,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored second-form 80-item mock exam aligned with Cisco CCNA 200-301 v1.1 topics and public RFC/IEEE/Cisco references.",
+  "sources": {
+    "bp-v1-1": { "title": "Cisco CCNA 200-301 v1.1 Exam Topics", "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf" },
+    "rfc4632": { "title": "RFC 4632 CIDR", "url": "https://www.rfc-editor.org/info/rfc4632" },
+    "rfc4291": { "title": "RFC 4291 IPv6 Addressing Architecture", "url": "https://www.rfc-editor.org/info/rfc4291" },
+    "rfc2328": { "title": "RFC 2328 OSPF Version 2", "url": "https://www.rfc-editor.org/info/rfc2328" },
+    "rfc2131": { "title": "RFC 2131 DHCPv4", "url": "https://www.rfc-editor.org/info/rfc2131" },
+    "rfc3022": { "title": "RFC 3022 Traditional NAT", "url": "https://www.rfc-editor.org/info/rfc3022" },
+    "ieee8021q": { "title": "IEEE 802.1Q VLAN Bridging", "url": "https://standards.ieee.org/" },
+    "cisco-ios": { "title": "Cisco IOS XE Configuration Guides", "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html" }
+  },
+  "relatedLabIds": ["PTL-0019", "PTL-0030", "PTL-0039", "PTL-0045"],
+  "relatedToolSlugs": ["vlsm-calculator", "ospf-cost-calculator", "cisco-acl-generator"],
+  "items": [
+    {
+      "id": "m11b-01",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.1" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Which network appliance operates inline across network segments specifically to inspect deep packet payloads against threat signatures and block exploit flows in real time?",
+      "options": [
+        { "id": "a", "text": "IPS (Intrusion Prevention System) / Next-Generation Firewall" },
+        { "id": "b", "text": "Unmanaged Layer 2 Ethernet access switch" },
+        { "id": "c", "text": "NTP Stratum-2 time relay" },
+        { "id": "d", "text": "PoE midspan power injector" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "An inline IPS / NGFW inspects L3–L7 payloads against IPS signatures and drops malicious traffic actively (whereas passive IDS only alerts)."
+    },
+    {
+      "id": "m11b-02",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "In a small branch office using a Cisco Meraki cloud-managed or compact unified campus switch, which architectural topology merges Core and Distribution duties into one layer above Access switches?",
+      "options": [
+        { "id": "a", "text": "Collapsed Core (two-tier) design" },
+        { "id": "b", "text": "Token Ring dual-counter-rotating ring" },
+        { "id": "c", "text": "Hub-and-spoke serial Frame Relay star" },
+        { "id": "d", "text": "Full mesh across every desktop jack" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Two-tier Collapsed Core combines core backbone speed and distribution routing/policy into a single pair of switches."
+    },
+    {
+      "id": "m11b-03",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.3" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Why does 1000BASE-SX fail when plugged into an existing 2 km campus single-mode fiber trunk without media conversion?",
+      "options": [
+        { "id": "a", "text": "1000BASE-SX uses 850 nm multimode optics rated for ~550 m max on MMF, not 1310 nm SMF distances" },
+        { "id": "b", "text": "1000BASE-SX carries DC PoE voltage incompatible with glass fibers" },
+        { "id": "c", "text": "Single-mode fiber enforces half-duplex CSMA/CD" },
+        { "id": "d", "text": "1000BASE-SX lacks Ethernet Preamble bytes" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Short-wavelength 850 nm `SX` multimode optics lose modal launch fidelity and attenuation budget on long single-mode spans; `1000BASE-LX` covers SMF up to 5–10 km."
+    },
+    {
+      "id": "m11b-04",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "An uplink interface displays `Gi0/2 is up, line protocol is down` immediately after plugging a Cat6 cable into a peer switch. Which condition causes physical link up alongside protocol down on Ethernet/serial links?",
+      "options": [
+        { "id": "a", "text": "Layer 2 keepalive/speed/encapsulation failure (or UDLD/bundle mismatch) preventing line-protocol keepalives" },
+        { "id": "b", "text": "The admin typed `shutdown` on Gi0/2 locally" },
+        { "id": "c", "text": "No cable is connected to Gi0/2" },
+        { "id": "d", "text": "Wrong default gateway was assigned in DHCP Pool 1" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`up/down` indicates physical carrier/signal exists while Layer 2 framing/keepalives fail (`down/down` or `administratively down/down` points to physical/admin shutdown)."
+    },
+    {
+      "id": "m11b-05",
+      "type": "ordering",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.5" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Order the three steps of a graceful TCP three-way connection setup from first packet (top) to third packet (bottom).",
+      "options": [
+        { "id": "o1", "text": "Client sends TCP SYN with initial sequence number" },
+        { "id": "o2", "text": "Server responds with TCP SYN-ACK acknowledging client ISN+1" },
+        { "id": "o3", "text": "Client sends TCP ACK confirming ESTABLISHED session" }
+      ],
+      "answer": { "optionIds": ["o1", "o2", "o3"] },
+      "explanation": "TCP establishes bidirectional synchronization with SYN -> SYN-ACK -> ACK."
+    },
+    {
+      "id": "m11b-06",
+      "type": "input",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.6" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "prompt": "Compute the first usable host IPv4 address in subnet `172.18.96.0/21`.",
+      "answer": { "format": "ipv4", "value": "172.18.96.1" },
+      "explanation": "First usable host address is network ID + 1 = `172.18.96.1` (subnet spans `172.18.96.0`–`172.18.103.255`)."
+    },
+    {
+      "id": "m11b-07",
+      "type": "input",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.6" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "prompt": "How many total `/29` subnets (block size 8) fit cleanly inside a single `/24` IPv4 network? Enter the integer.",
+      "answer": { "format": "integer", "value": "32" },
+      "explanation": "2^(29 - 24) = 2^5 = 32 `/29` subnets per `/24`."
+    },
+    {
+      "id": "m11b-08",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.7" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["rfc4632"],
+      "prompt": "Which IPv4 address lies inside RFC 1918's `172.16.0.0/12` private block?",
+      "options": [
+        { "id": "a", "text": "172.29.14.5" },
+        { "id": "b", "text": "172.32.0.1" },
+        { "id": "c", "text": "172.15.255.254" },
+        { "id": "d", "text": "192.169.1.10" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`172.16.0.0/12` spans `172.16.0.0` through `172.31.255.255`; `.15` and `.32` are public Internet space."
+    },
+    {
+      "id": "m11b-09",
+      "type": "input",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.8" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc4291"],
+      "prompt": "Apply RFC 5952 compression rules to IPv6 address `fd00:0010:0000:0000:0000:0000:00a2:0001`.",
+      "answer": { "format": "ipv6", "value": "fd00:10::a2:1" },
+      "explanation": "Strip leading zeros (`0010`->`10`, `00a2`->`a2`, `0001`->`1`) and compress the 4 consecutive zero hextets to `::`."
+    },
+    {
+      "id": "m11b-10",
+      "type": "matching",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.9" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["rfc4291"],
+      "prompt": "Match each IPv6 prefix/address to its address scope or special function.",
+      "left": [
+        { "id": "l1", "text": "2001:db8::/32" },
+        { "id": "l2", "text": "::1/128" },
+        { "id": "l3", "text": "fe80::/10" },
+        { "id": "l4", "text": "ff02::1:ff00:0/104" }
+      ],
+      "right": [
+        { "id": "r1", "text": "RFC 3849 documentation prefix" },
+        { "id": "r2", "text": "IPv6 host loopback address" },
+        { "id": "r3", "text": "Link-local unicast address" },
+        { "id": "r4", "text": "Solicited-node multicast prefix used by NDP/DAD" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "l1", "rightId": "r1" },
+          { "leftId": "l2", "rightId": "r2" },
+          { "leftId": "l3", "rightId": "r3" },
+          { "leftId": "l4", "rightId": "r4" }
+        ]
+      },
+      "explanation": "`2001:db8::/32` is reserved for docs, `::1` is loopback, `fe80::/10` is link-local, and `ff02::1:ff00:0/104` builds solicited-node multicast targets."
+    },
+    {
+      "id": "m11b-11",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.9" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc4291"],
+      "prompt": "What distinguishes an IPv6 Anycast address (`1:N` syntax identical to Global Unicast) from standard Multicast (`ff00::/8`)?",
+      "options": [
+        { "id": "a", "text": "Multiple routers share one unicast-range prefix, and routing delivers packets ONLY to the single topologically closest node" },
+        { "id": "b", "text": "Every participating node receives a simultaneous copy of the frame" },
+        { "id": "c", "text": "Anycast packets always begin with hex ff80::" },
+        { "id": "d", "text": "Anycast works strictly inside Layer 2 broadcast domains" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Anycast assigns the same unicast-format IPv6 address to multiple distributed servers/routers, routing clients to the nearest instance."
+    },
+    {
+      "id": "m11b-12",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.10" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "On a laptop checking Wi-Fi DNS connectivity with `nslookup`, why does `ping 8.8.8.8` succeed while `ping example.com` fails with 'could not find host'?",
+      "options": [
+        { "id": "a", "text": "Layer 3 IP routing works, but DNS resolution (configured DNS IP or UDP/TCP 53 reachability) is broken" },
+        { "id": "b", "text": "The workstation lacks a valid MAC address on its NIC" },
+        { "id": "c", "text": "ICMP Echo requests require an active HTTP proxy" },
+        { "id": "d", "text": "Default gateway is unreachable on the local subnet" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Successful numeric IP pings prove IP/gateway/routing function; failing hostname resolution isolates the fault to DNS settings or port 53 filtering."
+    },
+    {
+      "id": "m11b-13",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.11" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "How do application containers differ fundamentally from full virtual machines running on a hypervisor?",
+      "options": [
+        { "id": "a", "text": "Containers share the host OS kernel using isolated user namespaces rather than booting separate guest OS kernels per instance" },
+        { "id": "b", "text": "Containers require separate emulated BIOS/UEFI firmware per microservice" },
+        { "id": "c", "text": "Containers cannot communicate over TCP/UDP virtual bridge networks" },
+        { "id": "d", "text": "Full VMs bypass all hypervisor CPU/memory virtualization" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Containers virtualize the OS user-space on a shared kernel for lightweight startup and lower RAM footprint."
+    },
+    {
+      "id": "m11b-14",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.12" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["ieee8021q"],
+      "prompt": "How does a Catalyst switch react when it receives an Ethernet frame whose destination MAC is `ff:ff:ff:ff:ff:ff`?",
+      "options": [
+        { "id": "a", "text": "Forwards copies out every active forwarding port in that ingress VLAN except the receiving port" },
+        { "id": "b", "text": "Drops the frame unless the switch has a static CAM entry for ffff.ffff.ffff" },
+        { "id": "c", "text": "Forwards the frame across ALL VLANs regardless of SVI routing" },
+        { "id": "d", "text": "Replaces the source MAC with the switch's base MAC" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Broadcasts flood throughout the single ingress VLAN (every active port except the ingress port), bounded at Layer 3 router interfaces."
+    },
+    {
+      "id": "m11b-15",
+      "type": "multi",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.3" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "selectCount": 2,
+      "prompt": "Select TWO valid operational differences between full-duplex Gigabit Ethernet and legacy half-duplex Ethernet.",
+      "options": [
+        { "id": "a", "text": "Full-duplex allows simultaneous transmit and receive on dedicated wire pairs with CSMA/CD disabled" },
+        { "id": "b", "text": "Half-duplex uses CSMA/CD contention because only one station may transmit at a time" },
+        { "id": "c", "text": "Full-duplex halves aggregate bandwidth relative to half-duplex" },
+        { "id": "d", "text": "Half-duplex is mandatory on single-mode SFP+ 10G fiber optics" }
+      ],
+      "answer": { "optionIds": ["a", "b"] },
+      "explanation": "Full-duplex eliminates collisions via simultaneous TX/RX channels; half-duplex arbitrates a shared collision domain via CSMA/CD."
+    },
+    {
+      "id": "m11b-16",
+      "type": "single",
+      "primaryDomain": "1",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.6" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc4632"],
+      "prompt": "Which dotted-decimal subnet mask corresponds to CIDR notation `/27`?",
+      "options": [
+        { "id": "a", "text": "255.255.255.224" },
+        { "id": "b", "text": "255.255.255.192" },
+        { "id": "c", "text": "255.255.255.240" },
+        { "id": "d", "text": "255.255.255.248" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "27 bits = 8+8+8+3; 3 high bits in octet 4 = 128 + 64 + 32 = 224 (`255.255.255.224`)."
+    },
+    {
+      "id": "m11b-17",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.1" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "After deleting VLAN 40 (`no vlan 40`) on a Catalyst switch where access ports `Fa0/8` and `Fa0/9` are still configured with `switchport access vlan 40`, what happens to hosts on `Fa0/8` and `Fa0/9`?",
+      "options": [
+        { "id": "a", "text": "Traffic stops forwarding on Fa0/8 and Fa0/9 (shown as inactive/blank VLAN in `show vlan brief`) until VLAN 40 is recreated or ports are reassigned" },
+        { "id": "b", "text": "Fa0/8 and Fa0/9 automatically migrate into VLAN 1 and continue working" },
+        { "id": "c", "text": "The switch turns Fa0/8 and Fa0/9 into dynamic trunks" },
+        { "id": "d", "text": "VLAN 40 stays active in ROM until power-cycle" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Deleting an active VLAN leaves member access ports orphaned in an inactive missing VLAN (`show vlan brief` omits them until reassigned or VLAN recreated)."
+    },
+    {
+      "id": "m11b-18",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Why does Cisco security guidance advise reassigning the 802.1Q trunk native VLAN away from default VLAN 1 to an unused dedicated VLAN (such as VLAN 999)?",
+      "options": [
+        { "id": "a", "text": "To defend against 802.1Q double-tagging VLAN-hopping attacks aimed at default VLAN 1 user ports" },
+        { "id": "b", "text": "Because VLAN 1 supports only 10 Mbps half-duplex" },
+        { "id": "c", "text": "Because Rapid PVST+ refuses to send BPDUs when native VLAN is 1" },
+        { "id": "d", "text": "To double the Ethernet MTU to 3000 bytes" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "If no user host ports reside in the trunk native VLAN, attackers cannot strip the outer untagged/native header to hop frames onto user subnets."
+    },
+    {
+      "id": "m11b-19",
+      "type": "multi",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.3" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "selectCount": 2,
+      "prompt": "Select TWO pieces of topology inventory shown cleanly in `show cdp neighbors` (brief tabular output).",
+      "options": [
+        { "id": "a", "text": "Remote device hostname (Device ID) and remote interface ID" },
+        { "id": "b", "text": "Local switch interface ID and remote platform/capability codes" },
+        { "id": "c", "text": "Full BGP AS path and remote router OSPF LSDB" },
+        { "id": "d", "text": "Enable secret password hash of the neighboring router" }
+      ],
+      "answer": { "optionIds": ["a", "b"] },
+      "explanation": "`show cdp neighbors` shows Neighbor Device ID, Local Intrfce, Holdtme, Capability, Platform, and Port ID (`detail` adds IP and IOS info)."
+    },
+    {
+      "id": "m11b-20",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "A switch configures `channel-group 3 mode on` on `Gi0/5`–`Gi0/6`, while its peer sets `channel-group 3 mode active`. Why does the bundle fail to forward traffic normally?",
+      "options": [
+        { "id": "a", "text": "`on` sends zero LACP negotiation frames, causing the `active` peer to see no LACP partner and suspend or standalone its ports" },
+        { "id": "b", "text": "Mode `on` requires at least four physical cables" },
+        { "id": "c", "text": "LACP active only negotiates with PAgP auto" },
+        { "id": "d", "text": "Channel-group numbers must exceed 10 for Gigabit ports" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Static EtherChannel (`mode on`) never speaks LACP/PAgP, so both sides must match `on` (`active`/`passive` require LACP on both sides)."
+    },
+    {
+      "id": "m11b-21",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Which global configuration command changes the EtherChannel traffic distribution hash from default Source-MAC to Source-and-Destination IPv4/IPv6 addresses (`src-dst-ip`)?",
+      "options": [
+        { "id": "a", "text": "port-channel load-balance src-dst-ip" },
+        { "id": "b", "text": "channel-group load-share ip" },
+        { "id": "c", "text": "switchport bundle hash src-dst-ip" },
+        { "id": "d", "text": "lacp system-priority load-balance" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`port-channel load-balance src-dst-ip` avoids bottlenecking multi-host traffic behind a single router/gateway MAC."
+    },
+    {
+      "id": "m11b-22",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What are the valid discrete priority step increments permitted by IEEE 802.1t / PVST+ Extended System ID when tuning `spanning-tree vlan 20 priority <val>`?",
+      "options": [
+        { "id": "a", "text": "Multiples of 4096 (0, 4096, 8192, ..., 61440)" },
+        { "id": "b", "text": "Any integer between 1 and 4095" },
+        { "id": "c", "text": "Multiples of 100 starting at 100" },
+        { "id": "d", "text": "Powers of 2 from 2 to 32" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "The lower 12 bits of the 16-bit Bridge Priority carry the VLAN ID, leaving the upper 4 bits configurable in multiples of 4096."
+    },
+    {
+      "id": "m11b-23",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["ieee8021q", "cisco-ios"],
+      "prompt": "In `show spanning-tree`, access switch SW4 shows `Gi0/1` (`Root FWD 4`), `Gi0/2` (`Altn BLK 4`), and `Fa0/12` (`Desg FWD 19`). Why is `Gi0/2` blocking instead of forwarding?",
+      "options": [
+        { "id": "a", "text": "SW4 received a superior BPDU on Gi0/1 (same cost 4, lower tie-breaker) so Gi0/2 becomes an Alternate loop-prevention standby path" },
+        { "id": "b", "text": "Gi0/2 suffered a Port Security MAC overflow" },
+        { "id": "c", "text": "SW4 itself is the elected Root Bridge" },
+        { "id": "d", "text": "Gi0/2 is shut down administratively" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Non-root switches allow at most ONE Root Port toward the root; redundant paths offering less-preferred BPDUs become Alternate Blocking (`Altn BLK`)."
+    },
+    {
+      "id": "m11b-24",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What command on a Catalyst switch guarantees that a secondary core switch (`SW-CORE2`) assumes a pre-configured backup priority of `28672` if `SW-CORE1` (root primary `24576`) goes offline?",
+      "options": [
+        { "id": "a", "text": "spanning-tree vlan 1-100 root secondary" },
+        { "id": "b", "text": "spanning-tree vlan 1-100 guard loop" },
+        { "id": "c", "text": "spanning-tree portfast bpdufilter default" },
+        { "id": "d", "text": "switchport trunk backup vlan 1-100" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "The `root secondary` macro statically configures priority `28672` (one 4096 step above `24576` root primary and one step below default `32768`)."
+    },
+    {
+      "id": "m11b-25",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.6" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "What wireless LAN service boundary defines the coverage area illuminated by a single Wi-Fi Access Point's radios and identified by its BSSID?",
+      "options": [
+        { "id": "a", "text": "Basic Service Set (BSS)" },
+        { "id": "b", "text": "Independent Mesh Tunnel (IMT)" },
+        { "id": "c", "text": "VLAN Trunking Domain (VTD)" },
+        { "id": "d", "text": "OSPF Autonomous System (AS)" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "One AP serving wireless STAs forms a BSS (multiple coordinated APs sharing an SSID across a wired Distribution System form an ESS)."
+    },
+    {
+      "id": "m11b-26",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.7" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Which Cisco Lightweight AP mode disables client WLAN radio servicing so the dedicated AP radio spends 100% of its time scanning RF channels for rogue APs, DoS floods, and interference signatures?",
+      "options": [
+        { "id": "a", "text": "Monitor mode" },
+        { "id": "b", "text": "FlexConnect mode" },
+        { "id": "c", "text": "Local mode" },
+        { "id": "d", "text": "Bridge mode" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Monitor mode dedicates the AP solely to passive RF security/spectrum IDS and rogue scanning."
+    },
+    {
+      "id": "m11b-27",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.8" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "When managing a Cisco Wireless Controller GUI over the network, which transport protocol/port and out-of-band vs management access method should administrators enforce in production?",
+      "options": [
+        { "id": "a", "text": "HTTPS (TCP 443) or SSH (TCP 22) via Management/Service interfaces with Telnet and plain HTTP disabled" },
+        { "id": "b", "text": "Cleartext HTTP (TCP 80) over the open Guest SSID" },
+        { "id": "c", "text": "Telnet (TCP 23) exclusively on wireless distribution uplinks" },
+        { "id": "d", "text": "SNMPv1 RW community public over Internet WAN" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Encrypted HTTPS/SSH management with unencrypted HTTP/Telnet disabled protects WLC admin credentials and keys."
+    },
+    {
+      "id": "m11b-28",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.9" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "In a university lecture hall deploying WPA2-Enterprise (`802.1X/EAP-PEAP`), which component validates a student's username/password and returns an Access-Accept message to the WLC?",
+      "options": [
+        { "id": "a", "text": "External RADIUS server (such as Cisco ISE)" },
+        { "id": "b", "text": "Local switch STP Root Bridge" },
+        { "id": "c", "text": "Edge DHCP Relay interface" },
+        { "id": "d", "text": "The client workstation's NIC driver" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "The WLC acts as Authenticator forwarding EAP credentials over RADIUS to the AAA/ISE Authentication Server."
+    },
+    {
+      "id": "m11b-29",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What is the purpose of configuring `spanning-tree vlan 10` on an 802.1Q trunk port using `switchport trunk allowed vlan` carefully across dual distribution switches?",
+      "options": [
+        { "id": "a", "text": "Pruning unused VLANs prevents unnecessary unknown-unicast/broadcast flooding across uplinks that serve switches without hosts in those VLANs" },
+        { "id": "b", "text": "Allowing fewer VLANs raises copper Ethernet baud speed to 40 Gbps" },
+        { "id": "c", "text": "Removing a VLAN from allowed lists turns an 802.1Q trunk into a routed link" },
+        { "id": "d", "text": "Allowed lists convert native VLAN frames into CDP advertisements" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Explicitly trimming unused VLANs from trunks reduces broadcast domain blast radius and unneeded CAM/STP CPU churn."
+    },
+    {
+      "id": "m11b-30",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.1" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Two hosts connected to the same switch—PC-A in VLAN 15 (`10.15.0.10/24`) and PC-B in VLAN 25 (`10.25.0.10/24`)—need to communicate. What device/function is strictly required?",
+      "options": [
+        { "id": "a", "text": "A Layer 3 router subinterface pair or multilayer switch SVI routing between VLAN 15 and VLAN 25" },
+        { "id": "b", "text": "An 802.1Q trunk jumper cable plugged directly between PC-A and PC-B" },
+        { "id": "c", "text": "Rapid PVST+ PortFast enabled on both access ports" },
+        { "id": "d", "text": "LACP EtherChannel between the two access ports" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Different VLANs represent isolated Layer 2 broadcast domains and Layer 3 subnets, requiring Layer 3 inter-VLAN routing."
+    },
+    {
+      "id": "m11b-31",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Why should you AVOID enabling `spanning-tree bpdufilter enable` directly at the interface level on a port leading to another switch?",
+      "options": [
+        { "id": "a", "text": "Interface-level BPDU Filter stops sending and ignores incoming BPDUs entirely, defeating STP loop prevention on switch-to-switch links" },
+        { "id": "b", "text": "BPDU Filter triples the time required for DTP trunk negotiation" },
+        { "id": "c", "text": "BPDU Filter shuts down VTY management SSH sessions" },
+        { "id": "d", "text": "It rewrites source MAC addresses on every Ethernet frame" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Explicit per-interface BPDU Filter suppresses STP BPDUs unconditionally, risking catastrophic switching loops if a second switch exists downstream."
+    },
+    {
+      "id": "m11b-32",
+      "type": "single",
+      "primaryDomain": "2",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.7" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Which Wi-Fi roaming measurement indicates weak RF signal strength below typical enterprise voice-over-WLAN thresholds (often triggering client roaming at `-67 dBm` or `-70 dBm`)?",
+      "options": [
+        { "id": "a", "text": "RSSI (Received Signal Strength Indicator) measured in dBm" },
+        { "id": "b", "text": "OSPF Designated Router priority" },
+        { "id": "c", "text": "IEEE 802.1Q TPID length" },
+        { "id": "d", "text": "TCP Window Scale exponent" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "RSSI in dBm measures received RF signal strength; enterprise voice designs commonly target >= `-67 dBm` cell overlap and SNR >= 25 dB."
+    },
+    {
+      "id": "m11b-33",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.1" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "In a router RIB table, two routes match target `192.168.12.70`: Route 1 = `192.168.12.64/26` (RIP, AD 120) and Route 2 = `192.168.12.0/24` (Static, AD 1). Which route is selected and why?",
+      "options": [
+        { "id": "a", "text": "192.168.12.64/26 via RIP because /26 is a more specific longest prefix match than /24" },
+        { "id": "b", "text": "192.168.12.0/24 via Static because AD 1 beats AD 120" },
+        { "id": "c", "text": "Load-balanced equally across both routes" },
+        { "id": "d", "text": "Dropped due to mixed dynamic and static prefixes" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Longest prefix match ALWAYS runs before Administrative Distance comparison: `/26` beats `/24`."
+    },
+    {
+      "id": "m11b-34",
+      "type": "matching",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.2" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Match each dynamic routing protocol to its metric or primary path-selection criterion in standard Cisco IOS.",
+      "left": [
+        { "id": "l1", "text": "OSPFv2" },
+        { "id": "l2", "text": "RIPv2" },
+        { "id": "l3", "text": "EIGRP" },
+        { "id": "l4", "text": "Directly Connected" }
+      ],
+      "right": [
+        { "id": "r1", "text": "Cumulative link bandwidth cost (reference BW / interface BW)" },
+        { "id": "r2", "text": "Router hop count (max 15)" },
+        { "id": "r3", "text": "Composite metric built primarily from slowest bandwidth and total delay" },
+        { "id": "r4", "text": "Administrative Distance 0 / zero routing protocol overhead" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "l1", "rightId": "r1" },
+          { "leftId": "l2", "rightId": "r2" },
+          { "leftId": "l3", "rightId": "r3" },
+          { "leftId": "l4", "rightId": "r4" }
+        ]
+      },
+      "explanation": "OSPF uses cost, RIPv2 uses hop count, EIGRP uses composite BW/delay metric, and connected interfaces hold AD 0."
+    },
+    {
+      "id": "m11b-35",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "scenarioId": "scen-static-vrf",
+      "exhibit": {
+        "kind": "topology",
+        "title": "Stub Branch Static Routing",
+        "alt": "HQ-RTR connects via Gi0/1 (10.0.12.1/30) to BR-RTR Gi0/0 (10.0.12.2/30). LAN-BR 192.168.55.0/24 sits off BR-RTR Gi0/1.",
+        "nodes": [
+          { "id": "hq", "label": "HQ-RTR (.1)", "kind": "router" },
+          { "id": "br", "label": "BR-RTR (.2)", "kind": "router" },
+          { "id": "lan", "label": "Branch LAN (192.168.55.0/24)", "kind": "pc" }
+        ],
+        "links": [
+          { "from": "hq", "to": "br", "label": "10.0.12.0/30" },
+          { "from": "br", "to": "lan", "label": "Gi0/1" }
+        ]
+      },
+      "prompt": "Refer to the branch topology. What static route command is required on `HQ-RTR` so HQ users can reach `192.168.55.0/24`?",
+      "options": [
+        { "id": "a", "text": "ip route 192.168.55.0 255.255.255.0 10.0.12.2" },
+        { "id": "b", "text": "ip route 192.168.55.0 255.255.255.0 10.0.12.1" },
+        { "id": "c", "text": "ip route 10.0.12.0 255.255.255.252 192.168.55.1" },
+        { "id": "d", "text": "ip default-gateway 10.0.12.2" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "HQ-RTR must target remote prefix `192.168.55.0 255.255.255.0` via BR-RTR's peer interface IP `10.0.12.2`."
+    },
+    {
+      "id": "m11b-36",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "scenarioId": "scen-static-vrf",
+      "prompt": "In the same HQ-Branch topology, `HQ-RTR` has the route to `192.168.55.0/24`, and `BR-RTR` has `ip route 0.0.0.0 0.0.0.0 10.0.12.1`. If `HQ-RTR` receives an ICMP reply from `192.168.55.25` back to `10.99.0.10` (an HQ server subnet), where does `BR-RTR` send that reply?",
+      "options": [
+        { "id": "a", "text": "To 10.0.12.1 via BR-RTR's static default route" },
+        { "id": "b", "text": "Drops it because BR-RTR lacks a specific /24 entry for 10.99.0.0" },
+        { "id": "c", "text": "Broadcasts it out Branch LAN Gi0/1" },
+        { "id": "d", "text": "Forwards it into Loopback0 Null0" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "A stub branch's `0.0.0.0/0 -> 10.0.12.1` default route catches all off-branch return destinations seamlessly."
+    },
+    {
+      "id": "m11b-37",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc2328", "cisco-ios"],
+      "prompt": "In OSPFv2, what happens if two routers connected over Ethernet share identical configured Router IDs (`2.2.2.2` on both R1 and R2)?",
+      "options": [
+        { "id": "a", "text": "Duplicate Router IDs prevent clean neighbor adjacency / cause continuous SPF/LSA thrashing and syslog warnings" },
+        { "id": "b", "text": "Both routers share one merged Type-1 LSA transparently" },
+        { "id": "c", "text": "One router automatically increments its Router ID to 2.2.2.3 via CDP" },
+        { "id": "d", "text": "OSPF converts the adjacency to passive mode" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Router IDs must be strictly unique per OSPF domain (`%OSPF-4-DUP_RTRID_AREA`), otherwise peers reject/overwrite each other's LSAs or fail adjacency."
+    },
+    {
+      "id": "m11b-38",
+      "type": "input",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "relatedToolSlugs": ["ospf-cost-calculator"],
+      "prompt": "Suppose `auto-cost reference-bandwidth 1000` is configured on an OSPF router with a 10 Mbps interface. What integer OSPF cost is computed (`1000 / 10`)?",
+      "answer": { "format": "integer", "value": "100" },
+      "explanation": "Reference 1000 Mbps / 10 Mbps = cost `100`."
+    },
+    {
+      "id": "m11b-39",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "How can an administrator alter ONLY the OSPF metric of link `Gi0/1` manually on a router without changing `auto-cost reference-bandwidth` globally?",
+      "options": [
+        { "id": "a", "text": "Configure `ip ospf cost <value>` directly under `interface Gi0/1`" },
+        { "id": "b", "text": "Configure `bandwidth <kbps>` globally outside interface mode" },
+        { "id": "c", "text": "Set `ip ospf priority <value>` on Gi0/1" },
+        { "id": "d", "text": "Change `router-id` to match the link cost" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`ip ospf cost <1-65535>` explicitly overrides the auto-computed interface metric (`ip ospf priority` affects DR election only)."
+    },
+    {
+      "id": "m11b-40",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Which OSPF command inside `router ospf 1` stops Hello messages on ALL router interfaces by default so the engineer selectively re-enables peering only via `no passive-interface Gi0/0`?",
+      "options": [
+        { "id": "a", "text": "passive-interface default" },
+        { "id": "b", "text": "no ip ospf hello-interval" },
+        { "id": "c", "text": "network 0.0.0.0 0.0.0.0 area 0" },
+        { "id": "d", "text": "area 0 stub no-summary" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`passive-interface default` hardens OSPF by silencing Hellos everywhere until explicit `no passive-interface <if>` opens intended router-to-router links."
+    },
+    {
+      "id": "m11b-41",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.5" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Which three FHRPs provide default-gateway redundancy across enterprise IPv4 subnets?",
+      "options": [
+        { "id": "a", "text": "HSRP, VRRP, and GLBP" },
+        { "id": "b", "text": "OSPF, EIGRP, and BGP" },
+        { "id": "c", "text": "LACP, PAgP, and STP" },
+        { "id": "d", "text": "SNMP, Syslog, and NTP" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "HSRP (Cisco), VRRP (open standard RFC 5798), and GLBP (Cisco active/active gateway load balancing) are First Hop Redundancy Protocols."
+    },
+    {
+      "id": "m11b-42",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "In `show standby brief`, what does `P` in the status columns mean for HSRP Router A?",
+      "options": [
+        { "id": "a", "text": "Preempt is configured on the HSRP group" },
+        { "id": "b", "text": "Passive interface mode is blocking HSRP Hellos" },
+        { "id": "c", "text": "Primary virtual IP is mismatched" },
+        { "id": "d", "text": "PortFast is enabled on the SVI" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "In `show standby brief`, the `P` column flag denotes `standby <grp> preempt` is enabled."
+    },
+    {
+      "id": "m11b-43",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "When configuring an IPv6 static route on R1 toward R2's link-local `fe80::2` across `Gi0/0`, which command syntax is accepted and operational on Cisco IOS?",
+      "options": [
+        { "id": "a", "text": "ipv6 route 2001:db8:20::/48 GigabitEthernet0/0 fe80::2" },
+        { "id": "b", "text": "ipv6 route 2001:db8:20::/48 fe80::2" },
+        { "id": "c", "text": "ipv6 route 2001:db8:20:: 255.255.255.0 fe80::2" },
+        { "id": "d", "text": "ip route 2001:db8:20::/48 GigabitEthernet0/0 fe80::2" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Because `fe80::2` can exist on any interface, Cisco IOS requires specifying the egress interface immediately before the link-local next hop."
+    },
+    {
+      "id": "m11b-44",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.1" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What are the two pieces of information displayed inside brackets like `[110/25]` in Cisco IOS `show ip route`?",
+      "options": [
+        { "id": "a", "text": "Administrative Distance (110) and Routing Protocol Metric (25)" },
+        { "id": "b", "text": "VLAN ID (110) and Prefix Length (25)" },
+        { "id": "c", "text": "TTL hop count (110) and MTU (25)" },
+        { "id": "d", "text": "OSPF Area ID (110) and Interface Bandwidth Mbps (25)" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`[AD/Metric]` lists trustworthiness (Administrative Distance) first and protocol-specific path metric second."
+    },
+    {
+      "id": "m11b-45",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "In OSPFv2 `show ip ospf neighbor`, a peer has state `INIT` that never transitions to `2WAY` or `FULL`. What does `INIT` signify?",
+      "options": [
+        { "id": "a", "text": "The local router received a Hello from that peer, but did NOT see its own Router ID listed inside the neighbor's Hello (one-way communication / ACL / mask mismatch)" },
+        { "id": "b", "text": "Both routers agreed to bypass DR/BDR election" },
+        { "id": "c", "text": "LSDB synchronization is 100% complete" },
+        { "id": "d", "text": "Area IDs matched cleanly and SPF ran twice" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`INIT` means unidirectional Hello reception—either return Hellos from this router are filtered/blocked or link params don't match cleanly."
+    },
+    {
+      "id": "m11b-46",
+      "type": "multi",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc2328"],
+      "selectCount": 2,
+      "prompt": "Select TWO statements accurately describing OSPF Area 0 (`Backbone Area`) rules in Cisco enterprise designs.",
+      "options": [
+        { "id": "a", "text": "In a single-area deployment, Cisco recommends placing all routers in Area 0" },
+        { "id": "b", "text": "Multi-area non-backbone areas must interconnect through Area 0 via Area Border Routers (ABRs)" },
+        { "id": "c", "text": "Area 0 forbids DR/BDR elections on Ethernet trunks" },
+        { "id": "d", "text": "Area 0 defaults to Administrative Distance 90 instead of 110" }
+      ],
+      "answer": { "optionIds": ["a", "b"] },
+      "explanation": "Area 0 is the mandatory transit backbone connecting other areas, and single-area OSPF designs use Area 0 by convention."
+    },
+    {
+      "id": "m11b-47",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.2" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Suppose you configure a floating static route (`AD 250`) plus an explicit static route (`AD 1`) and want an unconfigured / unreachable static route NEVER installed even as a backup. What AD value marks a route completely untrusted/unusable in Cisco IOS?",
+      "options": [
+        { "id": "a", "text": "255" },
+        { "id": "b", "text": "0" },
+        { "id": "c", "text": "110" },
+        { "id": "d", "text": "20" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Administrative Distance `255` means completely untrusted: IOS never installs an AD 255 route into the active RIB."
+    },
+    {
+      "id": "m11b-48",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Why does GLBP (Gateway Load Balancing Protocol) provide active-active gateway utilization per single IPv4 subnet unlike basic single-group HSRP or VRRP?",
+      "options": [
+        { "id": "a", "text": "The Active Virtual Gateway (AVG) responds to host ARP requests for the shared VIP with different AVF virtual MAC addresses in round-robin/weighted order" },
+        { "id": "b", "text": "GLBP hands hosts three different default gateway IPs in DHCP offers" },
+        { "id": "c", "text": "GLBP runs LACP EtherChannel across unconnected routers automatically" },
+        { "id": "d", "text": "GLBP disables ARP caching on Windows hosts" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "GLBP uses one shared virtual IP while its AVG hands out distinct virtual MACs belonging to up to 4 Active Virtual Forwarders (AVFs)."
+    },
+    {
+      "id": "m11b-49",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.1" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Which Cisco IOS command traces hop-by-hop Layer 3 router path to destination `203.0.113.50` by incrementing IP TTL/Hop Limit starting at 1?",
+      "options": [
+        { "id": "a", "text": "traceroute 203.0.113.50" },
+        { "id": "b", "text": "show cdp neighbors 203.0.113.50" },
+        { "id": "c", "text": "arp 203.0.113.50" },
+        { "id": "d", "text": "ping 203.0.113.50 source Loopback0" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`traceroute` sends probes with TTL 1, 2, 3... triggering ICMP Time Exceeded replies from each L3 router hop."
+    },
+    {
+      "id": "m11b-50",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Why does configuring `ip default-network` or `ip default-gateway` on a Layer 3 router with `ip routing` active fail to inject an internet gateway route into transit forwarding?",
+      "options": [
+        { "id": "a", "text": "With `ip routing` enabled, IOS relies on `ip route 0.0.0.0 0.0.0.0 <next-hop>` for transit forwarding rather than host-only `ip default-gateway`" },
+        { "id": "b", "text": "`ip default-gateway` forces every switch into Err-Disabled" },
+        { "id": "c", "text": "Routers accept `ip default-gateway` solely over IPv6" },
+        { "id": "d", "text": "Because `ip routing` restricts traffic to connected subnets only" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`ip default-gateway` applies when IP routing is disabled (e.g., Layer 2 switches or ROMMON/non-routing host mode); routing platforms use `ip route 0.0.0.0 0.0.0.0`."
+    },
+    {
+      "id": "m11b-51",
+      "type": "input",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What is the standard Cisco IOS default Administrative Distance for OSPFv2 routes?",
+      "answer": { "format": "integer", "value": "110" },
+      "explanation": "OSPF defaults to Administrative Distance `110`."
+    },
+    {
+      "id": "m11b-52",
+      "type": "single",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "When troubleshooting why two OSPF routers remain stuck in `DOWN` even though they can `ping` each other's directly connected IP addresses, which misconfiguration is most likely?",
+      "options": [
+        { "id": "a", "text": "No OSPF `network` wildcard or interface `ip ospf <pid> area` enabled OSPF on one of the two interfaces, or mismatched Area IDs" },
+        { "id": "b", "text": "Interface speeds differ slightly on sub-second burst counters" },
+        { "id": "c", "text": "Hostnames do not follow alphabetical sorting" },
+        { "id": "d", "text": "DHCP excluded-address overlaps the Loopback0 subnet" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "If IP ping works yet `show ip ospf neighbor` is empty/DOWN, check that OSPF is actually active on both sides in the same Area ID and not marked passive."
+    },
+    {
+      "id": "m11b-53",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.1" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["rfc3022", "cisco-ios"],
+      "prompt": "On a branch edge router `R-NAT`, you want dynamic NAT/PAT overload for internal subnet `10.88.0.0/16` sharing WAN interface `Gi0/1` (`198.51.100.14`). Which two statements complete the NAT translation rule?",
+      "options": [
+        { "id": "a", "text": "`access-list 10 permit 10.88.0.0 0.0.255.255` and `ip nat inside source list 10 interface GigabitEthernet0/1 overload`" },
+        { "id": "b", "text": "`access-list 10 permit 10.88.0.0 255.255.0.0` and `ip nat outside source static 10.88.0.0 Gi0/1`" },
+        { "id": "c", "text": "`ip nat pool INSIDE 10.88.0.1 10.88.255.254` without overload" },
+        { "id": "d", "text": "`ip route 0.0.0.0 0.0.0.0 overload`" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "ACL wildcard `0.0.255.255` matches `10.88.0.0/16`, and `ip nat inside source list 10 interface Gi0/1 overload` performs PAT onto the WAN interface IP."
+    },
+    {
+      "id": "m11b-54",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.2" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Which IOS verification command confirms NTP clock synchronization lock (`*` synchronized sys.peer), stratum level, and round-trip offset?",
+      "options": [
+        { "id": "a", "text": "show ntp associations (and show ntp status)" },
+        { "id": "b", "text": "show clock detail only" },
+        { "id": "c", "text": "show logging | include NTP" },
+        { "id": "d", "text": "show ip sockets ntp" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`show ntp associations` marks the active synchronized server with `*` (`~` configured), and `show ntp status` reports `Clock is synchronized` and Stratum."
+    },
+    {
+      "id": "m11b-55",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.3" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["rfc2131"],
+      "prompt": "During DHCPv4 renewal (`DHCPREQUEST` sent at 50% lease time T1), what Layer 3 addressing does the renewing client use?",
+      "options": [
+        { "id": "a", "text": "Unicast directly from the client's leased IP to the DHCP server's IP address" },
+        { "id": "b", "text": "Broadcast 255.255.255.255 from source IP 0.0.0.0" },
+        { "id": "c", "text": "Multicast ff02::1:2 over UDP 547" },
+        { "id": "d", "text": "ARP Request for the default router" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "At T1 (50%), the client already holds a valid lease and sends unicast `DHCPREQUEST` directly to the issuing DHCP server (only falling back to broadcast at T2 = 87.5%)."
+    },
+    {
+      "id": "m11b-56",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Setting `logging trap warnings` on a Cisco router instructs IOS to send syslog messages of which severity range to the configured syslog server?",
+      "options": [
+        { "id": "a", "text": "Levels 0 (Emergencies) through 4 (Warnings)" },
+        { "id": "b", "text": "Only level 4 (Warnings), excluding Critical and Error" },
+        { "id": "c", "text": "Levels 4 through 7 (Warnings through Debugging)" },
+        { "id": "d", "text": "Only level 6 (Informational)" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Syslog severity levels filter inclusively from 0 (highest urgency) down through the configured numeric threshold (0..4 for `warnings`)."
+    },
+    {
+      "id": "m11b-57",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.6" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What command restricts SSH administrative logins solely to an established management jump host (`10.250.1.10`) using VTY access control?",
+      "options": [
+        { "id": "a", "text": "Apply Standard/Extended ACL via `access-class <acl> in` under `line vty 0 15`" },
+        { "id": "b", "text": "Configure `ip helper-address 10.250.1.10` under VTY lines" },
+        { "id": "c", "text": "Apply `ip nat inside` on console 0" },
+        { "id": "d", "text": "Use `switchport port-security mac-address 10.250.1.10`" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`access-class <ACL> in` under `line vty` filters inbound SSH/Telnet management connections by source IP."
+    },
+    {
+      "id": "m11b-58",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.7" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "In Differentiated Services (DiffServ) QoS IP packet marking, which 6-bit IP header field classifies traffic per-hop behavior (such as EF `46` for voice or AF41 `34` for interactive video)?",
+      "options": [
+        { "id": "a", "text": "DSCP (Differentiated Services Code Point)" },
+        { "id": "b", "text": "802.1Q VLAN ID" },
+        { "id": "c", "text": "IP Identification offset" },
+        { "id": "d", "text": "TCP Urgent Pointer" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Layer 3 DiffServ stores a 6-bit DSCP value (0–63) inside the IPv4 ToS / IPv6 Traffic Class octet."
+    },
+    {
+      "id": "m11b-59",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.8" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "To prevent a remote network technician's active Telnet or SSH session from dropping mid-configuration when a router runs an active debug, while viewing live console-like logs remotely, what EXEC command should they issue?",
+      "options": [
+        { "id": "a", "text": "terminal monitor" },
+        { "id": "b", "text": "logging synchronous only on console 0" },
+        { "id": "c", "text": "service timestamps uptime" },
+        { "id": "d", "text": "no logging buffered" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`terminal monitor` streams syslog/debug output to the current VTY session (default sends only to console 0 and syslog servers/buffer)."
+    },
+    {
+      "id": "m11b-60",
+      "type": "single",
+      "primaryDomain": "4",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Within SNMP architecture, what database stores hierarchical numerical Object Identifiers (OIDs like `1.3.6.1.2.1.1.3` for sysUpTime) readable by NMS pollers?",
+      "options": [
+        { "id": "a", "text": "MIB (Management Information Base)" },
+        { "id": "b", "text": "CAM (Content Addressable Memory) table" },
+        { "id": "c", "text": "DHCP Snooping binding cache" },
+        { "id": "d", "text": "CEF Adjacency database" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "The MIB defines structured OIDs exposed by the SNMP agent on each network device."
+    },
+    {
+      "id": "m11b-61",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.1" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "How does a Distributed Denial of Service (DDoS) volumetric attack exhaust a corporate Internet circuit differently from a single-source port scan?",
+      "options": [
+        { "id": "a", "text": "Thousands of compromised botnet endpoints flood the public WAN link simultaneously, saturating bandwidth and firewall state tables" },
+        { "id": "b", "text": "A DDoS exploits only physical console ports via RS-232 serial" },
+        { "id": "c", "text": "Port scans alter STP Root Bridge priorities automatically" },
+        { "id": "d", "text": "Volumetric DDoS attacks require insider SSH credentials" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Volumetric DDoS attacks recruit widely distributed botnets to overwhelm target pipes or compute capacity."
+    },
+    {
+      "id": "m11b-62",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.2" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Why do security teams enforce MFA (Multifactor Authentication) for VPN and admin portal logins rather than passwords alone?",
+      "options": [
+        { "id": "a", "text": "Requiring an independent possession/biometric factor defeats stolen or phished single-factor passwords" },
+        { "id": "b", "text": "MFA eliminates TLS certificate checks on HTTPS portals" },
+        { "id": "c", "text": "MFA speeds up DNS UDP queries by 50%" },
+        { "id": "d", "text": "MFA removes the need for ACLs on perimeter routers" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Combining knowledge (password) with possession (hardware key/TOTP) or inherence prevents credential-only compromise."
+    },
+    {
+      "id": "m11b-63",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.3" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "In `line vty 0 4`, why is configuring `login local` alongside `transport input ssh` safer than setting a shared line `password <pw>` with `login`?",
+      "options": [
+        { "id": "a", "text": "Individual named accounts (`username ... secret`) identify WHO logged in and avoid weak Type-7 shared VTY passwords" },
+        { "id": "b", "text": "It allows unauthenticated Telnet connections as fallback" },
+        { "id": "c", "text": "It forces every VTY session through SNMPv2c" },
+        { "id": "d", "text": "It disables privilege level 15 exec prompts" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`login local` authenticates named local accounts with hashed secrets for accountability when central AAA isn't used."
+    },
+    {
+      "id": "m11b-64",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Standard ACL Troubleshooting",
+        "text": "ip access-list standard BLOCK_FINANCE\n 10 deny 10.50.0.0 0.0.0.255\n! Applied inbound on Router interface Gi0/0 (LAN 10.50.0.0/24)"
+      },
+      "prompt": "Refer to `BLOCK_FINANCE`. A technician meant to block ONLY `10.50.0.0/24` while letting all other subnets pass through `Gi0/0`, yet ALL subnets on `Gi0/0` stop communicating. What missing rule caused the outage?",
+      "options": [
+        { "id": "a", "text": "No `permit any` statement follows line 10, so every remaining subnet hits the invisible implicit deny" },
+        { "id": "b", "text": "Standard ACLs must be applied outbound on WAN only" },
+        { "id": "c", "text": "Wildcard 0.0.0.255 blocks IPv6 instead of IPv4" },
+        { "id": "d", "text": "Sequence 10 must be numbered 1 instead" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "An ACL containing solely `deny` ACEs blocks 100% of traffic because unmatched packets hit the trailing implicit `deny any`."
+    },
+    {
+      "id": "m11b-65",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Where should a Standard IPv4 ACL (matching source IP only) be placed when blocking `192.168.30.0/24` from reaching `Server VLAN 90` (`Gi0/2` on a multi-VLAN router) without breaking `192.168.30.0/24` access to VLAN 10 (`Gi0/1`) or Internet (`Gi0/3`)?",
+      "options": [
+        { "id": "a", "text": "Outbound on Gi0/2 (closest to destination Server VLAN 90)" },
+        { "id": "b", "text": "Inbound on the 192.168.30.0/24 client interface" },
+        { "id": "c", "text": "Outbound on Gi0/3 toward the ISP" },
+        { "id": "d", "text": "Inbound on Gi0/2" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Standard ACLs only check source IP, so placing one closest to the destination (`Gi0/2 out`) blocks `192.168.30.0/24` from Server VLAN 90 without disrupting its other destinations."
+    },
+    {
+      "id": "m11b-66",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "A switch port shows `%PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 0050.5600.99aa on port GigabitEthernet0/14`, and the port remains `up/up`. Which violation mode is configured on `Gi0/14`?",
+      "options": [
+        { "id": "a", "text": "restrict (drops unauthorized frames, increments counter, logs syslog, keeps link up)" },
+        { "id": "b", "text": "shutdown (default err-disabled mode)" },
+        { "id": "c", "text": "protect (silent drop with zero syslog warnings)" },
+        { "id": "d", "text": "sticky permanent override" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`restrict` keeps the port up while generating syslog/trap violations (`shutdown` disables the port; `protect` is silent)."
+    },
+    {
+      "id": "m11b-67",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "If you enable `ip dhcp snooping` globally (`ip dhcp snooping` and `ip dhcp snooping vlan 10`), what happens by default when a router acts as DHCP relay and receives Option 82 inserted by an untrusted L2 switch?",
+      "options": [
+        { "id": "a", "text": "Cisco IOS access switches insert Option 82 with giaddr 0.0.0.0 by default, which routers drop unless `no ip dhcp snooping information option` is set on the switch (or relay trusts Option 82)" },
+        { "id": "b", "text": "Option 82 doubles client lease duration automatically to 14 days" },
+        { "id": "c", "text": "Switches immediately forward all DHCPOFFER frames from untrusted user ports" },
+        { "id": "d", "text": "DHCP Snooping disables ARP tables across VLAN 10" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "L2 switches with DHCP Snooping add Option 82 (`giaddr 0.0.0.0`) by default, which downstream Cisco DHCP relays/servers drop unless `no ip dhcp snooping information option` or `ip dhcp relay information trust-all` is configured."
+    },
+    {
+      "id": "m11b-68",
+      "type": "multi",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.8" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "selectCount": 2,
+      "prompt": "Select TWO core cryptographic services provided by IPsec Encapsulating Security Payload (ESP).",
+      "options": [
+        { "id": "a", "text": "Confidentiality (symmetric payload encryption such as AES-GCM)" },
+        { "id": "b", "text": "Data integrity and origin authentication (HMAC / AEAD tag)" },
+        { "id": "c", "text": "Automatic 802.1Q VLAN trunk tagging inside Ethernet headers" },
+        { "id": "d", "text": "Dynamic BGP ASN allocation from IANA" }
+      ],
+      "answer": { "optionIds": ["a", "b"] },
+      "explanation": "ESP delivers confidentiality, integrity, origin authentication, and anti-replay protection (AH provides integrity/auth without encryption)."
+    },
+    {
+      "id": "m11b-69",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.9" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Why does disabling unused switch ports (`shutdown`) and placing them in an unused blackhole VLAN (`switchport access vlan 999`) lower campus physical attack surface?",
+      "options": [
+        { "id": "a", "text": "Walk-up attackers plugging into idle wall jacks cannot negotiate DTP trunks or reach active user VLANs" },
+        { "id": "b", "text": "It eliminates the need for SSH encryption on VTY lines" },
+        { "id": "c", "text": "It disables STP on core distribution uplinks" },
+        { "id": "d", "text": "It assigns RFC 1918 addresses automatically onto external Internet links" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Shutting down unused ports and isolating them away from VLAN 1 prevents rogue device connection and VLAN hopping."
+    },
+    {
+      "id": "m11b-70",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.10" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "What does Dynamic ARP Inspection's optional validation keyword `ip arp inspection validate src-mac dst-mac ip` verify inside intercepted ARP packets?",
+      "options": [
+        { "id": "a", "text": "Checks consistency between Ethernet frame L2 MACs and embedded ARP payload MACs plus blocks invalid sender/target IPs like 0.0.0.0/255.255.255.255" },
+        { "id": "b", "text": "Forces every DHCP client to acquire an IPv6 link-local lease first" },
+        { "id": "c", "text": "Encrypts ARP broadcasts using RADIUS shared secrets" },
+        { "id": "d", "text": "Converts Broadcast ARP frames into OSPF Hellos" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Additional DAI validation checks match Ethernet header MACs against ARP payload MACs and reject invalid/multicast IPs."
+    },
+    {
+      "id": "m11b-71",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "When enforcing minimum password complexity globally on Cisco IOS (`security passwords min-length 12`), what does IOS prevent?",
+      "options": [
+        { "id": "a", "text": "Creating new local passwords, secrets, or line passwords shorter than 12 characters" },
+        { "id": "b", "text": "Running `show running-config` from privilege level 15" },
+        { "id": "c", "text": "Receiving DHCP leases shorter than 12 hours" },
+        { "id": "d", "text": "Establishing SSH sessions longer than 12 minutes" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`security passwords min-length <n>` rejects short weak passwords during configuration."
+    },
+    {
+      "id": "m11b-72",
+      "type": "single",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.3" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["cisco-ios"],
+      "prompt": "Which command restricts outbound/inbound SSH versions on Cisco IOS so weak legacy SSHv1 (`ip ssh version 1`) cannot be negotiated?",
+      "options": [
+        { "id": "a", "text": "ip ssh version 2" },
+        { "id": "b", "text": "transport output ssh1" },
+        { "id": "c", "text": "crypto key zeroize rsa" },
+        { "id": "d", "text": "login block-for 120 attempts 3 within 60 only" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "`ip ssh version 2` enforces SSH protocol v2 exclusively (disabling vulnerable v1 fallback)."
+    },
+    {
+      "id": "m11b-73",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.1" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Which operational metric shrinks most dramatically when switching from manual SSH device-by-device VLAN updates to automated API-driven configuration workflows?",
+      "options": [
+        { "id": "a", "text": "Deployment cycle time and human configuration drift/error rate across dozens of switches" },
+        { "id": "b", "text": "Physical fiber speed limits on optical transceivers" },
+        { "id": "c", "text": "Number of bits inside an IPv4 header" },
+        { "id": "d", "text": "Minimum Ethernet frame size" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Automation standardizes execution across fleets, slashing repetitive human error and config drift."
+    },
+    {
+      "id": "m11b-74",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.2" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Within a software-defined network controller, what distinguishes the **underlay** network from the **overlay** network in Cisco SD-Access?",
+      "options": [
+        { "id": "a", "text": "The underlay provides physical IP reachability (switches/routers/IS-IS/OSPF), whereas the overlay encapsulates tenant traffic (VXLAN/LISP) across that IP fabric" },
+        { "id": "b", "text": "The overlay consists of copper Cat6 cables while the underlay consists of cloud HTML pages" },
+        { "id": "c", "text": "Underlay packets bypass IP headers completely using CDP frames" },
+        { "id": "d", "text": "Overlays run exclusively on serial HDLC links" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "The physical routed fabric is the underlay; virtual tunnels (LISP/VXLAN) riding atop it form the programmable overlay."
+    },
+    {
+      "id": "m11b-75",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "When automating Cisco Catalyst Center REST API calls in Python, what purpose does requesting `/dna/system/api/v1/auth/token` with HTTP Basic credentials achieve?",
+      "options": [
+        { "id": "a", "text": "Obtains a time-limited X-Auth-Token passed in headers of subsequent REST requests" },
+        { "id": "b", "text": "Downloads the Catalyst 9300 IOS XE firmware `.bin` file directly" },
+        { "id": "c", "text": "Pushes a factory reset across all campus switches" },
+        { "id": "d", "text": "Converts YAML playbooks into XML SNMP MIB files" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Token-based REST APIs trade initial credentials for a short-lived auth token (`X-Auth-Token` or `Authorization: Bearer`) reused on API calls."
+    },
+    {
+      "id": "m11b-76",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Compare Puppet and Ansible configuration-management architectures regarding control-node communication.",
+      "options": [
+        { "id": "a", "text": "Puppet traditionally uses a pull model with client agents checking into a Puppet Primary over TCP 8140, whereas Ansible pushes tasks agentlessly over SSH/NETCONF/HTTP" },
+        { "id": "b", "text": "Ansible requires installing Ruby daemons onto Catalyst 2960 switches" },
+        { "id": "c", "text": "Puppet connects strictly via unencrypted RS-232 console cables" },
+        { "id": "d", "text": "Both tools refuse to configure VLANs on network infrastructure" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Puppet defaults to agent-based pull convergence; Ansible is agentless push over SSH/APIs."
+    },
+    {
+      "id": "m11b-77",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "Which structured data encoding format wraps every field inside matching `<key>value</key>` angle-bracket tags and is used natively by NETCONF?",
+      "options": [
+        { "id": "a", "text": "XML (eXtensible Markup Language)" },
+        { "id": "b", "text": "JSON" },
+        { "id": "c", "text": "YAML" },
+        { "id": "d", "text": "INI" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "NETCONF encodes RPCs and YANG configuration trees in XML (`<rpc>...</rpc>`)."
+    },
+    {
+      "id": "m11b-78",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.7" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "In model-driven programmability, what role does YANG (Yet Another Next Generation, RFC 7950) fulfill?",
+      "options": [
+        { "id": "a", "text": "Schema modeling language defining valid configuration/operational data hierarchies, types, and constraints carried by NETCONF/RESTCONF" },
+        { "id": "b", "text": "Transport encryption cipher suite replacing AES-GCM in SSHv2" },
+        { "id": "c", "text": "Wireless channel-hopping modulation used in 6 GHz Wi-Fi" },
+        { "id": "d", "text": "Python web server runtime bundled into Cisco IOS ROMMON" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "YANG models the hierarchical structure and data constraints of network config/state independent of the encoding/transport."
+    },
+    {
+      "id": "m11b-79",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3" }],
+      "difficulty": "beginner",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "What Cisco Catalyst Center (DNA Center) capability lets operations verify end-to-end client onboarding latency, RF SNR health, and wired path traces from one Assurance timeline?",
+      "options": [
+        { "id": "a", "text": "Assurance / Client 360 and Path Trace telemetry analytics" },
+        { "id": "b", "text": "VTPv1 Server database replication" },
+        { "id": "c", "text": "Static NAT translation clear" },
+        { "id": "d", "text": "Manual loopback ping loops" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "Catalyst Center Assurance correlates streaming telemetry, ISE auth logs, and Path Trace visuals for wired/wireless triage."
+    },
+    {
+      "id": "m11b-80",
+      "type": "single",
+      "primaryDomain": "6",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
+      "difficulty": "intermediate",
+      "points": 1,
+      "sourceIds": ["bp-v1-1"],
+      "prompt": "When sending a REST `PATCH` vs `PUT` request to update ONLY the description field on interface `GigabitEthernet0/2` via RESTCONF, how do the two methods differ?",
+      "options": [
+        { "id": "a", "text": "`PATCH` updates only the specified target field(s), whereas `PUT` replaces the entire resource representation at that URI" },
+        { "id": "b", "text": "`PUT` deletes the interface permanently before recreating it" },
+        { "id": "c", "text": "`PATCH` is read-only like `GET`" },
+        { "id": "d", "text": "`PUT` runs over UDP port 830 while `PATCH` requires Telnet" }
+      ],
+      "answer": { "optionId": "a" },
+      "explanation": "HTTP `PUT` replaces the complete target resource state; `PATCH` applies partial field updates."
+    }
+  ]
+}

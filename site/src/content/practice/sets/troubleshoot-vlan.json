@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-vlan",
+  "slug": "troubleshoot-vlan",
+  "title": "VLAN access/trunk mismatch",
+  "description": "Five incident diagnosis tasks isolating access VLAN misassignments, trunk allowed-list omissions, and native VLAN mismatches.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored Catalyst switching fault case based on IEEE 802.1Q and Cisco Catalyst docs.",
+  "sources": {
+    "cisco-vlan": {
+      "title": "Cisco Catalyst Switching VLAN and Trunk Troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": ["PTL-0009", "PTL-0018", "PTL-0044"],
+  "relatedToolSlugs": ["vlan-configuration-generator"],
+  "items": [
+    {
+      "id": "tr-vl-01",
+      "type": "single",
+      "scenarioId": "tr-vl",
+      "prompt": "Incident: Hosts on SW-ACC1 VLAN 20 (10.20.0.0/24) cannot ping their default gateway on Core-SW (10.20.0.1). Inspect the trunk output from Core-SW and SW-ACC1. What are the two faults on this trunk link?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-vlan"],
+      "relatedLabIds": ["PTL-0044"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative show interfaces trunk comparison",
+        "text": "--- Core-SW ---\nPort   Mode   Encapsulation  Status    Native vlan\nGi0/1  on     802.1q         trunking  99\nPort   Vlans allowed on trunk\nGi0/1  10,99\n\n--- SW-ACC1 ---\nPort   Mode   Encapsulation  Status    Native vlan\nGi0/1  on     802.1q         trunking  1\nPort   Vlans allowed on trunk\nGi0/1  10,20,99"
+      },
+      "explanation": "Core-SW Gi0/1 omits VLAN 20 from 'Vlans allowed on trunk', AND Core-SW uses native VLAN 99 while SW-ACC1 uses native VLAN 1.",
+      "options": [
+        { "id": "a", "text": "Core-SW omits VLAN 20 from its allowed list, and native VLANs mismatch (99 vs 1)" },
+        { "id": "b", "text": "SW-ACC1 is stuck in access mode instead of trunking" },
+        { "id": "c", "text": "Core-SW uses ISL instead of 802.1q encapsulation" },
+        { "id": "d", "text": "VLAN 10 must be removed before VLAN 20 can forward" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-vl-02",
+      "type": "single",
+      "scenarioId": "tr-vl",
+      "prompt": "Which command on Core-SW Gi0/1 safely adds VLAN 20 to the trunk without accidentally removing VLANs 10 and 99?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-vlan"],
+      "relatedLabIds": ["PTL-0044"],
+      "relatedToolSlugs": ["vlan-configuration-generator"],
+      "explanation": "'switchport trunk allowed vlan add 20' appends VLAN 20 to the existing allowed list instead of overwriting it.",
+      "options": [
+        { "id": "a", "text": "switchport trunk allowed vlan add 20" },
+        { "id": "b", "text": "switchport trunk allowed vlan 20" },
+        { "id": "c", "text": "switchport access vlan 20" },
+        { "id": "d", "text": "switchport trunk native vlan 20" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-vl-03",
+      "type": "single",
+      "scenarioId": "tr-vl",
+      "prompt": "A second user connected to SW-ACC1 Fa0/12 still cannot reach VLAN 20 after the trunk is repaired. 'show vlan brief' on SW-ACC1 shows Fa0/12 under VLAN 1 while VLAN 20 shows 'inactive'. What does 'VLAN 20' missing or Fa0/12 in VLAN 1 require?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-vlan"],
+      "relatedLabIds": ["PTL-0009"],
+      "explanation": "Fa0/12 must be configured with 'switchport mode access' and 'switchport access vlan 20', and VLAN 20 must exist and be active (not shut down) in the VLAN database.",
+      "options": [
+        { "id": "a", "text": "Assign Fa0/12 to VLAN 20 ('switchport access vlan 20') and ensure VLAN 20 is active" },
+        { "id": "b", "text": "Change Fa0/12 to 'switchport mode trunk'" },
+        { "id": "c", "text": "Delete VLAN 1 from SW-ACC1" },
+        { "id": "d", "text": "Enable DTP desirable on Fa0/12" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-vl-04",
+      "type": "single",
+      "scenarioId": "tr-vl",
+      "prompt": "What command on SW-ACC1 Gi0/1 resolves the native VLAN mismatch with Core-SW (native VLAN 99)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-vlan"],
+      "relatedLabIds": ["PTL-0018"],
+      "explanation": "Configuring 'switchport trunk native vlan 99' on SW-ACC1 Gi0/1 aligns both ends of the trunk to native VLAN 99.",
+      "options": [
+        { "id": "a", "text": "switchport trunk native vlan 99" },
+        { "id": "b", "text": "switchport access vlan 99" },
+        { "id": "c", "text": "no cdp enable" },
+        { "id": "d", "text": "vlan 99 shutdown" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-vl-05",
+      "type": "single",
+      "scenarioId": "tr-vl",
+      "prompt": "Once corrected, which single output on Core-SW confirms VLAN 20 is actively forwarding across trunk Gi0/1?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-vlan"],
+      "relatedLabIds": ["PTL-0044"],
+      "explanation": "'show interfaces trunk' lists VLAN 20 under both 'Vlans allowed on trunk' and 'Vlans in spanning tree forwarding state and not pruned'.",
+      "options": [
+        { "id": "a", "text": "VLAN 20 appears in 'Vlans in spanning tree forwarding state' in 'show interfaces trunk'" },
+        { "id": "b", "text": "VLAN 20 appears in 'show ip arp'" },
+        { "id": "c", "text": "Gi0/1 appears in 'show vlan brief' under VLAN 20" },
+        { "id": "d", "text": "'show cdp neighbors' lists VLAN 20" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

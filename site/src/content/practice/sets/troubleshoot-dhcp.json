@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-dhcp",
+  "slug": "troubleshoot-dhcp",
+  "title": "DHCP relay or exhaustion",
+  "description": "Five incident diagnosis tasks covering DHCP relay misdirection, pool exhaustion, gateway exclusions, and snooping untrusted uplinks.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored DHCP fault case based on RFC 2131 and Cisco IOS DHCP documentation.",
+  "sources": {
+    "rfc2131": {
+      "title": "RFC 2131 DHCP",
+      "url": "https://www.rfc-editor.org/info/rfc2131"
+    },
+    "cisco-dhcp": {
+      "title": "Cisco IOS DHCP Server and Relay Troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-ipv4-addr-0.html"
+    }
+  },
+  "relatedLabIds": ["PTL-0012", "PTL-0038", "PTL-0052"],
+  "relatedToolSlugs": ["dhcp-configuration-generator"],
+  "items": [
+    {
+      "id": "tr-dh-01",
+      "type": "single",
+      "scenarioId": "tr-dh",
+      "prompt": "Incident: Clients in VLAN 30 (192.168.30.0/24) behind router R-BR1 receive 169.254.x.x APIPA addresses. The centralized DHCP server is 10.0.90.10. Inspect R-BR1's interface config. Why do clients fail to reach the DHCP server?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-dhcp"],
+      "relatedLabIds": ["PTL-0052"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative R-BR1 relay configuration",
+        "text": "interface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 192.168.30.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n description Uplink to Core\n ip address 10.0.12.2 255.255.255.252\n ip helper-address 10.0.90.10"
+      },
+      "explanation": "'ip helper-address 10.0.90.10' was mistakenly placed on the WAN uplink Gi0/1 instead of the client-facing subinterface Gi0/0.30 where client DHCPDISCOVER broadcasts arrive.",
+      "options": [
+        { "id": "a", "text": "ip helper-address is configured on WAN Gi0/1 instead of client-facing Gi0/0.30" },
+        { "id": "b", "text": "ip helper-address only works with IPv6" },
+        { "id": "c", "text": "DHCP server 10.0.90.10 must be in 192.168.30.0/24" },
+        { "id": "d", "text": "Subinterface Gi0/0.30 cannot hold a /24 subnet" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dh-02",
+      "type": "single",
+      "scenarioId": "tr-dh",
+      "prompt": "After moving 'ip helper-address 10.0.90.10' to Gi0/0.30, some clients work, but 15 minutes later newly connected laptops again fail to obtain leases. 'show ip dhcp pool' on the server shows Pool 192.168.30.0/28 with 'Leased addresses: 14, Excluded: 0'. What happened?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc2131", "cisco-dhcp"],
+      "relatedLabIds": ["PTL-0012"],
+      "relatedToolSlugs": ["dhcp-configuration-generator"],
+      "explanation": "A /28 pool has only 14 usable host addresses (.1–.14). All 14 addresses are leased (pool exhaustion), and 0 exclusions means even the gateway IP could conflict.",
+      "options": [
+        { "id": "a", "text": "The /28 DHCP pool is exhausted (all 14 usable addresses are leased) and lacks gateway exclusion" },
+        { "id": "b", "text": "DHCP servers only allow 14 total clients per router globally" },
+        { "id": "c", "text": "The DHCPACK packet exceeded 1500 bytes" },
+        { "id": "d", "text": "R-BR1's ARP cache cleared the helper address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dh-03",
+      "type": "single",
+      "scenarioId": "tr-dh",
+      "prompt": "Before expanding the pool to 192.168.30.0/24, why did the server issue IP conflict warnings for 192.168.30.1 on the LAN?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-dhcp"],
+      "relatedLabIds": ["PTL-0012"],
+      "explanation": "Without 'ip dhcp excluded-address 192.168.30.1', the DHCP server leased the router's own gateway IP (.1) to a workstation.",
+      "options": [
+        { "id": "a", "text": "192.168.30.1 was not excluded with 'ip dhcp excluded-address' and got leased to a host" },
+        { "id": "b", "text": "192.168.30.1 is a multicast address" },
+        { "id": "c", "text": "DNS servers cannot share a subnet with default gateways" },
+        { "id": "d", "text": "Switch PortFast duplicates gateway IPs" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dh-04",
+      "type": "single",
+      "scenarioId": "tr-dh",
+      "prompt": "Meanwhile on SW-ACCESS, an engineer enabled 'ip dhcp snooping' and 'ip dhcp snooping vlan 30', after which NO clients in VLAN 30 received DHCPOFFERs. What switchport setting was missed?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-dhcp"],
+      "relatedLabIds": ["PTL-0038"],
+      "explanation": "All ports default to untrusted under DHCP snooping, causing SW-ACCESS to drop DHCPOFFER/DHCPACK packets arriving from R-BR1 until the uplink trunk is marked 'ip dhcp snooping trust'.",
+      "options": [
+        { "id": "a", "text": "Configuring 'ip dhcp snooping trust' on the uplink trunk toward R-BR1" },
+        { "id": "b", "text": "Configuring 'ip dhcp snooping trust' on all user PC access ports" },
+        { "id": "c", "text": "Disabling 'ip helper-address' on R-BR1" },
+        { "id": "d", "text": "Changing VLAN 30 to native VLAN 1" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-dh-05",
+      "type": "single",
+      "scenarioId": "tr-dh",
+      "prompt": "Which command on SW-ACCESS verifies that clients on VLAN 30 successfully acquired leases and populated the snooping database?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-dhcp"],
+      "relatedLabIds": ["PTL-0038"],
+      "explanation": "'show ip dhcp snooping binding' lists each client MAC, leased IP, lease time, VLAN, and access port.",
+      "options": [
+        { "id": "a", "text": "show ip dhcp snooping binding" },
+        { "id": "b", "text": "show ip nat translations" },
+        { "id": "c", "text": "show standby brief" },
+        { "id": "d", "text": "show port-security address" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccna-v2-0-domain-3",
+  "slug": "ccna-v2-0-domain-3",
+  "title": "CCNA 200-301 v2.0: IP routing",
+  "description": "Twenty original items aligned to CCNA v2.0 Domain 3 covering routing table analysis, IPv4/IPv6 static routes, OSPFv2, OSPFv3 for IPv6, and HSRP/VRRP status verification.",
+  "track": "ccna",
+  "kind": "domain",
+  "blueprint": "ccna-v2.0",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored from CCNA 200-301 v2.0 Exam Topics, RFC 2328 (OSPFv2), RFC 5340 (OSPFv3), and RFC 5798 (VRRPv3).",
+  "sources": {
+    "bp-v2-0": {
+      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    },
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "rfc5340": {
+      "title": "RFC 5340 OSPF for IPv6 (OSPFv3)",
+      "url": "https://www.rfc-editor.org/info/rfc5340"
+    },
+    "cisco-routing": {
+      "title": "Cisco IOS IP Routing Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "items": [
+    {
+      "id": "v20d3-01",
+      "type": "single",
+      "prompt": "In OSPFv3 for IPv6 (RFC 5340), which type of IPv6 address is used as the next-hop and Hello source on point-to-point and broadcast Ethernet interfaces?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.4" }],
+      "sourceIds": ["rfc5340"],
+      "relatedLabIds": ["PTL-0034"],
+      "explanation": "OSPFv3 runs per-link and uses each interface's IPv6 link-local address (fe80::/10) as the source of OSPFv3 packets and as the next hop in routing table entries.",
+      "options": [
+        { "id": "a", "text": "Link-local IPv6 address (fe80::/10)" },
+        { "id": "b", "text": "Global unicast address only" },
+        { "id": "c", "text": "Unique local address (fc00::/7)" },
+        { "id": "d", "text": "IPv4 loopback address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-02",
+      "type": "single",
+      "prompt": "A Cisco IOS router running OSPFv3 has only IPv6 addresses configured on its interfaces (no IPv4 addresses anywhere). What happens when 'ipv6 router ospf 10' starts without a manual 'router-id'?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.4" }],
+      "sourceIds": ["rfc5340", "cisco-routing"],
+      "relatedLabIds": ["PTL-0034"],
+      "explanation": "OSPFv3 still requires a 32-bit Router ID in dotted-decimal format. If no IPv4 addresses exist on any up/up interface, OSPFv3 fails to start until 'router-id A.B.C.D' is manually configured.",
+      "options": [
+        { "id": "a", "text": "The OSPFv3 process fails to form adjacencies until a 32-bit router-id is manually set" },
+        { "id": "b", "text": "IOS uses the 128-bit IPv6 address as the Router ID" },
+        { "id": "c", "text": "IOS hashes the MAC address into a 32-bit integer automatically" },
+        { "id": "d", "text": "OSPFv3 defaults to Router ID 0.0.0.0 and runs normally" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-03",
+      "type": "single",
+      "prompt": "How is an interface enabled for Area 0 under traditional Cisco IOS OSPFv3 configuration?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.4" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0034"],
+      "explanation": "Unlike OSPFv2's 'network <ip> <wildcard> area <id>', OSPFv3 enables interfaces directly in interface configuration mode using 'ipv6 ospf <pid> area <area-id>'.",
+      "options": [
+        { "id": "a", "text": "ipv6 ospf <pid> area 0 under interface configuration mode" },
+        { "id": "b", "text": "network 2001:db8::/32 area 0 under router ospf" },
+        { "id": "c", "text": "ipv6 route ::/0 area 0" },
+        { "id": "d", "text": "ip ospf 1 area 0" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-04",
+      "type": "single",
+      "prompt": "Refer to the exhibit from 'show standby brief'. Router R1 has priority 110 (Preempt enabled) and R2 has priority 100. After R1 reboots and comes back online, which state will R1 assume?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.5" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0032"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative R2 show standby brief while R1 is booting",
+        "text": "Interface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   100   Active  local           unknown         192.168.10.1"
+      },
+      "explanation": "Because R1 has higher priority (110 > 100) AND preemption enabled ('P'), R1 reclaims the Active gateway role once it boots and exchanges HSRP Hellos.",
+      "options": [
+        { "id": "a", "text": "R1 preempts R2 and becomes the Active HSRP router" },
+        { "id": "b", "text": "R1 remains Standby until R2 manually reloads" },
+        { "id": "c", "text": "Both routers share Active state simultaneously for group 10" },
+        { "id": "d", "text": "HSRP enters Init permanently due to priority conflict" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-05",
+      "type": "matching",
+      "prompt": "Match each First Hop Redundancy Protocol characteristic to HSRP or VRRP.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "HSRP uses Active/Standby roles with preemption disabled by default. VRRP (IEEE/IETF standard) uses Master/Backup roles, enables preemption by default, and permits using a router's real interface IP as the virtual IP.",
+      "left": [
+        { "id": "hsrp", "text": "HSRP" },
+        { "id": "vrrp", "text": "VRRP" }
+      ],
+      "right": [
+        { "id": "hsrpd", "text": "Active/Standby roles; preemption off by default" },
+        { "id": "vrrpd", "text": "IETF standard Master/Backup roles; preemption on by default" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "hsrp", "rightId": "hsrpd" },
+          { "leftId": "vrrp", "rightId": "vrrpd" }
+        ]
+      }
+    },
+    {
+      "id": "v20d3-06",
+      "type": "single",
+      "prompt": "What multicast IPv6 address do all OSPFv3 routers listen on for Hello packets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.4" }],
+      "sourceIds": ["rfc5340"],
+      "explanation": "OSPFv3 AllSPFRouters is ff02::5 (analogous to IPv4 224.0.0.5), and AllDRouters is ff02::6.",
+      "options": [
+        { "id": "a", "text": "ff02::5" },
+        { "id": "b", "text": "ff02::6" },
+        { "id": "c", "text": "ff02::1" },
+        { "id": "d", "text": "ff02::2" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-07",
+      "type": "single",
+      "prompt": "Which command must be enabled globally on a Cisco IOS router before it forwards IPv6 packets between interfaces or runs OSPFv3?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.2" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0001"],
+      "explanation": "IPv6 routing is disabled by default on many IOS routers; 'ipv6 unicast-routing' enables global IPv6 packet forwarding and dynamic IPv6 routing protocols.",
+      "options": [
+        { "id": "a", "text": "ipv6 unicast-routing" },
+        { "id": "b", "text": "ipv6 enable all" },
+        { "id": "c", "text": "ip routing v6" },
+        { "id": "d", "text": "ipv6 cef" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-08",
+      "type": "single",
+      "prompt": "In the exhibit, R1 has a static route 'ip route 172.16.20.0 255.255.255.0 198.51.100.2' and an OSPF route for 172.16.20.0/24 (AD 110). Which route is installed in the RIB?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.1" }],
+      "sourceIds": ["cisco-routing"],
+      "exhibit": {
+        "kind": "table",
+        "title": "Candidate routes for exact prefix 172.16.20.0/24",
+        "columns": ["Source", "Prefix", "Default AD", "Metric"],
+        "rows": [
+          ["Static", "172.16.20.0/24", "1", "0"],
+          ["OSPFv2", "172.16.20.0/24", "110", "12"]
+        ]
+      },
+      "explanation": "When prefix lengths are identical (/24 vs /24), the router picks the source with the lowest Administrative Distance: Static (1) beats OSPF (110).",
+      "options": [
+        { "id": "a", "text": "The static route (AD 1)" },
+        { "id": "b", "text": "The OSPFv2 route (AD 110)" },
+        { "id": "c", "text": "Both are installed for ECMP" },
+        { "id": "d", "text": "Neither; metric 0 is invalid" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-09",
+      "type": "single",
+      "prompt": "A branch router connects to its primary ISP via Gi0/0 and a backup LTE router via Gi0/1 (next hop 192.0.2.6). Which command configures a floating IPv6 default route with AD 200 via the backup LTE router?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.2" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0027", "PTL-0028"],
+      "relatedToolSlugs": ["static-route-generator"],
+      "explanation": "IPv6 default prefix is '::/0', and appending '200' sets the Administrative Distance to 200 (higher than default static AD 1 or OSPFv3 AD 110).",
+      "options": [
+        { "id": "a", "text": "ipv6 route ::/0 2001:db8:ff::6 200" },
+        { "id": "b", "text": "ip route 0.0.0.0 0.0.0.0 192.0.2.6 200" },
+        { "id": "c", "text": "ipv6 route ::/128 2001:db8:ff::6 200" },
+        { "id": "d", "text": "ipv6 default-gateway 2001:db8:ff::6 200" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-10",
+      "type": "single",
+      "prompt": "On a point-to-point WAN Ethernet link between two OSPFv2 routers, what benefit does configuring 'ip ospf network point-to-point' on both interfaces provide?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.3" }],
+      "sourceIds": ["rfc2328", "cisco-routing"],
+      "explanation": "Setting 'ip ospf network point-to-point' skips DR/BDR election (and its 40-second wait timer), simplifying LSDB state and speeding adjacency convergence on two-router links.",
+      "options": [
+        { "id": "a", "text": "Skips DR/BDR election and speeds up adjacency convergence" },
+        { "id": "b", "text": "Disables Hello packets completely" },
+        { "id": "c", "text": "Forces the interface into Area 1 automatically" },
+        { "id": "d", "text": "Doubles physical interface bandwidth" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-11",
+      "type": "single",
+      "prompt": "Inspect the exhibit. Host A (10.1.1.10) pings Host B (10.1.3.10), and 'traceroute' stops at R2. R1 has a static route to 10.1.3.0/24 via R2, and R2 has 10.1.3.0/24 connected, but R2 has no route back to 10.1.1.0/24. Why does ping fail?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.1" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0048"],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Hub-and-spoke branch routing",
+        "alt": "Host A (10.1.1.10) connects to R1; R1 connects to R2; R2 connects to Host B (10.1.3.10).",
+        "nodes": [
+          { "id": "ha", "label": "Host A", "kind": "pc" },
+          { "id": "r1", "label": "R1", "kind": "router" },
+          { "id": "r2", "label": "R2", "kind": "router" },
+          { "id": "hb", "label": "Host B", "kind": "pc" }
+        ],
+        "links": [
+          { "from": "ha", "to": "r1", "label": "10.1.1.0/24" },
+          { "from": "r1", "to": "r2", "label": "10.1.2.0/30" },
+          { "from": "r2", "to": "hb", "label": "10.1.3.0/24" }
+        ]
+      },
+      "explanation": "IP routing requires bidirectional reachability. Forward ICMP Echo Requests reach Host B, but R2 drops Host B's ICMP Echo Replies because R2 lacks a return route to 10.1.1.0/24.",
+      "options": [
+        { "id": "a", "text": "R2 lacks a return route to 10.1.1.0/24 so ICMP replies cannot return to Host A" },
+        { "id": "b", "text": "Static routes only forward UDP, not ICMP" },
+        { "id": "c", "text": "R1 must use a /30 mask on Host A's LAN" },
+        { "id": "d", "text": "OSPF DR election failed on Host A" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-12",
+      "type": "single",
+      "prompt": "Two routers R1 and R2 run OSPFv2 across Ethernet link Gi0/0. Both have default priority 1. R1's Router ID is 1.1.1.1 and R2's Router ID is 2.2.2.2. Both boot simultaneously. Which router becomes the Designated Router (DR)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.3" }],
+      "sourceIds": ["rfc2328"],
+      "relatedLabIds": ["PTL-0029"],
+      "explanation": "In OSPF DR election, the highest interface priority wins; when priorities tie (1 vs 1), the highest Router ID wins: R2 (2.2.2.2).",
+      "options": [
+        { "id": "a", "text": "R2 (2.2.2.2)" },
+        { "id": "b", "text": "R1 (1.1.1.1)" },
+        { "id": "c", "text": "Neither; a tie prevents DR election" },
+        { "id": "d", "text": "Whichever has the lowest MAC address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-13",
+      "type": "single",
+      "prompt": "In OSPFv2, which command makes a router interface never become DR or BDR on a shared broadcast segment while still participating as a DROTHER?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.3" }],
+      "sourceIds": ["rfc2328", "cisco-routing"],
+      "relatedLabIds": ["PTL-0029"],
+      "explanation": "Setting 'ip ospf priority 0' on an interface makes the router ineligible to become DR or BDR on that segment.",
+      "options": [
+        { "id": "a", "text": "ip ospf priority 0" },
+        { "id": "b", "text": "passive-interface Gi0/0" },
+        { "id": "c", "text": "ip ospf cost 65535" },
+        { "id": "d", "text": "ip ospf dead-interval 0" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-14",
+      "type": "multi",
+      "prompt": "Select the two verification commands that show active OSPFv3 neighbor adjacencies and IPv6 routes learned via OSPFv3.",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.4" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0034"],
+      "explanation": "'show ipv6 ospf neighbor' displays OSPFv3 neighbor states, and 'show ipv6 route ospf' filters the IPv6 routing table for OSPFv3-learned prefixes.",
+      "options": [
+        { "id": "a", "text": "show ipv6 ospf neighbor" },
+        { "id": "b", "text": "show ipv6 route ospf" },
+        { "id": "c", "text": "show ip ospf database" },
+        { "id": "d", "text": "show standby brief" }
+      ],
+      "selectCount": 2,
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "v20d3-15",
+      "type": "single",
+      "prompt": "Why does an OSPF DR/BDR election NOT preempt immediately when a new router with a higher priority (255) joins an existing multi-access segment where a DR and BDR are already elected?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.3" }],
+      "sourceIds": ["rfc2328"],
+      "relatedLabIds": ["PTL-0029"],
+      "explanation": "By RFC 2328 design, OSPF DR/BDR election is non-preemptive to avoid disrupting active neighbor adjacencies and LSA flooding whenever a router joins or recovers.",
+      "options": [
+        { "id": "a", "text": "OSPF DR/BDR election is non-preemptive to maintain routing stability" },
+        { "id": "b", "text": "Priority 255 disables OSPF on the interface" },
+        { "id": "c", "text": "OSPF waits 24 hours before running SPF again" },
+        { "id": "d", "text": "Priority values are ignored unless authentication is enabled" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-16",
+      "type": "input",
+      "prompt": "An OSPFv2 path from R1 to Server-LAN crosses a 100 Mbps FastEthernet link and a 1 Gbps GigabitEthernet link. Using Cisco's default reference bandwidth of 100 Mbps, what is the total OSPF path cost across those two links?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.3" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedToolSlugs": ["ospf-cost-calculator"],
+      "explanation": "With default 100 Mbps reference bandwidth: FastEthernet = floor(100/100) = 1, GigabitEthernet = max(1, floor(100/1000)) = 1. Total cost = 1 + 1 = 2.",
+      "answer": { "format": "integer", "value": "2" }
+    },
+    {
+      "id": "v20d3-17",
+      "type": "single",
+      "prompt": "When configuring an IPv4 static route on a multi-access Ethernet interface (for example, 'ip route 10.50.0.0 255.255.255.0 Gi0/0' without a next-hop IP), what operational issue can occur?",
+      "points": 1,
+      "difficulty": "advanced",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.2" }],
+      "sourceIds": ["cisco-routing"],
+      "explanation": "Without a next-hop IP on a broadcast Ethernet interface, the router treats 10.50.0.0/24 as directly attached and ARPs for every individual destination IP—relying on proxy ARP and swelling the ARP cache.",
+      "options": [
+        { "id": "a", "text": "Excessive ARP requests and reliance on upstream Proxy ARP for every destination IP" },
+        { "id": "b", "text": "IOS converts the static route into an OSPF Type 1 LSA" },
+        { "id": "c", "text": "The interface switches automatically to half duplex" },
+        { "id": "d", "text": "All packets are encapsulated in IPv6" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-18",
+      "type": "single",
+      "prompt": "In HSRP, what mechanism reduces an active router's priority automatically when its upstream WAN interface goes down so the standby router can take over?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.5" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0032"],
+      "explanation": "HSRP interface/object tracking ('standby <grp> track <int|obj> decrement <val>') lowers the router's priority on uplink loss so a preempting standby takes over.",
+      "options": [
+        { "id": "a", "text": "HSRP interface/object tracking" },
+        { "id": "b", "text": "OSPF passive-interface default" },
+        { "id": "c", "text": "STP BPDU Filter" },
+        { "id": "d", "text": "DHCP excluded-address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-19",
+      "type": "single",
+      "prompt": "On a single-area OSPFv2 network, why should loopback interfaces typically be advertised or assigned to Area 0?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.3" }],
+      "sourceIds": ["rfc2328"],
+      "relatedLabIds": ["PTL-0011"],
+      "explanation": "Loopback interfaces never go down physically (unless administratively shut down), providing stable /32 management IPs and deterministic OSPF Router IDs.",
+      "options": [
+        { "id": "a", "text": "Loopbacks stay up regardless of physical link flaps, providing stable Router IDs and management reachability" },
+        { "id": "b", "text": "Loopbacks bypass IP routing tables completely" },
+        { "id": "c", "text": "Loopbacks carry 802.1Q trunk tags across WAN circuits" },
+        { "id": "d", "text": "OSPF refuses to route Ethernet LANs unless at least 4 loopbacks exist" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d3-20",
+      "type": "single",
+      "prompt": "Which route code in 'show ipv6 route' identifies a route learned dynamically via OSPFv3?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "3.1" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0034"],
+      "explanation": "In Cisco IOS 'show ipv6 route', 'O' represents intra-area OSPFv3 routes (OI for inter-area, OE1/OE2 for external).",
+      "options": [
+        { "id": "a", "text": "O" },
+        { "id": "b", "text": "S" },
+        { "id": "c", "text": "L" },
+        { "id": "d", "text": "ND" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

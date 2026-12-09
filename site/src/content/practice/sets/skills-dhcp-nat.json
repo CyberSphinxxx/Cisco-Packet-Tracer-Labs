@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-dhcp-nat",
+  "slug": "skills-dhcp-nat",
+  "title": "DHCP and NAT",
+  "description": "Five structured IP services tasks covering Cisco IOS DHCPv4 pools, address exclusions, relay helper-address, dynamic PAT overload, and translation verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured IP services tasks verified against RFC 2131 and Cisco IOS IP Addressing Services docs.",
+  "sources": {
+    "rfc2131": {
+      "title": "RFC 2131 DHCP",
+      "url": "https://www.rfc-editor.org/info/rfc2131"
+    },
+    "cisco-svc": {
+      "title": "Cisco IOS IP Addressing Services Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-ipv4-addr-0.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0012",
+    "PTL-0020",
+    "PTL-0043",
+    "PTL-0052"
+  ],
+  "relatedToolSlugs": [
+    "dhcp-configuration-generator"
+  ],
+  "items": [
+    {
+      "id": "sk-dn-01",
+      "type": "structured",
+      "scenarioId": "sk-dn",
+      "prompt": "Task 1: Exclude the gateway and static servers (192.168.40.1 through 192.168.40.15) on R-EDGE before configuring the DHCPv4 pool for 192.168.40.0/24.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0012"
+      ],
+      "relatedToolSlugs": [
+        "dhcp-configuration-generator"
+      ],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Edge router DHCP and PAT",
+        "alt": "Client LAN (192.168.40.0/24) connects to R-EDGE Gi0/0 (192.168.40.1); R-EDGE Gi0/1 (203.0.113.2/30) connects to ISP.",
+        "nodes": [
+          {
+            "id": "lan",
+            "label": "Client LAN",
+            "kind": "pc"
+          },
+          {
+            "id": "re",
+            "label": "R-EDGE",
+            "kind": "router"
+          },
+          {
+            "id": "isp",
+            "label": "ISP",
+            "kind": "cloud"
+          }
+        ],
+        "links": [
+          {
+            "from": "lan",
+            "to": "re",
+            "label": "Gi0/0 (192.168.40.1/24)"
+          },
+          {
+            "from": "re",
+            "to": "isp",
+            "label": "Gi0/1 (203.0.113.2/30)"
+          }
+        ]
+      },
+      "explanation": "'ip dhcp excluded-address 192.168.40.1 192.168.40.15' reserves the first 15 addresses; 'ip dhcp pool LAN40' creates the pool.",
+      "fields": [
+        {
+          "id": "excl",
+          "label": "Global command excluding .1 through .15",
+          "format": "cli-exact",
+          "points": 2
+        },
+        {
+          "id": "pool",
+          "label": "Global command creating pool LAN40",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "excl": "ip dhcp excluded-address 192.168.40.1 192.168.40.15",
+          "pool": "ip dhcp pool LAN40"
+        }
+      }
+    },
+    {
+      "id": "sk-dn-02",
+      "type": "structured",
+      "scenarioId": "sk-dn",
+      "prompt": "Task 2: Inside DHCP pool LAN40, define the 192.168.40.0/24 subnet, default gateway 192.168.40.1, and DNS server 198.51.100.53.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc2131",
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0012"
+      ],
+      "explanation": "Pool subcommands: 'network 192.168.40.0 255.255.255.0', 'default-router 192.168.40.1', and 'dns-server 198.51.100.53'.",
+      "fields": [
+        {
+          "id": "net",
+          "label": "Pool network command",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "gw",
+          "label": "Pool default-router command",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "dns",
+          "label": "Pool dns-server command",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "net": "network 192.168.40.0 255.255.255.0",
+          "gw": "default-router 192.168.40.1",
+          "dns": "dns-server 198.51.100.53"
+        }
+      }
+    },
+    {
+      "id": "sk-dn-03",
+      "type": "structured",
+      "scenarioId": "sk-dn",
+      "prompt": "Task 3: If a second remote branch LAN (on router R2 interface Gi0/0) needs DHCP leases from central server 192.168.40.10 instead of a local pool, configure R2's relay agent.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc2131",
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0052"
+      ],
+      "explanation": "'ip helper-address 192.168.40.10' on R2's client-facing interface relays DHCP broadcasts as unicast to the central DHCP server.",
+      "fields": [
+        {
+          "id": "relay",
+          "label": "Interface command on R2 Gi0/0 to relay DHCP to 192.168.40.10",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "relay": "ip helper-address 192.168.40.10"
+        }
+      }
+    },
+    {
+      "id": "sk-dn-04",
+      "type": "structured",
+      "scenarioId": "sk-dn",
+      "prompt": "Task 4: Configure Dynamic PAT (NAT overload) on R-EDGE so 192.168.40.0/24 translates behind WAN interface Gi0/1.",
+      "points": 4,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0020",
+        "PTL-0043"
+      ],
+      "explanation": "Mark Gi0/0 'ip nat inside', Gi0/1 'ip nat outside', permit 192.168.40.0 0.0.0.255 in ACL 1, and bind 'ip nat inside source list 1 interface GigabitEthernet0/1 overload'.",
+      "fields": [
+        {
+          "id": "in-cmd",
+          "label": "NAT direction command on Gi0/0 (LAN)",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "out-cmd",
+          "label": "NAT direction command on Gi0/1 (ISP)",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "acl-cmd",
+          "label": "Standard ACL 1 command matching 192.168.40.0/24",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "pat-cmd",
+          "label": "Global PAT overload command using Gi0/1",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "in-cmd": "ip nat inside",
+          "out-cmd": "ip nat outside",
+          "acl-cmd": "access-list 1 permit 192.168.40.0 0.0.0.255",
+          "pat-cmd": "ip nat inside source list 1 interface GigabitEthernet0/1 overload"
+        },
+        "alternatives": {
+          "pat-cmd": [
+            "ip nat inside source list 1 interface Gi0/1 overload",
+            "ip nat inside source list 1 interface g0/1 overload"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-dn-05",
+      "type": "structured",
+      "scenarioId": "sk-dn",
+      "prompt": "Task 5: Verify active DHCP bindings and active NAT/PAT translations on R-EDGE.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0012",
+        "PTL-0020"
+      ],
+      "explanation": "'show ip dhcp binding' displays DHCP leases; 'show ip nat translations' displays Inside Local/Global port mappings.",
+      "fields": [
+        {
+          "id": "dhcp-v",
+          "label": "EXEC command to view leased DHCP addresses",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "nat-v",
+          "label": "EXEC command to view active NAT translations",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "dhcp-v": "show ip dhcp binding",
+          "nat-v": "show ip nat translations"
+        }
+      }
+    }
+  ]
+}

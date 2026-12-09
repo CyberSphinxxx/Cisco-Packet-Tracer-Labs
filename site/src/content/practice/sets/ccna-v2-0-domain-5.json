@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccna-v2-0-domain-5",
+  "slug": "ccna-v2-0-domain-5",
+  "title": "CCNA 200-301 v2.0: AI and network operations and management",
+  "description": "Twenty original items aligned to CCNA v2.0 Domain 5 covering agentic AI operations, prompt/data classification, centralized vs traditional management models, SNMP, syslog, and Ansible automation.",
+  "track": "ccna",
+  "kind": "domain",
+  "blueprint": "ccna-v2.0",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored from CCNA 200-301 v2.0 Exam Topics Domain 5, RFC 5424, and RFC 8259.",
+  "sources": {
+    "bp-v2-0": {
+      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    },
+    "rfc5424": {
+      "title": "RFC 5424 The Syslog Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc5424"
+    },
+    "rfc8259": {
+      "title": "RFC 8259 JSON Data Interchange Format",
+      "url": "https://www.rfc-editor.org/info/rfc8259"
+    }
+  },
+  "items": [
+    {
+      "id": "v20d5-01",
+      "type": "single",
+      "prompt": "An AI operations assistant suggests applying a new OSPF area change across 14 core routers based on recent syslog alerts. What governance practice should the network engineer follow before executing the AI recommendation?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Human-in-the-loop review and pre-change validation (checking command syntax, scope, and blast radius in a lab/staging test) are essential before deploying AI-generated network recommendations.",
+      "options": [
+        { "id": "a", "text": "Independently verify the diagnosis, syntax, and impact via change review before applying" },
+        { "id": "b", "text": "Grant the AI assistant direct privilege-15 SSH write access without approval" },
+        { "id": "c", "text": "Disable syslog logging so future alerts do not trigger recommendations" },
+        { "id": "d", "text": "Skip rollback planning because AI recommendations are deterministic" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-02",
+      "type": "single",
+      "prompt": "When using an external hosted AI prompt for troubleshooting assistance, which data classification rule protects sensitive operational assets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.2" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Never paste confidential secrets (SNMPv3 keys, TACACS+ shared secrets, private keys, customer PII, or unredacted production security policies) into external or unapproved AI services; sanitize/redact before prompting.",
+      "options": [
+        { "id": "a", "text": "Sanitize and redact credentials, secrets, PII, and internal identifiers before prompting external models" },
+        { "id": "b", "text": "Upload complete unredacted running-configs including RSA keys for fuller context" },
+        { "id": "c", "text": "Include live user session tokens so the model can test API endpoints" },
+        { "id": "d", "text": "Paste raw firewall NAT logs containing customer names and public IPs" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-03",
+      "type": "single",
+      "prompt": "How does an agentic AI workflow differ from a simple single-turn chatbot in network operations?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "An agentic workflow plans multi-step actions and invokes bounded read/diagnostic tools (such as querying telemetry APIs, checking topology, and correlating logs) iteratively toward a goal, ideally under policy guardrails.",
+      "options": [
+        { "id": "a", "text": "It plans multi-step tasks and calls diagnostic/API tools iteratively rather than generating one static text reply" },
+        { "id": "b", "text": "It replaces Layer 2 Ethernet switches with neural network hardware" },
+        { "id": "c", "text": "It operates without any input telemetry or APIs" },
+        { "id": "d", "text": "It guarantees zero hallucinations without human oversight" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-04",
+      "type": "matching",
+      "prompt": "Match each network management model to its primary operational mechanism.",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.3" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Traditional CLI manages devices individually over SSH; Controller-based (SDN) uses centralized policy and southbound APIs; Cloud-managed uses cloud dashboards/agents over HTTPS.",
+      "left": [
+        { "id": "cli", "text": "Traditional CLI management" },
+        { "id": "ctrl", "text": "On-premises controller-based" },
+        { "id": "cloud", "text": "Cloud-managed architecture" }
+      ],
+      "right": [
+        { "id": "rcli", "text": "Box-by-box administrative access via SSH/console" },
+        { "id": "rctrl", "text": "Central local controller pushing intent via southbound APIs" },
+        { "id": "rcloud", "text": "Vendor-hosted SaaS dashboard managing registered edge devices" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "cli", "rightId": "rcli" },
+          { "leftId": "ctrl", "rightId": "rctrl" },
+          { "leftId": "cloud", "rightId": "rcloud" }
+        ]
+      }
+    },
+    {
+      "id": "v20d5-05",
+      "type": "single",
+      "prompt": "Which Ansible CLI command runs a playbook named 'deploy-vlans.yml' against hosts listed in 'inventory.ini' in dry-run check mode without making actual changes on the switches?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "'ansible-playbook -i inventory.ini deploy-vlans.yml --check' executes in check (dry-run) mode to preview changes without modifying target device state.",
+      "options": [
+        { "id": "a", "text": "ansible-playbook -i inventory.ini deploy-vlans.yml --check" },
+        { "id": "b", "text": "ansible-playbook --force deploy-vlans.yml" },
+        { "id": "c", "text": "ansible-inventory --apply deploy-vlans.yml" },
+        { "id": "d", "text": "terraform plan deploy-vlans.yml" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-06",
+      "type": "single",
+      "prompt": "In SNMP operations, what distinguishes an SNMPv2c/v3 Inform from an SNMP Trap?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.4" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "An SNMP Trap is an unacknowledged UDP notification sent by an agent to the NMS, whereas an Inform requires the NMS manager to return an acknowledgement response.",
+      "options": [
+        { "id": "a", "text": "An Inform requires an acknowledgment from the NMS; a Trap is unacknowledged" },
+        { "id": "b", "text": "A Trap uses TCP while an Inform uses ICMP" },
+        { "id": "c", "text": "Informs are only used for polling interface counters via GET" },
+        { "id": "d", "text": "Traps encrypt payloads by default in SNMPv1" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-07",
+      "type": "single",
+      "prompt": "Look at the syslog message in the exhibit: '%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down'. What does the number '3' signify?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "sourceIds": ["rfc5424"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative IOS syslog line",
+        "text": "*Dec  9 09:12:04.312: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down"
+      },
+      "explanation": "In Cisco IOS syslog format '%FACILITY-SEVERITY-MNEMONIC', '3' is the severity level (Errors).",
+      "options": [
+        { "id": "a", "text": "Severity level 3 (Errors)" },
+        { "id": "b", "text": "Slot 3 of the switch stack" },
+        { "id": "c", "text": "3 consecutive link flaps" },
+        { "id": "d", "text": "Syslog protocol version 3" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-08",
+      "type": "single",
+      "prompt": "Why does configuring 'logging source-interface Loopback0' improve centralized syslog operations on a multi-homed router?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "relatedLabIds": ["PTL-0023"],
+      "explanation": "Using Loopback0 ensures all syslog packets from that router carry one consistent, stable source IP regardless of which physical WAN link forwards the packet.",
+      "options": [
+        { "id": "a", "text": "Ensures syslog messages always arrive with the router's stable Loopback0 IP regardless of egress interface" },
+        { "id": "b", "text": "Prevents syslog messages from leaving the local console" },
+        { "id": "c", "text": "Encrypts UDP 514 syslog traffic automatically with TLS" },
+        { "id": "d", "text": "Sets the syslog severity trap level to Debugging (7)" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-09",
+      "type": "multi",
+      "prompt": "An engineer reviews an AI-generated summary of a network outage. Which two validation checks help detect hallucinations or misinterpretations?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Comparing AI claims directly against raw device outputs/timestamps (e.g., interface names, IP prefixes, syslog lines) and testing proposed CLI commands against target IOS documentation catches fabricated flags or wrong interface IDs.",
+      "options": [
+        { "id": "a", "text": "Cross-check cited interface names, IPs, and timestamps against raw show/syslog output" },
+        { "id": "b", "text": "Verify any proposed CLI syntax against target platform documentation in staging" },
+        { "id": "c", "text": "Ask the same prompt twice and deploy if both replies look confident" },
+        { "id": "d", "text": "Remove all pre-change verification steps to speed recovery" }
+      ],
+      "selectCount": 2,
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "v20d5-10",
+      "type": "single",
+      "prompt": "In SNMP, what is the role of the MIB (Management Information Base)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.4" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "The MIB is a hierarchical database of managed objects identified by Object Identifiers (OIDs) defining what metrics and settings an SNMP agent exposes.",
+      "options": [
+        { "id": "a", "text": "Hierarchical schema of OIDs defining readable/writable variables on managed devices" },
+        { "id": "b", "text": "An encryption certificate authority for REST APIs" },
+        { "id": "c", "text": "A layer 2 MAC table synchronization protocol" },
+        { "id": "d", "text": "A YAML syntax validator for Ansible playbooks" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-11",
+      "type": "single",
+      "prompt": "Examine the Ansible task in the exhibit. What does the 'ios_vlan' or 'cisco.ios.ios_vlans' module with 'state: merged' do?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "sourceIds": ["bp-v2-0"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative Ansible resource module task",
+        "text": "- name: Ensure campus VLANs exist\n  cisco.ios.ios_vlans:\n    config:\n      - vlan_id: 30\n        name: ENGINEERING\n    state: merged"
+      },
+      "explanation": "In Ansible network resource modules, 'state: merged' adds or updates the declared VLANs in the switch configuration while leaving any other existing VLANs untouched (unlike 'replaced' or 'overridden').",
+      "options": [
+        { "id": "a", "text": "Creates or updates VLAN 30 without deleting other existing VLANs" },
+        { "id": "b", "text": "Deletes all VLANs not listed under config" },
+        { "id": "c", "text": "Only checks VLAN status without modifying configuration" },
+        { "id": "d", "text": "Shuts down VLAN 30 on every trunk" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-12",
+      "type": "single",
+      "prompt": "Which syslog facility/destination stores recent IOS log messages inside router RAM so an engineer can view them later with 'show logging' without a remote server?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "'logging buffered' writes syslog events to a circular memory buffer in RAM inspected via 'show logging'.",
+      "options": [
+        { "id": "a", "text": "logging buffered" },
+        { "id": "b", "text": "logging console" },
+        { "id": "c", "text": "terminal monitor" },
+        { "id": "d", "text": "snmp-server enable traps" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-13",
+      "type": "single",
+      "prompt": "During an incident, an engineer runs an SSH session to R1 and wants real-time syslog messages to appear directly on that VTY terminal session. Which EXEC command enables this?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.5" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Console sessions display logs by default ('logging console'), whereas remote SSH/VTY sessions require entering 'terminal monitor' in privileged EXEC mode (alongside 'logging monitor').",
+      "options": [
+        { "id": "a", "text": "terminal monitor" },
+        { "id": "b", "text": "logging synchronous" },
+        { "id": "c", "text": "show logging history" },
+        { "id": "d", "text": "service timestamps log" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-14",
+      "type": "single",
+      "prompt": "Which SNMPv3 configuration principle avoids transmitting cleartext community strings across the management network?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.4" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "SNMPv1 and SNMPv2c send community strings (like 'public' or 'private') in cleartext. SNMPv3 uses user-based security (USM) with SHA/HMAC authentication and AES encryption.",
+      "options": [
+        { "id": "a", "text": "Replacing SNMPv1/v2c community strings with SNMPv3 USM authPriv users" },
+        { "id": "b", "text": "Renaming the SNMPv2c read-only community from 'public' to 'corp123'" },
+        { "id": "c", "text": "Blocking TCP port 161 on all loopbacks" },
+        { "id": "d", "text": "Sending SNMP GET requests over TFTP" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-15",
+      "type": "single",
+      "prompt": "Why do teams store Ansible playbooks, Jinja2 templates, and host variable files in a Git repository with pull-request review?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Version control provides audit history, peer review before deployment, automated linting/CI validation, and clean rollback to prior known-good templates.",
+      "options": [
+        { "id": "a", "text": "Provides change auditability, peer review, automated checks, and versioned rollback" },
+        { "id": "b", "text": "Replaces the need for switch management IP addresses" },
+        { "id": "c", "text": "Automatically converts YAML into Cisco Packet Tracer .pkt binaries" },
+        { "id": "d", "text": "Encrypts live transit traffic on access ports" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-16",
+      "type": "single",
+      "prompt": "An engineer asks an internal AI operations tool to summarize root causes across anonymized switch logs. Which constraint helps prevent data leakage or policy violations?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.2" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Following organizational data classification policies—keeping restricted/confidential logs inside approved enterprise-hosted endpoints and scrubbing secrets—prevents unauthorized retention or training exposure.",
+      "options": [
+        { "id": "a", "text": "Use only organization-approved endpoints matching the log data's classification tier" },
+        { "id": "b", "text": "Post customer IP tables to public forums for faster crowdsourced triage" },
+        { "id": "c", "text": "Embed admin passwords in the prompt so the model logs into switches directly" },
+        { "id": "d", "text": "Disable TLS certificate checks on the AI API client" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-17",
+      "type": "single",
+      "prompt": "Which structured data serialization format is indentation-sensitive (using spaces rather than braces) and is widely used for Ansible playbooks?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "YAML (YAML Ain't Markup Language) relies on consistent space indentation and hyphens for lists, and is the standard format for Ansible playbooks and variable files.",
+      "options": [
+        { "id": "a", "text": "YAML" },
+        { "id": "b", "text": "XML" },
+        { "id": "c", "text": "JSON" },
+        { "id": "d", "text": "CSV" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-18",
+      "type": "single",
+      "prompt": "When comparing RESTCONF and NETCONF as model-driven programmability protocols, which transport and encoding combination applies to RESTCONF?",
+      "points": 1,
+      "difficulty": "advanced",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.3" }],
+      "sourceIds": ["rfc8259", "bp-v2-0"],
+      "explanation": "RESTCONF operates over HTTPS using RESTful HTTP verbs and supports JSON or XML payloads modeled by YANG, whereas NETCONF uses SSH (TCP 830) with XML RPCs.",
+      "options": [
+        { "id": "a", "text": "HTTPS with JSON or XML payloads backed by YANG data models" },
+        { "id": "b", "text": "UDP 161 with ASN.1 BER encoding" },
+        { "id": "c", "text": "Telnet with plain IOS show text" },
+        { "id": "d", "text": "ICMPv6 with binary TLV headers" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-19",
+      "type": "single",
+      "prompt": "What is a practical risk of granting an autonomous AI remediation agent unrestricted write permissions without confidence thresholds or approval gates?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.1" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "Without approval gates or guardrails, a false-positive diagnosis or syntax mistake can cascade rapidly across devices, causing widespread management lockouts or routing outages.",
+      "options": [
+        { "id": "a", "text": "Rapid automated propagation of misconfigurations or outages across multiple devices" },
+        { "id": "b", "text": "Slower SNMP polling intervals" },
+        { "id": "c", "text": "Loss of MAC address learning on Layer 2 switches" },
+        { "id": "d", "text": "Automatic conversion of IPv4 addresses to IPv6" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v20d5-20",
+      "type": "single",
+      "prompt": "In Ansible, which command executes an ad-hoc module across all devices in the 'switches' inventory group without writing a full playbook?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "5",
+      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "5.6" }],
+      "sourceIds": ["bp-v2-0"],
+      "explanation": "The 'ansible <group> -i <inventory> -m <module> -a \"...\"' CLI runs a single ad-hoc module directly against the targeted inventory group.",
+      "options": [
+        { "id": "a", "text": "ansible switches -i inventory.ini -m cisco.ios.ios_command -a \"commands='show version'\"" },
+        { "id": "b", "text": "ansible-playbook switches --adhoc show version" },
+        { "id": "c", "text": "ansible-vault view switches" },
+        { "id": "d", "text": "ansible-galaxy install switches" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

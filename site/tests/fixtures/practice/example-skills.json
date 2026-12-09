@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "draft",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "sourceAccessDate": "2026-12-09",
+  "sources": {
+    "cidr": {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    "p2p": {
+      "title": "RFC 3021 IPv4 point-to-point",
+      "url": "https://www.rfc-editor.org/info/rfc3021"
+    },
+    "ipv6": {
+      "title": "RFC 4291 IPv6 addressing",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    "tcp": {
+      "title": "RFC 9293 TCP",
+      "url": "https://www.rfc-editor.org/info/rfc9293"
+    },
+    "udp": {
+      "title": "RFC 768 UDP",
+      "url": "https://www.rfc-editor.org/info/rfc768"
+    },
+    "dhcp": {
+      "title": "RFC 2131 DHCP",
+      "url": "https://www.rfc-editor.org/info/rfc2131"
+    }
+  },
+  "provenance": "Original demonstration fixture; not copied from an exam; not production-reviewed.",
+  "id": "fixture-skills",
+  "slug": "fixture-skills",
+  "title": "Structured grading demonstration",
+  "description": "Original partial-credit addressing task.",
+  "items": [
+    {
+      "id": "s01",
+      "type": "structured",
+      "prompt": "The lab LAN uses 192.0.2.34/27. Fill in the addressing facts.",
+      "points": 4,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cidr"
+      ],
+      "explanation": "The /27 blocks have 32 addresses. The host belongs to .32–.63; the ordinary usable count is 30.",
+      "fields": [
+        {
+          "id": "network",
+          "label": "Canonical network address",
+          "format": "ipv4",
+          "points": 2
+        },
+        {
+          "id": "broadcast",
+          "label": "Broadcast address",
+          "format": "ipv4",
+          "points": 1
+        },
+        {
+          "id": "usable",
+          "label": "Conventional usable LAN host count",
+          "format": "integer",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "network": "192.0.2.32",
+          "broadcast": "192.0.2.63",
+          "usable": "30"
+        }
+      },
+      "exhibit": {
+        "kind": "topology",
+        "title": "One classroom LAN",
+        "alt": "PC-01 connects to SW-01; SW-01 connects to R-01. All are on the same LAN.",
+        "nodes": [
+          {
+            "id": "pc",
+            "label": "PC-01",
+            "kind": "pc"
+          },
+          {
+            "id": "sw",
+            "label": "SW-01",
+            "kind": "switch"
+          },
+          {
+            "id": "r",
+            "label": "R-01",
+            "kind": "router"
+          }
+        ],
+        "links": [
+          {
+            "from": "pc",
+            "to": "sw",
+            "label": "Ethernet"
+          },
+          {
+            "from": "sw",
+            "to": "r",
+            "label": "Ethernet"
+          }
+        ]
+      }
+    }
+  ]
+}

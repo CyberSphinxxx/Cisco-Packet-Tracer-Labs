@@ -99,3 +99,15 @@ Both commands must exit with code `0`.
 3. Update [`docs/lab-index.md`](docs/lab-index.md) to register your new lab.
 4. Run the validator and test suite locally.
 5. Submit a Pull Request clearly describing the learning objectives, reference standards, and whether Packet Tracer binaries are included.
+
+---
+
+## 7. Practice Center Assessment Sets
+
+Practice sets live as one self-contained JSON file per set under `site/src/content/practice/sets/<slug>.json`.
+
+### Authoring Rules
+1. **100% Original Content**: Author all stems, distractors, exhibits, and explanations from public standards (RFCs, IANA registries, IEEE specs, official Cisco documentation). Never copy or reconstruct certification exam questions, NetAcad assessment keys, or commercial question banks.
+2. **Schema & Semantics**: Follow Contract v1 (`schemaVersion: 1`, `setVersion >= 1`, `status: "draft" | "published"`, slug-safe IDs, `https://` source links per item, explicit `primaryDomain` and `objectiveRefs` for CCNA sets, and verified `relatedLabIds` / `relatedToolSlugs`).
+3. **Draft vs Published**: Sets marked `"status": "draft"` are excluded from the published catalog and static endpoints. Only `"status": "published"` sets are built into `/practice/`.
+4. **Validation Gate**: Run `cd site && npm run validate:practice` (and `npx vitest run tests/unit/practice/`) before submitting to confirm schema, semantic, mock weight, and duplicate-stem checks pass with zero errors.

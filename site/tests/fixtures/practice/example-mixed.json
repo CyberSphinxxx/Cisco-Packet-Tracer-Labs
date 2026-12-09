@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "draft",
+  "track": "topic",
+  "kind": "drill",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "sourceAccessDate": "2026-12-09",
+  "sources": {
+    "cidr": {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    "p2p": {
+      "title": "RFC 3021 IPv4 point-to-point",
+      "url": "https://www.rfc-editor.org/info/rfc3021"
+    },
+    "ipv6": {
+      "title": "RFC 4291 IPv6 addressing",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    "tcp": {
+      "title": "RFC 9293 TCP",
+      "url": "https://www.rfc-editor.org/info/rfc9293"
+    },
+    "udp": {
+      "title": "RFC 768 UDP",
+      "url": "https://www.rfc-editor.org/info/rfc768"
+    },
+    "dhcp": {
+      "title": "RFC 2131 DHCP",
+      "url": "https://www.rfc-editor.org/info/rfc2131"
+    }
+  },
+  "provenance": "Original demonstration fixture; not copied from an exam; not production-reviewed.",
+  "id": "fixture-mixed",
+  "slug": "fixture-mixed",
+  "title": "Runner type demonstration",
+  "description": "Original sample items covering five response types.",
+  "items": [
+    {
+      "id": "q01",
+      "type": "single",
+      "prompt": "A lab router receives a packet for 192.0.2.130. Its installed routes are shown. Which prefix matches most specifically?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cidr"
+      ],
+      "explanation": "The /25 covers .128 through .255 and is more specific than the /24 or default. The other /25 covers .0 through .127.",
+      "options": [
+        {
+          "id": "a",
+          "text": "192.0.2.0/24"
+        },
+        {
+          "id": "b",
+          "text": "192.0.2.128/25"
+        },
+        {
+          "id": "c",
+          "text": "192.0.2.0/25"
+        },
+        {
+          "id": "d",
+          "text": "0.0.0.0/0"
+        }
+      ],
+      "exhibit": {
+        "kind": "table",
+        "title": "Installed routes (illustrative)",
+        "columns": [
+          "Prefix",
+          "Next hop"
+        ],
+        "rows": [
+          [
+            "192.0.2.0/24",
+            "198.51.100.1"
+          ],
+          [
+            "192.0.2.128/25",
+            "198.51.100.2"
+          ],
+          [
+            "192.0.2.0/25",
+            "198.51.100.3"
+          ],
+          [
+            "0.0.0.0/0",
+            "198.51.100.4"
+          ]
+        ]
+      },
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "q02",
+      "type": "multi",
+      "prompt": "Select the two endpoints available on an RFC 3021 point-to-point link using 192.0.2.8/31.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "p2p"
+      ],
+      "explanation": "Both .8 and .9 are usable on an RFC 3021 point-to-point link. .7 and .10 belong outside this block.",
+      "options": [
+        {
+          "id": "a",
+          "text": "192.0.2.7"
+        },
+        {
+          "id": "b",
+          "text": "192.0.2.8"
+        },
+        {
+          "id": "c",
+          "text": "192.0.2.10"
+        },
+        {
+          "id": "d",
+          "text": "192.0.2.9"
+        }
+      ],
+      "selectCount": 2,
+      "answer": {
+        "optionIds": [
+          "b",
+          "d"
+        ]
+      }
+    },
+    {
+      "id": "q03",
+      "type": "input",
+      "prompt": "For host 198.51.100.70/26, enter the canonical network address only.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cidr"
+      ],
+      "explanation": "A /26 uses blocks of 64. Address 70 lies in 64–127, so the network is .64.",
+      "hints": [
+        "Find the nearest lower multiple of 64."
+      ],
+      "answer": {
+        "format": "ipv4",
+        "value": "198.51.100.64"
+      }
+    },
+    {
+      "id": "q04",
+      "type": "matching",
+      "prompt": "Match each transport protocol to its characteristic.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "tcp",
+        "udp"
+      ],
+      "explanation": "TCP offers a reliable ordered byte stream. UDP provides datagrams without TCP-style delivery guarantees.",
+      "left": [
+        {
+          "id": "tcp",
+          "text": "TCP"
+        },
+        {
+          "id": "udp",
+          "text": "UDP"
+        }
+      ],
+      "right": [
+        {
+          "id": "stream",
+          "text": "Reliable ordered byte stream"
+        },
+        {
+          "id": "datagram",
+          "text": "Datagrams without built-in reliable ordered delivery"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "tcp",
+            "rightId": "stream"
+          },
+          {
+            "leftId": "udp",
+            "rightId": "datagram"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q05",
+      "type": "ordering",
+      "prompt": "Order the usual DHCPv4 initial four-message lease exchange, from first to last.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "dhcp"
+      ],
+      "explanation": "The usual initial exchange is Discover, Offer, Request, Acknowledge (DORA). Renewals can use a different exchange.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offer"
+        },
+        {
+          "id": "b",
+          "text": "Acknowledge"
+        },
+        {
+          "id": "c",
+          "text": "Discover"
+        },
+        {
+          "id": "d",
+          "text": "Request"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "c",
+          "a",
+          "d",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "type": "input",
+      "prompt": "Expand or compress the address 2001:db8:0000:0000:0000:0000:0000:000a into any equivalent valid IPv6 text representation.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "ipv6"
+      ],
+      "explanation": "The consecutive zero hextets can be represented using :: once. Equivalent valid IPv6 text should compare numerically.",
+      "answer": {
+        "format": "ipv6",
+        "value": "2001:db8::a"
+      }
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "prompt": "How many total addresses are in a /28 IPv4 block?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cidr"
+      ],
+      "explanation": "A /28 leaves four host bits, so 2^4=16 total addresses, ordinarily 14 usable LAN host addresses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "32"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "q08",
+      "type": "input",
+      "prompt": "How many total addresses are in an IPv6 /64? Enter a decimal integer without commas.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "ipv6"
+      ],
+      "explanation": "IPv6 is 128 bits. A /64 leaves 64 bits, so the total is 2^64, which requires exact integer arithmetic.",
+      "answer": {
+        "format": "integer",
+        "value": "18446744073709551616"
+      }
+    }
+  ]
+}

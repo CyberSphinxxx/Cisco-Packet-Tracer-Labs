@@ -1,0 +1,25 @@
+---
+import { url } from '../../lib/site';
+
+interface Props {
+  active: 'hub' | 'ccna' | 'courses' | 'topics' | 'skills' | 'troubleshooting' | 'progress';
+}
+const { active } = Astro.props;
+
+const links: { id: Props['active']; label: string; href: string }[] = [
+  { id: 'hub', label: 'Overview', href: url('/practice/') },
+  { id: 'ccna', label: 'CCNA 200-301', href: url('/practice/ccna/') },
+  { id: 'courses', label: 'Course tracks', href: url('/practice/courses/') },
+  { id: 'topics', label: 'Topic drills', href: url('/practice/topics/') },
+  { id: 'skills', label: 'Skills', href: url('/practice/skills/') },
+  { id: 'troubleshooting', label: 'Troubleshooting', href: url('/practice/troubleshooting/') },
+  { id: 'progress', label: 'Progress & backup', href: url('/practice/progress/') },
+];
+---
+<nav class="prac-subnav" aria-label="Practice Center">
+  {links.map((item) => (
+    <a href={item.href} aria-current={active === item.id ? 'page' : undefined}>
+      {item.label}
+    </a>
+  ))}
+</nav>

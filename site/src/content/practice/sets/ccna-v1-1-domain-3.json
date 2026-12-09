@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccna-v1-1-domain-3",
+  "slug": "ccna-v1-1-domain-3",
+  "title": "CCNA 200-301 v1.1: IP connectivity",
+  "description": "Twenty original items covering routing table interpretation, longest prefix match, administrative distance, IPv4/IPv6 static routes, single-area OSPFv2, and FHRP concepts.",
+  "track": "ccna",
+  "kind": "domain",
+  "blueprint": "ccna-v1.1",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored from RFC 2328, RFC 4632, and Cisco IOS IP Routing documentation.",
+  "sources": {
+    "bp-v1-1": {
+      "title": "Cisco CCNA 200-301 v1.1 Exam Topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
+    },
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "cisco-routing": {
+      "title": "Cisco IOS IP Routing Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "items": [
+    {
+      "id": "v11d3-01",
+      "type": "single",
+      "prompt": "A router has the routing table entries shown in the exhibit. A packet arrives destined for 10.20.4.66. Which route is selected to forward the packet?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.2" }],
+      "sourceIds": ["cisco-routing"],
+      "exhibit": {
+        "kind": "table",
+        "title": "Installed IPv4 routes (illustrative)",
+        "columns": ["Code", "Prefix", "AD / Metric", "Next hop"],
+        "rows": [
+          ["O", "10.20.0.0/16", "110/20", "192.0.2.2"],
+          ["S", "10.20.4.0/24", "1/0", "192.0.2.6"],
+          ["O", "10.20.4.64/26", "110/30", "192.0.2.10"],
+          ["S*", "0.0.0.0/0", "1/0", "192.0.2.1"]
+        ]
+      },
+      "explanation": "Routers always apply Longest Prefix Match first before comparing Administrative Distance or metric. 10.20.4.64/26 covers .64–.127 and is more specific (/26 > /24 > /16 > /0).",
+      "options": [
+        { "id": "a", "text": "10.20.0.0/16 via 192.0.2.2" },
+        { "id": "b", "text": "10.20.4.0/24 via 192.0.2.6" },
+        { "id": "c", "text": "10.20.4.64/26 via 192.0.2.10" },
+        { "id": "d", "text": "0.0.0.0/0 via 192.0.2.1" }
+      ],
+      "answer": { "optionId": "c" }
+    },
+    {
+      "id": "v11d3-02",
+      "type": "matching",
+      "prompt": "Match each Cisco IOS route source to its default Administrative Distance.",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.2b" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0028"],
+      "explanation": "Default Cisco IOS Administrative Distances: Connected = 0, Static = 1, eBGP = 20, EIGRP internal = 90, OSPF = 110, RIP = 120.",
+      "left": [
+        { "id": "conn", "text": "Directly Connected" },
+        { "id": "stat", "text": "Static Route" },
+        { "id": "ospf", "text": "OSPF" },
+        { "id": "eigrp", "text": "Internal EIGRP" }
+      ],
+      "right": [
+        { "id": "ad0", "text": "0" },
+        { "id": "ad1", "text": "1" },
+        { "id": "ad90", "text": "90" },
+        { "id": "ad110", "text": "110" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "conn", "rightId": "ad0" },
+          { "leftId": "stat", "rightId": "ad1" },
+          { "leftId": "ospf", "rightId": "ad110" },
+          { "leftId": "eigrp", "rightId": "ad90" }
+        ]
+      }
+    },
+    {
+      "id": "v11d3-03",
+      "type": "single",
+      "prompt": "An administrator wants a backup static route for 198.51.100.0/24 via 192.0.2.14 that enters the routing table only if the primary OSPFv2 route fails. Which command achieves this?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3c" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0028"],
+      "relatedToolSlugs": ["static-route-generator"],
+      "explanation": "OSPF has default AD 110. A floating static route must specify an Administrative Distance higher than 110 (such as 120) so it stays out of the RIB while OSPF is present.",
+      "options": [
+        { "id": "a", "text": "ip route 198.51.100.0 255.255.255.0 192.0.2.14 90" },
+        { "id": "b", "text": "ip route 198.51.100.0 255.255.255.0 192.0.2.14 120" },
+        { "id": "c", "text": "ip route 198.51.100.0 255.255.255.0 192.0.2.14 1" },
+        { "id": "d", "text": "ip route 198.51.100.0 255.255.255.0 192.0.2.14 255" }
+      ],
+      "answer": { "optionId": "b" }
+    },
+    {
+      "id": "v11d3-04",
+      "type": "single",
+      "prompt": "When configuring an IPv6 static route using a neighbor's link-local address (fe80::2) on Ethernet interface Gi0/0, what else is required in the 'ipv6 route' command?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0001", "PTL-0027"],
+      "relatedToolSlugs": ["static-route-generator"],
+      "explanation": "Link-local addresses are valid only on a single link, so the router cannot resolve which interface owns fe80::2 without specifying the outgoing interface (e.g., Gi0/0 fe80::2).",
+      "options": [
+        { "id": "a", "text": "An exit interface must be included alongside the link-local next hop" },
+        { "id": "b", "text": "An administrative distance of 100 must be appended" },
+        { "id": "c", "text": "The prefix must be /128" },
+        { "id": "d", "text": "IPv4 CEF must be disabled globally" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-05",
+      "type": "single",
+      "prompt": "What is the order of precedence an IOS OSPFv2 router uses to select its 32-bit Router ID when 'router-id' is NOT manually configured?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4a" }],
+      "sourceIds": ["rfc2328", "cisco-routing"],
+      "relatedLabIds": ["PTL-0011"],
+      "explanation": "Without manual 'router-id', IOS picks the highest IPv4 address on any up/up Loopback interface; if none exist, it picks the highest IPv4 address on any up/up non-loopback interface.",
+      "options": [
+        { "id": "a", "text": "Lowest loopback IPv4, then lowest physical interface IPv4" },
+        { "id": "b", "text": "Highest up/up loopback IPv4, then highest up/up physical interface IPv4" },
+        { "id": "c", "text": "Highest IPv6 address, then highest MAC address" },
+        { "id": "d", "text": "Lowest physical interface IPv4, then loopback IPv4" }
+      ],
+      "answer": { "optionId": "b" }
+    },
+    {
+      "id": "v11d3-06",
+      "type": "multi",
+      "prompt": "Which two parameters must match between two OSPFv2 neighbors before they can form a FULL adjacency?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4a" }],
+      "sourceIds": ["rfc2328"],
+      "relatedLabIds": ["PTL-0031"],
+      "explanation": "OSPFv2 neighbors require matching Area ID, Hello/Dead timers, subnet mask (on multi-access links), authentication, and stub flags. Router IDs must be unique, and interface priority does not have to match.",
+      "options": [
+        { "id": "a", "text": "Area ID" },
+        { "id": "b", "text": "Hello and Dead intervals" },
+        { "id": "c", "text": "Router ID" },
+        { "id": "d", "text": "Interface OSPF priority" }
+      ],
+      "selectCount": 2,
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "v11d3-07",
+      "type": "input",
+      "prompt": "OSPFv2 is configured with 'auto-cost reference-bandwidth 10000' (10 Gbps). What OSPF interface cost is calculated for a 1 Gbps (1000 Mbps) GigabitEthernet link?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedToolSlugs": ["ospf-cost-calculator"],
+      "explanation": "OSPF interface cost = floor(reference-bandwidth / interface-bandwidth) = 10000 / 1000 = 10.",
+      "answer": { "format": "integer", "value": "10" }
+    },
+    {
+      "id": "v11d3-08",
+      "type": "single",
+      "prompt": "On a shared broadcast Ethernet segment with four OSPF routers, two routers remain in the 2WAY state with each other during 'show ip ospf neighbor'. What does 2WAY/DROTHER mean here?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4b" }],
+      "sourceIds": ["rfc2328"],
+      "relatedLabIds": ["PTL-0029"],
+      "explanation": "On broadcast multi-access networks, DROTHER routers form FULL adjacencies only with the DR and BDR, and intentionally stay in 2WAY with other DROTHERs.",
+      "options": [
+        { "id": "a", "text": "A timer mismatch is blocking database synchronization" },
+        { "id": "b", "text": "Normal operation between two DROTHER routers on a broadcast segment" },
+        { "id": "c", "text": "Both routers have duplicate Router IDs" },
+        { "id": "d", "text": "Passive-interface is enabled on one of the links" }
+      ],
+      "answer": { "optionId": "b" }
+    },
+    {
+      "id": "v11d3-09",
+      "type": "single",
+      "prompt": "Which OSPFv2 interface configuration prevents sending Hello packets toward an end-user LAN while still advertising that LAN's prefix into OSPF?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0030"],
+      "explanation": "Configuring 'passive-interface <int>' under 'router ospf' suppresses OSPF Hellos on that interface while still advertising its connected network.",
+      "options": [
+        { "id": "a", "text": "passive-interface" },
+        { "id": "b", "text": "ip ospf priority 0" },
+        { "id": "c", "text": "default-information originate" },
+        { "id": "d", "text": "ip ospf network point-to-point" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-10",
+      "type": "single",
+      "prompt": "What is the purpose of a First Hop Redundancy Protocol (FHRP) such as HSRP or VRRP on an enterprise LAN?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.5" }],
+      "sourceIds": ["bp-v1-1"],
+      "relatedLabIds": ["PTL-0032"],
+      "explanation": "FHRPs allow multiple routers to share a virtual gateway IP and virtual MAC so end hosts maintain default-gateway reachability if the active router fails.",
+      "options": [
+        { "id": "a", "text": "To provide a redundant virtual default gateway IP and MAC across multiple routers" },
+        { "id": "b", "text": "To eliminate the need for subnet masks on DHCP clients" },
+        { "id": "c", "text": "To encrypt traffic between access switches and distribution switches" },
+        { "id": "d", "text": "To dynamically elect the Spanning Tree Root Bridge" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-11",
+      "type": "single",
+      "prompt": "In the 'show ip route' output in the exhibit, what does the 'L' code beside 192.0.2.1/32 represent?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.1" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0005"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative show ip route snippet",
+        "text": "C        192.0.2.0/24 is directly connected, GigabitEthernet0/0\nL        192.0.2.1/32 is directly connected, GigabitEthernet0/0"
+      },
+      "explanation": "IOS 15+ adds a /32 Local ('L') host route for the router's own configured interface IP address alongside the Connected ('C') subnet route.",
+      "options": [
+        { "id": "a", "text": "A learned dynamic route from LLDP" },
+        { "id": "b", "text": "A /32 local host route for the router interface's own IPv4 address" },
+        { "id": "c", "text": "A loopback summary route" },
+        { "id": "d", "text": "A link-local IPv4 multicast route" }
+      ],
+      "answer": { "optionId": "b" }
+    },
+    {
+      "id": "v11d3-12",
+      "type": "single",
+      "prompt": "A Layer 3 switch uses SVIs (interface Vlan 10 and interface Vlan 20) to route between VLANs. What global command must be enabled on a Catalyst multilayer switch so it routes IPv4 packets between SVIs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0019"],
+      "explanation": "Multilayer switches require 'ip routing' in global configuration mode to enable IPv4 routing across SVIs and routed ports.",
+      "options": [
+        { "id": "a", "text": "ip routing" },
+        { "id": "b", "text": "ip cef distributed" },
+        { "id": "c", "text": "no switchport" },
+        { "id": "d", "text": "encapsulation dot1q" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-13",
+      "type": "single",
+      "prompt": "Which OSPF network statement on Router R1 activates OSPFv2 ONLY on interface Gi0/0 configured with 192.168.12.1/30?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4a" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedToolSlugs": ["subnet-wildcard-mask-calculator"],
+      "explanation": "A /30 subnet mask is 255.255.255.252, whose wildcard mask is 0.0.0.3 (or 0.0.0.0 to match the exact interface IP).",
+      "options": [
+        { "id": "a", "text": "network 192.168.12.0 0.0.0.3 area 0" },
+        { "id": "b", "text": "network 192.168.12.0 255.255.255.252 area 0" },
+        { "id": "c", "text": "network 192.168.12.0 0.0.0.255 area 0" },
+        { "id": "d", "text": "network 192.168.0.0 0.0.255.255 area 0" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-14",
+      "type": "ordering",
+      "prompt": "Order the first four OSPFv2 neighbor state transitions from initial discovery through exchanging link-state database descriptors (DBD).",
+      "points": 1,
+      "difficulty": "advanced",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "sourceIds": ["rfc2328"],
+      "explanation": "OSPFv2 neighbors progress: Down -> Init (Hello received without own Router ID) -> 2-Way (bidirectional Hello) -> ExStart (master/slave DBD negotiation) -> Exchange (DBD exchange).",
+      "options": [
+        { "id": "exstart", "text": "ExStart" },
+        { "id": "init", "text": "Init" },
+        { "id": "twoway", "text": "2-Way" },
+        { "id": "exchange", "text": "Exchange" }
+      ],
+      "answer": { "optionIds": ["init", "twoway", "exstart", "exchange"] }
+    },
+    {
+      "id": "v11d3-15",
+      "type": "single",
+      "prompt": "Router R1 receives a packet for 198.51.100.45. Its routing table has two equal-cost OSPFv2 paths to 198.51.100.0/24 via 10.0.0.2 and 10.0.0.6, both with metric 20. What does R1 do by default?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.2" }],
+      "sourceIds": ["cisco-routing"],
+      "explanation": "Cisco IOS OSPF supports Equal-Cost Multi-Path (ECMP) load balancing (4 paths by default) across routes with identical AD and metric.",
+      "options": [
+        { "id": "a", "text": "Installs both paths and load-balances flows across them" },
+        { "id": "b", "text": "Selects only the lowest next-hop IP address" },
+        { "id": "c", "text": "Drops the packet due to a routing loop" },
+        { "id": "d", "text": "Falls back to the default route" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-16",
+      "type": "input",
+      "prompt": "Four contiguous /24 networks (192.168.16.0/24, 192.168.17.0/24, 192.168.18.0/24, and 192.168.19.0/24) are summarized into one exact CIDR route. Enter the summary prefix in CIDR notation.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.3" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedToolSlugs": ["ip-route-summarization"],
+      "explanation": "Four contiguous /24 blocks aligned on a multiple of 4 (16..19) share 22 leading bits: 192.168.16.0/22.",
+      "answer": { "format": "ipv4-cidr", "value": "192.168.16.0/22" }
+    },
+    {
+      "id": "v11d3-17",
+      "type": "single",
+      "prompt": "Which command advertises a configured static default route (0.0.0.0/0) from an edge router into the OSPFv2 domain?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "sourceIds": ["cisco-routing"],
+      "explanation": "Under 'router ospf <pid>', 'default-information originate' injects a Type 5 external default route (O*E2 0.0.0.0/0) if a default route exists in the RIB.",
+      "options": [
+        { "id": "a", "text": "default-information originate" },
+        { "id": "b", "text": "network 0.0.0.0 255.255.255.255 area 0" },
+        { "id": "c", "text": "ip default-gateway 0.0.0.0" },
+        { "id": "d", "text": "redistribute connected subnets" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-18",
+      "type": "single",
+      "prompt": "During Router-on-a-Stick inter-VLAN routing, which configuration mistake prevents VLAN 20 hosts from reaching the router subinterface Gi0/0.20?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.1" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0010"],
+      "relatedToolSlugs": ["router-on-a-stick-generator"],
+      "explanation": "A Router-on-a-Stick subinterface requires 'encapsulation dot1Q 20' matching the switch trunk's VLAN tag, plus 'no shutdown' on the parent physical interface Gi0/0.",
+      "options": [
+        { "id": "a", "text": "Assigning an IP address to Gi0/0.20 without 'encapsulation dot1Q 20'" },
+        { "id": "b", "text": "Leaving the parent Gi0/0 interface without an IPv4 address" },
+        { "id": "c", "text": "Using subinterface number .200 instead of .20 with 'encapsulation dot1Q 20'" },
+        { "id": "d", "text": "Setting VLAN 999 as the native VLAN on both trunk ends" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-19",
+      "type": "single",
+      "prompt": "What multicast IPv4 address do all OSPFv2 routers listen on for Hello packets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.4" }],
+      "sourceIds": ["rfc2328"],
+      "explanation": "All OSPFv2 routers join 224.0.0.5 (AllSPFRouters). 224.0.0.6 (AllDRouters) is used by DROTHERs to send updates to the DR and BDR.",
+      "options": [
+        { "id": "a", "text": "224.0.0.5" },
+        { "id": "b", "text": "224.0.0.6" },
+        { "id": "c", "text": "224.0.0.9" },
+        { "id": "d", "text": "224.0.0.10" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "v11d3-20",
+      "type": "single",
+      "prompt": "In HSRPv2, which virtual MAC address prefix is used for IPv4 group 10?",
+      "points": 1,
+      "difficulty": "advanced",
+      "primaryDomain": "3",
+      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "3.5" }],
+      "sourceIds": ["cisco-routing"],
+      "relatedLabIds": ["PTL-0032"],
+      "explanation": "HSRPv2 IPv4 uses virtual MAC 0000.0c9f.fxxx (where xxx is the hex group ID: 10 = 00a -> 0000.0c9f.f00a). HSRPv1 uses 0000.0c07.acxx.",
+      "options": [
+        { "id": "a", "text": "0000.0c07.ac0a" },
+        { "id": "b", "text": "0000.0c9f.f00a" },
+        { "id": "c", "text": "0000.5e00.010a" },
+        { "id": "d", "text": "0100.5e00.0002" }
+      ],
+      "answer": { "optionId": "b" }
+    }
+  ]
+}

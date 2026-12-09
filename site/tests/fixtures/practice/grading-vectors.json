@@ -1,0 +1,124 @@
+{
+  "notes": "Expected points; response shapes are fixtures, adapt to engine contract. Validate separately from score. Invalid input never earns points.",
+  "vectors": [
+    {
+      "set": "fixture-mixed",
+      "item": "q01",
+      "response": {
+        "optionId": "b"
+      },
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q02",
+      "response": {
+        "optionIds": [
+          "d",
+          "b"
+        ]
+      },
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q02",
+      "response": {
+        "optionIds": [
+          "b"
+        ]
+      },
+      "earned": 0
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q02",
+      "response": {
+        "optionIds": [
+          "b",
+          "b"
+        ]
+      },
+      "earned": 0,
+      "invalid": true
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q03",
+      "response": "198.51.100.64",
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q04",
+      "response": {
+        "pairs": [
+          {
+            "leftId": "udp",
+            "rightId": "datagram"
+          },
+          {
+            "leftId": "tcp",
+            "rightId": "stream"
+          }
+        ]
+      },
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q05",
+      "response": {
+        "optionIds": [
+          "c",
+          "a",
+          "d",
+          "b"
+        ]
+      },
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q06",
+      "response": "2001:0DB8:0:0:0:0:0:000A",
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q07",
+      "response": {
+        "optionId": "b"
+      },
+      "earned": 0
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q08",
+      "response": "18446744073709551616",
+      "earned": 1
+    },
+    {
+      "set": "fixture-mixed",
+      "item": "q08",
+      "response": "18446744073709551617",
+      "earned": 0
+    },
+    {
+      "set": "fixture-skills",
+      "item": "s01",
+      "response": {
+        "network": "192.0.2.32",
+        "broadcast": "192.0.2.62",
+        "usable": "30"
+      },
+      "earned": 3
+    },
+    {
+      "set": "fixture-skills",
+      "item": "s01",
+      "response": {},
+      "earned": 0
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+---
+import { KIND_LABELS } from '../../lib/practice/blueprints';
+import type { CatalogEntry } from '../../lib/practice/types';
+import { difficultyLabel, url } from '../../lib/site';
+
+interface Props {
+  set: CatalogEntry;
+  compact?: boolean;
+  headingLevel?: 2 | 3;
+}
+const { set, compact = false, headingLevel = 3 } = Astro.props;
+const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
+const detailHref = url(`/practice/sets/${set.slug}/`);
+const kindLabel = KIND_LABELS[set.kind];
+---
+{compact ? (
+  <article
+    class="prac-exam-row"
+    data-set-card
+    data-set-slug={set.slug}
+    data-set-id={set.id}
+    data-track={set.track}
+    data-kind={set.kind}
+    data-blueprint={set.blueprint ?? 'none'}
+    data-difficulty={set.difficulty}
+    data-minutes={String(set.estimatedMinutes)}
+    data-title={set.title.toLowerCase()}
+  >
+    <div>
+      <div class="prac-set-tags">
+        <span class="tag tag-orange">{kindLabel}</span>
+        {set.blueprint && <span class="tag">{set.blueprint}</span>}
+        <span class="tag">{difficultyLabel(set.difficulty)}</span>
+      </div>
+      <HeadingTag class="prac-set-title" style="margin-top:0.35rem;">
+        <a href={detailHref}>{set.title}</a>
+      </HeadingTag>
+      <p class="prac-set-desc">{set.description}</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;">
+      <span style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--muted);">
+        {set.itemCount} items · {set.estimatedMinutes} min
+      </span>
+      <span class="tag" data-set-local-status={set.id} hidden></span>
+      <a class="btn prac-btn-sm" href={detailHref}>Open set</a>
+    </div>
+  </article>
+) : (
+  <article
+    class="prac-set-card"
+    data-set-card
+    data-set-slug={set.slug}
+    data-set-id={set.id}
+    data-track={set.track}
+    data-kind={set.kind}
+    data-blueprint={set.blueprint ?? 'none'}
+    data-difficulty={set.difficulty}
+    data-minutes={String(set.estimatedMinutes)}
+    data-title={set.title.toLowerCase()}
+  >
+    <div>
+      <div class="prac-set-top">
+        <div class="prac-set-tags">
+          <span class="tag tag-orange">{kindLabel}</span>
+          {set.blueprint && <span class="tag">{set.blueprint}</span>}
+          <span class="tag">{difficultyLabel(set.difficulty)}</span>
+        </div>
+        <span class="tag" data-set-local-status={set.id} hidden></span>
+      </div>
+      <HeadingTag class="prac-set-title"><a href={detailHref}>{set.title}</a></HeadingTag>
+      <p class="prac-set-desc">{set.description}</p>
+    </div>
+    <div class="prac-set-foot">
+      <span>{set.itemCount} {set.itemCount === 1 ? 'item' : 'items'} · {set.estimatedMinutes} min</span>
+      <a href={detailHref}>Start or details →</a>
+    </div>
+  </article>
+)}

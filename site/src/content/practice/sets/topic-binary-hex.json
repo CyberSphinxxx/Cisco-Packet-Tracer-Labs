@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "topic-binary-hex",
+  "slug": "topic-binary-hex",
+  "title": "Binary and hexadecimal",
+  "description": "Fifteen targeted conversions and bitmask exercises spanning binary octets, hexadecimal nibbles, MAC formatting, and prefix bit math.",
+  "track": "topic",
+  "kind": "drill",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored positional number-system drill aligned with RFC 4632 octet bit weights, IEEE 802 MAC hexadecimal notation, and RFC 4291 hextex notation.",
+  "sources": {
+    "rfc4632": { "title": "RFC 4632 CIDR", "url": "https://www.rfc-editor.org/info/rfc4632" },
+    "rfc4291": { "title": "RFC 4291 IPv6 Addressing Architecture", "url": "https://www.rfc-editor.org/info/rfc4291" },
+    "ieee802": { "title": "IEEE 802 Standards and MAC Format", "url": "https://standards.ieee.org/" }
+  },
+  "relatedLabIds": ["PTL-0001", "PTL-0002"],
+  "relatedToolSlugs": ["binary-conversion-practice", "number-base-converter"],
+  "items": [
+    {
+      "id": "t-bh-01",
+      "type": "input",
+      "prompt": "Convert the 8-bit binary octet 11010110 into a decimal integer.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["binary-conversion-practice"],
+      "explanation": "128 + 64 + 0 + 16 + 0 + 4 + 2 + 0 = 214.",
+      "answer": { "format": "integer", "value": "214" }
+    },
+    {
+      "id": "t-bh-02",
+      "type": "input",
+      "prompt": "Convert decimal integer 197 into an 8-bit binary octet (no spaces).",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["binary-conversion-practice"],
+      "explanation": "197 = 128 + 64 + 4 + 1 = 11000101.",
+      "answer": { "format": "binary", "value": "11000101" }
+    },
+    {
+      "id": "t-bh-03",
+      "type": "input",
+      "prompt": "Convert hexadecimal byte 0xA9 into a decimal integer.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["ieee802"],
+      "explanation": "0xA = 10 -> 10 * 16 = 160; 0x9 = 9; 160 + 9 = 169.",
+      "answer": { "format": "integer", "value": "169" }
+    },
+    {
+      "id": "t-bh-04",
+      "type": "input",
+      "prompt": "Convert hexadecimal byte 0x5E into an 8-bit binary string (no spaces).",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["ieee802"],
+      "explanation": "Nibble 5 = 0101 and nibble E (14) = 1110, yielding 01011110.",
+      "answer": { "format": "binary", "value": "01011110" }
+    },
+    {
+      "id": "t-bh-05",
+      "type": "single",
+      "prompt": "How many bits does a single hexadecimal digit (nibble) represent in an IPv6 address or Ethernet MAC address?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4291"],
+      "explanation": "Because 2^4 = 16, one hexadecimal digit (0–F) encodes exactly 4 bits.",
+      "options": [
+        { "id": "a", "text": "4 bits" },
+        { "id": "b", "text": "2 bits" },
+        { "id": "c", "text": "8 bits" },
+        { "id": "d", "text": "16 bits" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-bh-06",
+      "type": "single",
+      "prompt": "Which 8-bit binary pattern corresponds to the dotted-decimal subnet mask octet 240?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "explanation": "240 = 128 + 64 + 32 + 16 = 11110000.",
+      "options": [
+        { "id": "a", "text": "11110000" },
+        { "id": "b", "text": "11100000" },
+        { "id": "c", "text": "11111000" },
+        { "id": "d", "text": "11001100" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-bh-07",
+      "type": "single",
+      "prompt": "If the least significant bit of the first byte of an IEEE 802 MAC address (for example, 01:00:5E:00:00:05) is 1, what kind of frame destination is indicated?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["ieee802"],
+      "relatedToolSlugs": ["mac-address-converter"],
+      "explanation": "The least significant bit of byte 0 is the I/G (Individual/Group) bit; when set to 1, the destination MAC is multicast or broadcast.",
+      "options": [
+        { "id": "a", "text": "Group address (multicast or broadcast)" },
+        { "id": "b", "text": "Globally unique unicast NIC address" },
+        { "id": "c", "text": "Hardware loopback diagnostic address" },
+        { "id": "d", "text": "Unassigned Ethernet FCS trailer" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-bh-08",
+      "type": "input",
+      "prompt": "In decimal, what is the value of the highest-order bit (2^7) inside an IPv4 octet?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "explanation": "The eight bit weights of an octet from MSB to LSB are 128, 64, 32, 16, 8, 4, 2, 1.",
+      "answer": { "format": "integer", "value": "128" }
+    },
+    {
+      "id": "t-bh-09",
+      "type": "single",
+      "prompt": "Which hexadecimal representation matches the 16-bit binary IPv6 hextet 1111 1110 1000 0000?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4291"],
+      "explanation": "1111 = F, 1110 = E, 1000 = 8, 0000 = 0, giving fe80.",
+      "options": [
+        { "id": "a", "text": "fe80" },
+        { "id": "b", "text": "ff02" },
+        { "id": "c", "text": "fc00" },
+        { "id": "d", "text": "e800" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-bh-10",
+      "type": "matching",
+      "prompt": "Match each valid CIDR mask octet in decimal to its binary representation.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "explanation": "192 has two leading 1s, 224 has three, 248 has five, and 254 has seven.",
+      "left": [
+        { "id": "p1", "text": "192" },
+        { "id": "p2", "text": "224" },
+        { "id": "p3", "text": "248" },
+        { "id": "p4", "text": "254" }
+      ],
+      "right": [
+        { "id": "c1", "text": "11000000" },
+        { "id": "c2", "text": "11100000" },
+        { "id": "c3", "text": "11111000" },
+        { "id": "c4", "text": "11111110" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "p1", "rightId": "c1" },
+          { "leftId": "p2", "rightId": "c2" },
+          { "leftId": "p3", "rightId": "c3" },
+          { "leftId": "p4", "rightId": "c4" }
+        ]
+      }
+    },
+    {
+      "id": "t-bh-11",
+      "type": "input",
+      "prompt": "Perform a bitwise AND between octet 192.168.55.140's fourth octet (140) and subnet mask octet 192 (11000000). Enter the resulting decimal octet.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc4632"],
+      "explanation": "140 = 10001100; 192 = 11000000; 10001100 AND 11000000 = 10000000 = 128.",
+      "answer": { "format": "integer", "value": "128" }
+    },
+    {
+      "id": "t-bh-12",
+      "type": "single",
+      "prompt": "How many bits make up an Ethernet IEEE 802 MAC address written as 12 hexadecimal digits?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["ieee802"],
+      "explanation": "12 hex digits * 4 bits/digit = 48 bits (6 octets).",
+      "options": [
+        { "id": "a", "text": "48 bits" },
+        { "id": "b", "text": "32 bits" },
+        { "id": "c", "text": "64 bits" },
+        { "id": "d", "text": "128 bits" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-bh-13",
+      "type": "multi",
+      "prompt": "Select the TWO hexadecimal numbers that evaluate to an odd decimal value.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["ieee802"],
+      "explanation": "A number is odd iff its least significant nibble bit (1s place) is 1, meaning the final hex digit is odd (1, 3, 5, 7, 9, B, D, F). 0x3D (61) and 0x7B (123) are odd.",
+      "selectCount": 2,
+      "options": [
+        { "id": "a", "text": "0x3D" },
+        { "id": "b", "text": "0x7B" },
+        { "id": "c", "text": "0x4C" },
+        { "id": "d", "text": "0xFA" }
+      ],
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "t-bh-14",
+      "type": "single",
+      "prompt": "When computing an ACL wildcard mask by inverting mask 255.255.252.0 bit-for-bit, what is the binary pattern of the third wildcard octet?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc4632"],
+      "explanation": "Third subnet octet 252 = 11111100; bitwise NOT = 00000011 (decimal 3).",
+      "options": [
+        { "id": "a", "text": "00000011" },
+        { "id": "b", "text": "00000111" },
+        { "id": "c", "text": "00001111" },
+        { "id": "d", "text": "11111100" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-bh-15",
+      "type": "input",
+      "prompt": "What is the hexadecimal representation of decimal byte 255 in standard two-digit lowercase hex (e.g., ff)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4291"],
+      "explanation": "255 = 15 * 16 + 15 = ff in hexadecimal (11111111 in binary).",
+      "answer": { "format": "text-exact", "value": "ff", "alternatives": ["0xff", "FF", "0xFF"] }
+    }
+  ]
+}

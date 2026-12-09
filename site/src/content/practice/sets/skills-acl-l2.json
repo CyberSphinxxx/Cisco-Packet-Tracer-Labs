@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-acl-l2",
+  "slug": "skills-acl-l2",
+  "title": "ACL and Layer 2 security",
+  "description": "Five structured security tasks covering named extended ACLs, interface placement without management lockout, port security, DHCP snooping, and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured security tasks verified against Cisco IOS Security Configuration Guides.",
+  "sources": {
+    "cisco-sec": {
+      "title": "Cisco IOS & Catalyst Security Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0004",
+    "PTL-0013",
+    "PTL-0038",
+    "PTL-0042"
+  ],
+  "relatedToolSlugs": [
+    "cisco-acl-generator",
+    "subnet-wildcard-mask-calculator"
+  ],
+  "items": [
+    {
+      "id": "sk-al-01",
+      "type": "structured",
+      "scenarioId": "sk-al",
+      "prompt": "Task 1: Create named extended ACL 'GUEST_FILTER' allowing Guest VLAN 50 (172.20.50.0/24) to access DNS (UDP 53) and HTTPS (TCP 443) anywhere, while blocking RFC 1918 server VLAN 10 (172.20.10.0/24).",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0042",
+        "PTL-0050"
+      ],
+      "relatedToolSlugs": [
+        "cisco-acl-generator"
+      ],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Guest segmentation at R1",
+        "alt": "Guest VLAN 50 (172.20.50.0/24) connects via SW1 to R1 Gi0/0.50; Corporate Servers (172.20.10.0/24) sit on Gi0/0.10; Internet on Gi0/1.",
+        "nodes": [
+          {
+            "id": "guest",
+            "label": "Guest VLAN 50",
+            "kind": "pc"
+          },
+          {
+            "id": "sw1",
+            "label": "SW1",
+            "kind": "switch"
+          },
+          {
+            "id": "r1",
+            "label": "R1",
+            "kind": "router"
+          },
+          {
+            "id": "srv",
+            "label": "Corp VLAN 10",
+            "kind": "server"
+          }
+        ],
+        "links": [
+          {
+            "from": "guest",
+            "to": "sw1",
+            "label": "Fa0/10 (VLAN 50)"
+          },
+          {
+            "from": "sw1",
+            "to": "r1",
+            "label": "Trunk"
+          },
+          {
+            "from": "r1",
+            "to": "srv",
+            "label": "172.20.10.0/24"
+          }
+        ]
+      },
+      "explanation": "First create 'ip access-list extended GUEST_FILTER', deny 172.20.10.0/24 destination first, then permit UDP 53 and TCP 443.",
+      "fields": [
+        {
+          "id": "head",
+          "label": "Global command to define extended ACL GUEST_FILTER",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "deny-corp",
+          "label": "ACE denying Guest subnet to Corporate 172.20.10.0/24",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "perm-https",
+          "label": "ACE permitting Guest subnet to any over TCP 443",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "head": "ip access-list extended GUEST_FILTER",
+          "deny-corp": "deny ip 172.20.50.0 0.0.0.255 172.20.10.0 0.0.0.255",
+          "perm-https": "permit tcp 172.20.50.0 0.0.0.255 any eq 443"
+        },
+        "alternatives": {
+          "perm-https": [
+            "permit tcp 172.20.50.0 0.0.0.255 any eq https"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-al-02",
+      "type": "structured",
+      "scenarioId": "sk-al",
+      "prompt": "Task 2: Apply GUEST_FILTER on the optimal R1 subinterface and direction, and verify whether SSH to R1 from management VLAN 99 remains unaffected.",
+      "points": 2,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0050",
+        "PTL-0053"
+      ],
+      "explanation": "Apply 'ip access-group GUEST_FILTER in' on Gi0/0.50 so guest traffic is filtered right as it enters R1 without affecting VLAN 10 or management VLAN 99.",
+      "fields": [
+        {
+          "id": "apply",
+          "label": "Interface command applying GUEST_FILTER inbound on Gi0/0.50",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "apply": "ip access-group GUEST_FILTER in"
+        }
+      }
+    },
+    {
+      "id": "sk-al-03",
+      "type": "structured",
+      "scenarioId": "sk-al",
+      "prompt": "Task 3: Harden SW1 access port Fa0/10 with port security: enable port security, cap MACs to 2, learn MACs dynamically as sticky, and shut down on violation.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0004"
+      ],
+      "explanation": "Enable 'switchport port-security', set 'switchport port-security maximum 2', enable 'switchport port-security mac-address sticky', and keep 'switchport port-security violation shutdown'.",
+      "fields": [
+        {
+          "id": "en",
+          "label": "Command enabling port security on Fa0/10",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "max",
+          "label": "Command setting maximum MAC count to 2",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "sticky",
+          "label": "Command enabling sticky MAC learning",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "en": "switchport port-security",
+          "max": "switchport port-security maximum 2",
+          "sticky": "switchport port-security mac-address sticky"
+        }
+      }
+    },
+    {
+      "id": "sk-al-04",
+      "type": "structured",
+      "scenarioId": "sk-al",
+      "prompt": "Task 4: Enable DHCP snooping on SW1 for VLAN 50 and trust the uplink trunk toward R1.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0038"
+      ],
+      "explanation": "Enable global 'ip dhcp snooping', scope to 'ip dhcp snooping vlan 50', and mark only the legitimate DHCP server/relay uplink with 'ip dhcp snooping trust'.",
+      "fields": [
+        {
+          "id": "g-en",
+          "label": "Global command enabling DHCP snooping",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "vlan",
+          "label": "Global command activating snooping on VLAN 50",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "trust",
+          "label": "Uplink interface command trusting DHCP server replies",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "g-en": "ip dhcp snooping",
+          "vlan": "ip dhcp snooping vlan 50",
+          "trust": "ip dhcp snooping trust"
+        }
+      }
+    },
+    {
+      "id": "sk-al-05",
+      "type": "structured",
+      "scenarioId": "sk-al",
+      "prompt": "Task 5: Verify ACL hit counters on R1 and DHCP snooping bindings on SW1.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0013",
+        "PTL-0038"
+      ],
+      "explanation": "'show access-lists' displays ACE match counters; 'show ip dhcp snooping binding' displays learned client IP-MAC-VLAN-port bindings.",
+      "fields": [
+        {
+          "id": "acl-v",
+          "label": "EXEC command showing ACL entries and match counts",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "ds-v",
+          "label": "EXEC command showing DHCP snooping binding table",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "acl-v": "show access-lists",
+          "ds-v": "show ip dhcp snooping binding"
+        }
+      }
+    }
+  ]
+}

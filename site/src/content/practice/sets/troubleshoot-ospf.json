@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-ospf",
+  "slug": "troubleshoot-ospf",
+  "title": "OSPF adjacency failure",
+  "description": "Five incident diagnosis tasks covering OSPFv2 Hello/Dead timer mismatches, Area ID mismatches, passive-interface errors, and Router ID collisions.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored OSPFv2 adjacency troubleshooting case based on RFC 2328 and Cisco IOS OSPF guides.",
+  "sources": {
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "cisco-ospf": {
+      "title": "Cisco IOS OSPF Neighbor Adjacency Troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": ["PTL-0011", "PTL-0030", "PTL-0031"],
+  "relatedToolSlugs": ["subnet-wildcard-mask-calculator"],
+  "items": [
+    {
+      "id": "tr-os-01",
+      "type": "single",
+      "scenarioId": "tr-os",
+      "prompt": "Incident: R1 and R2 fail to establish an OSPFv2 adjacency over Ethernet link Gi0/0 (10.12.0.0/30). Inspect the exhibit of 'show ip ospf interface Gi0/0' from both routers. Why is no neighbor forming?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc2328", "cisco-ospf"],
+      "relatedLabIds": ["PTL-0031"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative show ip ospf interface Gi0/0 comparison",
+        "text": "--- R1 Gi0/0 ---\nInternet Address 10.12.0.1/30, Area 0\nTimer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5\n\n--- R2 Gi0/0 ---\nInternet Address 10.12.0.2/30, Area 0\nTimer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5"
+      },
+      "explanation": "OSPFv2 requires identical Hello and Dead timers on both peers. R1 uses Hello 10 / Dead 40 while R2 uses Hello 5 / Dead 20.",
+      "options": [
+        { "id": "a", "text": "OSPF Hello and Dead timer intervals mismatch between R1 (10/40) and R2 (5/20)" },
+        { "id": "b", "text": "Both routers are in Area 0 instead of Area 1" },
+        { "id": "c", "text": "10.12.0.0/30 is too small for OSPF" },
+        { "id": "d", "text": "Wait timer must equal 0 on Ethernet links" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-os-02",
+      "type": "single",
+      "scenarioId": "tr-os",
+      "prompt": "After fixing timers on R2, R1 logs '%OSPF-4-ERRRCV: Received invalid packet: mismatch area ID from backbone area must be virtual-link' from R3 on Gi0/1. What is misconfigured on R3 Gi0/1?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc2328"],
+      "relatedLabIds": ["PTL-0031"],
+      "explanation": "Neighbors on the same link must share the exact same OSPF Area ID (Area 0 on both ends); R3's Gi0/1 is configured in a different area.",
+      "options": [
+        { "id": "a", "text": "R3 Gi0/1 is assigned to a different OSPF Area ID than R1 Gi0/1" },
+        { "id": "b", "text": "R3 has a faster GigabitEthernet speed than R1" },
+        { "id": "c", "text": "R1 is using passive-interface default" },
+        { "id": "d", "text": "R3 has Router ID 3.3.3.3" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-os-03",
+      "type": "single",
+      "scenarioId": "tr-os",
+      "prompt": "On R4, an engineer used 'passive-interface default' under 'router ospf 1' to quiet LAN interfaces, and forgot an extra step on WAN interface Gi0/0 toward R1. What happens on Gi0/0?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-ospf"],
+      "relatedLabIds": ["PTL-0030"],
+      "explanation": "'passive-interface default' suppresses OSPF Hellos on every interface unless explicitly overridden with 'no passive-interface GigabitEthernet0/0'.",
+      "options": [
+        { "id": "a", "text": "Gi0/0 stops sending and processing Hellos until 'no passive-interface Gi0/0' is added" },
+        { "id": "b", "text": "Gi0/0 remains non-passive automatically because it is a /30 link" },
+        { "id": "c", "text": "Gi0/0 enters err-disabled state" },
+        { "id": "d", "text": "R4 deletes its OSPF Router ID" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-os-04",
+      "type": "single",
+      "scenarioId": "tr-os",
+      "prompt": "Two directly connected OSPF routers R5 and R6 both have Loopback0 configured as 10.255.0.1/32 (mistakenly copied config) and no manual 'router-id'. What occurs?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc2328"],
+      "explanation": "Both routers auto-select Router ID 10.255.0.1. OSPF rejects adjacencies between routers with duplicate Router IDs and logs duplicate Router ID warnings.",
+      "options": [
+        { "id": "a", "text": "Adjacency fails because both routers selected the identical Router ID 10.255.0.1" },
+        { "id": "b", "text": "R6 automatically increments its Router ID to 10.255.0.2" },
+        { "id": "c", "text": "Both routers form FULL adjacency and load balance" },
+        { "id": "d", "text": "OSPF falls back to RIPv2" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-os-05",
+      "type": "single",
+      "scenarioId": "tr-os",
+      "prompt": "After setting a unique manual 'router-id 6.6.6.6' on R6, which command applies the new Router ID to the running OSPFv2 process?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-ospf"],
+      "relatedLabIds": ["PTL-0011"],
+      "explanation": "Changing 'router-id' on a running OSPF process requires 'clear ip ospf process' (or a reload) for the new Router ID to take effect.",
+      "options": [
+        { "id": "a", "text": "clear ip ospf process" },
+        { "id": "b", "text": "clear ip route *" },
+        { "id": "c", "text": "shutdown / no shutdown on Loopback0 only" },
+        { "id": "d", "text": "show ip ospf neighbor" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

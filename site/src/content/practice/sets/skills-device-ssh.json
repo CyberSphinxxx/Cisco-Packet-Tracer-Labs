@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-device-ssh",
+  "slug": "skills-device-ssh",
+  "title": "Device setup and SSH",
+  "description": "Five structured configuration and planning tasks covering switch hostname, management SVI, default gateway, SSHv2 requirements, and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured practical assessment using Catalyst IOS documented syntax and RFC 4253 SSH concepts.",
+  "sources": {
+    "cisco-ssh": {
+      "title": "Cisco Catalyst Switch Security Configuration Guide — SSH",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    },
+    "rfc4253": {
+      "title": "RFC 4253 SSH Transport Layer Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc4253"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0008",
+    "PTL-0003",
+    "PTL-0053"
+  ],
+  "relatedToolSlugs": [
+    "password-generator"
+  ],
+  "items": [
+    {
+      "id": "sk-ssh-01",
+      "type": "structured",
+      "scenarioId": "sk-ssh",
+      "prompt": "Task 1: Establish the device baseline on access switch SW-EDGE-01 (Catalyst 2960 IOS 15.x) before enabling remote management.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ssh"
+      ],
+      "relatedLabIds": [
+        "PTL-0008"
+      ],
+      "explanation": "IOS requires a non-default hostname ('hostname SW-EDGE-01') and domain name before RSA keys can be generated. 'enable secret' hashes privileged access, and 'service password-encryption' obfuscates plaintext line passwords.",
+      "exhibit": {
+        "kind": "topology",
+        "title": "Management access topology",
+        "alt": "Admin-PC (10.99.0.50/24) connects to Core-R1 (10.99.0.1/24), which trunks management VLAN 99 to SW-EDGE-01 (10.99.0.20/24).",
+        "nodes": [
+          {
+            "id": "pc",
+            "label": "Admin-PC",
+            "kind": "pc"
+          },
+          {
+            "id": "r1",
+            "label": "Core-R1",
+            "kind": "router"
+          },
+          {
+            "id": "sw",
+            "label": "SW-EDGE-01",
+            "kind": "switch"
+          }
+        ],
+        "links": [
+          {
+            "from": "pc",
+            "to": "r1",
+            "label": "10.99.0.50/24"
+          },
+          {
+            "from": "r1",
+            "to": "sw",
+            "label": "VLAN 99 Trunk"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "hostname",
+          "label": "Global command to set switch name to SW-EDGE-01",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "domain",
+          "label": "Global command to set domain name to lab.example",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "secret-mode",
+          "label": "Preferred privileged EXEC secret storage method",
+          "format": "choice",
+          "points": 1,
+          "options": [
+            {
+              "id": "sec",
+              "text": "enable secret <pass> (one-way cryptographic hash)"
+            },
+            {
+              "id": "pw",
+              "text": "enable password <pass> (plaintext / Type 7)"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "values": {
+          "hostname": "hostname SW-EDGE-01",
+          "domain": "ip domain-name lab.example",
+          "secret-mode": "sec"
+        },
+        "alternatives": {
+          "domain": [
+            "ip domain name lab.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-ssh-02",
+      "type": "structured",
+      "scenarioId": "sk-ssh",
+      "prompt": "Task 2: Configure the Layer 2 switch management SVI on VLAN 99 (10.99.0.20/24) and its default gateway (10.99.0.1) so Admin-PC on a routed subnet can reach SW-EDGE-01.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ssh"
+      ],
+      "relatedLabIds": [
+        "PTL-0003"
+      ],
+      "explanation": "A Layer 2 switch configures its management IP on 'interface vlan 99' (with 'no shutdown') and sets 'ip default-gateway 10.99.0.1' in global config mode for off-subnet replies.",
+      "fields": [
+        {
+          "id": "svi-ip",
+          "label": "Management IPv4 address on interface Vlan 99",
+          "format": "ipv4",
+          "points": 1
+        },
+        {
+          "id": "svi-mask",
+          "label": "Dotted-decimal subnet mask for /24",
+          "format": "ipv4",
+          "points": 1
+        },
+        {
+          "id": "gw-cmd",
+          "label": "Global command to set the switch default gateway",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "svi-ip": "10.99.0.20",
+          "svi-mask": "255.255.255.0",
+          "gw-cmd": "ip default-gateway 10.99.0.1"
+        }
+      }
+    },
+    {
+      "id": "sk-ssh-03",
+      "type": "structured",
+      "scenarioId": "sk-ssh",
+      "prompt": "Task 3: Generate a 2048-bit RSA key pair and enforce SSH version 2 only on SW-EDGE-01.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ssh",
+        "rfc4253"
+      ],
+      "relatedLabIds": [
+        "PTL-0003"
+      ],
+      "explanation": "'crypto key generate rsa modulus 2048' creates the SSH host key pair, and 'ip ssh version 2' disables legacy SSHv1 fallback.",
+      "fields": [
+        {
+          "id": "keygen",
+          "label": "Command to generate a 2048-bit RSA key pair",
+          "format": "cli-exact",
+          "points": 2
+        },
+        {
+          "id": "sshver",
+          "label": "Global command to enforce SSHv2",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "keygen": "crypto key generate rsa modulus 2048",
+          "sshver": "ip ssh version 2"
+        },
+        "alternatives": {
+          "keygen": [
+            "crypto key generate rsa general-keys modulus 2048"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-ssh-04",
+      "type": "structured",
+      "scenarioId": "sk-ssh",
+      "prompt": "Task 4: Lock down VTY lines 0 through 15 so only SSH is accepted (no Telnet) using the local user database.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ssh"
+      ],
+      "relatedLabIds": [
+        "PTL-0003",
+        "PTL-0053"
+      ],
+      "explanation": "Under 'line vty 0 15', 'login local' authenticates against local 'username ... secret' accounts and 'transport input ssh' permits SSH while blocking cleartext Telnet.",
+      "fields": [
+        {
+          "id": "vty-login",
+          "label": "VTY subcommand to use local username accounts",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "vty-transport",
+          "label": "VTY subcommand to allow SSH only",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "vty-login": "login local",
+          "vty-transport": "transport input ssh"
+        }
+      }
+    },
+    {
+      "id": "sk-ssh-05",
+      "type": "structured",
+      "scenarioId": "sk-ssh",
+      "prompt": "Task 5: Verify SSH configuration and save the running configuration on SW-EDGE-01.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ssh"
+      ],
+      "relatedLabIds": [
+        "PTL-0008",
+        "PTL-0003"
+      ],
+      "explanation": "'show ip ssh' confirms SSHv2 status, timers, and authentication retries; 'copy running-config startup-config' persists changes to NVRAM.",
+      "fields": [
+        {
+          "id": "verify-cmd",
+          "label": "EXEC command to verify SSH version and parameters",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "save-cmd",
+          "label": "Full EXEC command to save running config to NVRAM",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "verify-cmd": "show ip ssh",
+          "save-cmd": "copy running-config startup-config"
+        },
+        "alternatives": {
+          "save-cmd": [
+            "copy run start",
+            "write memory"
+          ]
+        }
+      }
+    }
+  ]
+}

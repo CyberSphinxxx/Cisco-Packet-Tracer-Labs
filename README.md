@@ -83,6 +83,10 @@ All lab guides follow a rigorous **11-section standard** (Objectives, Prerequisi
 - **[PTL Capstone: Small Office Multi-VLAN Network Design](projects/small-office-network/README.md)**
   A complete branch office design guide integrating VLANs, 802.1Q trunking, Router-on-a-Stick, OSPF routing, DHCP relay, SSH switch management, port security, and ACL perimeter protection into a single unified topology (`reviewed`, Intermediate).
 
+## 📝 Networking Practice Center (`/practice/`)
+
+- **49 Assessment Sets / 950 Original Items**: Integrated into the website at [`/practice/`](https://itnetworking.pages.dev/practice/) (`site/src/content/practice/sets/`), spanning CCNA 200-301 v1.1 & v2.0 mocks and domain assessments, ITN/SRWE/ENSA course practice, topic drills, structured skills checks, and troubleshooting scenarios graded completely in the browser.
+
 ---
 
 ## 🔬 Quality and Simulation Verification Standard

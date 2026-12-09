@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-stp-lacp",
+  "slug": "troubleshoot-stp-lacp",
+  "title": "STP and EtherChannel mismatch",
+  "description": "Five incident diagnosis tasks covering suboptimal STP root bridge placement and LACP EtherChannel parameter mismatches.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored switching redundancy fault case based on IEEE 802.1w/802.3ad and Cisco Catalyst docs.",
+  "sources": {
+    "cisco-stp": {
+      "title": "Cisco Catalyst Spanning Tree & EtherChannel Troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": ["PTL-0006", "PTL-0045", "PTL-0046"],
+  "relatedToolSlugs": ["stp-root-bridge-calculator"],
+  "items": [
+    {
+      "id": "tr-sl-01",
+      "type": "single",
+      "scenarioId": "tr-sl",
+      "prompt": "Incident: Core switches CORE-1 and CORE-2 are connected to edge access switch ACC-3. Users report slow traffic paths because traffic from CORE-1 to CORE-2 traverses ACC-3's 100 Mbps link instead of the direct 10 Gbps core link. Inspect 'show spanning-tree vlan 10' on ACC-3. Why is ACC-3 forwarding through the slow core detour?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-stp"],
+      "relatedLabIds": ["PTL-0045"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative ACC-3 show spanning-tree vlan 10",
+        "text": "VLAN0010\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    32778\n             Address     0005.1111.2222\n             This bridge is the root"
+      },
+      "explanation": "ACC-3 has the lowest MAC address while all switches share default priority 32768 (+10 = 32778), so ACC-3 won Root Bridge election and forced the core inter-switch link into Blocking/Alternate!",
+      "options": [
+        { "id": "a", "text": "ACC-3 accidentally won Root Bridge election due to default equal priorities and lower MAC" },
+        { "id": "b", "text": "RSTP blocks 10 Gbps links by default" },
+        { "id": "c", "text": "VLAN 10 has PortFast disabled on the core link" },
+        { "id": "d", "text": "BPDU Guard is blocking CORE-1" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-sl-02",
+      "type": "single",
+      "scenarioId": "tr-sl",
+      "prompt": "Which configuration makes CORE-1 the primary Root Bridge and CORE-2 the secondary backup Root Bridge for VLAN 10?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-stp"],
+      "relatedLabIds": ["PTL-0045"],
+      "relatedToolSlugs": ["stp-root-bridge-calculator"],
+      "explanation": "Setting base priority 4096 (or 'root primary') on CORE-1 and 8192 (or 'root secondary') on CORE-2 deterministically places the root at the core.",
+      "options": [
+        { "id": "a", "text": "CORE-1: priority 4096; CORE-2: priority 8192 for VLAN 10" },
+        { "id": "b", "text": "CORE-1: priority 61440; ACC-3: priority 0" },
+        { "id": "c", "text": "Enable PortFast on CORE-1 and CORE-2 uplinks" },
+        { "id": "d", "text": "Disable STP on ACC-3" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-sl-03",
+      "type": "single",
+      "scenarioId": "tr-sl",
+      "prompt": "Next, engineers inspect the two-link LACP EtherChannel Po1 between CORE-1 and CORE-2 and see 'Po1(SD)' (down) with both member ports showing '(s)' (suspended). Examine the config snippet. Why is Po1 suspended?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-stp"],
+      "relatedLabIds": ["PTL-0046"],
+      "exhibit": {
+        "kind": "code",
+        "title": "Illustrative member port configs on CORE-1",
+        "text": "interface GigabitEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20\n channel-group 1 mode active\n!\ninterface GigabitEthernet0/2\n switchport mode trunk\n switchport trunk allowed vlan 10\n channel-group 1 mode active"
+      },
+      "explanation": "All member links of an EtherChannel must have identical trunk allowed VLAN lists. Gi0/1 allows 10,20 while Gi0/2 allows only 10, causing LACP/EtherChannel bundling failure.",
+      "options": [
+        { "id": "a", "text": "Gi0/1 and Gi0/2 have mismatched 'switchport trunk allowed vlan' lists" },
+        { "id": "b", "text": "LACP 'mode active' cannot be used on both interfaces" },
+        { "id": "c", "text": "Trunk ports cannot join an EtherChannel" },
+        { "id": "d", "text": "Port-channel 1 requires an IPv4 address" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-sl-04",
+      "type": "single",
+      "scenarioId": "tr-sl",
+      "prompt": "What if CORE-1 uses 'channel-group 1 mode passive' while CORE-2 uses 'channel-group 1 mode passive' after fixing the allowed VLANs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-stp"],
+      "relatedLabIds": ["PTL-0006"],
+      "explanation": "Passive mode only responds to incoming LACPDUs; when both sides are passive, neither initiates LACP negotiation and the channel stays down.",
+      "options": [
+        { "id": "a", "text": "Neither switch initiates LACPDUs, so the LACP bundle never forms" },
+        { "id": "b", "text": "The switches automatically fall back to PAgP" },
+        { "id": "c", "text": "Both links bundle normally at half bandwidth" },
+        { "id": "d", "text": "Port-channel 1 shuts down permanently" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-sl-05",
+      "type": "single",
+      "scenarioId": "tr-sl",
+      "prompt": "After aligning trunk VLANs on Po1 and setting CORE-1 to LACP 'active', which status string in 'show etherchannel summary' confirms healthy Layer 2 bundling on both members?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-stp"],
+      "relatedLabIds": ["PTL-0006", "PTL-0046"],
+      "explanation": "'Po1(SU)' indicates the Layer 2 Port-channel is Up/in-use, and '(P)' next to Gi0/1 and Gi0/2 confirms both members are actively bundled in Port-channel.",
+      "options": [
+        { "id": "a", "text": "Po1(SU) with Gi0/1(P) and Gi0/2(P)" },
+        { "id": "b", "text": "Po1(SD) with Gi0/1(I) and Gi0/2(I)" },
+        { "id": "c", "text": "Po1(RU) with Gi0/1(D) and Gi0/2(s)" },
+        { "id": "d", "text": "Po1(SU) with Gi0/1(w) and Gi0/2(D)" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "topic-nat-pat",
+  "slug": "topic-nat-pat",
+  "title": "NAT and PAT",
+  "description": "Fifteen focused exercises on NAT address terminology (Inside Local/Global, Outside Local/Global), static NAT, dynamic pools, PAT overload, and translation troubleshooting.",
+  "track": "topic",
+  "kind": "drill",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored NAT/PAT drill verified against RFC 3022 (NAPT), RFC 2663 (NAT terminology), and Cisco IOS NAT Configuration Guide.",
+  "sources": {
+    "rfc3022": { "title": "RFC 3022 Traditional IP Network Address Translator", "url": "https://www.rfc-editor.org/info/rfc3022" },
+    "cisco-nat": { "title": "Cisco IOS IP Addressing Services: Configuring NAT", "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/iadnat-xe-16-book.html" }
+  },
+  "relatedLabIds": ["PTL-0039", "PTL-0040", "PTL-0041"],
+  "relatedToolSlugs": ["cisco-acl-generator"],
+  "items": [
+    {
+      "id": "t-np-01",
+      "type": "matching",
+      "prompt": "Match each Cisco NAT address classification to what it represents during an outbound workstation session from `10.10.1.50` to public web server `198.51.100.80` via edge IP `203.0.113.5`.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "Inside Local is the private internal client IP (`10.10.1.50`); Inside Global is the public translated source IP (`203.0.113.5`); Outside Global and Outside Local here are the external server IP (`198.51.100.80`).",
+      "left": [
+        { "id": "p1", "text": "Inside Local" },
+        { "id": "p2", "text": "Inside Global" },
+        { "id": "p3", "text": "Outside Global" },
+        { "id": "p4", "text": "NAT role that rewrites source ports alongside Inside Global" }
+      ],
+      "right": [
+        { "id": "c1", "text": "10.10.1.50 (internal private host address)" },
+        { "id": "c2", "text": "203.0.113.5 (public IP representing internal host to Internet)" },
+        { "id": "c3", "text": "198.51.100.80 (public server address as seen globally)" },
+        { "id": "c4", "text": "PAT / Overload" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "p1", "rightId": "c1" },
+          { "leftId": "p2", "rightId": "c2" },
+          { "leftId": "p3", "rightId": "c3" },
+          { "leftId": "p4", "rightId": "c4" }
+        ]
+      }
+    },
+    {
+      "id": "t-np-02",
+      "type": "single",
+      "prompt": "Which two interface commands MUST be applied on the LAN and ISP interfaces of a Cisco NAT router before `ip nat inside source ...` translates packets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0039"],
+      "explanation": "Every boundary interface participating in traditional NAT must be tagged `ip nat inside` (LAN side) or `ip nat outside` (WAN/ISP side).",
+      "options": [
+        { "id": "a", "text": "ip nat inside on the LAN interface and ip nat outside on the WAN interface" },
+        { "id": "b", "text": "ip nat overload on the LAN interface and ip nat pool on the WAN interface" },
+        { "id": "c", "text": "ip helper-address inside and ip helper-address outside" },
+        { "id": "d", "text": "switchport mode nat inside and outside" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-03",
+      "type": "single",
+      "prompt": "How does PAT (NAPT / Overload) allow hundreds of internal private hosts (`192.168.10.0/24`) to share a single public IPv4 address (`203.0.113.10`) concurrently?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc3022"],
+      "relatedLabIds": ["PTL-0041"],
+      "explanation": "PAT tracks each connection using unique Layer 4 source port numbers (or ICMP query IDs) alongside the shared Inside Global IPv4 address.",
+      "options": [
+        { "id": "a", "text": "It translates both the source IP address and the Layer 4 source port (TCP/UDP) per session" },
+        { "id": "b", "text": "It assigns different subnet masks to each TCP packet" },
+        { "id": "c", "text": "It creates one-to-one ARP entries for every external server" },
+        { "id": "d", "text": "It fragments packets into VLAN-tagged frames" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-04",
+      "type": "single",
+      "prompt": "Which command creates a permanent 1-to-1 mapping so external users can reach internal web server `10.1.50.10` at public address `198.51.100.25`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0039"],
+      "explanation": "`ip nat inside source static <inside-local> <inside-global>` creates a bidirectional static one-to-one mapping.",
+      "options": [
+        { "id": "a", "text": "ip nat inside source static 10.1.50.10 198.51.100.25" },
+        { "id": "b", "text": "ip nat outside source list 1 interface Gi0/1 overload" },
+        { "id": "c", "text": "ip nat pool WEB 10.1.50.10 198.51.100.25" },
+        { "id": "d", "text": "ip route 198.51.100.25 255.255.255.255 10.1.50.10" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-05",
+      "type": "single",
+      "prompt": "When configuring PAT using the router's egress interface `GigabitEthernet0/0` for hosts matched by ACL `1`, which command is correct?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0041"],
+      "explanation": "`ip nat inside source list 1 interface GigabitEthernet0/0 overload` enables interface PAT.",
+      "options": [
+        { "id": "a", "text": "ip nat inside source list 1 interface GigabitEthernet0/0 overload" },
+        { "id": "b", "text": "ip nat inside pool 1 GigabitEthernet0/0 static" },
+        { "id": "c", "text": "ip nat outside source list 1 interface GigabitEthernet0/0" },
+        { "id": "d", "text": "ip pat enable access-list 1 GigabitEthernet0/0" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-06",
+      "type": "single",
+      "prompt": "In Dynamic NAT (pool without `overload`), what happens when 10 internal hosts simultaneously attempt outbound connections if the configured pool contains only 8 public IPv4 addresses?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "relatedLabIds": ["PTL-0040"],
+      "explanation": "Dynamic NAT maps one Inside Local to one free pool IP at a time; once all 8 pool addresses are allocated, the 9th and 10th hosts fail to establish new translations until a session times out.",
+      "options": [
+        { "id": "a", "text": "New connections beyond the 8th active host are dropped until an address returns to the pool" },
+        { "id": "b", "text": "Dynamic NAT automatically converts itself into PAT" },
+        { "id": "c", "text": "The router sends hosts out with their private RFC 1918 source IPs untouched" },
+        { "id": "d", "text": "The router disconnects the oldest host every 5 milliseconds" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-07",
+      "type": "single",
+      "prompt": "How do you forward inbound TCP port 443 arriving at WAN interface `Gi0/1` (`203.0.113.5`) to internal HTTPS server `10.1.20.40:443` while keeping `Gi0/1` available for outbound PAT?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "Static PAT (port forwarding) uses `ip nat inside source static tcp 10.1.20.40 443 203.0.113.5 443` (or `interface Gi0/1 443`).",
+      "options": [
+        { "id": "a", "text": "ip nat inside source static tcp 10.1.20.40 443 203.0.113.5 443" },
+        { "id": "b", "text": "ip nat inside source list 443 pool PUBLIC" },
+        { "id": "c", "text": "ip nat pool HTTPS 10.1.20.40 203.0.113.5 netmask 255.255.255.0" },
+        { "id": "d", "text": "access-list 100 permit tcp any host 10.1.20.40 eq 443 overload" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-08",
+      "type": "single",
+      "prompt": "What does an outbound packet trace order look like on a Cisco router performing standard Inside Source NAT before sending to the ISP?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "For inside-to-outside packets, Cisco IOS performs routing table lookup BEFORE Inside Source NAT translation (inside-to-outside order of operations).",
+      "options": [
+        { "id": "a", "text": "Inbound ACL check -> Routing lookup -> NAT source translation -> Outbound ACL check" },
+        { "id": "b", "text": "NAT translation -> Inbound ACL check -> Layer 2 MAC learning" },
+        { "id": "c", "text": "Outbound ACL check -> DHCP relay -> Routing lookup -> NAT" },
+        { "id": "d", "text": "Inside-to-outside NAT always runs before routing lookup" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-09",
+      "type": "single",
+      "prompt": "Which command clears ONLY active dynamic NAT translations from the router translation table without interrupting static NAT entries?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "`clear ip nat translation *` removes dynamic entries while retaining persistent static entries.",
+      "options": [
+        { "id": "a", "text": "clear ip nat translation *" },
+        { "id": "b", "text": "no ip nat inside source static" },
+        { "id": "c", "text": "clear ip route *" },
+        { "id": "d", "text": "show ip nat statistics" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-10",
+      "type": "single",
+      "prompt": "When reviewing `show ip nat statistics`, you see `hits: 0, misses: 142` and empty `show ip nat translations` while PCs `10.10.2.0/24` fail to browse the web. Wait—if `hits: 0` with empty translations occurs despite `ip nat inside`/`outside` configured correctly, what is the likeliest bug?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "If the referenced NAT ACL (`access-list 1`) fails to match `10.10.2.0/24` (wrong subnet or wildcard), NAT finds zero matching dynamic entries.",
+      "options": [
+        { "id": "a", "text": "The NAT ACL does not permit internal subnet 10.10.2.0/24" },
+        { "id": "b", "text": "ICMP TTL expired on the switch access port" },
+        { "id": "c", "text": "PAT requires at least 16 public IPv4 addresses" },
+        { "id": "d", "text": "Static routes always bypass NAT interfaces" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-11",
+      "type": "single",
+      "prompt": "What is a key architectural limitation of traditional IPv4 NAT/PAT compared to native end-to-end IPv6 addressing?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc3022"],
+      "explanation": "NAT breaks unsolicited inbound peer-to-peer reachability without port forwarding or traversal and complicates protocols that embed IP addresses in L7 payloads (such as SIP or active FTP).",
+      "options": [
+        { "id": "a", "text": "It breaks unsolicited inbound connectivity and complicates protocols that embed IP addresses inside payloads" },
+        { "id": "b", "text": "It prevents Ethernet switches from forwarding Layer 2 frames" },
+        { "id": "c", "text": "It disables TCP window scaling across all web browsers" },
+        { "id": "d", "text": "It reduces maximum Ethernet MTU to 576 bytes permanently" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-12",
+      "type": "multi",
+      "prompt": "Select TWO commands used to display live translation mappings and hit/miss counters on a Cisco NAT router.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-nat"],
+      "selectCount": 2,
+      "explanation": "`show ip nat translations` prints the live translation table and `show ip nat statistics` displays pool usage, inside/outside interfaces, hits, and misses.",
+      "options": [
+        { "id": "a", "text": "show ip nat translations" },
+        { "id": "b", "text": "show ip nat statistics" },
+        { "id": "c", "text": "show ip arp nat" },
+        { "id": "d", "text": "show nat neighbors detail" }
+      ],
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "t-np-13",
+      "type": "single",
+      "prompt": "When defining a NAT pool `ip nat pool PUB 203.0.113.17 203.0.113.22 netmask 255.255.255.248`, why is `netmask 255.255.255.248` (or `prefix-length 29`) required?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "Cisco IOS uses the netmask/prefix-length in `ip nat pool` to validate that the pool start/end addresses do not accidentally include the subnet ID or broadcast address of that public block.",
+      "options": [
+        { "id": "a", "text": "It validates pool boundaries so IOS avoids assigning subnet or broadcast addresses" },
+        { "id": "b", "text": "It advertises the NAT pool into OSPF Area 0 automatically" },
+        { "id": "c", "text": "It configures the ISP's BGP AS path prepend" },
+        { "id": "d", "text": "It assigns that mask directly onto inside workstation NICs" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-14",
+      "type": "single",
+      "prompt": "Why does Cisco IOS return an error if you try to change a dynamic NAT pool or remove `overload` while active translations exist?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-nat"],
+      "explanation": "Active translation entries hold references to the pool or rule (`%Dynamic mapping in use, cannot remove`); clearing them with `clear ip nat translation *` allows modification.",
+      "options": [
+        { "id": "a", "text": "Dynamic mapping entries are actively in use and must be cleared first" },
+        { "id": "b", "text": "NAT configurations can only be edited from ROMMON" },
+        { "id": "c", "text": "PAT requires a chassis cold reboot after creation" },
+        { "id": "d", "text": "Access-lists must be deleted before adding `overload`" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-np-15",
+      "type": "single",
+      "prompt": "Which statement describes why PAT usually avoids needing NAT in pure IPv6 enterprise networks?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc3022"],
+      "explanation": "IPv6 provides abundant global unicast address space (`/48` site allocations with `/64` subnets), restoring direct end-to-end IP addressing without IPv4 address conservation NAT.",
+      "options": [
+        { "id": "a", "text": "IPv6 provides ample global unicast space so internal hosts keep globally unique addresses end-to-end" },
+        { "id": "b", "text": "IPv6 packets contain no Layer 3 source addresses" },
+        { "id": "c", "text": "IPv6 routers replace all TCP ports with VLAN IDs" },
+        { "id": "d", "text": "Firewalls automatically translate IPv6 to IPv4 on every LAN" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

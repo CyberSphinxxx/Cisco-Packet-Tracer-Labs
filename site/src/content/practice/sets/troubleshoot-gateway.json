@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-gateway",
+  "slug": "troubleshoot-gateway",
+  "title": "Incorrect subnet mask or gateway",
+  "description": "Five incident diagnosis tasks investigating host subnet mask mismatches, out-of-subnet default gateways, and intra-subnet vs inter-subnet delivery.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored troubleshooting incident case using RFC 4632 and RFC 826 ARP mechanics.",
+  "sources": {
+    "rfc4632": {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    "rfc826": {
+      "title": "RFC 826 ARP",
+      "url": "https://www.rfc-editor.org/info/rfc826"
+    }
+  },
+  "relatedLabIds": ["PTL-0014", "PTL-0047"],
+  "relatedToolSlugs": ["ipv4-subnet-calculator", "subnet-overlap-checker"],
+  "items": [
+    {
+      "id": "tr-gw-01",
+      "type": "single",
+      "scenarioId": "tr-gw",
+      "prompt": "Incident Report: PC-1 (192.168.50.35) can ping local printer 192.168.50.40, but cannot reach intranet server 10.10.20.10 or ping its router R1. Inspect the addressing table. What is the root cause of PC-1's failure?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "relatedLabIds": ["PTL-0014"],
+      "exhibit": {
+        "kind": "table",
+        "title": "Reported interface & host configuration (illustrative)",
+        "columns": ["Device", "IPv4 Address", "Subnet Mask", "Default Gateway"],
+        "rows": [
+          ["R1 Gi0/0", "192.168.50.1", "255.255.255.224", "N/A"],
+          ["PC-1", "192.168.50.35", "255.255.255.224", "192.168.50.1"],
+          ["Printer-1", "192.168.50.40", "255.255.255.224", "192.168.50.1"]
+        ]
+      },
+      "explanation": "Mask 255.255.255.224 (/27) splits .0–.31 and .32–.63 into separate subnets. PC-1 (.35) and Printer-1 (.40) are in 192.168.50.32/27, whereas R1 Gi0/0 (.1) is in 192.168.50.0/27. If the intended LAN subnet was 192.168.50.0/26 (or /24), the /27 mask broke gateway reachability.",
+      "options": [
+        { "id": "a", "text": "With /27 (255.255.255.224), PC-1 (.35) and gateway R1 (.1) are in different subnets" },
+        { "id": "b", "text": "Printer-1 (.40) has a duplicate IP with PC-1" },
+        { "id": "c", "text": "192.168.50.35 is a broadcast address" },
+        { "id": "d", "text": "Intranet server 10.10.20.10 cannot route RFC 1918 traffic" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-gw-02",
+      "type": "single",
+      "scenarioId": "tr-gw",
+      "prompt": "Why did PC-1 succeed when pinging Printer-1 (192.168.50.40) despite being unable to reach its default gateway 192.168.50.1?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc826"],
+      "relatedLabIds": ["PTL-0014"],
+      "explanation": "Both 192.168.50.35 and 192.168.50.40 belong to 192.168.50.32/27, so PC-1 sends ARP directly for Printer-1 and delivers Layer 2 frames across the switch without needing R1.",
+      "options": [
+        { "id": "a", "text": "Both .35 and .40 lie inside 192.168.50.32/27, so traffic stays local via ARP without R1" },
+        { "id": "b", "text": "Printers do not require IP subnet masks" },
+        { "id": "c", "text": "ICMP pings bypass Layer 3 subnet checks" },
+        { "id": "d", "text": "R1 automatically bridged the two /27 subnets" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-gw-03",
+      "type": "input",
+      "scenarioId": "tr-gw",
+      "prompt": "The campus addressing plan specifies one /26 subnet starting at 192.168.50.0 for all hosts (.1 to .62). Enter the correct dotted-decimal subnet mask that R1, PC-1, and Printer-1 should all use.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc4632"],
+      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "explanation": "A /26 subnet mask has 26 network bits (11111111.11111111.11111111.11000000) = 255.255.255.192, covering .0 through .63.",
+      "answer": { "format": "ipv4", "value": "255.255.255.192" }
+    },
+    {
+      "id": "tr-gw-04",
+      "type": "single",
+      "scenarioId": "tr-gw",
+      "prompt": "After fixing the /26 mask on R1 and PC-1, another workstation PC-2 on the same VLAN (192.168.50.20/26) still cannot reach 10.10.20.10 because its gateway was mistyped as 192.168.50.65. What happens when PC-2 attempts to send a packet to 10.10.20.10?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["rfc826"],
+      "relatedLabIds": ["PTL-0014"],
+      "explanation": "192.168.50.65 is outside 192.168.50.0/26 (.0–.63), so PC-2 has no local ARP path to reach its configured gateway.",
+      "options": [
+        { "id": "a", "text": "PC-2 cannot resolve an ARP entry for 192.168.50.65 on the local /26 subnet and drops the packet" },
+        { "id": "b", "text": "PC-2 forwards the packet to 192.168.50.1 automatically via CDP" },
+        { "id": "c", "text": "R1 intercepts the packet and rewrites PC-2's gateway via ICMP redirect" },
+        { "id": "d", "text": "PC-2 uses Printer-1 as an alternate router" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "tr-gw-05",
+      "type": "single",
+      "scenarioId": "tr-gw",
+      "prompt": "Which verification step on PC-1 confirms both local gateway Layer 2 resolution and end-to-end Layer 3 reachability to 10.10.20.10?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["rfc826"],
+      "relatedLabIds": ["PTL-0014"],
+      "explanation": "Checking 'arp -a' confirms the gateway MAC was resolved, and 'ping 10.10.20.10' (or 'tracert 10.10.20.10') verifies routed delivery through 192.168.50.1.",
+      "options": [
+        { "id": "a", "text": "Verify gateway MAC in 'arp -a' and run 'ping 10.10.20.10' / 'tracert 10.10.20.10'" },
+        { "id": "b", "text": "Run 'show spanning-tree' on PC-1" },
+        { "id": "c", "text": "Disable IPv4 on PC-1 and test DNS" },
+        { "id": "d", "text": "Clear the switch MAC table repeatedly" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "topic-acl-security",
+  "slug": "topic-acl-security",
+  "title": "ACLs and Layer 2 security",
+  "description": "Fifteen targeted questions on standard vs extended IPv4 ACLs, wildcard matching, placement, Port Security, DHCP Snooping, and Dynamic ARP Inspection.",
+  "track": "topic",
+  "kind": "drill",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored security drill verified against Cisco IOS ACL and Catalyst Layer 2 Security Configuration Guides.",
+  "sources": {
+    "cisco-acl": { "title": "Cisco IOS Security: Access Control Lists Guide", "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book.html" },
+    "cisco-l2sec": { "title": "Cisco Catalyst Layer 2 Security Configuration Guide", "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html" }
+  },
+  "relatedLabIds": ["PTL-0042", "PTL-0043", "PTL-0044", "PTL-0046"],
+  "relatedToolSlugs": ["cisco-acl-generator", "subnet-wildcard-mask-calculator"],
+  "items": [
+    {
+      "id": "t-as-01",
+      "type": "single",
+      "prompt": "Where should an Extended IPv4 ACL filtering `10.10.20.0/24` TCP port 22 traffic toward server `172.16.5.10` ideally be placed according to Cisco best practice?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "relatedLabIds": ["PTL-0043"],
+      "explanation": "Place extended ACLs as close to the source as possible (`10.10.20.0/24` ingress) so blocked packets are dropped immediately before crossing intermediate links.",
+      "options": [
+        { "id": "a", "text": "Inbound on the router interface closest to source network 10.10.20.0/24" },
+        { "id": "b", "text": "Outbound on the interface closest to server 172.16.5.10" },
+        { "id": "c", "text": "On a loopback interface" },
+        { "id": "d", "text": "Inside a Layer 2 VLAN trunk allowed list" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-02",
+      "type": "single",
+      "prompt": "What happens at the bottom of EVERY Cisco IPv4 ACL if a packet matches none of the explicit permit or deny ACEs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "Every IPv4 ACL ends with an invisible `deny any` (implicit deny) that drops unmatched traffic unless a `permit` statement matches first.",
+      "options": [
+        { "id": "a", "text": "An implicit deny drops the packet" },
+        { "id": "b", "text": "An implicit permit forwards the packet" },
+        { "id": "c", "text": "The router forwards only TCP traffic and drops UDP" },
+        { "id": "d", "text": "The packet is queued until an administrator adds an ACE" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-03",
+      "type": "input",
+      "prompt": "Using ACL wildcard notation (`host` keyword aside), enter the four-octet wildcard mask that matches ONLY a single exact IPv4 address (equivalent to `/32`).",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "relatedToolSlugs": ["cisco-acl-generator"],
+      "explanation": "In a wildcard mask, `0` requires a bit to match strictly, so `0.0.0.0` requires all 32 bits to match (`host`).",
+      "answer": { "format": "ipv4", "value": "0.0.0.0" }
+    },
+    {
+      "id": "t-as-04",
+      "type": "single",
+      "prompt": "Given wildcard mask `192.168.0.0 0.0.254.255`, which subset of `192.168.0.0/16` subnets is matched?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-acl"],
+      "relatedToolSlugs": ["cisco-acl-generator"],
+      "explanation": "In octet 3, wildcard `254` = `11111110`, meaning bit 0 (the 1s place) is fixed at `0` while bits 7–1 vary—matching all EVEN third octets (`192.168.0.x`, `.2.x`, `.4.x`, etc.).",
+      "options": [
+        { "id": "a", "text": "All subnets with an EVEN third octet (192.168.0.x, .2.x, .4.x, ...)" },
+        { "id": "b", "text": "Only subnets 192.168.0.0 and 192.168.254.0" },
+        { "id": "c", "text": "All subnets with an ODD third octet" },
+        { "id": "d", "text": "Only host 192.168.0.254" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-05",
+      "type": "single",
+      "prompt": "How does a Cisco IOS router decide whether an applied interface ACL permits or denies a packet?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "Cisco IOS evaluates ACL statements strictly top-down (sequential order) and stops immediately on the first matching ACE.",
+      "options": [
+        { "id": "a", "text": "Top-down sequential evaluation stopping at the first matching ACE" },
+        { "id": "b", "text": "Longest-prefix specificity ordering across the entire ACL" },
+        { "id": "c", "text": "Deny statements always evaluate after permit statements" },
+        { "id": "d", "text": "Bottom-up sequence number descending order" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-06",
+      "type": "single",
+      "prompt": "Which command binds an IPv4 ACL named `MGMT_SSH` to restrict incoming administrative SSH connections onto VTY lines `0 4`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "VTY lines apply inbound ACLs using `access-class <name-or-number> in` (interfaces use `ip access-group`).",
+      "options": [
+        { "id": "a", "text": "access-class MGMT_SSH in" },
+        { "id": "b", "text": "ip access-group MGMT_SSH in" },
+        { "id": "c", "text": "transport input acl MGMT_SSH" },
+        { "id": "d", "text": "ip verify access-list MGMT_SSH" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-07",
+      "type": "single",
+      "prompt": "On a switch access port configured with `switchport port-security maximum 2` and `switchport port-security violation restrict`, what happens when a 3rd distinct source MAC arrives?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-l2sec"],
+      "relatedLabIds": ["PTL-0045"],
+      "explanation": "Violation mode `restrict` drops frames from the unauthorized MAC, keeps the port up for the 2 legitimate MACs, increments the violation counter, and logs a syslog/SNMP trap.",
+      "options": [
+        { "id": "a", "text": "Drops unauthorized frames, keeps the port up, logs a syslog/trap, and increments the violation counter" },
+        { "id": "b", "text": "Immediately puts the switch port into err-disabled" },
+        { "id": "c", "text": "Quietly drops frames with zero logging or counter increment" },
+        { "id": "d", "text": "Evicts the oldest legitimate MAC address and learns the 3rd MAC" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-08",
+      "type": "single",
+      "prompt": "What prerequisite interface mode must be explicitly set on a Catalyst switch port BEFORE `switchport port-security` is accepted?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-l2sec"],
+      "explanation": "A switch port in dynamic auto/desirable mode rejects Port Security (`Command rejected: FastEthernet0/1 is a dynamic port`); it must be statically set to `switchport mode access` (or `trunk`).",
+      "options": [
+        { "id": "a", "text": "Static port mode such as switchport mode access (cannot be dynamic DTP)" },
+        { "id": "b", "text": "switchport mode dynamic desirable" },
+        { "id": "c", "text": "spanning-tree loopguard default" },
+        { "id": "d", "text": "ip dhcp snooping trust" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-09",
+      "type": "single",
+      "prompt": "What does Dynamic ARP Inspection (DAI) validate on untrusted access ports to defeat ARP spoofing / man-in-the-middle attacks?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-l2sec"],
+      "relatedLabIds": ["PTL-0046"],
+      "explanation": "DAI checks sender IP-to-MAC bindings inside ARP packets against the DHCP Snooping Binding Database (and configured static ARP ACLs), dropping mismatched ARP replies/requests.",
+      "options": [
+        { "id": "a", "text": "Sender IP-to-MAC pairs inside ARP frames against the DHCP Snooping binding table and ARP ACLs" },
+        { "id": "b", "text": "802.1X EAPoL certificates against an external RADIUS CA" },
+        { "id": "c", "text": "TCP three-way handshake sequence numbers" },
+        { "id": "d", "text": "OSPF Hello Area ID fields" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-10",
+      "type": "single",
+      "prompt": "Why does Cisco IOS use `ip access-list extended TCP_FILTER` (`deny ip ...` vs `established`) when permitting return web responses back into an internal subnet?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "In a stateless extended ACL, `permit tcp any 10.10.0.0 0.0.255.255 established` permits incoming TCP segments ONLY when ACK or RST bits are set (indicating an already-initiated session rather than a new inbound SYN).",
+      "options": [
+        { "id": "a", "text": "The `established` keyword matches only TCP segments with the ACK or RST control flag set" },
+        { "id": "b", "text": "The `established` keyword builds a stateful UDP translation table" },
+        { "id": "c", "text": "It automatically enables SSH encryption on HTTP traffic" },
+        { "id": "d", "text": "It forces every TCP packet through NAT overload" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-11",
+      "type": "matching",
+      "prompt": "Match each IPv4 ACL number range to its Cisco IOS ACL type.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "1–99 and 1300–1999 are Standard IPv4 ACLs (source IP only); 100–199 and 2000–2699 are Extended IPv4 ACLs (protocol, src/dst IP, L4 ports).",
+      "left": [
+        { "id": "p1", "text": "1–99" },
+        { "id": "p2", "text": "1300–1999" },
+        { "id": "p3", "text": "100–199" },
+        { "id": "p4", "text": "2000–2699" }
+      ],
+      "right": [
+        { "id": "c1", "text": "Standard IPv4 ACL (base range)" },
+        { "id": "c2", "text": "Standard IPv4 ACL (expanded range)" },
+        { "id": "c3", "text": "Extended IPv4 ACL (base range)" },
+        { "id": "c4", "text": "Extended IPv4 ACL (expanded range)" }
+      ],
+      "answer": {
+        "pairs": [
+          { "leftId": "p1", "rightId": "c1" },
+          { "leftId": "p2", "rightId": "c2" },
+          { "leftId": "p3", "rightId": "c3" },
+          { "leftId": "p4", "rightId": "c4" }
+        ]
+      }
+    },
+    {
+      "id": "t-as-12",
+      "type": "single",
+      "prompt": "Does an outbound `ip access-group OUTBOUND_FILTER out` placed on router interface `Gi0/1` filter packets generated locally BY the router itself (such as router-originated Telnet/SSH/OSPF)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "By design on Cisco IOS, router-generated control/management packets bypass outbound interface ACLs and are checked only for transit packets forwarded through the router.",
+      "options": [
+        { "id": "a", "text": "No; locally generated router traffic bypasses outbound interface ACLs" },
+        { "id": "b", "text": "Yes; outbound ACLs block router-originated OSPF Hellos unless explicitly permitted" },
+        { "id": "c", "text": "Yes; only ICMP from the router is blocked" },
+        { "id": "d", "text": "No; because outbound ACLs only match Ethernet broadcast frames" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-13",
+      "type": "multi",
+      "prompt": "Select TWO features of `switchport port-security mac-address sticky`.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": ["cisco-l2sec"],
+      "selectCount": 2,
+      "explanation": "Sticky port security dynamically learns host MAC addresses, writes them into running-config as static sticky entries, and retains them across reboots once `copy running-config startup-config` is run.",
+      "options": [
+        { "id": "a", "text": "Dynamically learned MAC addresses are converted into running-config sticky entries" },
+        { "id": "b", "text": "Learned MACs survive a switch reload if saved to startup-config" },
+        { "id": "c", "text": "It automatically turns every port into an 802.1Q trunk" },
+        { "id": "d", "text": "It disables aging timers only after 100 failed ARP requests" }
+      ],
+      "answer": { "optionIds": ["a", "b"] }
+    },
+    {
+      "id": "t-as-14",
+      "type": "single",
+      "prompt": "After editing an existing ACL to insert a missing `deny` rule using sequence number 15, which verification command shows every ACE with its sequence number AND live match hit count?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-acl"],
+      "explanation": "`show access-lists` prints each ACL line's sequence number, rule syntax, and cumulative match counter.",
+      "options": [
+        { "id": "a", "text": "show access-lists" },
+        { "id": "b", "text": "show ip route access-list" },
+        { "id": "c", "text": "show interfaces switchport" },
+        { "id": "d", "text": "show mac address-table" }
+      ],
+      "answer": { "optionId": "a" }
+    },
+    {
+      "id": "t-as-15",
+      "type": "single",
+      "prompt": "What are the three steps to recover a switch port placed into `err-disabled` by a Port Security `shutdown` violation once the unauthorized device is unplugged?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": ["cisco-l2sec"],
+      "explanation": "Manually bouncing the interface with `shutdown` followed by `no shutdown` (or configuring `errdisable recovery cause psecure-violation`) restores link forwarding.",
+      "options": [
+        { "id": "a", "text": "Remove the rogue device, issue shutdown, then issue no shutdown on the interface" },
+        { "id": "b", "text": "Clear the ARP cache and reload NTP" },
+        { "id": "c", "text": "Delete VLAN 1 and recreate SVI 1" },
+        { "id": "d", "text": "Change port mode to dynamic auto" }
+      ],
+      "answer": { "optionId": "a" }
+    }
+  ]
+}

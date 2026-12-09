@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-inter-vlan",
+  "slug": "skills-inter-vlan",
+  "title": "Inter-VLAN routing",
+  "description": "Five structured inter-VLAN routing tasks comparing Router-on-a-Stick subinterfaces and multilayer switch SVIs with 802.1Q encapsulation and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured tasks based on Cisco IOS Router-on-a-Stick and Catalyst SVI configuration guides.",
+  "sources": {
+    "cisco-roas": {
+      "title": "Cisco IOS Inter-VLAN Routing Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0010",
+    "PTL-0019",
+    "PTL-0049"
+  ],
+  "relatedToolSlugs": [
+    "router-on-a-stick-generator"
+  ],
+  "items": [
+    {
+      "id": "sk-iv-01",
+      "type": "structured",
+      "scenarioId": "sk-iv",
+      "prompt": "Task 1: On Router R1 using Router-on-a-Stick on physical port Gi0/0, prepare the parent interface and create subinterface Gi0/0.10 for VLAN 10 (192.168.10.1/24).",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-roas"
+      ],
+      "relatedLabIds": [
+        "PTL-0010"
+      ],
+      "relatedToolSlugs": [
+        "router-on-a-stick-generator"
+      ],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Router-on-a-Stick campus uplink",
+        "alt": "VLAN 10 (192.168.10.0/24) and VLAN 20 (192.168.20.0/24) connect to SW1; SW1 Gi0/1 trunks to R1 Gi0/0.",
+        "nodes": [
+          {
+            "id": "v10",
+            "label": "VLAN 10",
+            "kind": "pc"
+          },
+          {
+            "id": "v20",
+            "label": "VLAN 20",
+            "kind": "pc"
+          },
+          {
+            "id": "sw1",
+            "label": "SW1",
+            "kind": "switch"
+          },
+          {
+            "id": "r1",
+            "label": "R1",
+            "kind": "router"
+          }
+        ],
+        "links": [
+          {
+            "from": "v10",
+            "to": "sw1",
+            "label": "192.168.10.0/24"
+          },
+          {
+            "from": "v20",
+            "to": "sw1",
+            "label": "192.168.20.0/24"
+          },
+          {
+            "from": "sw1",
+            "to": "r1",
+            "label": "Gi0/1 <-> Gi0/0 Trunk"
+          }
+        ]
+      },
+      "explanation": "On R1, 'no shutdown' goes on the physical interface Gi0/0 (without an IP), and Gi0/0.10 requires 'encapsulation dot1Q 10' BEFORE 'ip address 192.168.10.1 255.255.255.0'.",
+      "fields": [
+        {
+          "id": "parent",
+          "label": "Command on Gi0/0 to bring the physical port up",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "sub",
+          "label": "Global command to enter subinterface Gi0/0.10",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "encap",
+          "label": "Subinterface command to tag frames for VLAN 10",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "parent": "no shutdown",
+          "sub": "interface GigabitEthernet0/0.10",
+          "encap": "encapsulation dot1Q 10"
+        },
+        "alternatives": {
+          "sub": [
+            "interface Gi0/0.10",
+            "int g0/0.10",
+            "int gi0/0.10"
+          ],
+          "encap": [
+            "encapsulation dot1q 10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-iv-02",
+      "type": "structured",
+      "scenarioId": "sk-iv",
+      "prompt": "Task 2: Assign the VLAN 10 gateway IP on Gi0/0.10 and configure Gi0/0.99 as the untagged native VLAN 99 subinterface (IP 192.168.99.1/24).",
+      "points": 2,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-roas"
+      ],
+      "relatedLabIds": [
+        "PTL-0010"
+      ],
+      "explanation": "Subinterfaces matching the trunk native VLAN use 'encapsulation dot1Q 99 native' so the router expects untagged frames for VLAN 99.",
+      "fields": [
+        {
+          "id": "ip10",
+          "label": "Command assigning 192.168.10.1/24 on Gi0/0.10",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "nat99",
+          "label": "Encapsulation command on Gi0/0.99 for native VLAN 99",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "ip10": "ip address 192.168.10.1 255.255.255.0",
+          "nat99": "encapsulation dot1Q 99 native"
+        },
+        "alternatives": {
+          "nat99": [
+            "encapsulation dot1q 99 native"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-iv-03",
+      "type": "structured",
+      "scenarioId": "sk-iv",
+      "prompt": "Task 3: When migrating inter-VLAN routing from Router-on-a-Stick to a Catalyst Layer 3 switch (MLS-1), identify the three essential steps on MLS-1.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-roas"
+      ],
+      "relatedLabIds": [
+        "PTL-0019",
+        "PTL-0049"
+      ],
+      "explanation": "Multilayer switching requires 'ip routing' globally, creating active VLANs in the VLAN database, and configuring 'interface Vlan <id>' SVIs with IP addresses and 'no shutdown'.",
+      "fields": [
+        {
+          "id": "global",
+          "label": "Global command enabling Layer 3 forwarding between SVIs",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "svi",
+          "label": "Command to create SVI for VLAN 20",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "gw",
+          "label": "Gateway IPv4 configured on VLAN 20 hosts",
+          "format": "ipv4",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "global": "ip routing",
+          "svi": "interface Vlan20",
+          "gw": "192.168.20.1"
+        },
+        "alternatives": {
+          "svi": [
+            "interface vlan 20",
+            "int vlan 20"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-iv-04",
+      "type": "structured",
+      "scenarioId": "sk-iv",
+      "prompt": "Task 4: Choose the better inter-VLAN architecture when campus VLANs exchange high-throughput east-west traffic between local servers and workstations.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-roas"
+      ],
+      "relatedLabIds": [
+        "PTL-0019"
+      ],
+      "explanation": "Layer 3 switch SVIs route in ASIC hardware at wire speed without hairpinning every packet up and down a single router trunk cable.",
+      "fields": [
+        {
+          "id": "arch",
+          "label": "Recommended high-throughput inter-VLAN design",
+          "format": "choice",
+          "points": 2,
+          "options": [
+            {
+              "id": "svi",
+              "text": "Layer 3 switch SVIs (hardware-accelerated routing without single-link hairpinning)"
+            },
+            {
+              "id": "roas",
+              "text": "Single 100 Mbps Router-on-a-Stick link"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "values": {
+          "arch": "svi"
+        }
+      }
+    },
+    {
+      "id": "sk-iv-05",
+      "type": "structured",
+      "scenarioId": "sk-iv",
+      "prompt": "Task 5: Verify R1 or MLS-1 connected routes and test reachability between VLAN 10 and VLAN 20 from the router.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-roas"
+      ],
+      "relatedLabIds": [
+        "PTL-0010",
+        "PTL-0019"
+      ],
+      "explanation": "'show ip route connected' confirms both subnets are active in the RIB; 'ping 192.168.20.10 source 192.168.10.1' verifies bidirectional routing between the two SVIs/subinterfaces.",
+      "fields": [
+        {
+          "id": "rib",
+          "label": "EXEC command to verify connected subnets in the routing table",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "ping",
+          "label": "Ping 192.168.20.10 sourced from 192.168.10.1",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "rib": "show ip route connected",
+          "ping": "ping 192.168.20.10 source 192.168.10.1"
+        },
+        "alternatives": {
+          "rib": [
+            "show ip route"
+          ]
+        }
+      }
+    }
+  ]
+}

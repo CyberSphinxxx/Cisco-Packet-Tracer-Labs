@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-static-routing",
+  "slug": "skills-static-routing",
+  "title": "Static routing",
+  "description": "Five structured dual-stack static routing tasks covering IPv4 next-hop routes, floating backup routes, IPv6 link-local static routes, default routes, and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured static routing tasks verified against Cisco IOS IP Routing documentation.",
+  "sources": {
+    "cisco-static": {
+      "title": "Cisco IOS IP Routing — Static Routing Configuration",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0001",
+    "PTL-0027",
+    "PTL-0028",
+    "PTL-0048"
+  ],
+  "relatedToolSlugs": [
+    "static-route-generator"
+  ],
+  "items": [
+    {
+      "id": "sk-sr-01",
+      "type": "structured",
+      "scenarioId": "sk-sr",
+      "prompt": "Task 1: Configure a primary IPv4 static route on R1 toward branch LAN 10.30.0.0/24 using primary WAN next hop 192.0.2.2 (exit Gi0/0).",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-static"
+      ],
+      "relatedLabIds": [
+        "PTL-0001",
+        "PTL-0048"
+      ],
+      "relatedToolSlugs": [
+        "static-route-generator"
+      ],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Dual-WAN branch static routing",
+        "alt": "R1 connects to R2 over primary Gi0/0 (192.0.2.0/30, R2=.2) and backup Gi0/1 (198.51.100.0/30, R2=.2). R2 hosts 10.30.0.0/24 and 2001:db8:30::/64.",
+        "nodes": [
+          {
+            "id": "r1",
+            "label": "R1",
+            "kind": "router"
+          },
+          {
+            "id": "r2",
+            "label": "R2",
+            "kind": "router"
+          },
+          {
+            "id": "lan",
+            "label": "Branch LAN",
+            "kind": "pc"
+          }
+        ],
+        "links": [
+          {
+            "from": "r1",
+            "to": "r2",
+            "label": "Gi0/0 Primary (.1/.2)"
+          },
+          {
+            "from": "r2",
+            "to": "lan",
+            "label": "10.30.0.0/24"
+          }
+        ]
+      },
+      "explanation": "'ip route 10.30.0.0 255.255.255.0 192.0.2.2' installs a default-AD-1 static route via R2's primary link.",
+      "fields": [
+        {
+          "id": "cmd",
+          "label": "IPv4 static route command on R1",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "cmd": "ip route 10.30.0.0 255.255.255.0 192.0.2.2"
+        }
+      }
+    },
+    {
+      "id": "sk-sr-02",
+      "type": "structured",
+      "scenarioId": "sk-sr",
+      "prompt": "Task 2: Add a floating IPv4 backup static route on R1 for 10.30.0.0/24 via backup WAN next hop 198.51.100.2 with Administrative Distance 10.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-static"
+      ],
+      "relatedLabIds": [
+        "PTL-0028"
+      ],
+      "relatedToolSlugs": [
+        "static-route-generator"
+      ],
+      "explanation": "Setting AD 10 makes the backup route stay out of the routing table while the primary AD 1 route is active, automatically failing over if Gi0/0 goes down.",
+      "fields": [
+        {
+          "id": "cmd",
+          "label": "Floating static route command on R1",
+          "format": "cli-exact",
+          "points": 2
+        },
+        {
+          "id": "ad",
+          "label": "Administrative Distance of primary static route",
+          "format": "integer",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "cmd": "ip route 10.30.0.0 255.255.255.0 198.51.100.2 10",
+          "ad": "1"
+        }
+      }
+    },
+    {
+      "id": "sk-sr-03",
+      "type": "structured",
+      "scenarioId": "sk-sr",
+      "prompt": "Task 3: Enable IPv6 routing globally on R1 and configure an IPv6 static route to 2001:db8:30::/64 via R2's link-local address fe80::2 on Gi0/0.",
+      "points": 3,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-static"
+      ],
+      "relatedLabIds": [
+        "PTL-0001",
+        "PTL-0027"
+      ],
+      "relatedToolSlugs": [
+        "static-route-generator"
+      ],
+      "explanation": "IPv6 forwarding requires 'ipv6 unicast-routing', and a link-local next hop requires naming the outgoing interface ('GigabitEthernet0/0 fe80::2').",
+      "fields": [
+        {
+          "id": "global",
+          "label": "Global command enabling IPv6 routing",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "v6route",
+          "label": "IPv6 static route via Gi0/0 and fe80::2",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "global": "ipv6 unicast-routing",
+          "v6route": "ipv6 route 2001:db8:30::/64 GigabitEthernet0/0 fe80::2"
+        },
+        "alternatives": {
+          "v6route": [
+            "ipv6 route 2001:db8:30::/64 Gi0/0 fe80::2",
+            "ipv6 route 2001:db8:30::/64 g0/0 fe80::2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-sr-04",
+      "type": "structured",
+      "scenarioId": "sk-sr",
+      "prompt": "Task 4: Configure a default IPv4 route on branch router R2 pointing upstream to R1 at 192.0.2.1, and verify return routing symmetry.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-static"
+      ],
+      "relatedLabIds": [
+        "PTL-0048"
+      ],
+      "explanation": "'ip route 0.0.0.0 0.0.0.0 192.0.2.1' directs all non-local traffic from R2 back to hub R1.",
+      "fields": [
+        {
+          "id": "def-cmd",
+          "label": "IPv4 default static route command on R2",
+          "format": "cli-exact",
+          "points": 2
+        }
+      ],
+      "answer": {
+        "values": {
+          "def-cmd": "ip route 0.0.0.0 0.0.0.0 192.0.2.1"
+        }
+      }
+    },
+    {
+      "id": "sk-sr-05",
+      "type": "structured",
+      "scenarioId": "sk-sr",
+      "prompt": "Task 5: Verify installed IPv4 and IPv6 static routes on R1.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-static"
+      ],
+      "relatedLabIds": [
+        "PTL-0001",
+        "PTL-0027"
+      ],
+      "explanation": "'show ip route static' and 'show ipv6 route static' inspect only static routes in each routing table.",
+      "fields": [
+        {
+          "id": "v4",
+          "label": "EXEC command to display IPv4 static routes",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "v6",
+          "label": "EXEC command to display IPv6 static routes",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "v4": "show ip route static",
+          "v6": "show ipv6 route static"
+        }
+      }
+    }
+  ]
+}

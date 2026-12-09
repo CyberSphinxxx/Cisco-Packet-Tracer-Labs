@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-vlan-trunk",
+  "slug": "skills-vlan-trunk",
+  "title": "VLAN and trunk configuration",
+  "description": "Five structured Catalyst switching tasks covering VLAN creation, access port assignment, static 802.1Q trunking with DTP disabled, native VLAN hardening, and verification.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-09",
+  "provenance": "Independently authored structured switching tasks based on Cisco Catalyst IOS documentation.",
+  "sources": {
+    "cisco-vlan": {
+      "title": "Cisco Catalyst Switch VLAN and Trunk Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/support/index.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0009",
+    "PTL-0018",
+    "PTL-0044"
+  ],
+  "relatedToolSlugs": [
+    "vlan-configuration-generator"
+  ],
+  "items": [
+    {
+      "id": "sk-vt-01",
+      "type": "structured",
+      "scenarioId": "sk-vt",
+      "prompt": "Task 1: Create VLAN 10 (STAFF) and VLAN 99 (NATIVE_UNUSED) on SW-A.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0009"
+      ],
+      "explanation": "Creating a named VLAN enters VLAN config mode with 'vlan 10' and names it with 'name STAFF' (stored in vlan.dat on Catalyst switches).",
+      "exhibit": {
+        "kind": "topology",
+        "title": "Campus access-to-distribution switch link",
+        "alt": "PC-Staff connects to SW-A Fa0/5 (VLAN 10); SW-A connects via Gi0/1 trunk to SW-B Gi0/1.",
+        "nodes": [
+          {
+            "id": "pc",
+            "label": "PC-Staff",
+            "kind": "pc"
+          },
+          {
+            "id": "swa",
+            "label": "SW-A",
+            "kind": "switch"
+          },
+          {
+            "id": "swb",
+            "label": "SW-B",
+            "kind": "switch"
+          }
+        ],
+        "links": [
+          {
+            "from": "pc",
+            "to": "swa",
+            "label": "Fa0/5 (VLAN 10)"
+          },
+          {
+            "from": "swa",
+            "to": "swb",
+            "label": "Gi0/1 802.1Q Trunk"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "v10-cmd",
+          "label": "Global command to enter VLAN 10 creation mode",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "v10-name",
+          "label": "VLAN subcommand to name it STAFF",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "v10-cmd": "vlan 10",
+          "v10-name": "name STAFF"
+        }
+      }
+    },
+    {
+      "id": "sk-vt-02",
+      "type": "structured",
+      "scenarioId": "sk-vt",
+      "prompt": "Task 2: Configure SW-A FastEthernet0/5 as a static access port in VLAN 10 with PortFast enabled.",
+      "points": 3,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0009",
+        "PTL-0017"
+      ],
+      "fields": [
+        {
+          "id": "mode",
+          "label": "Command forcing static access mode",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "vlan",
+          "label": "Command assigning the port to VLAN 10",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "pf",
+          "label": "Command enabling STP PortFast on this edge port",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "mode": "switchport mode access",
+          "vlan": "switchport access vlan 10",
+          "pf": "spanning-tree portfast"
+        }
+      },
+      "explanation": "Access ports should be statically forced to access mode, assigned to their target VLAN, and given PortFast (plus BPDU Guard) when serving end hosts."
+    },
+    {
+      "id": "sk-vt-03",
+      "type": "structured",
+      "scenarioId": "sk-vt",
+      "prompt": "Task 3: Configure SW-A Gi0/1 as a static 802.1Q trunk with DTP negotiation disabled.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0018"
+      ],
+      "explanation": "On 2960 switches, 'switchport mode trunk' enables static 802.1Q trunking, and 'switchport nonegotiate' stops DTP frames.",
+      "fields": [
+        {
+          "id": "trunk",
+          "label": "Command forcing static trunk mode",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "nodtp",
+          "label": "Command disabling DTP negotiation frames",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "trunk": "switchport mode trunk",
+          "nodtp": "switchport nonegotiate"
+        }
+      }
+    },
+    {
+      "id": "sk-vt-04",
+      "type": "structured",
+      "scenarioId": "sk-vt",
+      "prompt": "Task 4: Harden the Gi0/1 trunk by moving the native VLAN to 99 and restricting allowed VLANs to 10 and 99 (without overwriting existing list by accident later).",
+      "points": 2,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0018",
+        "PTL-0044"
+      ],
+      "relatedToolSlugs": [
+        "vlan-configuration-generator"
+      ],
+      "explanation": "Both ends of the trunk must share 'switchport trunk native vlan 99' and allow VLANs 10 and 99.",
+      "fields": [
+        {
+          "id": "native",
+          "label": "Command setting native VLAN to 99",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "allowed",
+          "label": "Command permitting only VLANs 10 and 99 on the trunk",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "native": "switchport trunk native vlan 99",
+          "allowed": "switchport trunk allowed vlan 10,99"
+        }
+      }
+    },
+    {
+      "id": "sk-vt-05",
+      "type": "structured",
+      "scenarioId": "sk-vt",
+      "prompt": "Task 5: Verify VLAN assignments and trunk status on SW-A.",
+      "points": 2,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0009",
+        "PTL-0044"
+      ],
+      "explanation": "'show vlan brief' lists VLANs and access port memberships; 'show interfaces trunk' lists active trunks, native VLAN, and allowed VLANs.",
+      "fields": [
+        {
+          "id": "svb",
+          "label": "EXEC command to display VLANs and access ports",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "sit",
+          "label": "EXEC command to inspect active trunks and allowed VLANs",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "svb": "show vlan brief",
+          "sit": "show interfaces trunk"
+        },
+        "alternatives": {
+          "sit": [
+            "sh int trunk"
+          ]
+        }
+      }
+    }
+  ]
+}
