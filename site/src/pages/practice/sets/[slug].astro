@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../../components/practice/PracticeDisclaimer.astro';
+import RelatedResources from '../../../components/RelatedResources.astro';
+import { getRepository } from '../../../lib/content/repository';
+import { BLUEPRINTS, KIND_LABELS, TRACK_META, domainLabel } from '../../../lib/practice/blueprints';
+import { getPracticeRepository } from '../../../lib/practice/loader';
+import { buildPracticeSetSeo } from '../../../lib/practice/seo';
+import { relatedForPracticeSet } from '../../../lib/seo/graph';
+import { seoPolicy } from '../../../lib/seo';
+import { quizLandingSchema } from '../../../lib/seo/schema';
+import type { CatalogEntry } from '../../../lib/practice/types';
+import { difficultyLabel, url } from '../../../lib/site';
+import { ALL_TOOLS } from '../../../lib/tools/registry';
+import '../../../styles/practice.css';
+
+export function getStaticPaths() {
+  const { published } = getPracticeRepository();
+  return published.map((loaded) => ({
+    params: { slug: loaded.set.slug },
+    props: { entry: loaded.entry, sourceAccessDate: loaded.set.sourceAccessDate, provenance: loaded.set.provenance },
+  }));
+}
+
+interface Props {
+  entry: CatalogEntry;
+  sourceAccessDate: string;
+  provenance: string;
+}
+
+const { entry, sourceAccessDate, provenance } = Astro.props;
+const repo = getRepository();
+const relatedLabs = entry.relatedLabIds
+  .map((id) => repo.labs.find((l) => l.id === id))
+  .filter((l): l is NonNullable<typeof l> => Boolean(l));
+const relatedTools = entry.relatedToolSlugs
+  .map((slug) => ALL_TOOLS.find((t) => t.slug === slug))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+const trackMeta = TRACK_META[entry.track];
+const bpLabel = entry.blueprint ? BLUEPRINTS[entry.blueprint].label : 'Independent / Course';
+const domainEntries = Object.entries(entry.domainDistribution).sort((a, b) => a[0].localeCompare(b[0]));
+const seo = buildPracticeSetSeo(entry);
+const ccnaVersionHref =
+  entry.blueprint === 'ccna-v1.1'
+    ? url('/practice/ccna/v1-1/')
+    : entry.blueprint === 'ccna-v2.0'
+      ? url('/practice/ccna/v2-0/')
+      : null;
+const trackOgImage: Record<string, string> = {
+  ccna: '/og/practice-ccna.png',
+  course: '/og/practice-courses.png',
+  topic: '/og/practice-topics.png',
+  skills: '/og/practice-skills.png',
+  troubleshooting: '/og/practice-troubleshooting.png',
+};
+const policy = seoPolicy(process.env, Astro.site);
+const setJsonLd = [
+  quizLandingSchema({
+    name: entry.title,
+    description: seo.description,
+    pathname: url(`/practice/sets/${entry.slug}/`),
+    site: policy.site,
+    itemCount: entry.itemCount,
+    estimatedMinutes: entry.estimatedMinutes,
+    difficulty: difficultyLabel(entry.difficulty),
+    educationalAlignment: entry.blueprint ? bpLabel : trackMeta.label,
+  }),
+];
+---
+<BaseLayout
+  title={entry.title}
+  seoTitle={seo.seoTitle}
+  description={seo.description}
+  routeKind="practice-set"
+  image={url(trackOgImage[entry.track] ?? '/og/practice.png')}
+  imageAlt={`${entry.title} practice assessment preview`}
+  jsonLd={setJsonLd}
+  noSearchIndex
+>
+  <div
+    class="wrap prac-page"
+    data-set-detail
+    data-set-slug={entry.slug}
+    data-set-id={entry.id}
+    data-set-title={entry.title}
+    data-set-version={String(entry.setVersion)}
+    data-data-url={entry.dataUrl}
+    data-blueprint={entry.blueprint ?? ''}
+    data-pagefind-weight="0.05"
+  >
+    <div data-pagefind-ignore>
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Practice Center', href: url('/practice/') },
+          { label: trackMeta.label, href: url(trackMeta.route) },
+          { label: entry.title },
+        ]}
+      />
+    </div>
+
+    <header class="prac-head">
+      <div>
+        <div class="prac-set-tags" data-pagefind-ignore>
+          <span class="tag tag-orange">{KIND_LABELS[entry.kind]}</span>
+          <span class="tag">{bpLabel}</span>
+          <span class="tag">{difficultyLabel(entry.difficulty)}</span>
+          <span class="tag">v{entry.setVersion}</span>
+        </div>
+        <h1 data-pagefind-ignore>{entry.title}</h1>
+        <span data-pagefind-meta={`title:${entry.title}`} aria-hidden="true"></span>
+        <p class="prac-lead" data-pagefind-weight="0.1">{entry.description}</p>
+      </div>
+      <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;" data-pagefind-ignore>
+        <button type="button" class="btn prac-btn-sm js-only" data-detail-bookmark aria-pressed="false">Bookmark set</button>
+        <a class="btn prac-btn-sm" href={url(trackMeta.route)}>Back to track</a>
+      </div>
+    </header>
+
+    <div class="prac-banner prac-banner-resume js-only" data-detail-resume hidden>
+      <div>
+        <span class="tag tag-orange">Session in progress</span>
+        <p style="margin:0.35rem 0 0;font-size:var(--fs-sm);" data-detail-resume-meta></p>
+      </div>
+      <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
+        <a class="btn btn-primary prac-btn-sm" data-detail-resume-link data-no-prerender href="#">Resume session</a>
+        <button type="button" class="btn prac-btn-sm" data-detail-restart>Start fresh instead</button>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="prac-banner prac-banner-warn" role="note">
+        <p><strong>JavaScript is required</strong> to run this assessment in your browser. You can still inspect the coverage summary and linked Packet Tracer labs below.</p>
+      </div>
+    </noscript>
+
+    <div class="prac-detail-grid" data-pagefind-ignore>
+      <div style="display:grid;gap:var(--sp-4);">
+        <section class="prac-card" aria-labelledby="set-overview-title">
+          <h2 id="set-overview-title">Assessment overview</h2>
+          <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:var(--sp-3);margin:0;">
+            <div>
+              <dt style="font-size:var(--fs-xs);color:var(--muted);">Scored items</dt>
+              <dd style="margin:0.15rem 0 0;font-weight:700;">{entry.itemCount} ({entry.totalPoints} pts)</dd>
+            </div>
+            <div>
+              <dt style="font-size:var(--fs-xs);color:var(--muted);">Target duration</dt>
+              <dd style="margin:0.15rem 0 0;font-weight:700;">{entry.estimatedMinutes} min</dd>
+            </div>
+            <div>
+              <dt style="font-size:var(--fs-xs);color:var(--muted);">Sources checked</dt>
+              <dd style="margin:0.15rem 0 0;font-weight:700;">{sourceAccessDate}</dd>
+            </div>
+          </dl>
+
+          {domainEntries.length > 0 && (
+            <div style="margin-top:var(--sp-4);">
+              <h3 style="font-size:var(--fs-sm);margin-bottom:var(--sp-2);">Blueprint domain coverage</h3>
+              <ul style="margin:0;padding-left:1.25rem;font-size:var(--fs-sm);color:var(--ink-2);">
+                {domainEntries.map(([domId, count]) => (
+                  <li>{domainLabel(entry.blueprint, domId)}: {count} {count === 1 ? 'item' : 'items'}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {entry.objectives.length > 0 && (
+            <div style="margin-top:var(--sp-4);">
+              <h3 style="font-size:var(--fs-sm);margin-bottom:var(--sp-2);">Mapped objectives</h3>
+              <div class="prac-set-tags">
+                {entry.objectives.map((obj) => <span class="tag">{obj}</span>)}
+              </div>
+            </div>
+          )}
+
+          <p style="margin:var(--sp-4) 0 0;font-size:var(--fs-sm);color:var(--ink-2);">
+            <strong>Who this is for:</strong> {seo.audience}
+          </p>
+          <p style="margin:var(--sp-2) 0 0;font-size:var(--fs-xs);color:var(--muted);">
+            <strong>Grading &amp; scope:</strong> {seo.gradingNote}
+          </p>
+          {ccnaVersionHref && (
+            <p style="margin:var(--sp-2) 0 0;font-size:var(--fs-xs);color:var(--muted);">
+              Blueprint track: <a href={ccnaVersionHref}>{bpLabel} collection</a>.
+            </p>
+          )}
+          <p style="margin:var(--sp-3) 0 0;font-size:var(--fs-xs);color:var(--muted);">
+            Provenance: {provenance}
+          </p>
+        </section>
+
+        <section class="prac-card" aria-labelledby="sample-concept-title">
+          <h2 id="sample-concept-title">{seo.illustrativeExample.heading}</h2>
+          <p style="margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:600;">{seo.illustrativeExample.prompt}</p>
+          <p style="margin:0;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.55;">{seo.illustrativeExample.walkthrough}</p>
+        </section>
+
+        {(relatedLabs.length > 0 || relatedTools.length > 0) && (
+          <section class="prac-card" aria-labelledby="companion-title">
+            <h2 id="companion-title">Hands-on Packet Tracer labs &amp; tools</h2>
+            {relatedLabs.length > 0 && (
+              <div style="margin-bottom:var(--sp-3);">
+                <p style="font-size:var(--fs-sm);color:var(--ink-2);margin:0 0 var(--sp-2);">
+                  Practice hands-on in Cisco Packet Tracer using these matching repository labs (recorded separately from your browser quiz score):
+                </p>
+                <ul style="margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2);">
+                  {relatedLabs.map((lab) => (
+                    <li style="display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap;padding:0.5rem 0.75rem;border:1px solid var(--line-subtle);border-radius:8px;">
+                      <div>
+                        <a href={lab.route} style="font-weight:600;">{lab.id}: {lab.title}</a>
+                        <div style="font-size:var(--fs-xs);color:var(--muted);">
+                          {lab.starter ? <a href={lab.starter.url} download={lab.starter.fileName}>Starter .pkt</a> : 'Guide only'}
+                        </div>
+                      </div>
+                      <label class="js-only" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:var(--fs-xs);cursor:pointer;">
+                        <input type="checkbox" data-manual-lab-step data-lab-id={lab.id} value={lab.id} />
+                        <span>Completed manually</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {relatedTools.length > 0 && (
+              <div>
+                <h3 style="font-size:var(--fs-sm);margin-bottom:var(--sp-2);">Related browser tools</h3>
+                <div class="prac-set-tags">
+                  {relatedTools.map((tool) => (
+                    <a class="chip" href={url(`/tools/${tool.slug}/`)}>{tool.name}</a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+      </div>
+
+      <aside class="prac-card js-only" aria-labelledby="launch-title">
+        <h2 id="launch-title">Session setup</h2>
+
+        <div class="prac-mode-options" role="radiogroup" aria-label="Assessment mode">
+          <label class="prac-radio-tile">
+            <input type="radio" name="launch-mode" value="study" checked />
+            <div>
+              <strong>Study mode</strong>
+              <div style="font-size:var(--fs-xs);color:var(--ink-2);">No countdown. Check answers, view hints, and read explanations item by item.</div>
+            </div>
+          </label>
+          <label class="prac-radio-tile">
+            <input type="radio" name="launch-mode" value="timed" />
+            <div>
+              <strong>Timed mode ({entry.estimatedMinutes} min)</strong>
+              <div style="font-size:var(--fs-xs);color:var(--ink-2);">Persistent deadline countdown. No hints or answers revealed until final submit.</div>
+            </div>
+          </label>
+          <label class="prac-radio-tile">
+            <input type="radio" name="launch-mode" value="untimed" />
+            <div>
+              <strong>Untimed exam</strong>
+              <div style="font-size:var(--fs-xs);color:var(--ink-2);">Exam-style deferred feedback without a countdown deadline.</div>
+            </div>
+          </label>
+        </div>
+
+        <div style="display:grid;gap:var(--sp-2);margin-bottom:var(--sp-4);font-size:var(--fs-sm);">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" data-opt-shuffle-q />
+            <span>Shuffle question order</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" data-opt-shuffle-o checked />
+            <span>Shuffle answer options</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" data-opt-strict />
+            <span>Strict forward-only navigation (optional drill)</span>
+          </label>
+          <div class="prac-field" style="margin-top:0.25rem;">
+            <label for="opt-accom">Timed mode duration multiplier</label>
+            <select id="opt-accom" data-opt-accom>
+              <option value="1">Standard (1.0x — {entry.estimatedMinutes} min)</option>
+              <option value="1.5">Extended (1.5x — {Math.round(entry.estimatedMinutes * 1.5)} min)</option>
+              <option value="2">Extended (2.0x — {entry.estimatedMinutes * 2} min)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="prac-banner prac-banner-err" data-detail-error hidden role="alert"></div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" data-launch-start>
+          Start new session
+        </button>
+
+        <div data-offline-download-box data-offline-slug={entry.slug} style="margin-top:var(--sp-3);"></div>
+      </aside>
+    </div>
+
+    <RelatedResources title="Topic hubs &amp; printable cheat sheets" items={relatedForPracticeSet(entry.slug)} />
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../../scripts/practice/set-detail.ts';
+  </script>
+</BaseLayout>

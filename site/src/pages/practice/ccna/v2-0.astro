@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../../components/practice/SetCard.astro';
+import { BLUEPRINTS } from '../../../lib/practice/blueprints';
+import { getPracticeRepository } from '../../../lib/practice/loader';
+import { url } from '../../../lib/site';
+import { seoPolicy } from '../../../lib/seo';
+import { collectionPageSchema } from '../../../lib/seo/schema';
+import '../../../styles/practice.css';
+
+const bp = BLUEPRINTS['ccna-v2.0'];
+const practice = getPracticeRepository();
+const sets = practice.catalog.sets.filter((s) => s.track === 'ccna' && s.blueprint === 'ccna-v2.0');
+const mocks = sets.filter((s) => s.kind === 'mock');
+const domains = sets.filter((s) => s.kind === 'domain');
+const totalItems = sets.reduce((n, s) => n + s.itemCount, 0);
+const desc = `Original CCNA 200-301 v2.0 (effective ${bp.availableFrom}) practice exams: ${mocks.length} 80-item mocks and ${domains.length} domain assessments (${totalItems} items total).`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'CCNA 200-301 v2.0 practice tests',
+    description: desc,
+    pathname: url('/practice/ccna/v2-0/'),
+    site: policy.site,
+    items: sets.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="CCNA 200-301 v2.0 practice tests"
+  seoTitle="CCNA 200-301 v2.0 Practice Tests (Effective 2027-02-03) | itnetworking"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-ccna.png')}
+  imageAlt="CCNA 200-301 v2.0 practice tests preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-ccna-page>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'CCNA 200-301', href: url('/practice/ccna/') },
+        { label: 'v2.0' },
+      ]}
+    />
+    <PracticeSubnav active="ccna" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Effective {bp.availableFrom}</span>
+        <h1>CCNA 200-301 v2.0 practice tests</h1>
+        <p class="prac-lead">
+          {sets.length} original practice sets ({totalItems} scored items) mapped to Cisco's upcoming CCNA 200-301 v2.0 exam blueprint (effective {bp.availableFrom}, including AI and network operations). Taking the exam before {bp.availableFrom}? Use <a href={url('/practice/ccna/v1-1/')}>CCNA 200-301 v1.1</a>.
+        </p>
+      </div>
+      <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
+        <a class="btn prac-btn-sm" href={url('/practice/ccna/v1-1/')}>Back to current v1.1</a>
+        <a class="btn prac-btn-sm" href={bp.officialTopicsUrl} target="_blank" rel="noopener noreferrer">Official exam topics</a>
+        <a class="btn prac-btn-sm" href={bp.officialPdfUrl} target="_blank" rel="noopener noreferrer">Blueprint PDF</a>
+      </div>
+    </header>
+
+    <section class="prac-card" style="margin-bottom:var(--sp-5);" aria-labelledby="v20-domains-title">
+      <h2 id="v20-domains-title" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">v2.0 domain weights &amp; local mastery</h2>
+      <div class="prac-domain-bars" data-bp-mastery="ccna-v2.0">
+        {bp.domains.map((dom) => (
+          <div class="prac-domain-row">
+            <div class="prac-domain-head">
+              <strong>{dom.id}. {dom.label} ({dom.weight}% weight · {dom.mockCount}/80 mock items)</strong>
+              <span data-domain-acc={dom.id}>Not yet attempted</span>
+            </div>
+            <div class="prac-bar-track">
+              <div class="prac-bar-fill" data-domain-bar={dom.id} style="width: 0%"></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-bottom:var(--sp-5);" aria-labelledby="v20-mocks-head">
+      <h2 id="v20-mocks-head" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Full 80-item v2.0 mock exams</h2>
+      <div class="prac-exam-list">
+        {mocks.map((m) => <SetCard set={m} compact />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="v20-domains-head">
+      <h2 id="v20-domains-head" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">v2.0 domain-focused assessments (20 items each)</h2>
+      <div class="prac-sets-grid">
+        {domains.map((d) => <SetCard set={d} />)}
+      </div>
+    </section>
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../../scripts/practice/ccna.ts';
+  </script>
+</BaseLayout>

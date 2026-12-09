@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const skillSets = practice.catalog.sets.filter((s) => s.track === 'skills');
+const desc = `Eight structured multi-part networking skills assessments (${skillSets.reduce((n, s) => n + s.itemCount, 0)} tasks) covering SSH, VLANs, routing, OSPF, DHCP/NAT, and ACLs.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Structured skills assessments',
+    description: desc,
+    pathname: url('/practice/skills/'),
+    site: policy.site,
+    items: skillSets.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Skills assessments"
+  seoTitle="Hands-On Networking Skills Assessments (Browser-Graded) | itnetworking"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-skills.png')}
+  imageAlt="Networking skills assessments preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Skills' },
+      ]}
+    />
+    <PracticeSubnav active="skills" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Practical skills</span>
+        <h1>Structured skills assessments</h1>
+        <p class="prac-lead">
+          Each skills assessment pairs an original topology and addressing scenario with 5 multi-field scored tasks (partial credit per field) plus an optional manual Packet Tracer companion checklist. These are browser-graded structured exercises, not live device emulators or official PTSA exams.
+        </p>
+      </div>
+    </header>
+
+    {skillSets.length > 0 ? (
+      <div class="prac-sets-grid">
+        {skillSets.map((s) => <SetCard set={s} headingLevel={2} />)}
+      </div>
+    ) : (
+      <p class="prac-lead">Skills assessments are in preparation.</p>
+    )}
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>

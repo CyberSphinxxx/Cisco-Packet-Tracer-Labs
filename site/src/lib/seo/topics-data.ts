@@ -1,0 +1,437 @@
+export interface TopicLinkSource {
+  label: string;
+  href: string;
+}
+
+export interface TopicHub {
+  slug: string;
+  title: string;
+  seoTitle: string;
+  description: string;
+  summary: string;
+  definition: string;
+  learningSequence: { stage: 'Learn' | 'Calculate' | 'Practice' | 'Lab'; detail: string }[];
+  workedConcept: {
+    title: string;
+    scenario: string;
+    steps: string[];
+    outcome: string;
+  };
+  referenceSlug: string;
+  toolSlugs: string[];
+  practiceSlugs: string[];
+  labIds: string[];
+  docSlugs: string[];
+  sources: TopicLinkSource[];
+}
+
+export const TOPIC_HUBS: TopicHub[] = [
+  {
+    slug: 'subnetting',
+    title: 'IPv4 subnetting',
+    seoTitle: 'IPv4 Subnetting Hub — Calculators, VLSM, Drills & Packet Tracer Labs | itnetworking',
+    description:
+      'Master IPv4 CIDR boundaries, FLSM, VLSM, and wildcard masks with calculators, worked examples, topic quizzes, cheat sheets, and Packet Tracer labs.',
+    summary: 'Divide IPv4 networks cleanly using CIDR, FLSM, and largest-first VLSM without address collisions.',
+    definition:
+      'IPv4 subnetting splits a 32-bit network prefix into smaller logical subnets by borrowing host bits, matching address block sizes to real LAN and point-to-point link requirements.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review bit weights and CIDR boundaries in the Binary & Subnet Math guide and IPv4 Subnet Mask Cheat Sheet.' },
+      { stage: 'Calculate', detail: 'Verify network IDs, broadcast addresses, and VLSM allocations with the IPv4 Subnet and VLSM Calculators.' },
+      { stage: 'Practice', detail: 'Build speed with the unlimited IPv4/VLSM drills, then test accuracy in the 15-item IPv4 and FLSM/VLSM quizzes.' },
+      { stage: 'Lab', detail: 'Apply your addressing table on routers and switches in PTL-0015 and PTL-0047 inside Packet Tracer.' },
+    ],
+    workedConcept: {
+      title: 'Splitting 192.168.10.0/24 for 50, 25, and 2 hosts',
+      scenario: 'Allocate three subnets largest-first from 192.168.10.0/24 using RFC 3021 /31 for the router link.',
+      steps: [
+        '50 hosts -> /26 (62 usable): 192.168.10.0/26 (.1–.62, broadcast .63).',
+        '25 hosts -> /27 (30 usable): 192.168.10.64/27 (.65–.94, broadcast .95).',
+        '2 endpoints (/31 P2P) -> 192.168.10.96/31 (.96 and .97 usable, no broadcast).',
+      ],
+      outcome: '98 of 256 addresses allocated with zero overlap and 158 free addresses left for future growth.',
+    },
+    referenceSlug: 'ipv4-subnet-mask-cheat-sheet',
+    toolSlugs: ['ipv4-subnet-calculator', 'vlsm-calculator', 'flsm-calculator', 'subnet-overlap-checker'],
+    practiceSlugs: ['topic-ipv4-addressing', 'topic-flsm-vlsm', 'skills-dual-stack'],
+    labIds: ['PTL-0002', 'PTL-0005', 'PTL-0015', 'PTL-0047'],
+    docSlugs: ['binary-subnet-math', 'ipv4-address-anatomy'],
+    sources: [
+      { label: 'RFC 4632 — Classless Inter-domain Routing (CIDR)', href: 'https://www.rfc-editor.org/info/rfc4632/' },
+      { label: 'RFC 3021 — 31-Bit Prefixes on Point-to-Point Links', href: 'https://www.rfc-editor.org/info/rfc3021/' },
+    ],
+  },
+  {
+    slug: 'ipv6',
+    title: 'IPv6 addressing',
+    seoTitle: 'IPv6 Addressing Hub — CIDR, RFC 5952, SLAAC, EUI-64 & Labs | itnetworking',
+    description:
+      'Learn 128-bit IPv6 prefix planning, RFC 5952 address compression, modified EUI-64, SLAAC, and dual-stack routing with tools, quizzes, and Packet Tracer labs.',
+    summary: 'Plan /48 and /64 IPv6 allocations, normalize RFC 5952 addresses, and verify SLAAC and OSPFv3 topologies.',
+    definition:
+      'IPv6 expands network addressing to 128 bits, eliminating broadcast traffic in favor of multicast scopes while enabling stateless autoconfiguration (SLAAC) on /64 subnets.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Study IPv6 address scopes (GUA, ULA, Link-Local) and RFC 5952 compression rules on the IPv6 Cheat Sheet.' },
+      { stage: 'Calculate', detail: 'Use the IPv6 CIDR, Subnet, Address Converter, and EUI-64 generators to check exact 128-bit boundaries.' },
+      { stage: 'Practice', detail: 'Complete the 15-item IPv6 Addressing drill and the IPv4/IPv6 Dual-Stack skills assessment.' },
+      { stage: 'Lab', detail: 'Configure SLAAC, stateful DHCPv6, static routing, and OSPFv3 across PTL-0026, PTL-0033, PTL-0034, and PTL-0054.' },
+    ],
+    workedConcept: {
+      title: 'Compressing and subnetting 2001:0db8:abcd:0000::/48',
+      scenario: 'Compress 2001:0db8:0000:0000:0001:0000:0000:0001 and count /64 LANs under a /48 site block.',
+      steps: [
+        'Strip leading zeros per hextet: 2001:db8:0:0:1:0:0:1; compress the leftmost tied zero run -> 2001:db8::1:0:0:1.',
+        'Borrow 64 - 48 = 16 bits (4th hextet) -> 2^16 = 65,536 /64 subnets.',
+      ],
+      outcome: 'Each /64 LAN holds 2^64 (18,446,744,073,709,551,616) addresses with no broadcast address.',
+    },
+    referenceSlug: 'ipv6-addressing-cheat-sheet',
+    toolSlugs: ['ipv6-cidr-calculator', 'ipv6-address-converter', 'ipv6-subnet-calculator', 'ipv6-eui-64-generator'],
+    practiceSlugs: ['topic-ipv6-addressing', 'skills-dual-stack', 'ccna-v1-1-domain-1'],
+    labIds: ['PTL-0026', 'PTL-0001', 'PTL-0027', 'PTL-0033', 'PTL-0034', 'PTL-0054'],
+    docSlugs: ['cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'RFC 4291 — IPv6 Addressing Architecture', href: 'https://www.rfc-editor.org/info/rfc4291/' },
+      { label: 'RFC 5952 — IPv6 Address Text Representation', href: 'https://www.rfc-editor.org/info/rfc5952/' },
+    ],
+  },
+  {
+    slug: 'vlan',
+    title: 'VLAN and trunking',
+    seoTitle: 'VLAN & 802.1Q Trunking Hub — Generators, Quizzes & Switching Labs | itnetworking',
+    description:
+      'Build and troubleshoot IEEE 802.1Q VLANs, access ports, native VLANs, and router-on-a-stick inter-VLAN routing with generators, labs, and assessments.',
+    summary: 'Segment broadcast domains with VLANs, configure 802.1Q trunks safely, and route between VLANs.',
+    definition:
+      'Virtual LANs (VLANs) partition a physical switch into isolated Layer 2 broadcast domains, while IEEE 802.1Q trunks carry tagged traffic for multiple VLANs across inter-switch and router links.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review access vs trunk modes, native VLAN tagging, and DTP risks in the VLAN Configuration Reference.' },
+      { stage: 'Calculate', detail: 'Prototype switchport blocks and router subinterfaces with the VLAN and Router-on-a-Stick generators.' },
+      { stage: 'Practice', detail: 'Take the VLAN & Trunking topic quiz, Skills assessments, and VLAN mismatch troubleshooting case.' },
+      { stage: 'Lab', detail: 'Configure access ports, trunks, ROAS, and Layer 3 SVIs in PTL-0009, PTL-0010, PTL-0019, and PTL-0044.' },
+    ],
+    workedConcept: {
+      title: 'Why an allowed-VLAN mismatch breaks inter-VLAN traffic',
+      scenario: 'PCs in VLAN 20 reach local peers on Switch-1 but fail to ping their Router-on-a-Stick gateway on Switch-2.',
+      steps: [
+        'Run show interfaces trunk on both switches to compare allowed VLAN lists and native VLAN IDs.',
+        'Verify VLAN 20 exists in show vlan brief on every transit switch along the trunk path.',
+      ],
+      outcome: 'Adding VLAN 20 to the trunk allowed list and database restores end-to-end ARP and gateway reachability.',
+    },
+    referenceSlug: 'vlan-configuration-reference',
+    toolSlugs: ['vlan-configuration-generator', 'router-on-a-stick-generator', 'ip-addressing-planner'],
+    practiceSlugs: ['topic-vlan-trunk', 'skills-vlan-trunk', 'skills-inter-vlan', 'troubleshoot-vlan'],
+    labIds: ['PTL-0009', 'PTL-0010', 'PTL-0018', 'PTL-0019', 'PTL-0044'],
+    docSlugs: ['cisco-ios-cheatsheet', 'ethernet-frames'],
+    sources: [
+      { label: 'IEEE 802.1Q — Bridges and Bridged Networks', href: 'https://standards.ieee.org/' },
+    ],
+  },
+  {
+    slug: 'switching',
+    title: 'Ethernet switching',
+    seoTitle: 'Ethernet Switching Hub — STP Root Bridge, LACP & Layer 2 Labs | itnetworking',
+    description:
+      'Master MAC address learning, Rapid STP root bridge election, PortFast, BPDU Guard, and LACP EtherChannel with calculators, quizzes, and Packet Tracer labs.',
+    summary: 'Design loop-free, redundant Layer 2 topologies using Rapid PVST+, PortFast/BPDU Guard, and LACP.',
+    definition:
+      'Ethernet switching forwards frames by learning source MAC addresses per port and VLAN while relying on Spanning Tree Protocol (STP/RSTP) and EtherChannel (LACP) to prevent loops and bundle uplinks.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review MAC learning, Bridge ID tie-breakers, and LACP modes in the STP & EtherChannel Reference.' },
+      { stage: 'Calculate', detail: 'Predict root elections with the STP Root Bridge Calculator and convert MAC notations with the MAC Converter.' },
+      { stage: 'Practice', detail: 'Test root-port selection and LACP troubleshooting in the STP & EtherChannel quiz and fault case.' },
+      { stage: 'Lab', detail: 'Build and troubleshoot L2 switching topologies in PTL-0016, PTL-0006, PTL-0017, PTL-0045, and PTL-0046.' },
+    ],
+    workedConcept: {
+      title: 'PVST+ Root Election with Extended System ID',
+      scenario: 'Compare SW1 (priority 24576, MAC 0011.2233.4455) and SW2 (default 32768, MAC 0000.1111.2222) in VLAN 10.',
+      steps: [
+        'Effective Bridge ID priority = configured priority + VLAN ID.',
+        'SW1 has 24576 + 10 = 24586; SW2 has 32768 + 10 = 32778.',
+      ],
+      outcome: 'SW1 becomes Root Bridge for VLAN 10 because 24586 < 32778 before MAC tie-breaking is ever reached.',
+    },
+    referenceSlug: 'stp-and-etherchannel-reference',
+    toolSlugs: ['stp-root-bridge-calculator', 'mac-address-converter', 'vlan-configuration-generator'],
+    practiceSlugs: ['topic-stp-etherchannel', 'troubleshoot-stp-lacp', 'srwe-practice-1'],
+    labIds: ['PTL-0016', 'PTL-0006', 'PTL-0017', 'PTL-0045', 'PTL-0046', 'PTL-0049'],
+    docSlugs: ['mac-arp-forwarding', 'ethernet-frames'],
+    sources: [
+      { label: 'IEEE 802.1Q / 802.1AX Standards', href: 'https://standards.ieee.org/' },
+    ],
+  },
+  {
+    slug: 'routing',
+    title: 'IP routing',
+    seoTitle: 'IP Routing Hub — Static Routes, Summarization, AD & Packet Tracer Labs | itnetworking',
+    description:
+      'Understand longest-prefix matching, administrative distance, IPv4/IPv6 static and floating routes, and CIDR summarization with tools, quizzes, and labs.',
+    summary: 'Forward packets across multi-hop networks using longest-prefix match, static routes, and route summaries.',
+    definition:
+      'IP routing selects the best path to each destination prefix by preferring the longest matching prefix length first, then comparing administrative distance and protocol metric across routing sources.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Study longest-prefix matching, AD defaults, and IPv6 link-local next hops in the Static Routing Reference.' },
+      { stage: 'Calculate', detail: 'Generate static/floating routes and check exact vs covering summaries with our Routing tools.' },
+      { stage: 'Practice', detail: 'Complete the Static Routing quiz, Skills assessment, and Missing/Incorrect Route case.' },
+      { stage: 'Lab', detail: 'Configure dual-stack static routes, floating backups, and multi-site routing in PTL-0001, PTL-0027, PTL-0028, and PTL-0048.' },
+    ],
+    workedConcept: {
+      title: 'Floating static route failover using Administrative Distance',
+      scenario: 'Keep traffic on primary ISP link (AD 1) unless it goes down, failing over automatically to backup (AD 5).',
+      steps: [
+        'Configure primary `ip route 0.0.0.0 0.0.0.0 203.0.113.1` (default AD 1).',
+        'Configure backup `ip route 0.0.0.0 0.0.0.0 198.51.100.1 5` (higher AD 5 stays hidden while primary interface is up).',
+      ],
+      outcome: 'If the primary exit interface drops, IOS removes the AD 1 route and immediately installs the AD 5 route.',
+    },
+    referenceSlug: 'static-routing-reference',
+    toolSlugs: ['static-route-generator', 'ip-route-summarization', 'ipv4-subnet-calculator'],
+    practiceSlugs: ['topic-static-routing', 'skills-static-routing', 'troubleshoot-route'],
+    labIds: ['PTL-0001', 'PTL-0014', 'PTL-0027', 'PTL-0028', 'PTL-0032', 'PTL-0048'],
+    docSlugs: ['cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'RFC 1812 — Requirements for IP Version 4 Routers', href: 'https://www.rfc-editor.org/info/rfc1812/' },
+    ],
+  },
+  {
+    slug: 'ospf',
+    title: 'OSPF routing',
+    seoTitle: 'OSPF Routing Hub — Cost Calculator, Adjacency Troubleshooting & Labs | itnetworking',
+    description:
+      'Configure and troubleshoot OSPFv2 and OSPFv3: reference bandwidth costs, DR/BDR elections, passive interfaces, and neighbor states with Packet Tracer labs.',
+    summary: 'Master single-area OSPFv2/v3 metric tuning, DR/BDR election, passive interfaces, and adjacency debugging.',
+    definition:
+      'Open Shortest Path First (OSPF) is a link-state interior gateway protocol using Dijkstra SPF trees and bandwidth-based costs to converge rapidly across IPv4 (OSPFv2) and IPv6 (OSPFv3) topologies.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review OSPF neighbor states, DR/BDR rules, and cost formulas in the OSPF Configuration Reference.' },
+      { stage: 'Calculate', detail: 'Tune `auto-cost reference-bandwidth` and verify multi-hop costs in the OSPF Cost Calculator.' },
+      { stage: 'Practice', detail: 'Run the 15-item OSPF quiz, OSPF Skills assessment, and OSPF Adjacency Failure case.' },
+      { stage: 'Lab', detail: 'Build and fix OSPF topologies in PTL-0011, PTL-0029, PTL-0030, PTL-0031, and PTL-0034.' },
+    ],
+    workedConcept: {
+      title: 'Why 100 Mbps and 1000 Mbps links tie under default OSPF cost',
+      scenario: 'Both FastEthernet (100 Mbps) and GigabitEthernet (1000 Mbps) calculate cost 1 when reference bandwidth stays at 100 Mbps.',
+      steps: [
+        'Formula: cost = max(1, floor(reference_Mbps / interface_Mbps)).',
+        'Raising `auto-cost reference-bandwidth 1000` (or `10000`) on every router gives Gi0/0 cost 1 (or 10) and Fa0/1 cost 10 (or 100).',
+      ],
+      outcome: 'OSPF now prefers Gigabit uplinks cleanly over FastEthernet backup paths.',
+    },
+    referenceSlug: 'ospf-configuration-reference',
+    toolSlugs: ['ospf-cost-calculator', 'subnet-wildcard-mask-calculator', 'static-route-generator'],
+    practiceSlugs: ['topic-ospf', 'skills-ospf', 'troubleshoot-ospf'],
+    labIds: ['PTL-0011', 'PTL-0029', 'PTL-0030', 'PTL-0031', 'PTL-0034'],
+    docSlugs: ['cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'RFC 2328 — OSPF Version 2', href: 'https://www.rfc-editor.org/info/rfc2328/' },
+      { label: 'RFC 5340 — OSPF for IPv6', href: 'https://www.rfc-editor.org/info/rfc5340/' },
+    ],
+  },
+  {
+    slug: 'dhcp',
+    title: 'DHCP',
+    seoTitle: 'DHCP Hub — DORA Flow, IOS Pool Generator, Helper Relay & Labs | itnetworking',
+    description:
+      'Learn DHCPv4 DORA lease negotiation, excluded-address reservations, ip helper-address relays, DHCPv6, and DHCP Snooping with tools, explorer, and labs.',
+    summary: 'Automate host IP assignment with IOS DHCP pools, relay agents across VLANs, and DHCP snooping defense.',
+    definition:
+      'Dynamic Host Configuration Protocol (DHCP) automates IPv4/IPv6 address, mask, gateway, and DNS assignment using a four-step Discover-Offer-Request-Acknowledge (DORA) exchange.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Watch DHCP DORA and relay packets in Network Explorer and review the DHCP Troubleshooting Checklist.' },
+      { stage: 'Calculate', detail: 'Generate validated IOS DHCP pools, exclusions, and `ip helper-address` relays with the DHCP Generator.' },
+      { stage: 'Practice', detail: 'Test DHCP & DNS concepts, DHCP/NAT skills, and the DHCP Relay/Exhaustion troubleshooting case.' },
+      { stage: 'Lab', detail: 'Configure DHCP servers, multi-VLAN relays, stateful DHCPv6, and DHCP snooping in PTL-0012, PTL-0033, PTL-0038, and PTL-0052.' },
+    ],
+    workedConcept: {
+      title: 'Why clients on VLAN 20 fail to reach a DHCP server on VLAN 10',
+      scenario: 'Broadcast DHCPDISCOVER frames do not cross the Layer 3 router/SVI boundary by default.',
+      steps: [
+        'Configure `ip helper-address <dhcp-server-ip>` on the client-facing VLAN 20 gateway interface (SVI or router subinterface).',
+        'Verify the server has a matching pool for VLAN 20 subnet and a return route to VLAN 20.',
+      ],
+      outcome: 'The relay converts the client broadcast into a unicast packet to UDP port 67 and delivers the lease back.',
+    },
+    referenceSlug: 'dhcp-troubleshooting-checklist',
+    toolSlugs: ['dhcp-configuration-generator', 'ipv4-subnet-calculator', 'tcp-udp-port-reference'],
+    practiceSlugs: ['topic-dhcp-dns', 'skills-dhcp-nat', 'troubleshoot-dhcp'],
+    labIds: ['PTL-0012', 'PTL-0033', 'PTL-0038', 'PTL-0052'],
+    docSlugs: ['cisco-ios-cheatsheet', 'troubleshooting'],
+    sources: [
+      { label: 'RFC 2131 — Dynamic Host Configuration Protocol', href: 'https://www.rfc-editor.org/info/rfc2131/' },
+    ],
+  },
+  {
+    slug: 'access-control-lists',
+    title: 'Access control lists',
+    seoTitle: 'Cisco ACL Hub — Wildcard Masks, Extended ACL Generator & Labs | itnetworking',
+    description:
+      'Build and troubleshoot Cisco IOS standard and extended IPv4 ACLs with wildcard mask calculators, traffic-matrix labs, and security quizzes.',
+    summary: 'Filter IPv4 traffic precisely using top-down first-match ACE ordering, wildcard masks, and interface placement.',
+    definition:
+      'Cisco IOS Access Control Lists (ACLs) evaluate packet headers sequentially against permit/deny entries using wildcard bitmasks (0 = match, 1 = ignore) and end with an implicit deny all rule.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review standard vs extended placement rules and wildcard inversion in the ACL Wildcard Mask Cheat Sheet.' },
+      { stage: 'Calculate', detail: 'Convert masks with the Wildcard Mask Calculator and prototype rules in the Cisco ACL Generator.' },
+      { stage: 'Practice', detail: 'Test ACL ordering and L2 security in the ACL topic quiz, Skills set, and ACL fault case.' },
+      { stage: 'Lab', detail: 'Implement and debug real traffic matrices in PTL-0013, PTL-0041, PTL-0042, PTL-0050, and PTL-0051.' },
+    ],
+    workedConcept: {
+      title: 'Standard vs Extended ACL placement',
+      scenario: 'Block HTTP traffic from Workstation VLAN 10 to Server 10.0.50.10 without breaking other server access.',
+      steps: [
+        'Use an Extended ACL (`ip access-list extended`) because standard ACLs cannot filter destination IP or TCP port 80.',
+        'Place the Extended ACL close to the source (VLAN 10 inbound gateway) to drop unwanted traffic early.',
+      ],
+      outcome: 'Standard ACLs go near the destination (source-only filter); Extended ACLs go near the source.',
+    },
+    referenceSlug: 'acl-wildcard-mask-cheat-sheet',
+    toolSlugs: ['cisco-acl-generator', 'subnet-wildcard-mask-calculator', 'ip-range-to-cidr', 'tcp-udp-port-reference'],
+    practiceSlugs: ['topic-acl-security', 'skills-acl-l2', 'troubleshoot-acl-port'],
+    labIds: ['PTL-0013', 'PTL-0041', 'PTL-0042', 'PTL-0050', 'PTL-0051'],
+    docSlugs: ['cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'Cisco IOS Security — IP Access Lists', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+    ],
+  },
+  {
+    slug: 'network-security',
+    title: 'Network security',
+    seoTitle: 'Network Security Hub — SSH, Port Security, DAI, DHCP Snooping & Labs | itnetworking',
+    description:
+      'Harden Cisco switches and management planes with SSHv2, Port Security, DHCP Snooping, Dynamic ARP Inspection, and ACLs using guides, quizzes, and Packet Tracer labs.',
+    summary: 'Secure management access and Layer 2 edge ports against spoofing, rogue DHCP, and unauthorized MACs.',
+    definition:
+      'Campus network security combines encrypted device administration (SSHv2), Layer 2 access controls (Port Security, DHCP Snooping, DAI), and Layer 3 traffic filtering.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review SSH, port-security violation modes, and DAI trust rules in the Cisco IOS Security Reference.' },
+      { stage: 'Calculate', detail: 'Generate strong lab secrets locally with the Web Crypto Password Generator and prototype ACLs.' },
+      { stage: 'Practice', detail: 'Complete the Device Setup & SSH and ACL/L2 Security skills assessments plus CCNA Security Domain 5.' },
+      { stage: 'Lab', detail: 'Harden switches and troubleshoot security violations in PTL-0003, PTL-0004, PTL-0007, PTL-0038, PTL-0039, PTL-0040, and PTL-0053.' },
+    ],
+    workedConcept: {
+      title: 'Layer 2 defense chain: DHCP Snooping feeds Dynamic ARP Inspection',
+      scenario: 'Prevent rogue DHCP servers and ARP spoofing on access VLAN 10.',
+      steps: [
+        'Enable `ip dhcp snooping` and `ip dhcp snooping vlan 10`, marking only legitimate uplink trunks `ip dhcp snooping trust`.',
+        'Enable `ip arp inspection vlan 10` so the switch checks ARP packets against the DHCP snooping binding table.',
+      ],
+      outcome: 'Untrusted access ports cannot spoof gateway MACs or hand out unauthorized IP leases.',
+    },
+    referenceSlug: 'cisco-ios-security-command-reference',
+    toolSlugs: ['password-generator', 'cisco-acl-generator', 'mac-address-converter'],
+    practiceSlugs: ['skills-device-ssh', 'skills-acl-l2', 'ccna-v1-1-domain-5'],
+    labIds: ['PTL-0003', 'PTL-0004', 'PTL-0007', 'PTL-0038', 'PTL-0039', 'PTL-0040', 'PTL-0053'],
+    docSlugs: ['cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'CCNA Security Fundamentals Objectives', href: 'https://learningnetwork.cisco.com/s/ccna-exam-topics' },
+    ],
+  },
+  {
+    slug: 'network-fundamentals',
+    title: 'Network fundamentals',
+    seoTitle: 'Network Fundamentals Hub — OSI Model, Binary Math, ARP & Beginner Labs | itnetworking',
+    description:
+      'Start networking with the OSI and TCP/IP models, encapsulation, MAC/ARP forwarding, binary/hex math, and beginner Cisco Packet Tracer labs.',
+    summary: 'Build core intuition for OSI/TCP-IP layers, Ethernet framing, ARP resolution, and Cisco IOS CLI basics.',
+    definition:
+      'Network fundamentals explain how application data is encapsulated into segments, packets, frames, and signals across Ethernet links using MAC addresses, ARP, and IP addressing.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Read OSI/TCP-IP Models, Encapsulation & PDUs, and the OSI & Binary Reference Chart.' },
+      { stage: 'Calculate', detail: 'Practice binary/hex conversion and MAC formats using the Number Base and MAC Converters.' },
+      { stage: 'Practice', detail: 'Test your foundation in the Binary & Hex drill and Introduction to Networks (ITN) course exams.' },
+      { stage: 'Lab', detail: 'Start with PTL-0008 (first IOS commands), PTL-0016 (MAC & ARP), and PTL-0024 (CDP discovery).' },
+    ],
+    workedConcept: {
+      title: 'How ARP and default gateway forwarding work together',
+      scenario: 'Host A (192.168.1.10/24) sends an HTTP packet to web server 198.51.100.20.',
+      steps: [
+        'Host A compares 198.51.100.20 against its /24 subnet, sees it is remote, and selects its default gateway (192.168.1.1).',
+        'Host A uses ARP to resolve the gateway MAC address—not the remote server MAC—and encapsulates the IP packet in an Ethernet frame.',
+      ],
+      outcome: 'The Layer 3 IP destination stays 198.51.100.20 end-to-end while Layer 2 MAC addresses change at every routed hop.',
+    },
+    referenceSlug: 'osi-model-and-binary-reference-chart',
+    toolSlugs: ['number-base-converter', 'binary-to-dotted-decimal', 'mac-address-converter', 'bandwidth-transfer-calculator'],
+    practiceSlugs: ['topic-binary-hex', 'itn-practice-1', 'itn-practice-2', 'ccna-v1-1-domain-1'],
+    labIds: ['PTL-0008', 'PTL-0016', 'PTL-0014', 'PTL-0024'],
+    docSlugs: ['osi-tcpip-models', 'encapsulation-and-pdus', 'mac-arp-forwarding', 'number-systems'],
+    sources: [
+      { label: 'RFC 826 — Address Resolution Protocol (ARP)', href: 'https://www.rfc-editor.org/info/rfc826/' },
+      { label: 'RFC 1122 — Requirements for Internet Hosts', href: 'https://www.rfc-editor.org/info/rfc1122/' },
+    ],
+  },
+  {
+    slug: 'ip-services',
+    title: 'IP services',
+    seoTitle: 'IP Services Hub — NAT/PAT, DNS, NTP, Syslog, Ports & Packet Tracer Labs | itnetworking',
+    description:
+      'Configure and verify essential network services: NAT/PAT translation, DNS records, NTP time sync, Syslog monitoring, TFTP backups, and TCP/UDP ports.',
+    summary: 'Master edge NAT/PAT, DNS resolution, NTP/Syslog management, and standard TCP/UDP port assignments.',
+    definition:
+      'IP services provide address translation (NAT/PAT), name resolution (DNS), lease assignment (DHCP), time synchronization (NTP), centralized logging (Syslog), and gateway redundancy (FHRP).',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Explore DNS, HTTPS, NAT, NTP, and Syslog flows in Network Explorer and check the TCP/UDP Ports Cheat Sheet.' },
+      { stage: 'Calculate', detail: 'Look up transport protocols in the TCP/UDP Port Reference and calculate file transfer times.' },
+      { stage: 'Practice', detail: 'Complete the NAT & PAT quiz, DHCP & DNS quiz, and DNS/NAT troubleshooting case.' },
+      { stage: 'Lab', detail: 'Configure PAT, static NAT, DNS/HTTP, NTP/Syslog, HSRP, and TFTP in PTL-0020–PTL-0023, PTL-0025, PTL-0032, and PTL-0043.' },
+    ],
+    workedConcept: {
+      title: 'Why inside/outside NAT interfaces matter for PAT overload',
+      scenario: 'Internal RFC 1918 hosts fail to reach the internet even though `ip nat inside source list 1 interface Gi0/1 overload` is present.',
+      steps: [
+        'Inspect `show ip nat translations` and `show ip nat statistics`.',
+        'Confirm `ip nat inside` is applied on the LAN gateway interface and `ip nat outside` on the WAN exit interface.',
+      ],
+      outcome: 'Without both interface roles assigned, IOS never triggers address translation.',
+    },
+    referenceSlug: 'tcp-udp-ports-cheat-sheet',
+    toolSlugs: ['tcp-udp-port-reference', 'dhcp-configuration-generator', 'bandwidth-transfer-calculator'],
+    practiceSlugs: ['topic-nat-pat', 'topic-dhcp-dns', 'troubleshoot-dns-nat', 'ccna-v1-1-domain-4'],
+    labIds: ['PTL-0020', 'PTL-0021', 'PTL-0022', 'PTL-0023', 'PTL-0025', 'PTL-0032', 'PTL-0037', 'PTL-0043'],
+    docSlugs: ['cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'IANA Service Name & Port Number Registry', href: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
+      { label: 'RFC 3022 — Traditional IP Network Address Translator (NAT)', href: 'https://www.rfc-editor.org/info/rfc3022/' },
+    ],
+  },
+  {
+    slug: 'troubleshooting',
+    title: 'Network troubleshooting',
+    seoTitle: 'Network Troubleshooting Hub — Structured Workflow, Cases & Labs | itnetworking',
+    description:
+      'Diagnose gateway, VLAN, STP, LACP, routing, OSPF, DHCP, NAT, and ACL faults systematically with interactive troubleshooting cases and Packet Tracer labs.',
+    summary: 'Isolate Layer 1–7 faults faster using repeatable OSI isolation, Cisco show commands, and diagnostic cases.',
+    definition:
+      'Structured network troubleshooting maps user symptoms to exact OSI layers, verifies interface state and control-plane tables (`show ip interface brief`, `show vlan`, `show ip route`), and isolates a single root cause before editing config.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Read the Troubleshooting Guide and keep the Packet Tracer Troubleshooting Checklist handy.' },
+      { stage: 'Calculate', detail: 'Rule out subnet boundary, mask mismatch, and overlap faults using the IPv4 Subnet and Overlap tools.' },
+      { stage: 'Practice', detail: 'Solve all 8 interactive Troubleshooting Cases in Practice Center to diagnose realistic CLI exhibits.' },
+      { stage: 'Lab', detail: 'Debug live broken topologies in PTL-0037 through PTL-0055 including the integrated capstone challenge PTL-0055.' },
+    ],
+    workedConcept: {
+      title: 'Four-command isolation sequence when a host cannot reach a remote server',
+      scenario: 'A workstation receives no reply when pinging a server across two routers.',
+      steps: [
+        '1. Host IP/Mask/Gateway: check local subnet math and ping default gateway.',
+        '2. Layer 2 path: check `show vlan brief`, `show interfaces trunk`, and `show spanning-tree` for blocked or mismatched VLANs.',
+        '3. Layer 3 routing: run `show ip route` on every hop in both forward and return directions.',
+        '4. Policy & NAT: inspect `show access-lists` hit counters and `show ip nat translations`.',
+      ],
+      outcome: 'Checking both forward and return paths pinpoints asymmetric routing, missing relays, or silent ACL drops.',
+    },
+    referenceSlug: 'packet-tracer-troubleshooting-checklist',
+    toolSlugs: ['ipv4-subnet-calculator', 'subnet-overlap-checker', 'ip-address-classifier'],
+    practiceSlugs: ['troubleshoot-gateway', 'troubleshoot-vlan', 'troubleshoot-route', 'troubleshoot-ospf'],
+    labIds: ['PTL-0014', 'PTL-0031', 'PTL-0041', 'PTL-0043', 'PTL-0044', 'PTL-0047', 'PTL-0055'],
+    docSlugs: ['troubleshooting', 'cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'Cisco IOS Troubleshooting Overview', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+    ],
+  },
+];
+
+export function topicHubBySlug(slug: string): TopicHub | undefined {
+  return TOPIC_HUBS.find((t) => t.slug === slug);
+}

@@ -18,7 +18,9 @@ const tocExtra = [
 ---
 <ArticleLayout
   title={project.title}
-  description={project.summary ?? undefined}
+  seoTitle={`${project.title} — Packet Tracer Capstone Project | itnetworking`}
+  description={project.summary ?? `Capstone Packet Tracer network project combining ${prereqs.length} prerequisite labs with starter topology and verification guide.`}
+  routeKind="project"
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Capstone' }]}
   html={project.doc.html}
   toc={project.doc.toc}
@@ -27,6 +29,8 @@ const tocExtra = [
   sourcePath={project.doc.sourcePath}
   image={project.topology?.url}
   imageAlt={`Topology diagram for ${project.title}`}
+  imageWidth={project.topology?.width}
+  imageHeight={project.topology?.height}
 >
   <header slot="header" class="proj-header">
     <p class="kicker"><span class="tag tag-orange">CAPSTONE</span></p>

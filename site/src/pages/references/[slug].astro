@@ -1,0 +1,124 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedResources from '../../components/RelatedResources.astro';
+import { relatedForReference } from '../../lib/seo/graph';
+import { REFERENCE_SHEETS, type ReferenceSheet } from '../../lib/seo/references-data';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+export const getStaticPaths = (() =>
+  REFERENCE_SHEETS.map((sheet) => ({ params: { slug: sheet.slug }, props: { sheet } }))) satisfies GetStaticPaths;
+
+const { sheet } = Astro.props as { sheet: ReferenceSheet };
+const related = relatedForReference(sheet.slug);
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  techArticleSchema({
+    headline: sheet.title,
+    description: sheet.description,
+    pathname: url(`/references/${sheet.slug}/`),
+    site: policy.site,
+    dateModified: sheet.lastReviewed,
+    about: sheet.title,
+  }),
+];
+---
+<BaseLayout
+  title={sheet.title}
+  seoTitle={sheet.seoTitle}
+  description={sheet.description}
+  routeKind="reference"
+  image={url(`/og/ref-${sheet.slug}.png`)}
+  imageAlt={`${sheet.title} preview`}
+  lastmod={sheet.lastReviewed}
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page">
+    <header class="seo-hub-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Cheat sheets', href: url('/references/') },
+          { label: sheet.title },
+        ]}
+      />
+      <h1>{sheet.title}</h1>
+      <p class="intro">{sheet.summary}</p>
+      <p style="margin:var(--sp-2) 0 0;font-size:var(--fs-xs);color:var(--muted);">
+        Audience: {sheet.audience} · Reviewed <time datetime={sheet.lastReviewed}>{sheet.lastReviewed}</time>
+      </p>
+      <div class="print-actions" data-pagefind-ignore>
+        <a class="btn" href={url(`/topics/${sheet.topicSlug}/`)}>Open topic hub</a>
+        <a class="btn" href={url('/references/')}>All cheat sheets</a>
+      </div>
+    </header>
+
+    <section class="seo-section" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title">Key rules</h2>
+      <div class="seo-card">
+        <ul style="margin:0;padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
+          {sheet.keyTakeaways.map((k) => <li>{k}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    {sheet.tables.map((tbl, idx) => (
+      <section class="seo-section" aria-labelledby={`tbl-${idx}`}>
+        <h2 id={`tbl-${idx}`}>{tbl.caption}</h2>
+        <div class="table-scroll" role="group" tabindex="0" aria-label={tbl.caption}>
+          <table class="ref-table">
+            <thead>
+              <tr>{tbl.headers.map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {tbl.rows.map((row) => (
+                <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
+    {sheet.commandBlocks && sheet.commandBlocks.length > 0 && (
+      <section class="seo-section" aria-labelledby="cmds-title">
+        <h2 id="cmds-title">Reference commands</h2>
+        {sheet.commandBlocks.map((blk) => (
+          <div class="seo-code-block">
+            <h3>{blk.title}</h3>
+            <pre><code>{blk.commands.join('\n')}</code></pre>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {sheet.checklist && sheet.checklist.length > 0 && (
+      <section class="seo-section" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Diagnostic checklist</h2>
+        <div class="seo-card">
+          <ol style="margin:0;padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
+            {sheet.checklist.map((item) => <li>{item}</li>)}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    <RelatedResources title="Continue with tools, practice & labs" items={related} />
+
+    {sheet.sources.length > 0 && (
+      <section class="seo-section" aria-labelledby="ref-sources-title" data-pagefind-ignore>
+        <h2 id="ref-sources-title">Authoritative references</h2>
+        <ul>
+          {sheet.sources.map((s) => (
+            <li><a href={s.href} rel="noopener noreferrer">{s.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>

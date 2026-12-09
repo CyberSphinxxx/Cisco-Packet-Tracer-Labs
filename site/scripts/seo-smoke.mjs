@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+/**
+ * Read-only post-deploy production HTTP smoke verification.
+ * Checks status codes, canonical tags, robots directives, sitemap, 404 handling,
+ * and legacy domain 301 redirect without mutating anything or using credentials.
+ *
+ * Usage: node scripts/seo-smoke.mjs [--origin https://itnetworking.pages.dev] [--legacy https://cisco-packet-tracer-labs.pages.dev] [--timeout 8000]
+ */
+const args = process.argv.slice(2);
+const opt = (name, dflt) => {
+  const i = args.indexOf(`--${name}`);
+  return i === -1 ? dflt : args[i + 1];
+};
+
+const origin = new URL(opt('origin', 'https://itnetworking.pages.dev')).origin;
+const legacy = opt('legacy', 'https://cisco-packet-tracer-labs.pages.dev');
+const timeoutMs = Number(opt('timeout', '8000'));
+
+async function checkUrl(url, opts = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { redirect: opts.redirect ?? 'manual', signal: ctrl.signal });
+    const body = await res.text();
+    return { ok: true, status: res.status, headers: res.headers, body };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const checks = [
+  { path: '/', expectStatus: 200, expectIndexable: true },
+  { path: '/tools/', expectStatus: 200, expectIndexable: true },
+  { path: '/tools/ipv4-subnet-calculator/', expectStatus: 200, expectIndexable: true },
+  { path: '/practice/', expectStatus: 200, expectIndexable: true },
+  { path: '/practice/ccna/', expectStatus: 200, expectIndexable: true },
+  { path: '/labs/', expectStatus: 200, expectIndexable: true },
+  { path: '/topics/subnetting/', expectStatus: 200, expectIndexable: true },
+  { path: '/references/ipv4-subnet-mask-cheat-sheet/', expectStatus: 200, expectIndexable: true },
+  { path: '/nonexistent-seo-smoke-404/', expectStatus: 404, expectIndexable: false },
+];
+
+const failures = [];
+for (const c of checks) {
+  const target = `${origin}${c.path}`;
+  const r = await checkUrl(target);
+  if (!r.ok) {
+    failures.push(`${target}: request failed (${r.error})`);
+    continue;
+  }
+  if (r.status !== c.expectStatus) {
+    failures.push(`${target}: expected HTTP ${c.expectStatus}, got ${r.status}`);
+    continue;
+  }
+  const robots = /<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i.exec(r.body)?.[1] ?? '';
+  const canonical = /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i.exec(r.body)?.[1] ?? null;
+  if (c.expectIndexable) {
+    if (!robots || robots.includes('noindex')) failures.push(`${target}: expected indexable robots, got "${robots}"`);
+    if (canonical !== target) failures.push(`${target}: canonical "${canonical}" !== "${target}"`);
+  } else {
+    if (!robots.includes('noindex')) failures.push(`${target}: expected noindex on 404, got "${robots}"`);
+  }
+  console.log(`${r.status} ${target} (robots="${robots}")`);
+}
+
+const robotsRes = await checkUrl(`${origin}/robots.txt`);
+if (!robotsRes.ok || robotsRes.status !== 200 || !robotsRes.body.includes(`Sitemap: ${origin}/sitemap.xml`)) {
+  failures.push(`${origin}/robots.txt missing expected Sitemap directive`);
+}
+
+const sitemapRes = await checkUrl(`${origin}/sitemap.xml`);
+if (!sitemapRes.ok || sitemapRes.status !== 200 || !sitemapRes.body.includes('<urlset')) {
+  failures.push(`${origin}/sitemap.xml missing or invalid`);
+}
+
+if (legacy) {
+  const legRes = await checkUrl(`${new URL(legacy).origin}/tools/ipv4-subnet-calculator/`);
+  if (!legRes.ok || legRes.status !== 301 || legRes.headers.get('location') !== `${origin}/tools/ipv4-subnet-calculator/`) {
+    failures.push(`Legacy redirect check failed: status=${legRes.status}, location=${legRes.headers?.get('location')}`);
+  } else {
+    console.log(`301 ${legacy}/tools/ipv4-subnet-calculator/ -> ${legRes.headers.get('location')}`);
+  }
+}
+
+if (failures.length) {
+  for (const f of failures) console.error(`FAIL ${f}`);
+  process.exit(1);
+}
+console.log('seo-smoke: PASS');

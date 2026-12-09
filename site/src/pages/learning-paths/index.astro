@@ -3,9 +3,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getRepository } from '../../lib/content/repository';
 import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
 const repo = getRepository();
+const desc = `${repo.paths.length} curated sequences through the Cisco Packet Tracer labs: ${repo.paths.map((p) => p.title).join(', ')}.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Networking learning paths',
+    description: desc,
+    pathname: url('/learning-paths/'),
+    site: policy.site,
+    items: repo.paths.map((p) => ({ name: p.title, path: p.route })),
+  }),
+];
 ---
-<BaseLayout title="Learning paths" description={`${repo.paths.length} curated sequences through the Cisco Packet Tracer labs: ${repo.paths.map((p) => p.title).join(', ')}.`} noSearchIndex>
+<BaseLayout
+  title="Learning paths"
+  seoTitle="Networking & CCNA Learning Paths — Structured Lab Sequences | itnetworking"
+  description={desc}
+  routeKind="hub"
+  image={url('/og/paths.png')}
+  imageAlt="Networking learning paths preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Learning paths' }]} />
     <h1>Learning paths</h1>

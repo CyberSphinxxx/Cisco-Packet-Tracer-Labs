@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getRepository } from '../../lib/content/repository';
 import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
 const repo = getRepository();
 const docs = [...repo.docs].sort((a, b) => a.title.localeCompare(b.title, 'en'));
 const setup = new Set(['installation', 'getting-started', 'cisco-ios-cheatsheet', 'troubleshooting']);
@@ -12,8 +14,28 @@ const groups = [
   { id: 'concepts', title: 'Understand the network', description: 'Build the mental models behind the cables, addresses, frames, and packets.', items: docs.filter((d) => !setup.has(d.slug) && !library.has(d.slug)) },
   { id: 'library', title: 'Navigate the library', description: 'Find a lab, review curriculum coverage, and understand the collection’s sources.', items: docs.filter((d) => library.has(d.slug)) },
 ];
+const docsDesc = 'Packet Tracer setup, IOS command cheatsheet, troubleshooting method, subnet math, OSI/TCP-IP models, lab index, curriculum coverage, and licensing.';
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Reference guides',
+    description: docsDesc,
+    pathname: url('/docs/'),
+    site: policy.site,
+    items: docs.map((d) => ({ name: d.title, path: d.route })),
+  }),
+];
 ---
-<BaseLayout title="Reference guides" description="Packet Tracer setup, IOS command cheatsheet, troubleshooting method, lab index, curriculum coverage and licensing." noSearchIndex>
+<BaseLayout
+  title="Reference guides"
+  seoTitle="Networking & Cisco IOS Reference Guides | itnetworking"
+  description={docsDesc}
+  routeKind="hub"
+  image={url('/og/docs.png')}
+  imageAlt="Networking reference guides preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Reference guides' }]} />
     <h1>Reference guides</h1>

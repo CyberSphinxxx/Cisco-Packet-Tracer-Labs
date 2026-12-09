@@ -1,0 +1,159 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { relatedForTopic } from '../../lib/seo/graph';
+import { TOPIC_HUBS, type TopicHub } from '../../lib/seo/topics-data';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+export const getStaticPaths = (() =>
+  TOPIC_HUBS.map((hub) => ({ params: { slug: hub.slug }, props: { hub } }))) satisfies GetStaticPaths;
+
+const { hub } = Astro.props as { hub: TopicHub };
+const related = relatedForTopic(hub.slug);
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  techArticleSchema({
+    headline: hub.title,
+    description: hub.description,
+    pathname: url(`/topics/${hub.slug}/`),
+    site: policy.site,
+    about: hub.title,
+  }),
+];
+---
+<BaseLayout
+  title={hub.title}
+  seoTitle={hub.seoTitle}
+  description={hub.description}
+  routeKind="topic"
+  image={url(`/og/topic-${hub.slug}.png`)}
+  imageAlt={`${hub.title} topic hub preview`}
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page">
+    <header class="seo-hub-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Topics', href: url('/topics/') },
+          { label: hub.title },
+        ]}
+      />
+      <h1>{hub.title}</h1>
+      <p class="intro">{hub.definition}</p>
+      {related.reference && (
+        <div class="print-actions" data-pagefind-ignore>
+          <a class="btn btn-primary" href={related.reference.href}>Open {related.reference.title}</a>
+          <a class="btn" href={url('/topics/')}>All topic hubs</a>
+        </div>
+      )}
+    </header>
+
+    <section class="seo-section" aria-labelledby="sequence-title">
+      <h2 id="sequence-title">Recommended study sequence</h2>
+      <ol class="seo-seq-list">
+        {hub.learningSequence.map((item) => (
+          <li>
+            <strong>{item.stage}</strong>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="seo-section" aria-labelledby="worked-title">
+      <h2 id="worked-title">{hub.workedConcept.title}</h2>
+      <div class="seo-card">
+        <p style="margin:0 0 var(--sp-3);color:var(--ink-2);"><strong>Scenario:</strong> {hub.workedConcept.scenario}</p>
+        <ol style="margin:0 0 var(--sp-3);padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
+          {hub.workedConcept.steps.map((s) => <li>{s}</li>)}
+        </ol>
+        <p style="margin:0;font-weight:600;">Result: {hub.workedConcept.outcome}</p>
+      </div>
+    </section>
+
+    {related.tools.length > 0 && (
+      <section class="seo-section" aria-labelledby="hub-tools-title" data-pagefind-ignore>
+        <h2 id="hub-tools-title">Interactive calculators &amp; generators</h2>
+        <ul class="seo-related-grid">
+          {related.tools.map((item) => (
+            <li>
+              <a class="seo-related-card" href={item.href}>
+                <span class="tag tag-blue">{item.kindLabel}</span>
+                <strong>{item.title}</strong>
+                <span class="seo-related-meta">{item.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {related.practice.length > 0 && (
+      <section class="seo-section" aria-labelledby="hub-practice-title" data-pagefind-ignore>
+        <h2 id="hub-practice-title">Practice Center assessments</h2>
+        <ul class="seo-related-grid">
+          {related.practice.map((item) => (
+            <li>
+              <a class="seo-related-card" href={item.href}>
+                <span class="tag tag-orange">{item.kindLabel}</span>
+                <strong>{item.title}</strong>
+                <span class="seo-related-meta">{item.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {related.labs.length > 0 && (
+      <section class="seo-section" aria-labelledby="hub-labs-title" data-pagefind-ignore>
+        <h2 id="hub-labs-title">Packet Tracer labs</h2>
+        <ul class="seo-related-grid">
+          {related.labs.map((item) => (
+            <li>
+              <a class="seo-related-card" href={item.href}>
+                <span class="tag tag-green">{item.kindLabel}</span>
+                <strong>{item.title}</strong>
+                <span class="seo-related-meta">{item.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {related.guides.length > 0 && (
+      <section class="seo-section" aria-labelledby="hub-guides-title" data-pagefind-ignore>
+        <h2 id="hub-guides-title">Reference guides</h2>
+        <ul class="seo-related-grid">
+          {related.guides.map((item) => (
+            <li>
+              <a class="seo-related-card" href={item.href}>
+                <span class="tag">{item.kindLabel}</span>
+                <strong>{item.title}</strong>
+                <span class="seo-related-meta">{item.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {hub.sources.length > 0 && (
+      <section class="seo-section" aria-labelledby="hub-sources-title" data-pagefind-ignore>
+        <h2 id="hub-sources-title">Standards &amp; documentation</h2>
+        <ul>
+          {hub.sources.map((s) => (
+            <li><a href={s.href} rel="noopener noreferrer">{s.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>

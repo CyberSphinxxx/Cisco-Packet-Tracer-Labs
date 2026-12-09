@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import { url } from '../../lib/site';
+import '../../styles/practice.css';
+---
+<BaseLayout
+  title="Progress & local backup"
+  description="Track your local practice history, domain accuracy, due reviews, bookmarks, and JSON backups."
+  routeKind="personal"
+  noSearchIndex
+  noIndex
+>
+  <div class="wrap prac-page" data-progress-root>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Progress & backup' },
+      ]}
+    />
+    <PracticeSubnav active="progress" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">On this device</span>
+        <h1>Practice progress &amp; backups</h1>
+        <p class="prac-lead">
+          All attempts, review queues, and bookmarks stay in this browser&apos;s IndexedDB storage. Export a JSON backup before clearing browser data or switching devices.
+        </p>
+      </div>
+    </header>
+
+    <noscript>
+      <div class="prac-banner prac-banner-warn" role="note">
+        <p><strong>JavaScript is required</strong> to read your locally stored study progress and backups.</p>
+      </div>
+    </noscript>
+
+    <div class="js-only" style="display:grid;gap:var(--sp-5);">
+      <div class="prac-kpi-grid" data-prog-kpis></div>
+
+      <section class="prac-card" data-prog-active hidden aria-labelledby="active-sessions-title">
+        <h2 id="active-sessions-title">In-progress sessions</h2>
+        <div style="display:grid;gap:var(--sp-2);" data-prog-active-list></div>
+      </section>
+
+      <section class="prac-card" aria-labelledby="mastery-title">
+        <div class="prac-head" style="margin-bottom:var(--sp-3);">
+          <h2 id="mastery-title" style="margin:0;">Blueprint domain accuracy &amp; trend</h2>
+          <div class="prac-segmented" role="group" aria-label="Analytics scope">
+            <button type="button" class="prac-seg-btn" data-prog-bp-tab="ccna-v1.1" aria-pressed="true">CCNA v1.1</button>
+            <button type="button" class="prac-seg-btn" data-prog-bp-tab="ccna-v2.0" aria-pressed="false">CCNA v2.0</button>
+            <button type="button" class="prac-seg-btn" data-prog-bp-tab="all-non-ccna" aria-pressed="false">Courses / Topics / Skills</button>
+          </div>
+        </div>
+        <div data-prog-mastery></div>
+        <div style="margin-top:var(--sp-4);" data-prog-trend></div>
+      </section>
+
+      <section class="prac-card" aria-labelledby="due-review-title">
+        <div class="prac-head" style="margin-bottom:var(--sp-3);">
+          <div>
+            <h2 id="due-review-title" style="margin:0;">Spaced review queue</h2>
+            <p style="margin:0.25rem 0 0;font-size:var(--fs-xs);color:var(--muted);">
+              Heuristic schedule: missed items return in 1 day; correct items advance 1 / 3 / 7 / 14 / 30 days.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary prac-btn-sm" data-prog-start-due hidden>Start due review</button>
+        </div>
+        <div data-prog-review-list></div>
+      </section>
+
+      <section class="prac-card" aria-labelledby="bookmarks-title">
+        <h2 id="bookmarks-title">Bookmarks</h2>
+        <div style="display:grid;gap:var(--sp-2);" data-prog-bookmarks></div>
+      </section>
+
+      <section class="prac-card" aria-labelledby="history-title">
+        <h2 id="history-title">Completed assessment history</h2>
+        <div data-prog-history></div>
+      </section>
+
+      <section class="prac-card" aria-labelledby="manual-labs-title">
+        <h2 id="manual-labs-title">Manual Packet Tracer checklists</h2>
+        <div data-prog-manual-labs></div>
+      </section>
+
+      <section class="prac-card" aria-labelledby="backup-title">
+        <h2 id="backup-title">Storage, JSON backup &amp; reset</h2>
+        <p style="font-size:var(--fs-sm);color:var(--ink-2);margin:0 0 var(--sp-3);" data-prog-storage-status></p>
+        <p style="font-size:var(--fs-sm);color:var(--ink-2);margin:0 0 var(--sp-3);" data-prog-downloads></p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-4);">
+          <button type="button" class="btn btn-primary prac-btn-sm" data-prog-export>Export JSON backup</button>
+          <button type="button" class="btn prac-btn-sm" data-prog-persist-btn>Request persistent storage</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:end;gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--radius-btn);margin-bottom:var(--sp-4);">
+          <div class="prac-field" style="flex:1 1 14rem;">
+            <label for="prog-import-file">Import backup JSON (max 20 MB)</label>
+            <input id="prog-import-file" type="file" accept="application/json,.json" data-prog-import-file />
+          </div>
+          <div class="prac-field">
+            <label for="prog-import-mode">Import mode</label>
+            <select id="prog-import-mode" data-prog-import-mode>
+              <option value="merge">Merge by ID (keep newer)</option>
+              <option value="replace">Replace existing history</option>
+            </select>
+          </div>
+          <button type="button" class="btn prac-btn-sm" data-prog-import-btn>Import backup</button>
+        </div>
+
+        <p class="prac-banner" data-prog-backup-msg hidden role="status"></p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--line-subtle);">
+          <button type="button" class="btn prac-btn-sm" data-prog-clear-attempts>Clear attempts only</button>
+          <button type="button" class="btn prac-btn-sm" data-prog-clear-all>Reset all practice data</button>
+        </div>
+      </section>
+    </div>
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/progress.ts';
+  </script>
+</BaseLayout>

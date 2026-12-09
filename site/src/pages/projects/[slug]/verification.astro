@@ -13,7 +13,9 @@ const page = project.verification!;
 ---
 <ArticleLayout
   title={`${project.title}: verification guide`}
-  description={`Assembly checklist, expected outputs and negative tests for the capstone project.`}
+  seoTitle={`${project.title} — Verification Checklist | itnetworking`}
+  description={`Assembly checklist, expected outputs and negative tests for ${project.title} in Cisco Packet Tracer.`}
+  routeKind="project-verification"
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Capstone', href: project.route }, { label: 'Verification' }]}
   html={page.html}
   toc={page.toc}

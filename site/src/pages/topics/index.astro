@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { TOPIC_HUBS } from '../../lib/seo/topics-data';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+const policy = seoPolicy(process.env, Astro.site);
+const desc = `Explore ${TOPIC_HUBS.length} structured networking topic hubs connecting explanations, calculators, printable cheat sheets, Practice Center quizzes, and Packet Tracer labs.`;
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Networking topic hubs',
+    description: desc,
+    pathname: url('/topics/'),
+    site: policy.site,
+    items: TOPIC_HUBS.map((h) => ({ name: h.title, path: url(`/topics/${h.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Networking topic hubs"
+  seoTitle="Networking Topic Hubs — Subnetting, IPv6, VLANs, OSPF, ACLs & More | itnetworking"
+  description={desc}
+  routeKind="hub"
+  image={url('/og/topics.png')}
+  imageAlt="Networking topic hubs preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page">
+    <header class="seo-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Topics' }]} />
+      <h1>Networking topic hubs</h1>
+      <p class="intro">
+        Each topic hub brings together a concise explanation, worked concept, browser calculators, printable cheat sheet, Practice Center assessments, and Packet Tracer labs in a single learning sequence.
+      </p>
+      <div class="print-actions">
+        <a class="btn" href={url('/references/')}>Browse printable cheat sheets</a>
+      </div>
+    </header>
+
+    <div class="seo-hub-grid">
+      {TOPIC_HUBS.map((hub) => (
+        <a class="seo-hub-card" href={url(`/topics/${hub.slug}/`)}>
+          <div>
+            <span class="tag tag-blue">Topic hub</span>
+            <h2>{hub.title}</h2>
+            <p>{hub.summary}</p>
+          </div>
+          <div class="seo-hub-meta">
+            <span>{hub.toolSlugs.length} tools · {hub.labIds.length} labs</span>
+            <span>Open hub →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

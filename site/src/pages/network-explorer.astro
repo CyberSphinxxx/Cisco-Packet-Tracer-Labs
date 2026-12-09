@@ -5,6 +5,8 @@ import NetworkConceptIcon from '../components/NetworkConceptIcon.astro';
 import { networkDevices, networkLinks, networkScenarios, networkScenes, conversationCategories, scenarioCategory, scenarioCheck, routePoints, packetProfile } from '../lib/network-explorer';
 import { getRepository } from '../lib/content/repository';
 import { url } from '../lib/site';
+import { seoPolicy } from '../lib/seo';
+import { webApplicationSchema } from '../lib/seo/schema';
 import '../styles/network-explorer.css';
 
 const repo = getRepository();
@@ -15,8 +17,27 @@ const check = scenarioCheck(first);
 const sources = [...new Map(networkScenarios.filter((s) => s.source).map((s) => [s.source!.href, s.source!])).values()];
 const labFor = (slug: string) => repo.labs.find((lab) => lab.slug === slug);
 const points = (route: Parameters<typeof routePoints>[0]) => routePoints(route).map((p) => `${p.x},${p.y}`).join(' ');
+const explorerDesc = `Explore ${networkScenarios.length} animated network conversations: HTTPS, Wi-Fi, DHCP, DNS, NAT, VLANs, IPv6, SSH, and more. Inspect devices and packets, then practice in Packet Tracer.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  webApplicationSchema({
+    name: 'Network Explorer',
+    description: explorerDesc,
+    pathname: url('/network-explorer/'),
+    site: policy.site,
+    category: 'EducationalApplication',
+  }),
+];
 ---
-<BaseLayout title="Network explorer" description={`Explore ${networkScenarios.length} animated network conversations: HTTPS, Wi-Fi, DHCP, DNS, NAT, VLANs, IPv6, SSH, and more. Inspect devices and packets, then practice in Packet Tracer.`}>
+<BaseLayout
+  title="Network explorer"
+  seoTitle="Network Explorer — Interactive Packet Flow & Protocol Visualizer | itnetworking"
+  description={explorerDesc}
+  routeKind="explorer"
+  image={url('/og/explorer.png')}
+  imageAlt="Network Explorer interactive packet atlas preview"
+  jsonLd={jsonLd}
+>
   <div class="wrap network-explorer" data-network-explorer>
     <header class="nx-intro">
       <div>
@@ -157,6 +178,9 @@ const points = (route: Parameters<typeof routePoints>[0]) => routePoints(route).
         </div>
       </div>
       <p class="nx-sources">Protocol references: <a href="https://www.rfc-editor.org/rfc/rfc826">ARP · RFC 826</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP · RFC 9110</a>{sources.map((source) => <><span>, </span><a href={source.href}>{source.label}</a></>)}.</p>
+      <p class="nx-crosslinks" style="margin:var(--sp-3) 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.6;">
+        Practice these protocols further with our <a href={url('/tools/tcp-udp-port-reference/')}>TCP/UDP port reference</a>, <a href={url('/tools/dhcp-configuration-generator/')}>DHCP generator</a>, <a href={url('/tools/cisco-acl-generator/')}>Cisco ACL generator</a>, and <a href={url('/practice/')}>Practice Center quizzes</a>.
+      </p>
     </section>
   </div>
 </BaseLayout>

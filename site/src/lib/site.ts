@@ -3,6 +3,9 @@
  * is derived from the repository view models.
  */
 import { getRepository, type Lab, type Repository } from './content/repository';
+import { getPracticeRepository } from './practice/loader';
+import { REFERENCE_SHEETS } from './seo/references-data';
+import { TOPIC_HUBS } from './seo/topics-data';
 import { IMPLEMENTED_TOOLS, categoryMeta } from './tools/registry';
 
 export const SITE_NAME = 'itnetworking';
@@ -32,6 +35,7 @@ export function navItems(): NavItem[] {
     { label: 'Learning paths', href: url('/learning-paths/'), match: url('/learning-paths/') },
     { label: 'Guides', href: url('/docs/'), match: url('/docs/') },
     { label: 'Tools', href: url('/tools/'), match: url('/tools/') },
+    { label: 'Practice', href: url('/practice/'), match: url('/practice/') },
     { label: 'Network explorer', href: url('/network-explorer/'), match: url('/network-explorer/') },
   ];
 }
@@ -181,7 +185,7 @@ export function totalTimeLabel(labs: Lab[]): string {
 
 /** One entry in the instant search index (search-index.json). */
 export interface SearchEntry {
-  kind: 'lab' | 'project' | 'path' | 'guide' | 'tool';
+  kind: 'lab' | 'project' | 'path' | 'guide' | 'tool' | 'practice' | 'topic' | 'reference';
   url: string;
   title: string;
   /** Lab ID, e.g. PTL-0009 (labs only). */
@@ -264,7 +268,68 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
       terms: join(t.id, t.slug.replace(/-/g, ' '), t.name, t.shortDescription, catLabel, ...t.keywords),
     };
   });
-  return { entries: [...labs, ...projects, ...paths, ...guides, explorer, toolsHub, ...toolEntries], featured };
+  const practiceRepo = getPracticeRepository();
+  const practiceHub: SearchEntry = {
+    kind: 'practice',
+    url: url('/practice/'),
+    title: 'Networking Practice Center',
+    meta: `Practice · ${practiceRepo.catalog.setCount} sets · ${practiceRepo.catalog.itemCount} items`,
+    summary: 'Original CCNA 200-301 v1.1 and v2.0 mocks, ITN/SRWE/ENSA course exams, topic drills, skills assessments, and troubleshooting cases graded in your browser.',
+    covers: ['CCNA v1.1 & v2.0', 'Topic drills', 'Troubleshooting cases'],
+    terms: 'practice center ccna mock exam itn srwe ensa troubleshooting skills assessment quiz subnetting ospf vlan stp nat acl',
+  };
+  const practiceEntries: SearchEntry[] = practiceRepo.catalog.sets.map((s) => {
+    const metaParts = [
+      `Practice (${s.track})`,
+      s.blueprint ?? null,
+      `${s.itemCount} items`,
+      `${s.estimatedMinutes} min`,
+    ].filter(Boolean);
+    const domainKeys = Object.keys(s.domainDistribution);
+    return {
+      kind: 'practice',
+      url: url(`/practice/sets/${s.slug}/`),
+      title: s.title,
+      meta: metaParts.join(' · '),
+      summary: s.description,
+      covers: [s.track, s.difficulty, ...(s.blueprint ? [s.blueprint] : [])].filter(Boolean),
+      terms: join(s.slug.replace(/-/g, ' '), s.title, s.description, s.track, s.kind, s.blueprint, ...domainKeys, ...s.objectives, ...s.relatedToolSlugs),
+    };
+  });
+  const topicEntries: SearchEntry[] = TOPIC_HUBS.map((h) => ({
+    kind: 'topic',
+    url: url(`/topics/${h.slug}/`),
+    title: `${h.title} topic hub`,
+    meta: `Topic hub · ${h.toolSlugs.length} tools · ${h.labIds.length} labs`,
+    summary: h.summary,
+    covers: h.learningSequence.map((s) => s.stage),
+    terms: join(h.slug.replace(/-/g, ' '), h.title, h.summary, h.definition),
+  }));
+  const referenceEntries: SearchEntry[] = REFERENCE_SHEETS.map((r) => ({
+    kind: 'reference',
+    url: url(`/references/${r.slug}/`),
+    title: r.title,
+    meta: 'Cheat sheet · Printable HTML',
+    summary: r.summary,
+    covers: r.tables.map((t) => t.caption).slice(0, 2),
+    terms: join(r.slug.replace(/-/g, ' '), r.topicSlug.replace(/-/g, ' '), r.title, r.summary, ...r.keyTakeaways),
+  }));
+  return {
+    entries: [
+      ...labs,
+      ...projects,
+      ...paths,
+      ...guides,
+      explorer,
+      toolsHub,
+      ...toolEntries,
+      practiceHub,
+      ...practiceEntries,
+      ...topicEntries,
+      ...referenceEntries,
+    ],
+    featured,
+  };
 }
 
 /** Learning paths that include a lab, with the step number. */

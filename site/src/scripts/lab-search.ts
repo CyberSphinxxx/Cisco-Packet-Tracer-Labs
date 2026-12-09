@@ -17,7 +17,7 @@
 import { base, loadPagefind } from './search-core.ts';
 
 interface Entry {
-  kind: 'lab' | 'project' | 'path' | 'guide' | 'tool';
+  kind: 'lab' | 'project' | 'path' | 'guide' | 'tool' | 'practice' | 'topic' | 'reference';
   url: string;
   title: string;
   id?: string;
@@ -56,7 +56,7 @@ export function loadIndex() {
   return indexPromise;
 }
 
-const KIND_WEIGHT: Record<Entry['kind'], number> = { lab: 3, project: 2, path: 1, guide: 0, tool: 1 };
+const KIND_WEIGHT: Record<Entry['kind'], number> = { lab: 3, project: 2, path: 1, guide: 0, tool: 1, practice: 1, topic: 1, reference: 0 };
 
 /** Every word must appear somewhere; title and ID hits weigh most. */
 function score(e: Prepared, words: string[], phrase: string): number {
@@ -83,8 +83,26 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return n;
 }
 
-const KIND_ACTION: Record<Entry['kind'], string> = { lab: 'Open lab', project: 'Open project', path: 'Open path', guide: 'Open guide', tool: 'Open tool' };
-const KIND_NOUN: Record<Entry['kind'], [string, string]> = { lab: ['lab', 'labs'], project: ['project', 'projects'], path: ['path', 'paths'], guide: ['guide', 'guides'], tool: ['tool', 'tools'] };
+const KIND_ACTION: Record<Entry['kind'], string> = {
+  lab: 'Open lab',
+  project: 'Open project',
+  path: 'Open path',
+  guide: 'Open guide',
+  tool: 'Open tool',
+  practice: 'Open practice',
+  topic: 'Open topic hub',
+  reference: 'Open cheat sheet',
+};
+const KIND_NOUN: Record<Entry['kind'], [string, string]> = {
+  lab: ['lab', 'labs'],
+  project: ['project', 'projects'],
+  path: ['path', 'paths'],
+  guide: ['guide', 'guides'],
+  tool: ['tool', 'tools'],
+  practice: ['practice set', 'practice sets'],
+  topic: ['topic hub', 'topic hubs'],
+  reference: ['cheat sheet', 'cheat sheets'],
+};
 
 export interface LabSearch {
   /** Show results for the current input value (or the suggestions when empty). */

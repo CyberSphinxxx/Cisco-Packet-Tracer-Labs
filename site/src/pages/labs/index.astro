@@ -6,6 +6,8 @@ import { getRepository } from '../../lib/content/repository';
 import { facetsOf, type CatalogItem } from '../../lib/filters';
 import { scriptJson } from '../../lib/json';
 import { difficultyLabel, url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
 
 const repo = getRepository();
 const items: CatalogItem[] = repo.labs.map((l) => ({
@@ -14,8 +16,28 @@ const items: CatalogItem[] = repo.labs.map((l) => ({
 const facets = facetsOf(items);
 const count = (key: 'category' | 'difficulty', v: string) => items.filter((i) => i[key] === v).length;
 const topicCounts = repo.topics;
+const labsDesc = `Browse and filter all ${items.length} original Cisco Packet Tracer labs by topic area, difficulty, and time, with starter .pkt downloads and verification guides.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Cisco Packet Tracer Labs',
+    description: labsDesc,
+    pathname: url('/labs/'),
+    site: policy.site,
+    items: repo.labs.map((l) => ({ name: `${l.id}: ${l.title}`, path: l.route })),
+  }),
+];
 ---
-<BaseLayout title="All labs" description={`Browse and filter all ${items.length} Cisco Packet Tracer labs by topic area, difficulty, topic and time.`} noSearchIndex>
+<BaseLayout
+  title="All labs"
+  seoTitle={`Cisco Packet Tracer Labs (${items.length} Hands-On Topologies) | itnetworking`}
+  description={labsDesc}
+  routeKind="hub"
+  image={url('/og/labs.png')}
+  imageAlt="Cisco Packet Tracer labs catalog preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Labs' }]} />
     <h1>All labs</h1>

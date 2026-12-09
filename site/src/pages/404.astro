@@ -5,7 +5,7 @@ import { url } from '../lib/site';
 const repo = getRepository();
 const first = repo.labs[0];
 ---
-<BaseLayout title="Page not found" description="This page does not exist." noSearchIndex>
+<BaseLayout title="Page not found" description="This page does not exist." routeKind="404" noIndex noSearchIndex>
   <div class="wrap nf">
     <p class="code" aria-hidden="true"><span class="tag tag-orange">404</span></p>
     <h1>This page does not exist</h1>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/site';
+import '../../styles/practice.css';
+---
+<BaseLayout
+  title="Practice session"
+  description="Interactive networking assessment runner."
+  routeKind="session"
+  noSearchIndex
+  noIndex
+>
+  <div data-session-root>
+    <noscript>
+      <div class="wrap prac-page">
+        <div class="prac-banner prac-banner-warn" role="note">
+          <p><strong>JavaScript is required</strong> to run interactive assessments and save your answers locally.</p>
+          <a class="btn" href={url('/practice/')}>Return to Practice Center</a>
+        </div>
+      </div>
+    </noscript>
+
+    <div class="prac-runner-bar js-only" data-runner-bar hidden>
+      <div class="wrap">
+        <div class="prac-runner-bar-inner">
+          <div class="prac-runner-meta">
+            <a class="btn prac-btn-sm" href={url('/practice/')} data-runner-exit>Exit</a>
+            <strong data-runner-title>Assessment</strong>
+            <span class="tag tag-orange" data-runner-mode>Study</span>
+            <span data-runner-counter>Question 1 / 1</span>
+            <span data-runner-save-status aria-live="polite">Saved</span>
+          </div>
+          <div class="prac-runner-meta">
+            <span class="prac-timer" data-runner-timer hidden>--:--</span>
+            <button type="button" class="btn prac-btn-sm" data-toggle-nav-panel aria-expanded="true">Navigator</button>
+            <button type="button" class="btn btn-primary prac-btn-sm" data-open-submit>Submit</button>
+          </div>
+        </div>
+        <div class="prac-progress-line" aria-hidden="true">
+          <div class="prac-progress-fill" data-runner-progress style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap prac-page js-only">
+      <div class="prac-banner prac-banner-warn" data-storage-banner hidden role="status">
+        <span data-storage-banner-text></span>
+      </div>
+
+      <div class="prac-banner prac-banner-err" data-conflict-banner hidden role="alert">
+        <div>
+          <strong>Session updated in another tab.</strong>
+          <span> This view is read-only to prevent overwriting newer answers.</span>
+        </div>
+        <div style="display:flex;gap:var(--sp-2);">
+          <button type="button" class="btn prac-btn-sm" data-conflict-reload>Load latest</button>
+          <button type="button" class="btn btn-primary prac-btn-sm" data-conflict-takeover>Take over here</button>
+        </div>
+      </div>
+
+      <div class="prac-card" data-runner-error hidden>
+        <h1 style="font-size:var(--fs-xl);">Session unavailable</h1>
+        <p class="prac-lead" data-runner-error-msg>We could not find an active practice session for this link.</p>
+        <div style="margin-top:var(--sp-4);display:flex;gap:var(--sp-3);flex-wrap:wrap;">
+          <a class="btn btn-primary" href={url('/practice/')}>Browse Practice Center</a>
+          <a class="btn" href={url('/practice/progress/')}>View saved progress</a>
+        </div>
+      </div>
+
+      <div class="prac-runner-grid" data-runner-grid hidden>
+        <section class="prac-question-stage" data-question-stage aria-live="off"></section>
+
+        <aside class="prac-nav-panel" data-runner-nav-panel aria-label="Question navigator">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);">
+            <h2 style="font-size:var(--fs-sm);margin:0;">Questions</h2>
+            <span class="tag" data-nav-summary>0 / 0</span>
+          </div>
+          <div class="prac-nav-grid" data-nav-grid></div>
+          <p style="margin:var(--sp-3) 0 0;font-size:var(--fs-xs);color:var(--muted);">
+            Blue = answered · Orange dot = flagged
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="prac-mobile-dock js-only" data-runner-mobile-dock hidden>
+      <button type="button" class="btn prac-btn-sm" data-mobile-prev>Prev</button>
+      <button type="button" class="btn prac-btn-sm" data-mobile-nav-open>Questions</button>
+      <button type="button" class="btn btn-primary prac-btn-sm" data-mobile-next>Next</button>
+    </div>
+
+    <dialog class="prac-dialog" data-submit-dialog aria-labelledby="submit-dialog-title">
+      <h2 id="submit-dialog-title" style="font-size:var(--fs-lg);margin-bottom:var(--sp-2);">Submit assessment?</h2>
+      <p style="margin:0;color:var(--ink-2);" data-submit-summary></p>
+      <div class="prac-dialog-actions">
+        <button type="button" class="btn" data-submit-cancel>Continue reviewing</button>
+        <button type="button" class="btn btn-primary" data-submit-confirm>Finish and grade</button>
+      </div>
+    </dialog>
+
+    <dialog class="prac-dialog" data-nav-dialog aria-labelledby="nav-dialog-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);">
+        <h2 id="nav-dialog-title" style="font-size:var(--fs-lg);margin:0;">Question navigator</h2>
+        <button type="button" class="btn prac-btn-sm" data-nav-dialog-close>Close</button>
+      </div>
+      <div class="prac-nav-grid" data-nav-dialog-grid></div>
+    </dialog>
+  </div>
+
+  <script>
+    import '../../scripts/practice/runner.ts';
+  </script>
+</BaseLayout>

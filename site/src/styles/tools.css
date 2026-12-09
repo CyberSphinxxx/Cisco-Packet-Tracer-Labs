@@ -840,3 +840,106 @@
     transform: none;
   }
 }
+
+/* Reserve initial interactive workspace height when JS is active to prevent CLS */
+html.js .tool-workspace {
+  min-height: 28rem;
+}
+
+.tool-edu-col,
+.tool-side-col {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  min-width: 0;
+}
+
+.tool-edu-prose {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.tool-steps-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  color: var(--ink-2);
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.tool-worked-card,
+.tool-ref-section,
+.tool-faq {
+  min-width: 0;
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.tool-ref-section .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.tool-worked-card h2,
+.tool-ref-section h2,
+.tool-faq h2 {
+  font-size: var(--fs-lg);
+  margin: 0 0 var(--sp-3);
+}
+
+.tool-worked-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+}
+
+.tool-worked-out {
+  margin: var(--sp-3) 0 0;
+  border-color: var(--line-strong);
+}
+
+.tool-worked-dl dt {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.tool-worked-dl dd {
+  margin: 0.15rem 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tool-faq-list {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.tool-faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  padding: 0.7rem 0.9rem;
+  background: var(--bg);
+}
+
+.tool-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.tool-faq-item p {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.55;
+}

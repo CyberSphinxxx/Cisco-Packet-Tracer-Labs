@@ -11,8 +11,16 @@ export const getStaticPaths = (() => getRepository().categories.map((category) =
 const { category } = Astro.props as { category: Category };
 const labs = category.labIds.map((id) => labById(id)!);
 const others = getRepository().categories.filter((c) => c.slug !== category.slug);
+const previewTitles = labs.slice(0, 3).map((l) => l.title).join(', ');
+const catDesc = `${labs.length} original Cisco Packet Tracer ${labs.length === 1 ? 'lab' : 'labs'} in ${category.label} including ${previewTitles}. Includes starter .pkt files and verification guides.`;
 ---
-<BaseLayout title={`${category.label} labs`} description={`${labs.length} Cisco Packet Tracer ${labs.length === 1 ? 'lab' : 'labs'} in ${category.label}: ${labs.map((l) => l.title).join('; ')}.`} noSearchIndex>
+<BaseLayout
+  title={`${category.label} labs`}
+  seoTitle={`${category.label} Packet Tracer Labs (${labs.length} Labs) | itnetworking`}
+  description={catDesc.length <= 170 ? catDesc : `${labs.length} Cisco Packet Tracer ${labs.length === 1 ? 'lab' : 'labs'} in ${category.label} with downloadable .pkt topologies, configs, and verification steps.`}
+  routeKind="hub"
+  noSearchIndex
+>
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Labs', href: url('/labs/') }, { label: category.label }]} />
     <h1>{category.label}</h1>

@@ -8,10 +8,15 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 import Toc from '../components/Toc.astro';
 import type { HeadingInfo } from '../lib/content/markdown';
+import type { RouteKind } from '../lib/seo';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
+  routeKind?: RouteKind;
+  noIndex?: boolean;
+  noSearchIndex?: boolean;
   crumbs: Crumb[];
   html: string;
   toc: HeadingInfo[];
@@ -21,11 +26,47 @@ interface Props {
   sourcePath: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  lastmod?: string | null;
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, crumbs, html, toc, tocExtra = [], sourceUrl, sourcePath, image, imageAlt, jsonLd } = Astro.props;
+const {
+  title,
+  seoTitle,
+  description,
+  routeKind = 'guide',
+  noIndex = false,
+  noSearchIndex = false,
+  crumbs,
+  html,
+  toc,
+  tocExtra = [],
+  sourceUrl,
+  sourcePath,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  lastmod = null,
+  jsonLd,
+} = Astro.props;
 ---
-<BaseLayout title={title} description={description} ogType="article" image={image} imageAlt={imageAlt} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  routeKind={routeKind}
+  noIndex={noIndex}
+  noSearchIndex={noSearchIndex}
+  ogType="article"
+  image={image}
+  imageAlt={imageAlt}
+  imageWidth={imageWidth}
+  imageHeight={imageHeight}
+  lastmod={lastmod}
+  jsonLd={jsonLd}
+>
   <slot name="head" slot="head" />
   <div class="wrap article-head">
     <Breadcrumbs items={crumbs} />

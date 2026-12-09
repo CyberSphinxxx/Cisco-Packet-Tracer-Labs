@@ -9,13 +9,17 @@
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { labMetadata, labReadme, PNG_1x1 } from '../helpers/fixture';
 import { REAL_ROOT, SITE_ROOT } from '../helpers/repo';
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ptl-build-'));
+// Keep the temporary build output on the same filesystem volume as SITE_ROOT
+// (root tmp/ is gitignored) to avoid Windows cross-drive EXDEV during Astro's
+// .prerender -> outDir rename when %TEMP% lives on another drive.
+const tmpBase = path.join(REAL_ROOT, 'tmp');
+fs.mkdirSync(tmpBase, { recursive: true });
+const tmp = fs.mkdtempSync(path.join(tmpBase, 'ptl-build-'));
 const repo = path.join(tmp, 'repo');
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 

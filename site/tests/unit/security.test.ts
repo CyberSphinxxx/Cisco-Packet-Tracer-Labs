@@ -80,8 +80,41 @@ describe('write-headers.mjs', () => {
     const rule = rules.prerender[0];
     expect(rule.eagerness).toBe('moderate');
     const excluded = rule.where.and[1].not.href_matches as string[];
-    for (const x of ['/search/*', '/pagefind/*', '/*.pkt']) expect(excluded).toContain(x);
+    for (const x of [
+      '/search/*',
+      '/pagefind/*',
+      '/practice/session/*',
+      '/practice/results/*',
+      '/practice/progress/*',
+      '/practice/sw.js',
+      '/*.pkt',
+    ])
+      expect(excluded).toContain(x);
     expect(rule.where.and[2].not.selector_matches).toContain('[download]');
+  });
+
+  it('adds X-Robots-Tag noindex on data endpoints in production and globally on non-indexable builds', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ptl-headers-'));
+    fs.writeFileSync(path.join(dir, 'index.html'), '<script data-csp-allow>theme()</script>');
+    const prod = spawnSync(process.execPath, [path.join(SITE_ROOT, 'scripts/write-headers.mjs'), dir], {
+      encoding: 'utf8',
+      env: { ...process.env, PTL_SITE_URL: 'https://itnetworking.pages.dev', CF_PAGES_BRANCH: 'main' },
+    });
+    const prodHeaders = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
+    expect(prod.status, prod.stderr).toBe(0);
+    expect(prodHeaders).toContain('/practice/data/*\n  X-Robots-Tag: noindex');
+    expect(prodHeaders).toContain('/practice/catalog.json\n  X-Robots-Tag: noindex');
+    expect(prodHeaders).toContain('/search-index.json\n  X-Robots-Tag: noindex');
+    expect(prodHeaders).not.toContain('X-Robots-Tag: noindex, nofollow');
+
+    const prev = spawnSync(process.execPath, [path.join(SITE_ROOT, 'scripts/write-headers.mjs'), dir], {
+      encoding: 'utf8',
+      env: { ...process.env, PTL_SITE_URL: 'https://itnetworking.pages.dev', CF_PAGES_BRANCH: 'preview' },
+    });
+    const prevHeaders = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
+    fs.rmSync(dir, { recursive: true, force: true });
+    expect(prev.status, prev.stderr).toBe(0);
+    expect(prevHeaders).toContain('X-Robots-Tag: noindex, nofollow');
   });
 
   describe('PTL_REDIRECT_TO', () => {

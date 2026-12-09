@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import { url } from '../../lib/site';
+import '../../styles/practice.css';
+---
+<BaseLayout
+  title="Assessment results"
+  description="Detailed practice assessment breakdown and item review."
+  routeKind="personal"
+  noSearchIndex
+  noIndex
+>
+  <div class="wrap prac-page" data-results-root>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Results' },
+      ]}
+    />
+    <PracticeSubnav active="progress" />
+
+    <noscript>
+      <div class="prac-banner prac-banner-warn" role="note">
+        <p><strong>JavaScript is required</strong> to read your locally stored assessment results.</p>
+      </div>
+    </noscript>
+
+    <div class="prac-card js-only" data-results-error hidden>
+      <h1 style="font-size:var(--fs-xl);">Result unavailable</h1>
+      <p class="prac-lead" data-results-error-msg></p>
+      <div style="margin-top:var(--sp-4);display:flex;gap:var(--sp-2);">
+        <a class="btn btn-primary" href={url('/practice/')}>Practice Center</a>
+        <a class="btn" href={url('/practice/progress/')}>Progress &amp; history</a>
+      </div>
+    </div>
+
+    <div class="js-only" data-results-content hidden>
+      <header class="prac-head">
+        <div>
+          <span class="tag tag-orange">Practice results</span>
+          <h1 data-res-title>Assessment results</h1>
+          <p class="prac-lead" data-res-meta></p>
+        </div>
+        <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary prac-btn-sm" data-res-retry-missed hidden>Retry missed</button>
+          <a class="btn prac-btn-sm" data-res-retake href="#">Retake full set</a>
+          <a class="btn prac-btn-sm" href={url('/practice/progress/')}>Progress</a>
+        </div>
+      </header>
+
+      <div class="prac-kpi-grid" data-res-kpis></div>
+      <p class="prac-banner" data-res-benchmark></p>
+
+      <section class="prac-card" data-res-domains hidden style="margin-bottom:var(--sp-5);">
+        <h2>Blueprint domain breakdown</h2>
+        <div class="prac-domain-bars" data-res-domain-list></div>
+        <p class="prac-banner prac-banner-warn" data-res-weak-note hidden style="margin-top:var(--sp-3);"></p>
+      </section>
+
+      <section class="prac-card" data-res-related hidden style="margin-bottom:var(--sp-5);">
+        <h2>Recommended remediation</h2>
+        <div class="prac-set-tags" data-res-related-links></div>
+      </section>
+
+      <section aria-labelledby="review-items-heading">
+        <div class="prac-head" style="margin-bottom:var(--sp-3);">
+          <h2 id="review-items-heading" style="font-size:var(--fs-lg);">Question-by-question review</h2>
+          <div class="prac-segmented" role="group" aria-label="Filter reviewed items">
+            <button type="button" class="prac-seg-btn" data-review-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="prac-seg-btn" data-review-filter="missed" aria-pressed="false">Missed</button>
+            <button type="button" class="prac-seg-btn" data-review-filter="flagged" aria-pressed="false">Flagged</button>
+            <button type="button" class="prac-seg-btn" data-review-filter="correct" aria-pressed="false">Correct</button>
+            <button type="button" class="prac-seg-btn" data-review-filter="unanswered" aria-pressed="false">Unanswered</button>
+          </div>
+        </div>
+        <div data-res-review-list></div>
+      </section>
+    </div>
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/results.ts';
+  </script>
+</BaseLayout>

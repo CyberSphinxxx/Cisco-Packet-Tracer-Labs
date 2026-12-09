@@ -14,12 +14,15 @@ const cat = getRepository().categories.find((c) => c.slug === lab.category)!;
 ---
 <ArticleLayout
   title={`${lab.id} verification guide`}
-  description={`Assembly checklist, expected outputs and negative tests for ${lab.id}: ${lab.title}.`}
+  seoTitle={`${lab.id} Verification Guide — ${lab.title} | itnetworking`}
+  description={`Assembly checklist, expected show outputs, and negative tests for ${lab.id}: ${lab.title}.`}
+  routeKind="lab-verification"
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Labs', href: url('/labs/') }, { label: cat.label, href: cat.route }, { label: lab.id, href: lab.route }, { label: 'Verification' }]}
   html={page.html}
   toc={page.toc}
   sourceUrl={page.githubUrl}
   sourcePath={page.sourcePath}
+  lastmod={lab.lastReviewed}
 >
   <VerificationHeader slot="header" page={page} />
 </ArticleLayout>

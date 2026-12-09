@@ -3,6 +3,8 @@ import type { GetStaticPaths } from 'astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getRepository, type LearningPath } from '../../lib/content/repository';
 import { difficultyLabel, labById, url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
 
 export const getStaticPaths = (() => getRepository().paths.map((path) => ({ params: { slug: path.slug }, props: { path } }))) satisfies GetStaticPaths;
 
@@ -20,10 +22,26 @@ for (const s of path.steps) {
   if (last && last.name === s.group) last.steps.push(s);
   else groups.push({ name: s.group, steps: [s] });
 }
+const policy = seoPolicy(process.env, Astro.site);
+const pathDesc = path.summary ?? `${path.steps.length}-step learning path (${labSteps.length} labs) through the Cisco Packet Tracer curriculum.`;
+const jsonLd = [
+  techArticleSchema({
+    headline: path.title,
+    description: pathDesc,
+    pathname: path.route,
+    site: policy.site,
+    about: path.title,
+  }),
+];
 ---
 <ArticleLayout
   title={path.title}
-  description={path.summary ?? `${path.steps.length}-step learning path through the Cisco Packet Tracer labs.`}
+  seoTitle={`${path.title} — ${labSteps.length}-Lab Learning Path | itnetworking`}
+  description={pathDesc}
+  routeKind="path"
+  image={url('/og/paths.png')}
+  imageAlt={`${path.title} learning path preview`}
+  jsonLd={jsonLd}
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Learning paths', href: url('/learning-paths/') }, { label: path.title }]}
   html={path.doc.html}
   toc={path.doc.toc}

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { COURSE_META } from '../../lib/practice/blueprints';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const courseSets = practice.catalog.sets.filter((s) => s.track === 'course');
+const courses = (['itn', 'srwe', 'ensa'] as const).map((cid) => ({
+  meta: COURSE_META[cid],
+  sets: courseSets.filter((s) => s.course === cid),
+}));
+const desc = `Six original 25-item practice exams (${courseSets.reduce((n, s) => n + s.itemCount, 0)} items total) aligned to ITN, SRWE, and ENSA networking course sequences.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Course-aligned practice',
+    description: desc,
+    pathname: url('/practice/courses/'),
+    site: policy.site,
+    items: courseSets.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Course-aligned practice"
+  seoTitle="ITN, SRWE & ENSA Course Practice Exams | itnetworking"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-courses.png')}
+  imageAlt="ITN, SRWE and ENSA course practice preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Course tracks' },
+      ]}
+    />
+    <PracticeSubnav active="courses" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Course milestones</span>
+        <h1>ITN, SRWE, and ENSA practice</h1>
+        <p class="prac-lead">
+          Two independent 25-item practice assessments per course tier covering foundational models, switching/wireless essentials, and enterprise routing/security. Unofficial study alignment only.
+        </p>
+      </div>
+    </header>
+
+    {courses.map(({ meta, sets }) => (
+      <section style="margin-bottom:var(--sp-6);" aria-labelledby={`course-${meta.id}`}>
+        <div style="margin-bottom:var(--sp-3);">
+          <span class="tag tag-blue">{meta.code}</span>
+          <h2 id={`course-${meta.id}`} style="font-size:var(--fs-lg);margin-top:0.35rem;">{meta.title}</h2>
+          <p class="prac-lead">{meta.summary}</p>
+        </div>
+        {sets.length > 0 ? (
+          <div class="prac-sets-grid">
+            {sets.map((s) => <SetCard set={s} />)}
+          </div>
+        ) : (
+          <p class="prac-lead">Sets for {meta.code} are in preparation.</p>
+        )}
+      </section>
+    ))}
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const cases = practice.catalog.sets.filter((s) => s.track === 'troubleshooting');
+const desc = `Eight scenario-based network fault diagnosis cases (${cases.reduce((n, s) => n + s.itemCount, 0)} multi-step tasks) covering gateways, VLANs, STP/LACP, routing, OSPF, DHCP, NAT, and ACLs.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Network troubleshooting cases',
+    description: desc,
+    pathname: url('/practice/troubleshooting/'),
+    site: policy.site,
+    items: cases.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Troubleshooting cases"
+  seoTitle="Network Troubleshooting Practice Cases — Scenario Diagnosis | itnetworking"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-troubleshooting.png')}
+  imageAlt="Network troubleshooting practice cases preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Troubleshooting' },
+      ]}
+    />
+    <PracticeSubnav active="troubleshooting" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Incident diagnosis</span>
+        <h1>Troubleshooting cases</h1>
+        <p class="prac-lead">
+          Diagnose realistic single-fault and multi-fault network incidents step by step using illustrative CLI output, topology diagrams, and routing tables, then link to hands-on Packet Tracer labs for remediation.
+        </p>
+      </div>
+    </header>
+
+    {cases.length > 0 ? (
+      <div class="prac-sets-grid">
+        {cases.map((s) => <SetCard set={s} headingLevel={2} />)}
+      </div>
+    ) : (
+      <p class="prac-lead">Troubleshooting cases are in preparation.</p>
+    )}
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>

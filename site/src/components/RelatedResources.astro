@@ -1,0 +1,65 @@
+---
+import type { RelatedResourceLink } from '../lib/seo/graph';
+
+interface Props {
+  title?: string;
+  items: RelatedResourceLink[];
+}
+const { title = 'Related tools, practice & labs', items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="seo-related-wrap" aria-labelledby="related-resources-title" data-related-resources data-pagefind-ignore>
+    <h2 id="related-resources-title">{title}</h2>
+    <ul class="seo-related-grid">
+      {items.map((item) => (
+        <li>
+          <a class="seo-related-card" href={item.href}>
+            <span class={`tag ${item.kind === 'practice' ? 'tag-orange' : item.kind === 'lab' ? 'tag-green' : 'tag-blue'}`}>
+              {item.kindLabel}
+            </span>
+            <strong>{item.title}</strong>
+            <span class="seo-related-meta">{item.meta}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .seo-related-wrap {
+    margin-top: var(--sp-6);
+  }
+  .seo-related-wrap h2 {
+    font-size: var(--fs-lg);
+    margin-bottom: var(--sp-3);
+  }
+  .seo-related-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  }
+  .seo-related-card {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .seo-related-card:hover {
+    border-color: var(--line-strong);
+  }
+  .seo-related-card .tag {
+    justify-self: start;
+  }
+  .seo-related-meta {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+</style>

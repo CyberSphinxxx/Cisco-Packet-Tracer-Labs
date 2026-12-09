@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const topicSets = practice.catalog.sets.filter((s) => s.track === 'topic');
+
+const interactiveDrills = [
+  { slug: 'ipv4-subnetting-practice', title: 'IPv4 subnetting drill (T27)', desc: 'Unlimited randomized subnet boundary, mask, and host count drills.' },
+  { slug: 'vlsm-practice', title: 'VLSM allocation drill (T28)', desc: 'Randomized variable-length subnet design with overlap checking.' },
+  { slug: 'binary-conversion-practice', title: 'Binary & hex drill (T29)', desc: '8-, 16-, and 32-bit decimal, binary, and hex conversions.' },
+];
+const desc = `Twelve focused 15-item networking topic quizzes (${topicSets.reduce((n, s) => n + s.itemCount, 0)} items) plus unlimited algorithmic subnetting, VLSM, and binary drills.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Networking topic drills',
+    description: desc,
+    pathname: url('/practice/topics/'),
+    site: policy.site,
+    items: topicSets.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Topic drills"
+  seoTitle="Networking Topic Quizzes & Subnetting Drills | itnetworking"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-topics.png')}
+  imageAlt="Networking topic quizzes preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Topic drills' },
+      ]}
+    />
+    <PracticeSubnav active="topics" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Topic drills</span>
+        <h1>Focused networking topic drills</h1>
+        <p class="prac-lead">
+          15-item targeted drills for rapid active recall, paired with our unlimited algorithmic drills in the Tools suite.
+        </p>
+      </div>
+    </header>
+
+    <section style="margin-bottom:var(--sp-6);" aria-labelledby="topic-sets-head">
+      <h2 id="topic-sets-head" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Curated 15-item drills</h2>
+      {topicSets.length > 0 ? (
+        <div class="prac-sets-grid">
+          {topicSets.map((s) => <SetCard set={s} />)}
+        </div>
+      ) : (
+        <p class="prac-lead">Topic drills are in preparation.</p>
+      )}
+    </section>
+
+    <section aria-labelledby="algo-drills-head">
+      <h2 id="algo-drills-head" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Unlimited randomized drills (Tools suite)</h2>
+      <div class="prac-sets-grid">
+        {interactiveDrills.map((d) => (
+          <article class="prac-set-card">
+            <div>
+              <span class="tag tag-blue">Interactive generator</span>
+              <h3 class="prac-set-title" style="margin-top:0.4rem;">
+                <a href={url(`/tools/${d.slug}/`)}>{d.title}</a>
+              </h3>
+              <p class="prac-set-desc">{d.desc}</p>
+            </div>
+            <div class="prac-set-foot">
+              <span>Algorithmic · Not counted in static target</span>
+              <a href={url(`/tools/${d.slug}/`)}>Launch drill →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>
