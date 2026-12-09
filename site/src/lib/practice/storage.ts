@@ -86,18 +86,24 @@ export interface StorageHealth {
 export interface PracticeStore {
   health(): StorageHealth;
   listAttempts(): Promise<AttemptRecord[]>;
+  listAttemptsBySet(setId: string): Promise<AttemptRecord[]>;
+  getActiveAttempt(setId?: string): Promise<AttemptRecord | null>;
   getAttempt(id: string): Promise<AttemptRecord | null>;
   saveAttempt(attempt: AttemptRecord, force?: boolean): Promise<SaveAttemptOutcome>;
   deleteAttempt(id: string): Promise<void>;
   getSnapshot(snapshotKey: string): Promise<SetSnapshot | null>;
+  getSnapshotsByKeys(snapshotKeys: string[]): Promise<Map<string, SetSnapshot>>;
   saveSnapshot(snapshot: SetSnapshot): Promise<void>;
   listSnapshots(): Promise<SetSnapshot[]>;
   listReview(): Promise<ReviewQueueItem[]>;
+  listDueReview(nowMs?: number): Promise<ReviewQueueItem[]>;
   saveReviewItems(items: ReviewQueueItem[]): Promise<void>;
   listBookmarks(): Promise<BookmarkRecord[]>;
+  hasBookmark(key: string): Promise<boolean>;
   saveBookmark(bm: BookmarkRecord): Promise<void>;
   deleteBookmark(key: string): Promise<void>;
   listManualLabs(): Promise<ManualLabCompletion[]>;
+  getManualLab(key: string): Promise<ManualLabCompletion | null>;
   saveManualLab(rec: ManualLabCompletion): Promise<void>;
   listDownloads(): Promise<DownloadRecord[]>;
   getDownload(slug: string): Promise<DownloadRecord | null>;
@@ -133,6 +139,17 @@ class MemoryPracticeStore implements PracticeStore {
     return [...this.attempts.values()].sort((a, b) => b.startedAt - a.startedAt);
   }
 
+  async listAttemptsBySet(setId: string): Promise<AttemptRecord[]> {
+    return [...this.attempts.values()].filter((a) => a.setId === setId).sort((a, b) => b.startedAt - a.startedAt);
+  }
+
+  async getActiveAttempt(setId?: string): Promise<AttemptRecord | null> {
+    const active = [...this.attempts.values()]
+      .filter((a) => a.status === 'active' && (!setId || a.setId === setId))
+      .sort((a, b) => b.startedAt - a.startedAt);
+    return active[0] ?? null;
+  }
+
   async getAttempt(id: string): Promise<AttemptRecord | null> {
     return this.attempts.get(id) ?? null;
   }
@@ -154,6 +171,15 @@ class MemoryPracticeStore implements PracticeStore {
     return this.snapshots.get(snapshotKey) ?? null;
   }
 
+  async getSnapshotsByKeys(snapshotKeys: string[]): Promise<Map<string, SetSnapshot>> {
+    const out = new Map<string, SetSnapshot>();
+    for (const k of snapshotKeys) {
+      const snap = this.snapshots.get(k);
+      if (snap) out.set(k, snap);
+    }
+    return out;
+  }
+
   async saveSnapshot(snapshot: SetSnapshot): Promise<void> {
     this.snapshots.set(snapshot.snapshotKey, structuredClone(snapshot));
   }
@@ -166,12 +192,22 @@ class MemoryPracticeStore implements PracticeStore {
     return [...this.review.values()];
   }
 
+  async listDueReview(nowMs: number = Date.now()): Promise<ReviewQueueItem[]> {
+    return [...this.review.values()]
+      .filter((r) => !r.archived && r.dueAt <= nowMs)
+      .sort((a, b) => a.dueAt - b.dueAt);
+  }
+
   async saveReviewItems(items: ReviewQueueItem[]): Promise<void> {
     for (const item of items) this.review.set(item.key, structuredClone(item));
   }
 
   async listBookmarks(): Promise<BookmarkRecord[]> {
     return [...this.bookmarks.values()].sort((a, b) => b.createdAt - a.createdAt);
+  }
+
+  async hasBookmark(key: string): Promise<boolean> {
+    return this.bookmarks.has(key);
   }
 
   async saveBookmark(bm: BookmarkRecord): Promise<void> {
@@ -184,6 +220,10 @@ class MemoryPracticeStore implements PracticeStore {
 
   async listManualLabs(): Promise<ManualLabCompletion[]> {
     return [...this.manualLabs.values()];
+  }
+
+  async getManualLab(key: string): Promise<ManualLabCompletion | null> {
+    return this.manualLabs.get(key) ?? null;
   }
 
   async saveManualLab(rec: ManualLabCompletion): Promise<void> {
@@ -324,6 +364,17 @@ class IdbPracticeStore implements PracticeStore {
     return all.sort((a, b) => b.startedAt - a.startedAt);
   }
 
+  async listAttemptsBySet(setId: string): Promise<AttemptRecord[]> {
+    const list = await this.tx<AttemptRecord[]>('attempts', 'readonly', (s) => s.attempts.index('setId').getAll(setId));
+    return list.sort((a, b) => b.startedAt - a.startedAt);
+  }
+
+  async getActiveAttempt(setId?: string): Promise<AttemptRecord | null> {
+    const active = await this.tx<AttemptRecord[]>('attempts', 'readonly', (s) => s.attempts.index('status').getAll('active'));
+    const filtered = (setId ? active.filter((a) => a.setId === setId) : active).sort((a, b) => b.startedAt - a.startedAt);
+    return filtered[0] ?? null;
+  }
+
   async getAttempt(id: string): Promise<AttemptRecord | null> {
     const res = await this.tx<AttemptRecord | undefined>('attempts', 'readonly', (s) => s.attempts.get(id));
     return res ?? null;
@@ -371,6 +422,19 @@ class IdbPracticeStore implements PracticeStore {
     return res ?? null;
   }
 
+  async getSnapshotsByKeys(snapshotKeys: string[]): Promise<Map<string, SetSnapshot>> {
+    const unique = [...new Set(snapshotKeys.filter(Boolean))];
+    const out = new Map<string, SetSnapshot>();
+    if (unique.length === 0) return out;
+    await this.tx('snapshots', 'readonly', async (s) => {
+      const results = await Promise.all(unique.map((k) => this.reqToPromise(s.snapshots.get(k))));
+      for (const snap of results) {
+        if (snap) out.set(snap.snapshotKey, snap);
+      }
+    });
+    return out;
+  }
+
   async saveSnapshot(snapshot: SetSnapshot): Promise<void> {
     await this.tx('snapshots', 'readwrite', (s) => s.snapshots.put(snapshot));
   }
@@ -381,6 +445,12 @@ class IdbPracticeStore implements PracticeStore {
 
   async listReview(): Promise<ReviewQueueItem[]> {
     return this.tx<ReviewQueueItem[]>('review', 'readonly', (s) => s.review.getAll());
+  }
+
+  async listDueReview(nowMs: number = Date.now()): Promise<ReviewQueueItem[]> {
+    const range = typeof IDBKeyRange !== 'undefined' ? IDBKeyRange.upperBound(nowMs) : undefined;
+    const due = await this.tx<ReviewQueueItem[]>('review', 'readonly', (s) => s.review.index('dueAt').getAll(range));
+    return due.filter((r) => !r.archived).sort((a, b) => a.dueAt - b.dueAt);
   }
 
   async saveReviewItems(items: ReviewQueueItem[]): Promise<void> {
@@ -395,6 +465,11 @@ class IdbPracticeStore implements PracticeStore {
     return list.sort((a, b) => b.createdAt - a.createdAt);
   }
 
+  async hasBookmark(key: string): Promise<boolean> {
+    const found = await this.tx<IDBValidKey | undefined>('bookmarks', 'readonly', (s) => s.bookmarks.getKey(key));
+    return found !== undefined;
+  }
+
   async saveBookmark(bm: BookmarkRecord): Promise<void> {
     await this.tx('bookmarks', 'readwrite', (s) => s.bookmarks.put(bm));
   }
@@ -405,6 +480,11 @@ class IdbPracticeStore implements PracticeStore {
 
   async listManualLabs(): Promise<ManualLabCompletion[]> {
     return this.tx<ManualLabCompletion[]>('manualLabs', 'readonly', (s) => s.manualLabs.getAll());
+  }
+
+  async getManualLab(key: string): Promise<ManualLabCompletion | null> {
+    const res = await this.tx<ManualLabCompletion | undefined>('manualLabs', 'readonly', (s) => s.manualLabs.get(key));
+    return res ?? null;
   }
 
   async saveManualLab(rec: ManualLabCompletion): Promise<void> {

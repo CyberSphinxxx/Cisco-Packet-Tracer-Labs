@@ -82,27 +82,40 @@ async function initProgressPage() {
   const store = await getPracticeStore();
   const prefs = loadPrefs();
 
-  let catalogSets: PracticeCatalog['sets'] = [];
-  try {
-    const resp = await fetch(appUrl('/practice/catalog.json'), { credentials: 'same-origin' });
-    if (resp.ok) {
+  const catalogPromise: Promise<PracticeCatalog['sets']> = fetch(appUrl('/practice/catalog.json'), {
+    credentials: 'same-origin',
+  })
+    .then(async (resp) => {
+      if (!resp.ok) return [];
       const cat = (await resp.json()) as PracticeCatalog;
-      catalogSets = cat.sets;
-    }
-  } catch {
-    // offline or unavailable
-  }
+      return cat.sets;
+    })
+    .catch(() => []);
 
-  const [attempts, snapshots, rawReview, bookmarks, manualLabs, downloads] = await Promise.all([
+  const [catalogSets, attempts, rawReview, bookmarks, manualLabs, downloads] = await Promise.all([
+    catalogPromise,
     store.listAttempts(),
-    store.listSnapshots(),
     store.listReview(),
     store.listBookmarks(),
     store.listManualLabs(),
     store.listDownloads(),
   ]);
 
-  const snapMap = new Map<string, SetSnapshot>(snapshots.map((s) => [s.snapshotKey, s]));
+  // Load only the snapshots referenced by the latest finalized CCNA attempts
+  const neededSnapKeys: string[] = [];
+  for (const bp of ['ccna-v1.1', 'ccna-v2.0'] as const) {
+    const seenSets = new Set<string>();
+    const scoped = attempts
+      .filter((a) => isFinalizedAttempt(a) && a.blueprint === bp && !a.virtualSourceRefs)
+      .sort((a, b) => (b.completedAt ?? b.lastSavedAt) - (a.completedAt ?? a.lastSavedAt));
+    for (const a of scoped) {
+      if (!seenSets.has(a.setId)) {
+        seenSets.add(a.setId);
+        if (a.itemGrades && a.snapshotKey) neededSnapKeys.push(a.snapshotKey);
+      }
+    }
+  }
+  const snapMap = await store.getSnapshotsByKeys(neededSnapKeys);
   const review = catalogSets.length > 0 ? reconcileReviewVersions(rawReview, catalogSets) : rawReview;
   const due = selectDueReviewItems(review, Date.now());
   const finalized = attempts.filter(isFinalizedAttempt);
@@ -246,9 +259,21 @@ async function initProgressPage() {
     startDueBtn.hidden = false;
     startDueBtn.textContent = `Start due review (${Math.min(5, due.length)} of ${due.length})`;
     startDueBtn.addEventListener('click', async () => {
-      const snapBySetVer = new Map<string, SetSnapshot>(snapshots.map((s) => [`${s.setId}@v${s.setVersion}`, s]));
+      const pickedDue = due.slice(0, 5);
+      const reviewSnapKeys = [
+        ...new Set(
+          attempts
+            .filter((a) => pickedDue.some((r) => r.setId === a.setId && r.setVersion === a.setVersion))
+            .map((a) => a.snapshotKey),
+        ),
+      ];
+      const loadedSnaps = await store.getSnapshotsByKeys(reviewSnapKeys);
+      const snapBySetVer = new Map<string, SetSnapshot>();
+      for (const s of loadedSnaps.values()) {
+        snapBySetVer.set(`${s.setId}@v${s.setVersion}`, s);
+      }
       const entries: { sourceSet: PublicSetPayload; item: PublicSetPayload['items'][number] }[] = [];
-      for (const r of due.slice(0, 5)) {
+      for (const r of pickedDue) {
         let snap = snapBySetVer.get(`${r.setId}@v${r.setVersion}`);
         if (!snap) {
           try {
@@ -425,4 +450,9 @@ async function initProgressPage() {
   });
 }
 
-void initProgressPage();
+const docWithPrerender = document as Document & { prerendering?: boolean };
+if (docWithPrerender.prerendering) {
+  document.addEventListener('prerenderingchange', () => void initProgressPage(), { once: true });
+} else {
+  void initProgressPage();
+}

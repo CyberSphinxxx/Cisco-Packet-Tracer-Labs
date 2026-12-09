@@ -13,6 +13,7 @@ const PRACTICE_SCOPE = ${JSON.stringify(practiceScope)};
 const ASTRO_PREFIX = BASE_PATH + '_astro/';
 const FONTS_PREFIX = BASE_PATH + 'fonts/';
 const FAVICON_PATH = BASE_PATH + 'favicon.svg';
+const HASHED_ASSET_RE = /\\.[A-Za-z0-9_-]{6,}\\.(?:js|mjs|css|woff2?)$/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -20,13 +21,18 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k.startsWith('ptl-practice-offline-') && k !== CACHE_NAME)
-          .map((k) => caches.delete(k)),
+    Promise.all([
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith('ptl-practice-offline-') && k !== CACHE_NAME)
+            .map((k) => caches.delete(k)),
+        ),
       ),
-    ).then(() => self.clients.claim()),
+      self.registration && self.registration.navigationPreload
+        ? self.registration.navigationPreload.enable().catch(() => undefined)
+        : Promise.resolve(),
+    ]).then(() => self.clients.claim()),
   );
 });
 
@@ -52,25 +58,44 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Content-hashed immutable assets: cache-first ONLY if already explicitly cached
+  // for offline study; otherwise delegate straight to HTTP cache / network.
+  if (inAssets && p.startsWith(ASTRO_PREFIX) && HASHED_ASSET_RE.test(p)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(p, { ignoreSearch: true });
+        if (cached) return cached;
+        return fetch(req);
+      })(),
+    );
+    return;
+  }
+
+  // Public Practice HTML & mutable assessment JSON: network-first (with navigation
+  // preload when supported), refreshing ONLY entries already explicitly saved offline.
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
-        const net = await fetch(req);
+        const preloaded = event.preloadResponse ? await event.preloadResponse : null;
+        const net = preloaded || (await fetch(req));
         if (net && net.ok && (inPractice || inAssets)) {
-          const cachedAlready = await cache.match(url.pathname, { ignoreSearch: true });
-          if (cachedAlready) {
-            void cache.put(url.pathname, net.clone());
-          }
+          event.waitUntil(
+            cache.match(p, { ignoreSearch: true }).then((cachedAlready) => {
+              if (cachedAlready) return cache.put(p, net.clone());
+              return undefined;
+            }).catch(() => undefined),
+          );
         }
         return net;
       } catch {
         const direct = await cache.match(req, { ignoreSearch: true });
         if (direct) return direct;
-        const exactPath = await cache.match(url.pathname, { ignoreSearch: true });
+        const exactPath = await cache.match(p, { ignoreSearch: true });
         if (exactPath) return exactPath;
-        if (!url.pathname.endsWith('/')) {
-          const bySlash = await cache.match(url.pathname + '/', { ignoreSearch: true });
+        if (!p.endsWith('/')) {
+          const bySlash = await cache.match(p + '/', { ignoreSearch: true });
           if (bySlash) return bySlash;
         }
         return new Response('Offline and not cached for offline Practice Center study.', {

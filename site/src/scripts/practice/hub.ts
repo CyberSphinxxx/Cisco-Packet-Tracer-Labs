@@ -1,13 +1,14 @@
+import { registerRouteController, type ControllerContext } from '../../lib/navigation/lifecycle';
 import { createAttempt, buildVirtualReviewSet } from '../../lib/practice/attempt';
 import { latestAttemptBySet } from '../../lib/practice/analytics';
-import { selectDueReviewItems } from '../../lib/practice/review';
 import { getPracticeStore, loadPrefs } from '../../lib/practice/storage';
 import type { PublicSetPayload, SetSnapshot } from '../../lib/practice/types';
 import { appUrl, el, formatShortDate, newAttemptId, newSeed } from './ui-shared';
 
-async function initHub() {
+async function initHub(ctx: ControllerContext) {
   const root = document.querySelector<HTMLElement>('[data-practice-hub]');
   if (!root) return;
+  const { signal, isCurrent } = ctx;
 
   // Filter controls
   const qInput = root.querySelector<HTMLInputElement>('[data-prac-q]');
@@ -73,22 +74,23 @@ async function initHub() {
     applyFilters();
   };
 
-  qInput?.addEventListener('input', applyFilters);
-  trackSel?.addEventListener('change', applyFilters);
-  bpSel?.addEventListener('change', applyFilters);
-  diffSel?.addEventListener('change', applyFilters);
-  durSel?.addEventListener('change', applyFilters);
-  resetBtn?.addEventListener('click', resetFilters);
-  emptyResetBtn?.addEventListener('click', resetFilters);
+  qInput?.addEventListener('input', applyFilters, { signal });
+  trackSel?.addEventListener('change', applyFilters, { signal });
+  bpSel?.addEventListener('change', applyFilters, { signal });
+  diffSel?.addEventListener('change', applyFilters, { signal });
+  durSel?.addEventListener('change', applyFilters, { signal });
+  resetBtn?.addEventListener('click', resetFilters, { signal });
+  emptyResetBtn?.addEventListener('click', resetFilters, { signal });
   applyFilters();
 
-  // Local hydration: resume banner, daily review, set badges
+  // Local hydration: resume banner, daily review, set badges (targeted indexed reads, zero eager snapshots)
   const store = await getPracticeStore();
-  const [attempts, reviewItems, snapshotsList] = await Promise.all([
+  if (!isCurrent()) return;
+  const [attempts, due] = await Promise.all([
     store.listAttempts(),
-    store.listReview(),
-    store.listSnapshots(),
+    store.listDueReview(Date.now()),
   ]);
+  if (!isCurrent()) return;
 
   const activeAttempt = attempts.find((a) => a.status === 'active');
   const resumeMount = root.querySelector<HTMLElement>('[data-hub-resume]');
@@ -125,14 +127,9 @@ async function initHub() {
     if (starterMount) starterMount.hidden = true;
   }
 
-  // Daily due review (up to 5 items)
-  const due = selectDueReviewItems(reviewItems, Date.now());
+  // Daily due review (up to 5 items; snapshots loaded lazily only when clicked)
   const dueMount = root.querySelector<HTMLElement>('[data-hub-daily-review]');
   if (dueMount && due.length > 0) {
-    const snapBySetVer = new Map<string, SetSnapshot>();
-    for (const s of snapshotsList) {
-      snapBySetVer.set(`${s.setId}@v${s.setVersion}`, s);
-    }
     const picked = due.slice(0, 5);
     dueMount.replaceChildren();
     const left = el('div');
@@ -145,6 +142,18 @@ async function initHub() {
     const btn = el('button', 'btn btn-primary prac-btn-sm', `Practice ${picked.length} due`);
     btn.type = 'button';
     btn.addEventListener('click', async () => {
+      const neededKeys = [
+        ...new Set(
+          attempts
+            .filter((a) => picked.some((r) => r.setId === a.setId && r.setVersion === a.setVersion))
+            .map((a) => a.snapshotKey),
+        ),
+      ];
+      const loadedSnaps = await store.getSnapshotsByKeys(neededKeys);
+      const snapBySetVer = new Map<string, SetSnapshot>();
+      for (const s of loadedSnaps.values()) {
+        snapBySetVer.set(`${s.setId}@v${s.setVersion}`, s);
+      }
       const entries: { sourceSet: PublicSetPayload; item: PublicSetPayload['items'][number] }[] = [];
       for (const r of picked) {
         let snap = snapBySetVer.get(`${r.setId}@v${r.setVersion}`);
@@ -208,6 +217,7 @@ async function initHub() {
 
   // Hydrate set status badges from local attempts
   const latest = latestAttemptBySet(attempts);
+  const targetPct = loadPrefs().targetPercent;
   for (const badge of root.querySelectorAll<HTMLElement>('[data-set-local-status]')) {
     const sid = badge.dataset.setLocalStatus ?? '';
     const att = latest.get(sid);
@@ -218,10 +228,14 @@ async function initHub() {
       badge.hidden = false;
     } else if (att.summary) {
       badge.textContent = `Last: ${att.summary.percent}%`;
-      badge.className = att.summary.percent >= loadPrefs().targetPercent ? 'tag tag-green' : 'tag tag-blue';
+      badge.className = att.summary.percent >= targetPct ? 'tag tag-green' : 'tag tag-blue';
       badge.hidden = false;
     }
   }
 }
 
-void initHub();
+if (typeof document !== 'undefined') {
+  registerRouteController('practice-hub', (ctx) => {
+    void initHub(ctx);
+  });
+}

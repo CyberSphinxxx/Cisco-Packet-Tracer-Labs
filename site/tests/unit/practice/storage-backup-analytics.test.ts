@@ -170,4 +170,93 @@ describe('practice persistence, backup, review & analytics', () => {
     const okRes = await importBackup(target2, json, 'replace');
     expect(okRes).toMatchObject({ ok: true, importedAttempts: 1 });
   });
+
+  it('targeted indexed store reads match full-scan semantics across empty and populated histories', async () => {
+    const store = createMemoryPracticeStore();
+    expect(await store.getActiveAttempt()).toBeNull();
+    expect(await store.listAttemptsBySet(exampleMixed.id)).toEqual([]);
+    expect(await store.listDueReview(Date.now())).toEqual([]);
+    expect((await store.getSnapshotsByKeys(['missing'])).size).toBe(0);
+    expect(await store.hasBookmark('set:none')).toBe(false);
+    expect(await store.getManualLab('manual:none')).toBeNull();
+
+    const s1 = makeCcnaSet('ccna-v1.1', 'ccna-v1-1-d1', '1', 3);
+    const s2 = makeCcnaSet('ccna-v2.0', 'ccna-v2-0-d1', '1', 3);
+    const aActive1 = createAttempt(s1, 'h1', { id: 'act-1', mode: 'study', seed: 1 }, 1000);
+    const aActive2 = createAttempt(s2, 'h2', { id: 'act-2', mode: 'study', seed: 2 }, 2000);
+    const aSub1 = finalizeAttempt(createAttempt(s1, 'h1', { id: 'sub-1', mode: 'study', seed: 3 }, 3000), s1, 'submitted', 3500);
+
+    await store.saveAttempt(aActive1);
+    await store.saveAttempt(aActive2);
+    await store.saveAttempt(aSub1);
+    await store.saveSnapshot({ snapshotKey: aSub1.snapshotKey, setId: s1.id, setVersion: 1, contentHash: 'h1', savedAt: 3000, set: s1 });
+
+    expect((await store.getActiveAttempt())?.id).toBe('act-2');
+    expect((await store.getActiveAttempt(s1.id))?.id).toBe('act-1');
+    expect((await store.listAttemptsBySet(s1.id)).map((a) => a.id)).toEqual(['sub-1', 'act-1']);
+    expect((await store.getSnapshotsByKeys([aSub1.snapshotKey, 'nonexistent'])).size).toBe(1);
+
+    await store.saveReviewItems([
+      {
+        key: `${s1.id}@v1:q01`,
+        setId: s1.id,
+        setSlug: s1.slug,
+        setVersion: 1,
+        itemId: 'q01',
+        blueprint: 'ccna-v1.1',
+        lastOutcome: 'incorrect',
+        streak: 0,
+        intervalDays: 1,
+        lastAttemptAt: 1000,
+        dueAt: 1500,
+        archived: false,
+      },
+      {
+        key: `${s1.id}@v1:q02`,
+        setId: s1.id,
+        setSlug: s1.slug,
+        setVersion: 1,
+        itemId: 'q02',
+        blueprint: 'ccna-v1.1',
+        lastOutcome: 'incorrect',
+        streak: 0,
+        intervalDays: 1,
+        lastAttemptAt: 1000,
+        dueAt: 1200,
+        archived: true,
+      },
+      {
+        key: `${s1.id}@v1:q03`,
+        setId: s1.id,
+        setSlug: s1.slug,
+        setVersion: 1,
+        itemId: 'q03',
+        blueprint: 'ccna-v1.1',
+        lastOutcome: 'correct',
+        streak: 1,
+        intervalDays: 7,
+        lastAttemptAt: 1000,
+        dueAt: 9000,
+        archived: false,
+      },
+    ]);
+    const fullDue = selectDueReviewItems(await store.listReview(), 5000);
+    const idxDue = await store.listDueReview(5000);
+    expect(idxDue).toEqual(fullDue);
+    expect(idxDue.map((r) => r.itemId)).toEqual(['q01']);
+
+    await store.saveBookmark({
+      key: `set:${s1.id}`,
+      kind: 'set',
+      setId: s1.id,
+      setSlug: s1.slug,
+      setVersion: 1,
+      title: s1.title,
+      blueprint: 'ccna-v1.1',
+      createdAt: 4000,
+    });
+    expect(await store.hasBookmark(`set:${s1.id}`)).toBe(true);
+    await store.saveManualLab({ key: `manual:${s1.id}`, setId: s1.id, labId: 'PTL-0001', completedAt: 4500, checkedSteps: ['s1'] });
+    expect((await store.getManualLab(`manual:${s1.id}`))?.checkedSteps).toEqual(['s1']);
+  });
 });

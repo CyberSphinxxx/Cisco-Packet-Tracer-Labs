@@ -1,11 +1,13 @@
-import { computeBlueprintDomainMastery, latestAttemptBySet } from '../../lib/practice/analytics';
+import { registerRouteController, type ControllerContext } from '../../lib/navigation/lifecycle';
+import { computeBlueprintDomainMastery, isFinalizedAttempt, latestAttemptBySet } from '../../lib/practice/analytics';
 import { getPracticeStore, loadPrefs, savePrefs } from '../../lib/practice/storage';
-import type { QuizBlueprintId, SetSnapshot } from '../../lib/practice/types';
+import type { QuizBlueprintId } from '../../lib/practice/types';
 import { el } from './ui-shared';
 
-async function initCcnaPage() {
+async function initCcnaPage(ctx: ControllerContext) {
   const root = document.querySelector<HTMLElement>('[data-ccna-page]');
   if (!root) return;
+  const { signal, isCurrent } = ctx;
 
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-bp-tab]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-bp-panel]')];
@@ -25,10 +27,14 @@ async function initCcnaPage() {
   };
 
   for (const tab of tabs) {
-    tab.addEventListener('click', () => {
-      const bp = tab.dataset.bpTab as QuizBlueprintId;
-      selectBlueprint(bp, true);
-    });
+    tab.addEventListener(
+      'click',
+      () => {
+        const bp = tab.dataset.bpTab as QuizBlueprintId;
+        selectBlueprint(bp, true);
+      },
+      { signal },
+    );
   }
 
   // Respect query ?version=v2.0 or ?blueprint=ccna-v2.0, else user preference
@@ -37,10 +43,24 @@ async function initCcnaPage() {
     qBp === 'ccna-v2.0' || qBp === 'ccna-v1.1' ? qBp : prefs.preferredBlueprint;
   selectBlueprint(initialBp, false);
 
-  // Hydrate strictly segregated domain mastery and set badges
+  // Hydrate strictly segregated domain mastery and set badges (load only snapshots needed by latest CCNA attempts)
   const store = await getPracticeStore();
-  const [attempts, snapshots] = await Promise.all([store.listAttempts(), store.listSnapshots()]);
-  const snapMap = new Map<string, SetSnapshot>(snapshots.map((s) => [s.snapshotKey, s]));
+  const attempts = await store.listAttempts();
+  const neededKeys: string[] = [];
+  for (const bp of ['ccna-v1.1', 'ccna-v2.0'] as const) {
+    const seenSets = new Set<string>();
+    const scoped = attempts
+      .filter((a) => isFinalizedAttempt(a) && a.blueprint === bp && !a.virtualSourceRefs)
+      .sort((a, b) => (b.completedAt ?? b.lastSavedAt) - (a.completedAt ?? a.lastSavedAt));
+    for (const a of scoped) {
+      if (!seenSets.has(a.setId)) {
+        seenSets.add(a.setId);
+        if (a.itemGrades && a.snapshotKey) neededKeys.push(a.snapshotKey);
+      }
+    }
+  }
+  const snapMap = await store.getSnapshotsByKeys(neededKeys);
+  if (!isCurrent()) return;
 
   for (const bp of ['ccna-v1.1', 'ccna-v2.0'] as const) {
     const rows = computeBlueprintDomainMastery(attempts, snapMap, bp, prefs.targetPercent);
@@ -85,4 +105,8 @@ async function initCcnaPage() {
   }
 }
 
-void initCcnaPage();
+if (typeof document !== 'undefined') {
+  registerRouteController('practice-ccna', (ctx) => {
+    void initCcnaPage(ctx);
+  });
+}

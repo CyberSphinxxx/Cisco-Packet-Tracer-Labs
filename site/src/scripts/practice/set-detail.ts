@@ -1,12 +1,14 @@
+import { registerRouteController, type ControllerContext } from '../../lib/navigation/lifecycle';
 import { abandonAttempt, createAttempt } from '../../lib/practice/attempt';
 import { getPracticeStore, loadPrefs, savePrefs } from '../../lib/practice/storage';
 import type { AttemptMode, BookmarkRecord, ManualLabCompletion, PublicSetPayload } from '../../lib/practice/types';
 import { initOfflineBox } from './offline';
 import { appUrl, formatShortDate, newAttemptId, newSeed } from './ui-shared';
 
-async function initSetDetail() {
+async function initSetDetail(ctx: ControllerContext) {
   const root = document.querySelector<HTMLElement>('[data-set-detail]');
   if (!root) return;
+  const { signal, isCurrent } = ctx;
 
   const slug = root.dataset.setSlug!;
   const setId = root.dataset.setId!;
@@ -35,9 +37,18 @@ async function initSetDetail() {
   }
   accEl.value = String(prefs.accommodatedMultiplier);
 
+  const manualChecks = [...root.querySelectorAll<HTMLInputElement>('[data-manual-lab-step]')];
+  const manualKey = `manual:${setId}`;
+  const setBmKey = `set:${setId}`;
   const store = await getPracticeStore();
-  const attempts = await store.listAttempts();
-  const activeAttempt = attempts.find((a) => a.setId === setId && a.status === 'active');
+  if (!isCurrent()) return;
+  const [attempts, initialBookmark, existingManual] = await Promise.all([
+    store.listAttemptsBySet(setId),
+    store.hasBookmark(setBmKey),
+    manualChecks.length > 0 ? store.getManualLab(manualKey) : Promise.resolve(null),
+  ]);
+  if (!isCurrent()) return;
+  const activeAttempt = attempts.find((a) => a.status === 'active');
 
   if (activeAttempt) {
     resumeBox.hidden = false;
@@ -46,58 +57,60 @@ async function initSetDetail() {
   }
 
   // Bookmark set button
-  const setBmKey = `set:${setId}`;
-  const bookmarks = await store.listBookmarks();
-  let isBookmarked = bookmarks.some((b) => b.key === setBmKey);
+  let isBookmarked = initialBookmark;
   const syncBmButton = () => {
     bmBtn.textContent = isBookmarked ? 'Bookmarked' : 'Bookmark set';
     bmBtn.setAttribute('aria-pressed', String(isBookmarked));
   };
   syncBmButton();
-  bmBtn.addEventListener('click', async () => {
-    if (isBookmarked) {
-      await store.deleteBookmark(setBmKey);
-      isBookmarked = false;
-    } else {
-      const bm: BookmarkRecord = {
-        key: setBmKey,
-        kind: 'set',
-        setId,
-        setSlug: slug,
-        setVersion,
-        title: setTitle,
-        blueprint,
-        createdAt: Date.now(),
-      };
-      await store.saveBookmark(bm);
-      isBookmarked = true;
-    }
-    syncBmButton();
-  });
+  bmBtn.addEventListener(
+    'click',
+    async () => {
+      if (isBookmarked) {
+        await store.deleteBookmark(setBmKey);
+        isBookmarked = false;
+      } else {
+        const bm: BookmarkRecord = {
+          key: setBmKey,
+          kind: 'set',
+          setId,
+          setSlug: slug,
+          setVersion,
+          title: setTitle,
+          blueprint,
+          createdAt: Date.now(),
+        };
+        await store.saveBookmark(bm);
+        isBookmarked = true;
+      }
+      if (isCurrent()) syncBmButton();
+    },
+    { signal },
+  );
 
   initOfflineBox(root, { slug, title: setTitle, dataUrl });
 
   // Manual Packet Tracer lab checklist persistence (strictly separate from scored items)
-  const manualChecks = [...root.querySelectorAll<HTMLInputElement>('[data-manual-lab-step]')];
   if (manualChecks.length > 0) {
-    const manualKey = `manual:${setId}`;
-    const existingList = await store.listManualLabs();
-    const existing = existingList.find((m) => m.key === manualKey);
-    const checkedSet = new Set(existing?.checkedSteps ?? []);
+    const checkedSet = new Set(existingManual?.checkedSteps ?? []);
     for (const cb of manualChecks) {
       cb.checked = checkedSet.has(cb.value);
-      cb.addEventListener('change', async () => {
-        if (cb.checked) checkedSet.add(cb.value);
-        else checkedSet.delete(cb.value);
-        const rec: ManualLabCompletion = {
-          key: manualKey,
-          setId,
-          labId: cb.dataset.labId ?? '',
-          completedAt: Date.now(),
-          checkedSteps: [...checkedSet],
-        };
-        await store.saveManualLab(rec);
-      });
+      cb.addEventListener(
+        'change',
+        async () => {
+          if (cb.checked) checkedSet.add(cb.value);
+          else checkedSet.delete(cb.value);
+          const rec: ManualLabCompletion = {
+            key: manualKey,
+            setId,
+            labId: cb.dataset.labId ?? '',
+            completedAt: Date.now(),
+            checkedSteps: [...checkedSet],
+          };
+          await store.saveManualLab(rec);
+        },
+        { signal },
+      );
     }
   }
 
@@ -161,19 +174,12 @@ async function initSetDetail() {
     }
   };
 
-  startBtn.addEventListener('click', () => void launchNew(false));
-  restartBtn.addEventListener('click', () => void launchNew(true));
+  startBtn.addEventListener('click', () => void launchNew(false), { signal });
+  restartBtn.addEventListener('click', () => void launchNew(true), { signal });
 }
 
-const docWithPrerender = document as Document & { prerendering?: boolean };
-if (docWithPrerender.prerendering) {
-  document.addEventListener(
-    'prerenderingchange',
-    () => {
-      void initSetDetail();
-    },
-    { once: true },
-  );
-} else {
-  void initSetDetail();
+if (typeof document !== 'undefined') {
+  registerRouteController('practice-set-detail', (ctx) => {
+    void initSetDetail(ctx);
+  });
 }
