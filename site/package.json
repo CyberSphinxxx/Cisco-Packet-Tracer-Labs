@@ -22,7 +22,9 @@
     "adsense:audit": "node scripts/adsense-audit.mjs",
     "seo:smoke": "node scripts/seo-smoke.mjs",
     "seo:manifest": "node scripts/seo-manifest.mjs",
-    "seo:indexnow": "node scripts/seo-indexnow.mjs"
+    "seo:indexnow": "node scripts/seo-indexnow.mjs",
+    "perf:assets": "node scripts/perf-assets.mjs",
+    "perf:nav": "node scripts/perf-nav.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "5.3.0",

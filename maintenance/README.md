@@ -6,6 +6,7 @@ Internal operational documentation for **itnetworking** (`https://itnetworking.p
 
 - [deployment.md](deployment.md) — Cloudflare Pages configuration, build variables, preview isolation, Search Console/IndexNow workflows, and rollback procedures.
 - [release-checklist.md](release-checklist.md) — Required local, build, SEO, AdSense, and browser verification gates before release.
+- [performance.md](performance.md) — Navigation architecture (`PTL_NAV_MODE=native`), Speculation Rules & `_headers` caching policy, local benchmark harness (`perf:assets`, `perf:nav`), rollback, and post-deploy checks.
 - [adsense.md](adsense.md) — AdSense compliance architecture, placement allowlist (`policies/advertising-inventory.json`), verification-only mode, consent requirements, and remaining owner actions.
 - [content-review.md](content-review.md) — Educational content standards, simulator verification (`../verification/simulator/`), Practice Center integrity, and licensing/provenance policies.
 - [policies/advertising-inventory.json](policies/advertising-inventory.json) — Machine-checked allowlist of explicitly reviewed routes and source SHA-256 hashes for local `mock` ad placement previews.
