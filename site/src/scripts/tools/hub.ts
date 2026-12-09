@@ -1,9 +1,13 @@
 /**
  * Client filter & search controller for /tools/ hub.
  */
-export function initToolsHub(): void {
+import { registerRouteController } from '../../lib/navigation/lifecycle';
+
+export function initToolsHub(): () => void {
   const root = document.querySelector<HTMLElement>('[data-tools-hub]');
-  if (!root) return;
+  if (!root) return () => {};
+  const abort = new AbortController();
+  const { signal } = abort;
 
   const input = root.querySelector<HTMLInputElement>('[data-tools-search]');
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-tools-reset]');
@@ -70,21 +74,26 @@ export function initToolsHub(): void {
   };
 
   for (const chip of chips) {
-    chip.addEventListener('click', () => {
-      activeCat = chip.dataset.toolsChip ?? 'all';
-      const url = new URL(location.href);
-      if (activeCat === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', activeCat);
-      history.replaceState(null, '', url.pathname + url.search);
-      apply();
-    });
+    chip.addEventListener(
+      'click',
+      () => {
+        activeCat = chip.dataset.toolsChip ?? 'all';
+        const url = new URL(location.href);
+        if (activeCat === 'all') url.searchParams.delete('category');
+        else url.searchParams.set('category', activeCat);
+        history.replaceState(null, '', url.pathname + url.search);
+        apply();
+      },
+      { signal },
+    );
   }
 
-  input?.addEventListener('input', apply);
-  resetBtn?.addEventListener('click', resetAll);
-  emptyResetBtn?.addEventListener('click', resetAll);
+  input?.addEventListener('input', apply, { signal });
+  resetBtn?.addEventListener('click', resetAll, { signal });
+  emptyResetBtn?.addEventListener('click', resetAll, { signal });
 
   apply();
+  return () => abort.abort();
 }
 
-initToolsHub();
+registerRouteController('tools-hub', () => initToolsHub());

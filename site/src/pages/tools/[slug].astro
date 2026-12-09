@@ -17,8 +17,18 @@ interface Props {
 const { tool } = Astro.props;
 ---
 <ToolShell tool={tool}>
-  <div class="js-only" data-tool-mount>
-    <p class="tool-help">Loading interactive tool…</p>
+  <div class="js-only" data-tool-mount data-pagefind-ignore>
+    <div class="tool-grid" aria-busy="true">
+      <section class="tool-panel" aria-label="Tool inputs loading">
+        <h2>Inputs</h2>
+        <p class="tool-status-line" role="status" aria-live="polite">Preparing {tool.name} controls…</p>
+        <p class="tool-help">{tool.shortDescription}</p>
+      </section>
+      <section class="tool-panel" aria-label="Tool output loading">
+        <h2>Output</h2>
+        <p class="tool-help">Interactive results, validation, and export actions appear here as soon as the calculator module loads.</p>
+      </section>
+    </div>
   </div>
   <script>
     import '../../scripts/tools/loader.ts';

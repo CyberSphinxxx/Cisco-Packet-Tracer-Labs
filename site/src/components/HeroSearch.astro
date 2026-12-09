@@ -12,33 +12,87 @@ import LabSearch from './LabSearch.astro';
 </div>
 
 <script>
-  import { mountLabSearch } from '../scripts/lab-search.ts';
-  const root = document.querySelector<HTMLElement>('.ls-hero[data-lab-search]');
-  if (root) {
-    const search = mountLabSearch(root, { limit: 8 });
-    const { input } = search;
+  import { registerRouteController } from '../lib/navigation/lifecycle';
+  import type { LabSearch } from '../scripts/lab-search.ts';
+
+  registerRouteController('hero-search', ({ signal, isCurrent }) => {
+    const root = document.querySelector<HTMLElement>('.ls-hero[data-lab-search]');
+    const input = root?.querySelector<HTMLInputElement>('[data-ls-input]');
+    if (!root || !input) return;
+
+    let searchPromise: Promise<LabSearch> | null = null;
+    let instance: LabSearch | null = null;
+
+    const ensureSearch = () => {
+      searchPromise ??= import('../scripts/lab-search.ts').then(({ mountLabSearch, loadIndex }) => {
+        const s = mountLabSearch(root, { limit: 8 });
+        if (!isCurrent()) return s;
+        instance = s;
+        void loadIndex();
+        if (s.input.value.trim().length > 0) {
+          s.setOpen(true);
+          s.refresh();
+        }
+        return s;
+      });
+      return searchPromise;
+    };
+
     const hasQuery = () => input.value.trim().length > 0;
-    input.addEventListener('focus', () => {
-      if (hasQuery()) {
-        search.setOpen(true);
-        search.refresh();
-      }
-    });
-    root.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && search.isOpen()) {
-        e.preventDefault();
-        e.stopPropagation();
-        search.setOpen(false);
-        input.focus();
-      }
-    });
-    root.addEventListener('focusout', (e) => {
-      if (!root.contains(e.relatedTarget as Node | null)) search.setOpen(false);
-    });
-    document.addEventListener('pointerdown', (e) => {
-      if (!root.contains(e.target as Node)) search.setOpen(false);
-    });
-  }
+    const warm = () => {
+      if (signal.aborted) return;
+      void ensureSearch();
+      void import('../scripts/search-core.ts').then((m) => m.loadPagefind().then((p) => p?.init?.()));
+    };
+
+    root.addEventListener('pointerenter', warm, { once: true, signal });
+    input.addEventListener(
+      'focus',
+      () => {
+        warm();
+        if (instance && hasQuery()) {
+          instance.setOpen(true);
+          instance.refresh();
+        }
+      },
+      { signal },
+    );
+    input.addEventListener('touchstart', warm, { once: true, passive: true, signal });
+    input.addEventListener(
+      'input',
+      () => {
+        if (!instance) void ensureSearch();
+      },
+      { signal },
+    );
+
+    root.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && instance?.isOpen()) {
+          e.preventDefault();
+          e.stopPropagation();
+          instance.setOpen(false);
+          input.focus();
+        }
+      },
+      { signal },
+    );
+    root.addEventListener(
+      'focusout',
+      (e) => {
+        if (instance && !root.contains(e.relatedTarget as Node | null)) instance.setOpen(false);
+      },
+      { signal },
+    );
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (instance && !root.contains(e.target as Node)) instance.setOpen(false);
+      },
+      { signal },
+    );
+  });
 </script>
 
 <style>

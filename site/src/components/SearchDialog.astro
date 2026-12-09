@@ -61,68 +61,112 @@ import LabSearch from './LabSearch.astro';
   }
 </style>
 <script>
-  import { loadIndex, mountLabSearch } from '../scripts/lab-search.ts';
-  import { loadPagefind } from '../scripts/search-core.ts';
-  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
-  const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-search-trigger]');
-  const root = dialog?.querySelector<HTMLElement>('[data-lab-search]');
-  if (dialog && root && typeof dialog.showModal === 'function') {
-    const search = mountLabSearch(root, { limit: 10, suggestWhenEmpty: true });
-    const { input } = search;
+  import { registerRouteController } from '../lib/navigation/lifecycle';
+  import type { LabSearch } from '../scripts/lab-search.ts';
+
+  registerRouteController('search-dialog', ({ signal, isCurrent }) => {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+    const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-search-trigger]');
+    const root = dialog?.querySelector<HTMLElement>('[data-lab-search]');
+    if (!dialog || !root || typeof dialog.showModal !== 'function') return;
+
     let returnFocus: HTMLElement | null = null;
-    const open = (from?: HTMLElement | null) => {
-      returnFocus = from ?? (document.activeElement as HTMLElement | null);
-      dialog.showModal();
-      input.focus();
-      input.select();
-      search.refresh();
+    let searchPromise: Promise<LabSearch> | null = null;
+    let warmed = false;
+
+    const ensureSearch = () => {
+      searchPromise ??= import('../scripts/lab-search.ts').then(({ mountLabSearch }) =>
+        mountLabSearch(root, { limit: 10, suggestWhenEmpty: true }),
+      );
+      return searchPromise;
     };
-    dialog.addEventListener('close', () => returnFocus?.focus());
-    dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        dialog.close();
-      }
-    });
-    dialog.querySelector('[data-search-close]')!.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close(); // backdrop click
-    });
-    // Warm the index as soon as the reader shows intent, so the first
-    // results appear without waiting for a download.
+
     const warm = () => {
-      void loadIndex();
-      void loadPagefind().then((p) => p?.init?.());
+      if (warmed || signal.aborted) return;
+      warmed = true;
+      void ensureSearch().then(() => import('../scripts/lab-search.ts').then((m) => m.loadIndex()));
+      void import('../scripts/search-core.ts').then((m) => m.loadPagefind().then((p) => p?.init?.()));
     };
-    for (const t of triggers) {
-      t.addEventListener('pointerenter', warm, { once: true });
-      t.addEventListener('focus', warm, { once: true });
-      t.addEventListener('touchstart', warm, { once: true, passive: true });
-      t.setAttribute('aria-haspopup', 'dialog');
-      t.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-        e.preventDefault();
-        open(t);
+
+    const open = (from?: HTMLElement | null) => {
+      if (!isCurrent()) return;
+      returnFocus = from ?? (document.activeElement as HTMLElement | null);
+      if (!dialog.open) dialog.showModal();
+      const inputEl = root.querySelector<HTMLInputElement>('[data-ls-input]');
+      inputEl?.focus();
+      inputEl?.select();
+      warm();
+      void ensureSearch().then((search) => {
+        if (!isCurrent() || !dialog.open) return;
+        search.input.focus();
+        search.input.select();
+        search.refresh();
       });
+    };
+
+    dialog.addEventListener('close', () => returnFocus?.focus(), { signal });
+    dialog.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          dialog.close();
+        }
+      },
+      { signal },
+    );
+    dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close(), { signal });
+    dialog.addEventListener(
+      'click',
+      (e) => {
+        if (e.target === dialog) dialog.close(); // backdrop click
+      },
+      { signal },
+    );
+
+    for (const t of triggers) {
+      t.addEventListener('pointerenter', warm, { once: true, signal });
+      t.addEventListener('focus', warm, { once: true, signal });
+      t.addEventListener('touchstart', warm, { once: true, passive: true, signal });
+      t.setAttribute('aria-haspopup', 'dialog');
+      t.addEventListener(
+        'click',
+        (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          open(t);
+        },
+        { signal },
+      );
     }
+
     // On the homepage "/" goes to the hero search box while it is on screen.
     const hero = document.querySelector<HTMLInputElement>('[data-hero-input]');
     const heroInView = () => {
-      if (!hero) return false;
+      if (!hero || !hero.isConnected) return false;
       const r = hero.getBoundingClientRect();
       return r.width > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
     };
-    document.addEventListener('keydown', (e) => {
-      const target = e.target as HTMLElement;
-      const typing = target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
-      if (e.key === '/' && !typing && !dialog.open && heroInView()) {
-        e.preventDefault();
-        hero!.focus();
-        hero!.select();
-      } else if ((e.key === '/' && !typing && !dialog.open) || ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey))) {
-        e.preventDefault();
-        if (!dialog.open) open(triggers[0] ?? null);
-      }
-    });
-  }
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (!isCurrent()) return;
+        const target = e.target as HTMLElement;
+        const typing = target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+        if (e.key === '/' && !typing && !dialog.open && heroInView()) {
+          e.preventDefault();
+          hero!.focus();
+          hero!.select();
+        } else if ((e.key === '/' && !typing && !dialog.open) || ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey))) {
+          e.preventDefault();
+          if (!dialog.open) open(triggers[0] ?? null);
+        }
+      },
+      { signal },
+    );
+
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  });
 </script>

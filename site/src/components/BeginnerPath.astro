@@ -57,6 +57,7 @@ const curve = labs.map((_, i) => i === 0 ? `M ${x(i)} ${y(i)}` : `C ${x(i - 1) +
   </section>
 )}
 <script>
+  import { registerRouteController } from '../lib/navigation/lifecycle';
   import { initBeginnerPath } from '../scripts/beginner-path';
-  initBeginnerPath();
+  registerRouteController('beginner-path', () => initBeginnerPath());
 </script>

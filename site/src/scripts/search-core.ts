@@ -31,7 +31,10 @@ export function loadPagefind(): Promise<PagefindApi | null> {
       await m.options?.({ excerptLength: 24 });
       return m;
     })
-    .catch(() => null);
+    .catch(() => {
+      api = null;
+      return null;
+    });
   return api;
 }
 

@@ -1,11 +1,4 @@
 import {
-  binaryToDottedDecimal,
-  calculateIpv4Subnet,
-  convertIpv4,
-  convertMaskWildcard,
-  type Ipv4InputFormat,
-} from '../../lib/tools/ipv4';
-import {
   checkSubnetOverlaps,
   csvSafeCell,
   ipRangeToCidr,
@@ -13,6 +6,13 @@ import {
   type CidrParser,
   type OverlapInputRow,
 } from '../../lib/tools/cidr';
+import {
+  binaryToDottedDecimal,
+  calculateIpv4Subnet,
+  convertIpv4,
+  convertMaskWildcard,
+  type Ipv4InputFormat,
+} from '../../lib/tools/ipv4';
 import {
   calculateFlsm,
   calculateVlsm,
@@ -32,6 +32,11 @@ import {
   renderKvGrid,
   setFieldError,
 } from './ui-helpers';
+
+let dualStackParserOverride: CidrParser | null = null;
+export function registerDualStackCidrParser(parser: CidrParser): void {
+  dualStackParserOverride = parser;
+}
 
 export function mountIpv4Tool(root: HTMLElement, slug: string): void {
   switch (slug) {
@@ -69,6 +74,7 @@ export function mountIpv4Tool(root: HTMLElement, slug: string): void {
       root.appendChild(el('p', 'tool-banner', `Tool "${slug}" controller not found.`));
   }
 }
+
 
 function makeField(
   id: string,
@@ -602,6 +608,110 @@ function mountT03BinaryToDecimal(root: HTMLElement): void {
   render();
 }
 
+// ---- T06: Subnet & Wildcard Mask -------------------------------------------
+function mountT06MaskWildcard(root: HTMLElement): void {
+  const { grid, inPanel, outPanel, outActions, statusLine, outBody } = makeWorkspacePanels('Input', 'Mask & wildcard');
+  const copyBtn = el('button', 'btn tool-btn-sm', 'Copy');
+  copyBtn.type = 'button';
+  outActions.appendChild(copyBtn);
+
+  const form = el('form', 'tool-form');
+  form.noValidate = true;
+
+  const modeField = el('div', 'tool-field');
+  const modeLbl = el('label', undefined, 'Input mode');
+  modeLbl.htmlFor = 't06-mode';
+  const modeSel = el('select');
+  modeSel.id = 't06-mode';
+  for (const [v, l] of [
+    ['prefix', 'CIDR prefix (/0–/32)'],
+    ['mask', 'Contiguous subnet mask (e.g. 255.255.255.224)'],
+    ['wildcard', 'Contiguous wildcard mask (e.g. 0.0.0.31)'],
+  ] as const) {
+    const o = el('option', undefined, l);
+    o.value = v;
+    modeSel.appendChild(o);
+  }
+  modeField.append(modeLbl, modeSel);
+
+  const val = makeField('t06-val', 'Value', {
+    mono: true,
+    value: '/27',
+    placeholder: '/27',
+    errorName: 'value',
+  });
+
+  const actions = el('div', 'tool-actions');
+  const calcBtn = el('button', 'btn btn-primary', 'Calculate');
+  calcBtn.type = 'submit';
+  const exBtn = el('button', 'btn tool-btn-sm', 'Example (/27)');
+  exBtn.type = 'button';
+  const resetBtn = el('button', 'btn tool-btn-sm', 'Reset');
+  resetBtn.type = 'button';
+  actions.append(calcBtn, exBtn, resetBtn);
+
+  form.append(modeField, val.wrap, actions);
+  inPanel.appendChild(form);
+  root.appendChild(grid);
+
+  let copyText = '';
+  const render = () => {
+    clearFieldErrors(form);
+    clearStale(outPanel);
+    const res = convertMaskWildcard(val.input.value, modeSel.value as 'prefix' | 'mask' | 'wildcard');
+    if (!res.ok) {
+      setFieldError(val.input, val.err, res.message);
+      val.input.focus();
+      statusLine.textContent = res.message;
+      clearEl(outBody);
+      copyBtn.disabled = true;
+      return;
+    }
+    copyBtn.disabled = false;
+    const d = res.data;
+    statusLine.textContent = `/${d.prefix} = mask ${d.mask}, wildcard ${d.wildcard}.`;
+    clearEl(outBody);
+    const wrap = el('div', 'tool-reveal');
+    wrap.appendChild(
+      renderKvGrid([
+        { label: 'CIDR prefix', value: `/${d.prefix}` },
+        { label: 'Subnet mask', value: d.mask },
+        { label: 'Wildcard mask', value: d.wildcard },
+        { label: 'Mask binary', value: d.maskBinary },
+        { label: 'Wildcard binary', value: d.wildcardBinary },
+        { label: 'Usable hosts', value: `${d.usableLanHosts} (${d.totalAddresses} total)` },
+      ]),
+    );
+    outBody.appendChild(wrap);
+    copyText = `Prefix: /${d.prefix}\nMask: ${d.mask}\nWildcard: ${d.wildcard}`;
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    render();
+  });
+  val.input.addEventListener('input', () => markStale(outPanel, statusLine));
+  modeSel.addEventListener('change', () => markStale(outPanel, statusLine));
+  exBtn.addEventListener('click', () => {
+    modeSel.value = 'prefix';
+    val.input.value = '/27';
+    render();
+  });
+  resetBtn.addEventListener('click', () => {
+    clearFieldErrors(form);
+    val.input.value = '';
+    clearEl(outBody);
+    copyBtn.disabled = true;
+    statusLine.textContent = 'Cleared.';
+    val.input.focus();
+  });
+  copyBtn.addEventListener('click', () => {
+    if (copyText) void copyTextWithFeedback(copyText, copyBtn, statusLine);
+  });
+
+  render();
+}
+
 // ---- T04: FLSM Calculator --------------------------------------------------
 function mountT04Flsm(root: HTMLElement): void {
   const { grid, inPanel, outPanel, outActions, statusLine, outBody } = makeWorkspacePanels('Parent & constraint', 'Fixed-length subnets');
@@ -1126,110 +1236,6 @@ function mountT05Vlsm(root: HTMLElement): void {
   calculate();
 }
 
-// ---- T06: Subnet & Wildcard Mask -------------------------------------------
-function mountT06MaskWildcard(root: HTMLElement): void {
-  const { grid, inPanel, outPanel, outActions, statusLine, outBody } = makeWorkspacePanels('Input', 'Mask & wildcard');
-  const copyBtn = el('button', 'btn tool-btn-sm', 'Copy');
-  copyBtn.type = 'button';
-  outActions.appendChild(copyBtn);
-
-  const form = el('form', 'tool-form');
-  form.noValidate = true;
-
-  const modeField = el('div', 'tool-field');
-  const modeLbl = el('label', undefined, 'Input mode');
-  modeLbl.htmlFor = 't06-mode';
-  const modeSel = el('select');
-  modeSel.id = 't06-mode';
-  for (const [v, l] of [
-    ['prefix', 'CIDR prefix (/0–/32)'],
-    ['mask', 'Contiguous subnet mask (e.g. 255.255.255.224)'],
-    ['wildcard', 'Contiguous wildcard mask (e.g. 0.0.0.31)'],
-  ] as const) {
-    const o = el('option', undefined, l);
-    o.value = v;
-    modeSel.appendChild(o);
-  }
-  modeField.append(modeLbl, modeSel);
-
-  const val = makeField('t06-val', 'Value', {
-    mono: true,
-    value: '/27',
-    placeholder: '/27',
-    errorName: 'value',
-  });
-
-  const actions = el('div', 'tool-actions');
-  const calcBtn = el('button', 'btn btn-primary', 'Calculate');
-  calcBtn.type = 'submit';
-  const exBtn = el('button', 'btn tool-btn-sm', 'Example (/27)');
-  exBtn.type = 'button';
-  const resetBtn = el('button', 'btn tool-btn-sm', 'Reset');
-  resetBtn.type = 'button';
-  actions.append(calcBtn, exBtn, resetBtn);
-
-  form.append(modeField, val.wrap, actions);
-  inPanel.appendChild(form);
-  root.appendChild(grid);
-
-  let copyText = '';
-  const render = () => {
-    clearFieldErrors(form);
-    clearStale(outPanel);
-    const res = convertMaskWildcard(val.input.value, modeSel.value as 'prefix' | 'mask' | 'wildcard');
-    if (!res.ok) {
-      setFieldError(val.input, val.err, res.message);
-      val.input.focus();
-      statusLine.textContent = res.message;
-      clearEl(outBody);
-      copyBtn.disabled = true;
-      return;
-    }
-    copyBtn.disabled = false;
-    const d = res.data;
-    statusLine.textContent = `/${d.prefix} = mask ${d.mask}, wildcard ${d.wildcard}.`;
-    clearEl(outBody);
-    const wrap = el('div', 'tool-reveal');
-    wrap.appendChild(
-      renderKvGrid([
-        { label: 'CIDR prefix', value: `/${d.prefix}` },
-        { label: 'Subnet mask', value: d.mask },
-        { label: 'Wildcard mask', value: d.wildcard },
-        { label: 'Mask binary', value: d.maskBinary },
-        { label: 'Wildcard binary', value: d.wildcardBinary },
-        { label: 'Usable hosts', value: `${d.usableLanHosts} (${d.totalAddresses} total)` },
-      ]),
-    );
-    outBody.appendChild(wrap);
-    copyText = `Prefix: /${d.prefix}\nMask: ${d.mask}\nWildcard: ${d.wildcard}`;
-  };
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    render();
-  });
-  val.input.addEventListener('input', () => markStale(outPanel, statusLine));
-  modeSel.addEventListener('change', () => markStale(outPanel, statusLine));
-  exBtn.addEventListener('click', () => {
-    modeSel.value = 'prefix';
-    val.input.value = '/27';
-    render();
-  });
-  resetBtn.addEventListener('click', () => {
-    clearFieldErrors(form);
-    val.input.value = '';
-    clearEl(outBody);
-    copyBtn.disabled = true;
-    statusLine.textContent = 'Cleared.';
-    val.input.focus();
-  });
-  copyBtn.addEventListener('click', () => {
-    if (copyText) void copyTextWithFeedback(copyText, copyBtn, statusLine);
-  });
-
-  render();
-}
-
 // ---- T07: IP Route Summarization -------------------------------------------
 function mountT07RouteSummarization(root: HTMLElement): void {
   const { grid, inPanel, outPanel, outActions, statusLine, outBody } = makeWorkspacePanels('IPv4 prefixes', 'Route summary');
@@ -1468,11 +1474,6 @@ function mountT08RangeToCidr(root: HTMLElement): void {
 }
 
 // ---- T10: Subnet Overlap Checker (dual-stack capable) ----------------------
-let dualStackParserOverride: CidrParser | null = null;
-export function registerDualStackCidrParser(parser: CidrParser): void {
-  dualStackParserOverride = parser;
-}
-
 function mountT10OverlapChecker(root: HTMLElement): void {
   const { grid, inPanel, outPanel, outActions, statusLine, outBody } = makeWorkspacePanels('Subnets to check', 'Overlap report');
   const copyBtn = el('button', 'btn tool-btn-sm', 'Copy report');

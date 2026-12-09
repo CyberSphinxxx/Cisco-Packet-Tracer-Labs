@@ -41,7 +41,10 @@ export function loadIndex() {
   indexPromise ??= fetch(`${base()}search-index.json`, { credentials: 'same-origin' })
     .then((r) => (r.ok ? (r.json() as Promise<Index>) : null))
     .then((data) => {
-      if (!data) return null;
+      if (!data) {
+        indexPromise = null;
+        return null;
+      }
       const entries: Prepared[] = data.entries.map((e) => ({
         ...e,
         lcTitle: e.title.toLowerCase(),
@@ -52,7 +55,10 @@ export function loadIndex() {
       const featured = data.featured.map((u) => byUrl.get(norm(u))).filter((e): e is Prepared => Boolean(e));
       return { entries, byUrl, featured };
     })
-    .catch(() => null);
+    .catch(() => {
+      indexPromise = null;
+      return null;
+    });
   return indexPromise;
 }
 

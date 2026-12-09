@@ -71,32 +71,77 @@ const packetStyles = packets.map(([from, to, color, dur, delay]) => {
 </div>
 
 <script>
+  import { registerRouteController } from '../lib/navigation/lifecycle';
+
   // Map the 1440x760 motion layer onto the hero exactly like the SVG's
   // preserveAspectRatio="xMidYMid slice", and pause when it cannot be seen.
-  const root = document.querySelector<HTMLElement>('[data-hero-backdrop]');
-  const motion = root?.querySelector<HTMLElement>('[data-hb-motion]');
-  if (root && motion) {
+  registerRouteController('hero-backdrop', ({ signal }) => {
+    const root = document.querySelector<HTMLElement>('[data-hero-backdrop]');
+    const motion = root?.querySelector<HTMLElement>('[data-hb-motion]');
+    if (!root || !motion) return;
+
+    let lastW = -1;
+    let lastH = -1;
+    let onScreen = true;
+
     const fit = () => {
+      if (signal.aborted) return;
       const w = root.clientWidth;
       const h = root.clientHeight;
+      if (w === lastW && h === lastH) return;
+      lastW = w;
+      lastH = h;
       const s = Math.max(w / 1440, h / 760);
       motion.style.transform = `translate(${(w - 1440 * s) / 2}px, ${(h - 760 * s) / 2}px) scale(${s})`;
     };
-    fit();
-    new ResizeObserver(fit).observe(root);
-    motion.classList.add('ready');
-    let onScreen = true;
-    const sync = () => root.classList.toggle('paused', !onScreen || document.hidden || root.closest<HTMLElement>('.hero')?.dataset.motionPaused === 'true');
-    document.addEventListener('hero-motion-change', sync);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        onScreen = e.isIntersecting;
+
+    const sync = () =>
+      root.classList.toggle(
+        'paused',
+        !onScreen || document.hidden || root.closest<HTMLElement>('.hero')?.dataset.motionPaused === 'true',
+      );
+
+    let resizeObs: ResizeObserver | null = null;
+    let interObs: IntersectionObserver | null = null;
+
+    const start = () => {
+      if (signal.aborted) return;
+      fit();
+      resizeObs = new ResizeObserver(fit);
+      resizeObs.observe(root);
+      motion.classList.add('ready');
+      if ('IntersectionObserver' in window) {
+        interObs = new IntersectionObserver(([e]) => {
+          onScreen = e.isIntersecting;
+          sync();
+        });
+        interObs.observe(root);
+      }
+      sync();
+    };
+
+    document.addEventListener('hero-motion-change', sync, { signal });
+    document.addEventListener('visibilitychange', sync, { signal });
+    window.addEventListener(
+      'pagehide',
+      () => {
+        onScreen = false;
         sync();
-      }).observe(root);
+      },
+      { signal },
+    );
+
+    if ((document as Document & { prerendering?: boolean }).prerendering) {
+      document.addEventListener('prerenderingchange', start, { once: true, signal });
+    } else {
+      start();
     }
-    document.addEventListener('visibilitychange', sync);
-    sync();
-  }
+
+    return () => {
+      resizeObs?.disconnect();
+      interObs?.disconnect();
+    };
+  });
 </script>
 
 <style>
