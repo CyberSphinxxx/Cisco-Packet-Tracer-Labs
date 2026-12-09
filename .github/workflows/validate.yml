@@ -82,6 +82,31 @@ jobs:
       - name: Browser tests against the built site
         run: npm run test:e2e
 
+      - name: Audit local noindex build (SEO & AdSense gates)
+        run: |
+          npm run seo:audit -- --mode local
+          npm run adsense:audit -- --mode off
+
+      - name: Verify production-like SEO & AdSense build (no external submissions)
+        env:
+          PTL_SITE_URL: 'https://itnetworking.pages.dev'
+          PTL_REQUIRE_PRODUCTION_SEO: 'true'
+          CF_PAGES_BRANCH: 'main'
+        run: |
+          npm run build
+          npm run verify:dist
+          npm run seo:audit -- --mode production --origin https://itnetworking.pages.dev
+          npm run adsense:audit -- --mode off
+
+      - name: Verify Cloudflare preview branch stays noindex & ad-free
+        env:
+          PTL_SITE_URL: 'https://itnetworking.pages.dev'
+          CF_PAGES_BRANCH: 'preview-seo-check'
+        run: |
+          npm run build
+          npm run seo:audit -- --mode preview --origin https://itnetworking.pages.dev
+          npm run adsense:audit -- --mode off
+
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 (resolved 2026-10-28)
