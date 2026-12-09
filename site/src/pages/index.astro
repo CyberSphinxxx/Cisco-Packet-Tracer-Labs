@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
 import HeroSearch from '../components/HeroSearch.astro';
 import BeginnerPath from '../components/BeginnerPath.astro';
 import { getRepository, labelFromSlug } from '../lib/content/repository';
 import { IMPLEMENTED_TOOLS, featuredTools } from '../lib/tools/registry';
 import { SITE_NAME, TAGLINE, beginnerPath, labTopics, pathLabs, url } from '../lib/site';
+import { seoPolicy } from '../lib/seo';
+import { websiteSchema } from '../lib/seo/schema';
 
 const repo = getRepository();
 const labCount = repo.labs.length;
@@ -15,9 +18,18 @@ const beginnerLabs = pathLabs(beginner, repo);
 const topics = labTopics(repo).slice(0, 18);
 const homeTools = featuredTools(IMPLEMENTED_TOOLS);
 const toolCount = IMPLEMENTED_TOOLS.length;
-const description = `${labCount} original Cisco Packet Tracer labs${capstone ? ' and a capstone project' : ''} with starter topologies, step-by-step guides, verification checks and solution files.`;
+const description = `${labCount} original Cisco Packet Tracer labs${capstone ? ' and a capstone project' : ''} with starter topologies, step-by-step guides, verification checks, 30 browser tools, and Practice Center assessments.`;
+const policy = seoPolicy(process.env, Astro.site);
+const homeJsonLd = [websiteSchema(policy.site, import.meta.env.BASE_URL, description)];
 ---
-<BaseLayout title={`${SITE_NAME}: ${TAGLINE}`} description={description} noSearchIndex>
+<BaseLayout
+  title={`${SITE_NAME}: ${TAGLINE}`}
+  seoTitle={`${SITE_NAME} — Free Cisco Packet Tracer Labs, Networking Tools & CCNA Practice`}
+  description={description}
+  routeKind="home"
+  jsonLd={homeJsonLd}
+  noSearchIndex
+>
   <section class="hero" aria-labelledby="hero-title">
     <HeroBackdrop />
     <div class="wrap hero-inner">
@@ -62,15 +74,32 @@ const description = `${labCount} original Cisco Packet Tracer labs${capstone ? '
     </section>
   )}
 
+  <section class="wrap explorer-invitation" aria-labelledby="practice-invitation-title">
+    <div class="explorer-invitation-inner">
+      <div>
+        <span class="tag tag-orange">Practice Center</span>
+        <h2 id="practice-invitation-title">Test your CCNA &amp; course readiness</h2>
+        <p>Timed mock exams, domain drills, structured skills checks, and troubleshooting scenarios graded right in your browser.</p>
+      </div>
+      <a class="btn btn-primary" href={url('/practice/')}>Open Practice Center</a>
+    </div>
+  </section>
+
   {topics.length > 0 && (
     <section class="wrap topics" aria-labelledby="topics-title">
       <h2 id="topics-title">Browse by topic</h2>
       <ul class="chips">
         {topics.map((t) => <li><a class="chip" href={url(`/labs/?topic=${encodeURIComponent(t)}`)}>{labelFromSlug(t)}</a></li>)}
+        <li><a class="chip chip-more" href={url('/topics/')}>Explore topic hubs</a></li>
+        <li><a class="chip chip-more" href={url('/references/')}>Printable cheat sheets</a></li>
         <li><a class="chip chip-more" href={url('/labs/')}>All labs and topics</a></li>
       </ul>
     </section>
   )}
+
+  <div class="wrap">
+    <AdSlot id="home-below-features" size="leaderboard" routeKind="home" pathname={Astro.url.pathname} />
+  </div>
 </BaseLayout>
 
 <style>

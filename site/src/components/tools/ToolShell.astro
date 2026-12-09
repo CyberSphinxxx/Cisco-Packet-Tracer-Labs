@@ -1,9 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../AdSlot.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import RelatedLabs from './RelatedLabs.astro';
 import { categoryMeta } from '../../lib/tools/registry';
+import { toolSeoBySlug } from '../../lib/tools/seo-content';
 import type { ToolDefinition } from '../../lib/tools/types';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { seoPolicy } from '../../lib/seo';
+import { relatedForTool } from '../../lib/seo/graph';
+import { webApplicationSchema } from '../../lib/seo/schema';
 import { url } from '../../lib/site';
 
 interface Props {
@@ -11,8 +17,34 @@ interface Props {
 }
 const { tool } = Astro.props;
 const cat = categoryMeta(tool.category);
+const seo = toolSeoBySlug(tool.slug);
+const practiceRepo = getPracticeRepository();
+const relatedSets = (seo?.relatedPracticeSlugs ?? [])
+  .map((slug) => practiceRepo.catalog.sets.find((s) => s.slug === slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+const relatedResources = relatedForTool(tool.slug, 4);
+const policy = seoPolicy(process.env, Astro.site);
+const toolDescription = seo?.metaDescription ?? tool.shortDescription;
+const toolJsonLd = [
+  webApplicationSchema({
+    name: tool.name,
+    description: toolDescription,
+    pathname: url(`/tools/${tool.slug}/`),
+    site: policy.site,
+  }),
+];
 ---
-<BaseLayout title={tool.name} description={tool.shortDescription}>
+<BaseLayout
+  title={tool.name}
+  seoTitle={seo?.seoTitle}
+  description={toolDescription}
+  routeKind="tool"
+  image={url(`/og/tool-${tool.slug}.png`)}
+  imageAlt={`${tool.name} social preview`}
+  imageWidth={1200}
+  imageHeight={630}
+  jsonLd={toolJsonLd}
+>
   <div class="wrap tool-page" data-pagefind-weight="0.05">
     <div data-pagefind-ignore>
       <Breadcrumbs
@@ -42,7 +74,7 @@ const cat = categoryMeta(tool.category);
 
     <noscript>
       <div class="tool-noscript" role="note">
-        <strong>JavaScript is disabled.</strong> Interactive calculation and validation require JavaScript in your browser. You can still read the reference notes, formulas, and linked Packet Tracer labs below.
+        <strong>JavaScript is disabled.</strong> Interactive calculation and validation require JavaScript in your browser. You can still read the worked example, step-by-step guide, reference notes, and linked Packet Tracer labs below.
       </div>
     </noscript>
 
@@ -56,27 +88,146 @@ const cat = categoryMeta(tool.category);
       <slot />
     </div>
 
-    <div class="tool-bottom-grid">
-      <section class="tool-explain" aria-labelledby="how-it-works-title" data-pagefind-ignore>
-        <h2 id="how-it-works-title">How it works</h2>
-        <ul class="tool-explain-list">
-          {tool.howItWorks.map((point) => <li>{point}</li>)}
-        </ul>
-        {tool.sources.length > 0 && (
-          <div class="tool-sources">
-            <h3>Standards & references</h3>
-            <ul>
-              {tool.sources.map((s) => (
+    <div class="tool-bottom-grid" data-pagefind-ignore>
+      <div class="tool-edu-col">
+        {seo && (
+          <section class="tool-explain" aria-labelledby="when-to-use-title">
+            <h2 id="when-to-use-title">When to use &amp; steps</h2>
+            <p class="tool-edu-prose">{seo.whenToUse}</p>
+            <ol class="tool-steps-list">
+              {seo.howToSteps.map((step) => <li>{step}</li>)}
+            </ol>
+          </section>
+        )}
+
+        {seo && (
+          <section class="tool-worked-card" aria-labelledby="worked-example-title">
+            <h2 id="worked-example-title">Worked example</h2>
+            <p class="tool-edu-prose"><strong>Scenario:</strong> {seo.workedExample.scenario}</p>
+            <dl class="tool-worked-dl">
+              {seo.workedExample.inputs.map((inp) => (
+                <div>
+                  <dt>{inp.label}</dt>
+                  <dd><code>{inp.value}</code></dd>
+                </div>
+              ))}
+            </dl>
+            <ol class="tool-steps-list">
+              {seo.workedExample.steps.map((s) => <li>{s}</li>)}
+            </ol>
+            <dl class="tool-worked-dl tool-worked-out">
+              {seo.workedExample.expectedOutputs.map((out) => (
+                <div>
+                  <dt>{out.label}</dt>
+                  <dd><code>{out.value}</code></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {seo?.referenceTable && (
+          <section class="tool-ref-section" aria-labelledby="tool-ref-table-title">
+            <h2 id="tool-ref-table-title">{seo.referenceTable.caption}</h2>
+            <div class="table-scroll" role="group" tabindex="0" aria-label={seo.referenceTable.caption}>
+              <table class="tool-table">
+                <thead>
+                  <tr>
+                    {seo.referenceTable.headers.map((h) => <th scope="col">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {seo.referenceTable.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, ci) => <td class={ci === 0 ? 'mono' : undefined}>{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        <section class="tool-explain" aria-labelledby="how-it-works-title">
+          <h2 id="how-it-works-title">How it works &amp; edge cases</h2>
+          <ul class="tool-explain-list">
+            {tool.howItWorks.map((point) => <li>{point}</li>)}
+            {seo?.assumptionsAndEdgeCases.map((note) => <li>{note}</li>)}
+          </ul>
+          {tool.sources.length > 0 && (
+            <div class="tool-sources">
+              <h3>Standards &amp; references</h3>
+              <ul>
+                {tool.sources.map((s) => (
+                  <li>
+                    <a href={s.href} rel="noopener noreferrer">{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+
+        {seo?.faqs && seo.faqs.length > 0 && (
+          <section class="tool-faq" aria-labelledby="tool-faq-title">
+            <h2 id="tool-faq-title">Common questions</h2>
+            <div class="tool-faq-list">
+              {seo.faqs.map((faq) => (
+                <details class="tool-faq-item">
+                  <summary>{faq.q}</summary>
+                  <p>{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <div class="tool-side-col">
+        <RelatedLabs labIds={tool.relatedLabIds} includeCapstone={tool.includeCapstone} />
+
+        {relatedSets.length > 0 && (
+          <aside class="tool-related tool-related-practice" aria-labelledby="related-practice-title">
+            <h2 id="related-practice-title">Practice assessments</h2>
+            <ul class="tool-related-list">
+              {relatedSets.map((s) => (
                 <li>
-                  <a href={s.href} rel="noopener noreferrer">{s.label}</a>
+                  <a class="tool-related-link" href={url(`/practice/sets/${s.slug}/`)}>
+                    <span class="tag tag-orange">{s.track} · {s.itemCount} items</span>
+                    <strong>{s.title}</strong>
+                    <span class="tool-related-meta">{s.estimatedMinutes} min · {s.difficulty}</span>
+                  </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </aside>
         )}
-      </section>
 
-      <RelatedLabs labIds={tool.relatedLabIds} includeCapstone={tool.includeCapstone} />
+        {relatedResources.length > 0 && (
+          <aside class="tool-related" aria-labelledby="related-topics-title">
+            <h2 id="related-topics-title">Topic hubs &amp; cheat sheets</h2>
+            <ul class="tool-related-list">
+              {relatedResources.map((r) => (
+                <li>
+                  <a class="tool-related-link" href={r.href}>
+                    <span class="tag tag-blue">{r.kindLabel}</span>
+                    <strong>{r.title}</strong>
+                    <span class="tool-related-meta">{r.meta}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
     </div>
+
+    {(tool.slug === 'ipv4-subnetting-practice' || tool.slug === 'vlsm-practice' || tool.slug === 'binary-conversion-practice') && (
+      <p class="tool-practice-note" style="margin-top:var(--sp-4);color:var(--ink-2);font-size:var(--fs-sm);" data-pagefind-ignore>
+        Want fixed topic-scoped quizzes with spaced mistake review and bookmarks? Explore the <a href={url('/practice/topics/')}>Practice Center topic drills</a>.
+      </p>
+    )}
+
+    <AdSlot id="tool-below-guide" size="leaderboard" routeKind="tool" pathname={Astro.url.pathname} />
   </div>
 </BaseLayout>

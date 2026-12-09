@@ -1,0 +1,165 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const SCREENSHOT_DIR = process.env.ADSENSE_SCREENSHOT_DIR || '';
+
+const TRUST_PAGES = ['/about/', '/privacy/', '/terms/', '/contact/'];
+const PROTECTED_ROUTES = [
+  '/practice/session/',
+  '/practice/results/',
+  '/practice/progress/',
+  '/practice/sets/ccna-v1-1-mock-1/',
+  '/tools/password-generator/',
+  '/tools/cisco-acl-generator/',
+  '/labs/network-security/port-security/',
+  '/network-explorer/',
+  '/about/',
+  '/privacy/',
+  '/terms/',
+  '/contact/',
+  '/search/?q=VLAN',
+];
+const ALLOWLISTED_ROUTES = [
+  '/',
+  '/tools/',
+  '/tools/ipv4-subnet-calculator/',
+  '/labs/routing/single-area-ospfv2/',
+  '/docs/binary-subnet-math/',
+  '/practice/',
+];
+
+const AD_MODE = process.env.PTL_AD_MODE || 'off';
+
+test.describe('Trust, privacy, legal pages & footer navigation', () => {
+  test('footer trust links are reachable across pages without header clutter', async ({ page }) => {
+    await page.goto('/');
+    for (const label of ['About', 'Privacy', 'Terms', 'Contact']) {
+      await expect(page.locator('.site-footer .footer-trust-links a', { hasText: label })).toBeVisible();
+    }
+    // Header top-level nav remains clean (6 links)
+    await expect(page.locator('#site-nav ul a')).toHaveCount(6);
+
+    for (const routePath of TRUST_PAGES) {
+      const res = await page.goto(routePath);
+      expect(res?.status(), routePath).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      if (SCREENSHOT_DIR && AD_MODE !== 'mock') {
+        fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+        const slug = routePath.replace(/^\/|\/$/g, '') || 'home';
+        await page.screenshot({ path: path.join(SCREENSHOT_DIR, `off_${slug}.png`), fullPage: true });
+      }
+    }
+  });
+
+  test('trust pages are readable with JavaScript disabled (case 28)', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    for (const routePath of TRUST_PAGES) {
+      await page.goto(routePath);
+      await expect(page.locator('main h1')).toBeVisible();
+      const textLen = await page.evaluate(() => document.querySelector('main')?.textContent?.trim().length ?? 0);
+      expect(textLen, routePath).toBeGreaterThan(250);
+    }
+    await ctx.close();
+  });
+
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`Axe WCAG 2.2 AA clean on trust pages (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      for (const routePath of TRUST_PAGES) {
+        await page.goto(routePath);
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+          .analyze();
+        expect(
+          results.violations.map((v) => `${v.impact} ${v.id}: ${v.nodes[0]?.target.join(' ')}`),
+          `${routePath} (${scheme})`,
+        ).toEqual([]);
+      }
+    });
+  }
+
+  for (const width of [320, 390, 768, 1440]) {
+    test(`trust pages have zero horizontal overflow at ${width}px`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'runs across explicit viewports on desktop project');
+      await page.setViewportSize({ width, height: 900 });
+      for (const routePath of TRUST_PAGES) {
+        await page.goto(routePath);
+        const scroll = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(scroll, `${routePath} @${width}px`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
+
+test.describe('Ad-free guarantees, third-party network isolation & local data persistence', () => {
+  test('zero third-party network requests on all routes and zero ad slots in off mode', async ({ page }) => {
+    const thirdPartyUrls: string[] = [];
+    page.on('request', (req) => {
+      const url = new URL(req.url());
+      if (url.hostname !== '127.0.0.1' && url.hostname !== 'localhost') {
+        thirdPartyUrls.push(req.url());
+      }
+    });
+
+    for (const routePath of [...ALLOWLISTED_ROUTES, ...PROTECTED_ROUTES]) {
+      await page.goto(routePath);
+      if (AD_MODE !== 'mock') {
+        await expect(page.locator('[data-ad-slot]'), routePath).toHaveCount(0);
+      }
+    }
+    expect(thirdPartyUrls).toEqual([]);
+  });
+
+  test('local theme and Practice Center data persist across legal page navigation (cases 24 & 30)', async ({ page }) => {
+    await page.goto('/practice/');
+    await page.evaluate(() => {
+      localStorage.setItem('ptl-theme', 'dark');
+      localStorage.setItem('ptl-practice:prefs:v1', JSON.stringify({ schemaVersion: 1, preferredMode: 'study' }));
+    });
+    await page.goto('/privacy/');
+    await page.goto('/terms/');
+    await page.goto('/practice/progress/');
+    const stored = await page.evaluate(() => ({
+      theme: localStorage.getItem('ptl-theme'),
+      prefs: localStorage.getItem('ptl-practice:prefs:v1'),
+    }));
+    expect(stored.theme).toBe('dark');
+    expect(stored.prefs).toContain('"preferredMode":"study"');
+  });
+
+  test('mock mode renders inert labeled slots only on allowlisted routes without 320px overflow (cases 12, 14-18)', async ({
+    page,
+  }, info) => {
+    test.skip(AD_MODE !== 'mock', 'mock-mode verification runs during PTL_AD_MODE=mock matrix pass');
+    test.skip(info.project.name !== 'desktop', 'runs across explicit viewports on desktop project');
+
+    for (const routePath of PROTECTED_ROUTES) {
+      await page.goto(routePath);
+      await expect(page.locator('[data-ad-slot]'), `protected ${routePath}`).toHaveCount(0);
+    }
+
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const routePath of ALLOWLISTED_ROUTES) {
+        await page.goto(routePath);
+        const slots = page.locator('[data-ad-slot]');
+        await expect(slots, `allowlisted ${routePath}`).toHaveCount(1);
+        await expect(slots.first()).toHaveAttribute('data-ad-mode', 'mock');
+        await expect(slots.first()).toContainText('Advertisement preview (no live ads)');
+        const pointerEvents = await slots.first().evaluate((el) => getComputedStyle(el).pointerEvents);
+        expect(pointerEvents).toBe('none');
+        const scroll = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(scroll, `mock ${routePath} @${width}px`).toBeLessThanOrEqual(0);
+        if (SCREENSHOT_DIR && (routePath === '/' || routePath === '/tools/ipv4-subnet-calculator/') && (width === 320 || width === 1440)) {
+          fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+          const slug = routePath === '/' ? 'home' : 'tool';
+          await slots.first().scrollIntoViewIfNeeded();
+          await page.screenshot({ path: path.join(SCREENSHOT_DIR, `mock_${slug}_${width}.png`), fullPage: false });
+        }
+      }
+    }
+  });
+});

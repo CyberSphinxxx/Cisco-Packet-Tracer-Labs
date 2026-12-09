@@ -1,40 +1,93 @@
 ---
 /**
- * A future advertising slot. Ads are planned for, not switched on: while the
- * PTL_ADS build variable is unset (the default) this renders nothing at all,
- * so there is no box and no empty space.
+ * Safe advertising placement slot.
  *
- * With PTL_ADS set it reserves the slot's exact height (so layout never
- * shifts when an ad loads) and labels it "Advertisement". Loading the ad
- * network itself, and the CSP and consent changes it needs, are Phase 5 work.
- *
- * Placement rules: never inside lab steps, console blocks, verification
- * sections or the download panel; never above the fold on mobile; at most
- * one per screen.
+ * - Default (`off`) and ownership-verification (`verify`) modes emit ZERO DOM,
+ *   zero reserved height, and zero external scripts or network requests.
+ * - Local visual-preview (`mock`) mode renders an inert, non-clickable box
+ *   only when `evaluateAdPlacement()` permits the exact route and placement ID.
+ * - Live ad serving remains hard-disabled until separate owner activation
+ *   following Google AdSense approval, Ready status, and certified CMP setup.
  */
+import { resolveAdConfig } from '../lib/ads/config';
+import {
+  evaluateAdPlacement,
+  type AdPlacementId,
+  type ContentSafetyFlags,
+} from '../lib/ads/policy';
+import type { RouteKind } from '../lib/seo';
+
 interface Props {
-  id: string;
+  id: AdPlacementId;
   size: 'leaderboard' | 'rectangle';
+  routeKind: RouteKind;
+  pathname?: string;
+  contentFlags?: ContentSafetyFlags;
 }
-const { id, size } = Astro.props;
-const enabled = Boolean(process.env.PTL_ADS) && process.env.PTL_ADS !== 'false';
+
+const { id, size, routeKind, pathname = Astro.url.pathname, contentFlags } = Astro.props;
+const adConfig = resolveAdConfig(process.env, Astro.site);
+const decision = evaluateAdPlacement({
+  placementId: id,
+  routeKind,
+  pathname,
+  base: import.meta.env.BASE_URL,
+  contentFlags,
+  adConfig,
+});
 ---
-{enabled && (
-  <aside class:list={['ad-slot', `ad-${size}`]} aria-label="Advertisement" data-ad-slot={id} data-pagefind-ignore>
-    <span class="ad-label">Advertisement</span>
-    <div class="ad-box"></div>
+{decision.allowed && (
+  <aside
+    class:list={['ad-slot', `ad-${size}`]}
+    aria-label="Advertisement preview (no live ads)"
+    data-ad-slot={id}
+    data-ad-mode="mock"
+    data-pagefind-ignore
+  >
+    <span class="ad-label">Advertisement preview (no live ads)</span>
+    <div class="ad-box" aria-hidden="true">
+      <span class="ad-box-meta">Mock {size} unit · {id} · inert local preview</span>
+    </div>
   </aside>
 )}
 <style>
-  .ad-slot { display: grid; justify-items: center; gap: var(--sp-1); margin-inline: auto; }
-  .ad-label { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.05rem 0.45rem; border-radius: 4px; background: var(--chip-active); color: var(--muted); }
-  .ad-box { width: 100%; }
-  /* 728x90 leaderboard with a 320x100 mobile fallback. */
-  .ad-leaderboard { max-width: 728px; }
-  .ad-leaderboard .ad-box { min-height: 100px; max-width: 320px; }
-  @media (min-width: 48rem) {
-    .ad-leaderboard .ad-box { min-height: 90px; max-width: 728px; }
+  .ad-slot {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-1);
+    margin: var(--sp-6) auto 0;
+    width: 100%;
+    max-width: 100%;
+    pointer-events: none;
+    user-select: none;
   }
-  .ad-rectangle { max-width: 300px; }
+  .ad-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    background: var(--chip-active);
+    color: var(--ink-2);
+  }
+  .ad-box {
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    place-items: center;
+    padding: var(--sp-2);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .ad-leaderboard { max-width: min(100%, 728px); }
+  .ad-leaderboard .ad-box { min-height: 100px; max-width: min(100%, 320px); }
+  @media (min-width: 48rem) {
+    .ad-leaderboard .ad-box { min-height: 90px; max-width: min(100%, 728px); }
+  }
+  .ad-rectangle { max-width: min(100%, 300px); }
   .ad-rectangle .ad-box { min-height: 250px; }
 </style>

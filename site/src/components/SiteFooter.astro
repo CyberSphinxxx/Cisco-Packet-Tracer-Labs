@@ -20,11 +20,20 @@ const repo = getRepository();
       <ul>
         <li><a href={url('/labs/')}>All labs</a></li>
         <li><a href={url('/learning-paths/')}>Learning paths</a></li>
+        <li><a href={url('/topics/')}>Topic hubs</a></li>
+        <li><a href={url('/references/')}>Cheat sheets</a></li>
         <li><a href={url('/docs/')}>Reference guides</a></li>
         <li><a href={url('/tools/')}>Networking tools</a></li>
+        <li><a href={url('/practice/')}>Practice Center</a></li>
         <li><a href={url('/network-explorer/')}>Network explorer</a></li>
-        <li><a href={url('/about/')}>About</a></li>
         <li><a href={repo.config.repoUrl} rel="noopener noreferrer">Source on GitHub</a></li>
+      </ul>
+      <p class="footer-trust-heading">Transparency &amp; policies</p>
+      <ul class="footer-trust-links">
+        <li><a href={url('/about/')}>About</a></li>
+        <li><a href={url('/privacy/')}>Privacy</a></li>
+        <li><a href={url('/terms/')}>Terms</a></li>
+        <li><a href={url('/contact/')}>Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -50,4 +59,6 @@ const repo = getRepository();
   .footer-name { color: var(--ink); font-weight: 700; font-size: var(--fs-base); letter-spacing: -0.02em; }
   .footer-tagline { margin-left: var(--sp-2); color: var(--muted); font-weight: 400; letter-spacing: 0; }
   .footer-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+  .footer-trust-heading { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .footer-nav .footer-trust-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
 </style>

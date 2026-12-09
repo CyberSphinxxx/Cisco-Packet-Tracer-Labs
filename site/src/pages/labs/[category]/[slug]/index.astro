@@ -1,11 +1,14 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
+import AdSlot from '../../../../components/AdSlot.astro';
 import ConfigFiles from '../../../../components/ConfigFiles.astro';
 import DownloadPanel from '../../../../components/DownloadPanel.astro';
 import PrevNext from '../../../../components/PrevNext.astro';
+import RelatedResources from '../../../../components/RelatedResources.astro';
 import StatusIndicator from '../../../../components/StatusIndicator.astro';
 import { getRepository, labelFromSlug, type Lab } from '../../../../lib/content/repository';
+import { relatedForLab } from '../../../../lib/seo/graph';
 import { categoryLabel, difficultyLabel, minutesLabel, neighbours, pathsContaining, relatedLabs, url } from '../../../../lib/site';
 import { absolute, seoPolicy } from '../../../../lib/seo';
 
@@ -43,7 +46,9 @@ const tocExtra = [
 ---
 <ArticleLayout
   title={`${lab.id}: ${lab.title}`}
+  seoTitle={`${lab.id}: ${lab.title} — Packet Tracer Lab | itnetworking`}
   description={lab.summary}
+  routeKind="lab"
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Labs', href: url('/labs/') }, { label: cat.label, href: cat.route }, { label: lab.id }]}
   html={lab.doc.html}
   toc={lab.doc.toc}
@@ -52,6 +57,9 @@ const tocExtra = [
   sourcePath={lab.doc.sourcePath}
   image={lab.topology?.url}
   imageAlt={`Topology diagram for ${lab.id}: ${lab.title}`}
+  imageWidth={lab.topology?.width}
+  imageHeight={lab.topology?.height}
+  lastmod={lab.lastReviewed}
   jsonLd={[learningResource]}
 >
   <Fragment slot="head">
@@ -108,6 +116,14 @@ const tocExtra = [
         </ul>
       </section>
     )}
+    <RelatedResources title="Related tools, practice &amp; topic hubs" items={relatedForLab(lab.id)} />
+    <AdSlot
+      id="lab-after-guide"
+      size="leaderboard"
+      routeKind="lab"
+      pathname={lab.route}
+      contentFlags={{ securityFlag: lab.category === 'network-security' }}
+    />
   </Fragment>
 </ArticleLayout>
 

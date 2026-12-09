@@ -8,7 +8,12 @@ const licenseUrl = `${repo.config.repoUrl}/blob/${repo.config.sourceRef}/LICENSE
 const provenance = repo.docs.find((d) => d.slug === 'provenance-and-licensing');
 const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').length;
 ---
-<BaseLayout title="About and licensing" description="Who makes this library, how it is licensed, and what it is not: an independent educational project, not affiliated with Cisco.">
+<BaseLayout
+  title="About and licensing"
+  seoTitle="About & Licensing — Independent Educational Project | itnetworking"
+  description="Who makes this library, how it is licensed, and what it is not: an independent educational project, not affiliated with Cisco."
+  routeKind="about"
+>
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'About' }]} />
     <h1>About {SITE_NAME}</h1>
@@ -62,12 +67,12 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
 
     <h2 id="privacy">Privacy</h2>
     <p>
-      This site has no accounts, analytics, advertising or tracking cookies. Search runs entirely in your browser. If you use the theme switch, your choice is stored in your browser's local storage and never sent anywhere.
+      This site has no user accounts, publisher analytics, advertising scripts, or tracking cookies. Calculations, Pagefind search, and Practice Center grading run in your browser. Theme preference (<code>ptl-theme</code>), Practice Center preferences and offline study caches (<code>localStorage</code>, <code>IndexedDB</code>, and scoped Cache Storage under <code>/practice/</code>) stay on your device unless you export a JSON backup. Static files are served via Cloudflare Pages. Read the full <a href={url('/privacy/')}>Privacy Policy</a>, <a href={url('/terms/')}>Terms of Use</a>, and <a href={url('/contact/')}>Contact &amp; Corrections</a> pages for details.
     </p>
 
     <h2 id="contribute">Report a problem or contribute</h2>
     <p>
-      Found a wrong command or a broken file? Open an issue on <a href={`${repo.config.repoUrl}/issues`} rel="noopener noreferrer">GitHub</a>.
+      Found a wrong command or a broken file? See <a href={url('/contact/')}>Contact &amp; corrections</a> or open an issue on <a href={`${repo.config.repoUrl}/issues`} rel="noopener noreferrer">GitHub</a> (do not post personal information in public issues).
       New labs are added as folders in the repository and appear on this site automatically once they pass the repository's checks.
       See the <a href={`${repo.config.repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.md`} rel="noopener noreferrer">contributing guide</a>.
     </p>

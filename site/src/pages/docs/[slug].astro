@@ -1,15 +1,36 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import RelatedResources from '../../components/RelatedResources.astro';
 import { getRepository, type DocPage } from '../../lib/content/repository';
+import { relatedForDoc } from '../../lib/seo/graph';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
 import { url } from '../../lib/site';
 
 export const getStaticPaths = (() => getRepository().docs.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }))) satisfies GetStaticPaths;
 const { doc } = Astro.props as { doc: DocPage };
+const policy = seoPolicy(process.env, Astro.site);
+const docDesc = doc.summary ?? `${doc.title}: original networking reference guide and Packet Tracer documentation.`;
+const jsonLd = [
+  techArticleSchema({
+    headline: doc.title,
+    description: docDesc,
+    pathname: doc.route,
+    site: policy.site,
+    about: doc.title,
+  }),
+];
 ---
 <ArticleLayout
   title={doc.title}
-  description={doc.summary ?? undefined}
+  seoTitle={`${doc.title} — Networking Guide | itnetworking`}
+  description={docDesc}
+  routeKind="guide"
+  image={url('/og/docs.png')}
+  imageAlt={`${doc.title} reference guide preview`}
+  jsonLd={jsonLd}
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Reference guides', href: url('/docs/') }, { label: doc.title }]}
   html={doc.doc.html}
   toc={doc.doc.toc}
@@ -20,6 +41,10 @@ const { doc } = Astro.props as { doc: DocPage };
     <h1>{doc.title}</h1>
     <span hidden data-pagefind-filter="type">Guide</span>
   </header>
+  <Fragment slot="after">
+    <RelatedResources title="Practice, tools &amp; related labs" items={relatedForDoc(doc.slug)} />
+    <AdSlot id="doc-after-guide" size="leaderboard" routeKind="guide" pathname={doc.route} />
+  </Fragment>
 </ArticleLayout>
 <style>
   .doc-header h1 { margin-top: var(--sp-3); max-width: 24ch; }

@@ -4,50 +4,100 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { SITE_NAME } from '../lib/site';
-import { absolute, seoPolicy } from '../lib/seo';
+import { resolveAdConfig } from '../lib/ads/config';
+import { resolvePageMetadata, type RouteKind } from '../lib/seo';
 import { scriptJson } from '../lib/json';
 // The one font file every page needs first (headlines and body text share it).
 import sansFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2?url';
 
 interface Props {
   title: string;
+  /** Optional search-intent-first <title> override distinct from H1/card label. */
+  seoTitle?: string;
   description?: string;
+  /** Explicit route classification for indexing and OG defaults. */
+  routeKind?: RouteKind;
   /** Exclude the page from the static search index (e.g. 404). */
   noSearchIndex?: boolean;
+  /** Always emit noindex regardless of site policy (e.g. local session/results/progress). */
+  noIndex?: boolean;
   /** Open Graph type. */
   ogType?: 'website' | 'article';
   /** Site-relative image path for social previews (defaults to the site card). */
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  /** Verified YYYY-MM-DD content modification date (omitted unless genuinely known). */
+  lastmod?: string | null;
   /** Structured data objects (schema.org) that accurately describe the page. */
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, noSearchIndex = false, ogType = 'website', image, imageAlt, jsonLd = [] } = Astro.props;
-const fullTitle = title.startsWith(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
-const policy = seoPolicy(process.env, Astro.site);
-const canonical = absolute(Astro.url.pathname, policy.site);
-const ogImage = absolute(image ?? `${import.meta.env.BASE_URL}og-default.png`, policy.site);
-const robots = policy.indexable ? 'index, follow' : 'noindex, nofollow';
+const {
+  title,
+  seoTitle,
+  description,
+  routeKind,
+  noSearchIndex = false,
+  noIndex = false,
+  ogType,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  lastmod = null,
+  jsonLd = [],
+} = Astro.props;
+
+const meta = resolvePageMetadata({
+  title,
+  seoTitle,
+  description,
+  routeKind,
+  noIndex,
+  ogType,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  pathname: Astro.url.pathname,
+  base: import.meta.env.BASE_URL,
+  site: Astro.site,
+  env: process.env,
+});
+const validLastmod = lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : null;
+const adConfig = resolveAdConfig(process.env, Astro.site);
+const emitAdSenseVerificationMeta = Boolean(adConfig.emitVerificationMeta && adConfig.clientId && meta.indexable);
 ---
 <!doctype html>
 <html lang="en" class="no-js" data-base={import.meta.env.BASE_URL}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{meta.fullTitle}</title>
+    {meta.description && <meta name="description" content={meta.description} />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="robots" content={robots} />
-    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={meta.robots} />
+    {emitAdSenseVerificationMeta && <meta name="google-adsense-account" content={adConfig.clientId!} />}
+    {meta.verification.google && <meta name="google-site-verification" content={meta.verification.google} />}
+    {meta.verification.bing && <meta name="msvalidate.01" content={meta.verification.bing} />}
+    {meta.canonical && <link rel="canonical" href={meta.canonical} />}
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:title" content={title} />
-    {description && <meta property="og:description" content={description} />}
-    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={meta.ogTitle} />
+    {meta.description && <meta property="og:description" content={meta.description} />}
+    <meta property="og:type" content={meta.ogType} />
     <meta property="og:locale" content="en" />
-    {canonical && <meta property="og:url" content={canonical} />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta property="og:image:alt" content={imageAlt ?? SITE_NAME} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {meta.canonical && <meta property="og:url" content={meta.canonical} />}
+    {meta.ogImage && <meta property="og:image" content={meta.ogImage} />}
+    {meta.ogImage && <meta property="og:image:alt" content={meta.ogImageAlt} />}
+    {meta.ogImage && <meta property="og:image:width" content={String(meta.ogImageWidth)} />}
+    {meta.ogImage && <meta property="og:image:height" content={String(meta.ogImageHeight)} />}
+    {meta.ogType === 'article' && validLastmod && <meta property="article:modified_time" content={validLastmod} />}
+    <meta name="twitter:card" content={meta.ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={meta.ogTitle} />
+    {meta.description && <meta name="twitter:description" content={meta.description} />}
+    {meta.ogImage && <meta name="twitter:image" content={meta.ogImage} />}
+    {meta.ogImage && <meta name="twitter:image:alt" content={meta.ogImageAlt} />}
     {jsonLd.map((data) => <script type="application/ld+json" set:html={scriptJson(data)} />)}
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />

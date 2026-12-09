@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getRepository } from '../lib/content/repository';
+import { SITE_NAME, url } from '../lib/site';
+
+const repo = getRepository();
+const repoUrl = repo.config.repoUrl;
+const securityUrl = `${repoUrl}/blob/${repo.config.sourceRef}/SECURITY.md`;
+const contributingUrl = `${repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.md`;
+---
+<BaseLayout
+  title="Contact & Corrections"
+  seoTitle="Contact, Bug Reports & Content Corrections | itnetworking"
+  description="How to report broken labs, technical errors, copyright questions, or security concerns for itnetworking via verified public repository channels."
+  routeKind="legal"
+>
+  <div class="wrap page-head">
+    <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Contact & Corrections' }]} />
+    <h1>Contact &amp; Corrections</h1>
+  </div>
+  <div class="wrap prose about">
+    <p>
+      <strong>{SITE_NAME}</strong> is maintained as an open-source educational repository. All verified bug reports, technical
+      corrections, and lab improvements are tracked transparently through GitHub.
+    </p>
+
+    <h2 id="public-channels">1. Verified public feedback channels</h2>
+    <ul>
+      <li>
+        <strong>Broken lab, wrong CLI output, or calculator issue:</strong>
+        <a href={`${repoUrl}/issues/new/choose`} rel="noopener noreferrer">Open a GitHub Issue</a> using the repository&apos;s issue templates.
+      </li>
+      <li>
+        <strong>All open &amp; closed issues:</strong>
+        <a href={`${repoUrl}/issues`} rel="noopener noreferrer">Browse repository issues</a> to check whether a topic or correction is already being worked on.
+      </li>
+      <li>
+        <strong>Contributing improvements:</strong>
+        Review the <a href={contributingUrl} rel="noopener noreferrer">Contributing Guide</a> before submitting pull requests.
+      </li>
+    </ul>
+
+    <h2 id="privacy-warning">2. Do not post personal information publicly</h2>
+    <p>
+      GitHub issues are publicly visible on the web. <strong>Never include your personal email address, phone number, home address,
+      student ID, passwords, or private network credentials in a public issue or comment.</strong>
+    </p>
+
+    <h2 id="security-copyright">3. Security, copyright, or private requests</h2>
+    <p>
+      To report a copyright concern, accidental personal data exposure in repository files, or a security vulnerability, follow the
+      process documented in <a href={securityUrl} rel="noopener noreferrer">SECURITY.md</a> (use GitHub Security Advisories when
+      enabled on the repository, or flag the file path for review without posting sensitive data).
+    </p>
+    <p>
+      <em>Owner status note:</em> A dedicated private privacy or legal contact email address is not yet configured for this static
+      site. Until the site owner publishes a verified private contact channel, please use GitHub Security Advisories or public
+      issue channels for non-sensitive corrections only.
+    </p>
+
+    <h2 id="related-pages">4. Related transparency pages</h2>
+    <p>
+      See <a href={url('/about/')}>About &amp; licensing</a>, <a href={url('/privacy/')}>Privacy Policy</a>, and
+      <a href={url('/terms/')}>Terms of Use</a> for licensing, storage, and educational disclaimers.
+    </p>
+  </div>
+</BaseLayout>
+<style>
+  .about { margin-top: var(--sp-5); }
+  .about h2:first-of-type { margin-top: var(--sp-6); }
+</style>

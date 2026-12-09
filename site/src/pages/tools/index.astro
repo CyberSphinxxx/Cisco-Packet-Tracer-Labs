@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolCard from '../../components/tools/ToolCard.astro';
 import {
@@ -8,19 +9,40 @@ import {
   toolsByCategory,
 } from '../../lib/tools/registry';
 import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
 import '../../styles/tools.css';
 
 const total = IMPLEMENTED_TOOLS.length;
 const featured = featuredTools(IMPLEMENTED_TOOLS);
 const groups = toolsByCategory(IMPLEMENTED_TOOLS);
 const description = `Calculate, configure and practice networking right in your browser with ${total} interactive tools covering IPv4, IPv6, Cisco IOS templates, utilities, and subnetting practice.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Networking tools',
+    description,
+    pathname: url('/tools/'),
+    site: policy.site,
+    items: IMPLEMENTED_TOOLS.map((t) => ({ name: t.name, path: url(`/tools/${t.slug}/`) })),
+  }),
+];
 ---
-<BaseLayout title="Networking tools" description={description} noSearchIndex>
+<BaseLayout
+  title="Networking tools"
+  seoTitle={`${total} Free Networking Tools — Subnet Calculators & Cisco IOS Generators | itnetworking`}
+  description={description}
+  routeKind="hub"
+  image={url('/og/tools.png')}
+  imageAlt="Networking tools suite preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
   <div class="wrap tools-hub" data-tools-hub>
     <header class="tools-hub-head">
       <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Tools' }]} />
       <h1>Networking tools</h1>
-      <p class="intro">Calculate, configure and practice networking. Right in your browser—no accounts, tracking, or external servers.</p>
+      <p class="intro">Calculate, configure and practice networking right in your browser—no accounts or ad tracking; all calculations run locally.</p>
     </header>
 
     <section class="tools-controls js-only" aria-label="Filter networking tools">
@@ -86,6 +108,8 @@ const description = `Calculate, configure and practice networking right in your 
       <p><strong>No tools match that search or category.</strong> Clear the filters to browse every tool.</p>
       <button type="button" class="btn" data-tools-empty-reset>Reset filters</button>
     </div>
+
+    <AdSlot id="tools-hub-after-grid" size="leaderboard" routeKind="hub" pathname={Astro.url.pathname} />
   </div>
 
   <script>

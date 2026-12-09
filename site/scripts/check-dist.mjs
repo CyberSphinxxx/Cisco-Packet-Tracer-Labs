@@ -70,10 +70,36 @@ for (const f of fs.readdirSync(path.join(repoRoot, 'learning-paths')).filter((f)
 for (const f of fs.readdirSync(path.join(repoRoot, 'docs')).filter((f) => f.endsWith('.md'))) {
   expected.push(`docs/${f.replace(/\.md$/, '')}/index.html`);
 }
+expected.push('about/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html');
 expected.push('tools/index.html');
 const registrySrc = fs.readFileSync(path.join(siteRoot, 'src/lib/tools/registry.ts'), 'utf8');
 for (const m of registrySrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)) {
   expected.push(`tools/${m[1]}/index.html`);
+}
+for (const sub of ['', 'ccna', 'ccna/v1-1', 'ccna/v2-0', 'courses', 'topics', 'skills', 'troubleshooting', 'session', 'results', 'progress']) {
+  expected.push(sub ? `practice/${sub}/index.html` : 'practice/index.html');
+}
+expected.push('practice/catalog.json');
+expected.push('practice/sw.js');
+const practiceDir = path.join(siteRoot, 'src/content/practice/sets');
+if (fs.existsSync(practiceDir)) {
+  for (const f of fs.readdirSync(practiceDir).filter((n) => n.endsWith('.json'))) {
+    const data = JSON.parse(fs.readFileSync(path.join(practiceDir, f), 'utf8'));
+    if (data.status === 'published' && data.slug) {
+      expected.push(`practice/sets/${data.slug}/index.html`);
+      expected.push(`practice/data/${data.slug}.json`);
+    }
+  }
+}
+expected.push('topics/index.html');
+const topicsSrc = fs.readFileSync(path.join(siteRoot, 'src/lib/seo/topics-data.ts'), 'utf8');
+for (const m of topicsSrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)) {
+  expected.push(`topics/${m[1]}/index.html`);
+}
+expected.push('references/index.html');
+const refsSrc = fs.readFileSync(path.join(siteRoot, 'src/lib/seo/references-data.ts'), 'utf8');
+for (const m of refsSrc.matchAll(/^\s{4}slug:\s*'([a-z0-9-]+)'/gm)) {
+  expected.push(`references/${m[1]}/index.html`);
 }
 // Astro writes output to dist/ itself; the base path only prefixes URLs.
 const inDist = (r) => path.join(dist, ...r.split('/'));
@@ -175,7 +201,11 @@ const forbidden = [
   [/(^|\/)AI_AGENT_GUIDE(\/|$)/i, 'agent state'],
   [/(^|\/)WEBSITE_AGENT_KIT(\/|$)/i, 'agent kit'],
   [/(^|\/)itnetworking-tools-pack(\/|$)/i, 'tools planning pack'],
-  [/(^|\/)(PROGRESS|FINAL_IMPLEMENTATION_REPORT)\.md$/i, 'agent report'],
+  [/(^|\/)itnetworking-practice-center-pack(\/|$)/i, 'practice center planning pack'],
+  [/(^|\/)itnetworking-seo-pack(\/|$)/i, 'seo planning pack'],
+  [/(^|\/)itnetworking-adsense-pack(\/|$)/i, 'adsense planning pack'],
+  [/(^|\/)(PROGRESS|SEO_PROGRESS|ADSENSE_PROGRESS|FINAL_IMPLEMENTATION_REPORT|PRACTICE_CENTER_IMPLEMENTATION_REPORT|SEO_IMPLEMENTATION_REPORT|OWNER_RELEASE_CHECKLIST|AD_SENSE_READINESS_REPORT|ADSENSE_OWNER_CHECKLIST)\.md$/i, 'agent report'],
+  [/(^|\/)(SEO_ROUTE_INVENTORY|ADSENSE_POLICY_INVENTORY|seo-audit-report|seo-manifest)\.json$/i, 'seo or policy report/manifest'],
   [/\.pka$/i, 'Packet Tracer assessment package'],
   [/\.mdx?$/i, 'Markdown source copy'],
   [/(^|\/)(scratch|downloads|private_archive|archive|node_modules)(\/|$)/i, 'non-public folder'],

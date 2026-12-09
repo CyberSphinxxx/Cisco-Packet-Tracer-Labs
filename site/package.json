@@ -15,7 +15,14 @@
     "build": "astro build && pagefind --site dist && node scripts/write-headers.mjs",
     "preview": "astro preview",
     "test:e2e": "playwright test",
-    "verify:dist": "node scripts/check-dist.mjs"
+    "verify:dist": "node scripts/check-dist.mjs",
+    "validate:practice": "node scripts/validate-practice.mjs",
+    "make:og": "node scripts/make-og-image.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "adsense:audit": "node scripts/adsense-audit.mjs",
+    "seo:smoke": "node scripts/seo-smoke.mjs",
+    "seo:manifest": "node scripts/seo-manifest.mjs",
+    "seo:indexnow": "node scripts/seo-indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "5.3.0",

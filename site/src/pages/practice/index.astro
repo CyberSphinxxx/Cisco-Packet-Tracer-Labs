@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { TRACK_META } from '../../lib/practice/blueprints';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const sets = practice.catalog.sets;
+const totalSets = practice.catalog.setCount;
+const totalItems = practice.catalog.itemCount;
+
+const tracks = (['ccna', 'course', 'topic', 'skills', 'troubleshooting'] as const).map((id) => {
+  const meta = TRACK_META[id];
+  const matching = sets.filter((s) => s.track === id);
+  return {
+    id,
+    ...meta,
+    href: url(meta.route),
+    setCount: matching.length,
+    itemCount: matching.reduce((n, s) => n + s.itemCount, 0),
+  };
+});
+
+const description = `Free browser-graded Networking Practice Center with ${totalSets} assessment sets (${totalItems} items): CCNA 200-301 v1.1 & v2.0 mocks, ITN/SRWE/ENSA course tests, topic drills, skills, and troubleshooting cases.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Networking Practice Center',
+    description,
+    pathname: url('/practice/'),
+    site: policy.site,
+    items: tracks.map((t) => ({ name: t.label, path: t.href })),
+  }),
+];
+---
+<BaseLayout
+  title="Networking Practice Center"
+  seoTitle="Free CCNA & Networking Practice Exams — Practice Center | itnetworking"
+  description={description}
+  routeKind="practice-hub"
+  image={url('/og/practice.png')}
+  imageAlt="Networking Practice Center preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Practice Center' }]} />
+    <PracticeSubnav active="hub" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Practice Center</span>
+        <h1>Networking Practice Center</h1>
+        <p class="prac-lead">
+          Original CCNA 200-301 v1.1 &amp; v2.0 mocks, course-aligned exams, topic drills, structured skills tasks, and troubleshooting cases. Graded locally in your browser with automatic saving.
+        </p>
+      </div>
+      <a class="btn" href={url('/practice/progress/')}>Progress &amp; backup</a>
+    </header>
+
+    <div class="prac-banner prac-banner-resume" data-hub-resume hidden></div>
+    <div class="prac-banner" data-hub-daily-review hidden></div>
+
+    <div class="prac-banner" data-hub-starter>
+      <div>
+        <strong>New to the Practice Center?</strong>
+        <span> Pick CCNA 200-301 v1.1 (current through 2027-02-02), preview v2.0 (from 2027-02-03), or start a focused topic drill.</span>
+      </div>
+      <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
+        <a class="btn btn-primary prac-btn-sm" href={url('/practice/ccna/')}>Explore CCNA tracks</a>
+        <a class="btn prac-btn-sm" href={url('/practice/topics/')}>Topic drills</a>
+      </div>
+    </div>
+
+    <section aria-labelledby="tracks-heading">
+      <h2 id="tracks-heading" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Assessment tracks</h2>
+      <div class="prac-tracks-grid">
+        {tracks.map((tr) => (
+          <a class="prac-track-card" href={tr.href}>
+            <div>
+              <span class="tag tag-orange">{tr.shortLabel}</span>
+              <h3>{tr.label}</h3>
+              <p>{tr.description}</p>
+            </div>
+            <div class="prac-track-meta">
+              <span>{tr.setCount} {tr.setCount === 1 ? 'set' : 'sets'} · {tr.itemCount} items</span>
+              <span>Browse →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="catalog-heading">
+      <div class="prac-head" style="margin-bottom:var(--sp-3);">
+        <h2 id="catalog-heading" style="font-size:var(--fs-lg);">All published sets</h2>
+      </div>
+
+      <section class="prac-controls js-only" aria-label="Filter practice sets">
+        <div class="prac-filter-row">
+          <div class="prac-field">
+            <label for="prac-q">Search sets</label>
+            <input id="prac-q" type="search" placeholder="e.g. OSPF, v2.0, VLAN, SSH…" data-prac-q autocomplete="off" />
+          </div>
+          <div class="prac-field">
+            <label for="prac-track">Track</label>
+            <select id="prac-track" data-prac-track>
+              <option value="all">All tracks</option>
+              <option value="ccna">CCNA 200-301</option>
+              <option value="course">Course tracks</option>
+              <option value="topic">Topic drills</option>
+              <option value="skills">Skills assessments</option>
+              <option value="troubleshooting">Troubleshooting</option>
+            </select>
+          </div>
+          <div class="prac-field">
+            <label for="prac-bp">CCNA blueprint</label>
+            <select id="prac-bp" data-prac-blueprint>
+              <option value="all">All versions</option>
+              <option value="ccna-v1.1">CCNA v1.1 (through 2027-02-02)</option>
+              <option value="ccna-v2.0">CCNA v2.0 (from 2027-02-03)</option>
+              <option value="none">Independent / Course</option>
+            </select>
+          </div>
+          <div class="prac-field">
+            <label for="prac-diff">Difficulty</label>
+            <select id="prac-diff" data-prac-difficulty>
+              <option value="all">All levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="prac-field">
+            <label for="prac-dur">Duration</label>
+            <select id="prac-dur" data-prac-duration>
+              <option value="all">Any length</option>
+              <option value="short">Up to 25 min</option>
+              <option value="medium">26–45 min</option>
+              <option value="long">Over 45 min (Mocks)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="prac-status-line">
+        <p style="margin:0;" role="status" aria-live="polite" data-prac-status>
+          {totalSets === 0
+            ? 'No published sets yet.'
+            : `Showing all ${totalSets} published sets (${totalItems} items)`}
+        </p>
+        <button type="button" class="btn prac-btn-sm js-only" data-prac-reset hidden>Clear filters</button>
+      </div>
+
+      {totalSets > 0 ? (
+        <div class="prac-sets-grid">
+          {sets.map((set) => <SetCard set={set} />)}
+        </div>
+      ) : (
+        <div class="prac-card">
+          <p style="margin:0;">Published practice sets are being prepared. Check back shortly or explore the <a href={url('/tools/')}>interactive subnetting drills</a>.</p>
+        </div>
+      )}
+
+      <div class="prac-card" data-prac-empty hidden style="margin-top:var(--sp-4);">
+        <p style="margin:0 0 var(--sp-3);"><strong>No practice sets match those filters.</strong> Reset filters to view all published sets.</p>
+        <button type="button" class="btn prac-btn-sm" data-prac-empty-reset>Reset filters</button>
+      </div>
+    </section>
+
+    <PracticeDisclaimer />
+    <AdSlot id="practice-hub-after-tracks" size="leaderboard" routeKind="practice-hub" pathname={Astro.url.pathname} />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>

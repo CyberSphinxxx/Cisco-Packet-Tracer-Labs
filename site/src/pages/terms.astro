@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getRepository } from '../lib/content/repository';
+import { SITE_NAME, url } from '../lib/site';
+
+const repo = getRepository();
+const licenseUrl = `${repo.config.repoUrl}/blob/${repo.config.sourceRef}/LICENSE`;
+---
+<BaseLayout
+  title="Terms of Use"
+  seoTitle="Terms of Use & Educational Disclaimers | itnetworking"
+  description="Terms of use, content licenses (CC BY-SA 4.0 and MIT), Cisco non-affiliation notice, and safe lab usage rules for itnetworking."
+  routeKind="legal"
+>
+  <div class="wrap page-head">
+    <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Terms of Use' }]} />
+    <h1>Terms of Use</h1>
+  </div>
+  <div class="wrap prose about">
+    <p>
+      <strong>{SITE_NAME}</strong> provides free computer networking lab guides, Packet Tracer topologies, browser calculators,
+      reference sheets, and self-study practice assessments for educational purposes. By using this website, you agree to the
+      practical boundaries below.
+    </p>
+
+    <h2 id="educational-purpose">1. Educational &amp; unofficial study purpose</h2>
+    <ul>
+      <li>
+        <strong>No Cisco affiliation:</strong> This is an independent educational project. It is not affiliated with, sponsored by,
+        endorsed by, or certified by Cisco Systems, Inc. or the Cisco Networking Academy. Cisco, Cisco IOS, Packet Tracer, and CCNA
+        are trademarks of Cisco Systems, Inc.
+      </li>
+      <li>
+        <strong>Unofficial preparation:</strong> Completing labs, tools, or Practice Center mock exams on this site does not grant
+        any certification, academic credit, or exam pass guarantee. All Practice Center questions are original study items, not
+        official Cisco exam questions or brain dumps.
+      </li>
+      <li>
+        <strong>Automated grading limits:</strong> Browser-side grading and worked examples check syntax and standard networking logic
+        for study feedback only and may not capture every valid vendor implementation or edge case.
+      </li>
+    </ul>
+
+    <h2 id="authorized-environments">2. Authorized environments &amp; configuration responsibility</h2>
+    <p>
+      Commands, access lists, routing templates, and example passwords (such as <code>cisco</code> or <code>class</code>) are
+      intended strictly for isolated Cisco Packet Tracer topologies and authorized lab environments. You are responsible for
+      verifying any configuration before applying it to production networks or real hardware, and you must never use networking
+      tools or guides on networks or systems you are not authorized to administer or test.
+    </p>
+
+    <h2 id="licensing-boundaries">3. Open licenses &amp; third-party software</h2>
+    <p>
+      Nothing in these Terms of Use restricts or supersedes the open licenses granted in the repository&apos;s
+      <a href={licenseUrl} rel="noopener noreferrer">LICENSE file</a>:
+    </p>
+    <ul>
+      <li>
+        <strong>Educational content:</strong> Lab guides, verification guides, documentation, learning paths, topologies, and diagrams
+        are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer">CC BY-SA 4.0</a>.
+      </li>
+      <li>
+        <strong>Source code &amp; tooling:</strong> Website source code, interactive tool implementations, and validation scripts are
+        licensed under the <a href="https://opensource.org/licenses/MIT" rel="license noopener noreferrer">MIT License</a>.
+      </li>
+      <li>
+        <strong>Cisco Packet Tracer software:</strong> Cisco Packet Tracer itself is proprietary software distributed separately by
+        Cisco Systems, Inc. and is not hosted or redistributed here.
+      </li>
+    </ul>
+
+    <h2 id="warranty-disclaimer">4. As-is availability &amp; corrections</h2>
+    <p>
+      Materials and browser tools are provided on an &ldquo;as is&rdquo; basis without warranties of fitness for a particular
+      production deployment or legal compliance standard. See <a href={url('/about/')}>About &amp; licensing</a> for simulator
+      verification definitions and <a href={url('/contact/')}>Contact &amp; corrections</a> to report technical errors or broken assets.
+    </p>
+  </div>
+</BaseLayout>
+<style>
+  .about { margin-top: var(--sp-5); }
+  .about h2:first-of-type { margin-top: var(--sp-6); }
+</style>

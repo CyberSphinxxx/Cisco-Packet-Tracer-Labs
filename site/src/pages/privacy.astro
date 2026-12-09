@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { resolveAdConfig } from '../lib/ads/config';
+import { getRepository } from '../lib/content/repository';
+import { SITE_NAME, url } from '../lib/site';
+
+const repo = getRepository();
+const adConfig = resolveAdConfig(process.env, Astro.site);
+
+const modeLabel =
+  adConfig.mode === 'mock'
+    ? 'Local visual-preview mode only (mock): non-clickable placeholder boxes are shown locally for layout testing. No advertising scripts, third-party ad requests, or cookies are active.'
+    : adConfig.mode === 'verify'
+      ? 'Ownership-verification-only build (verify): site verification metadata is published without loading advertising scripts, ad slots, or third-party advertising requests.'
+      : 'Advertising is currently disabled (off): no advertising scripts, ad slots, consent popups, or third-party ad network requests are present on this site.';
+---
+<BaseLayout
+  title="Privacy Policy"
+  seoTitle="Privacy Policy & Browser Storage Disclosure | itnetworking"
+  description="How itnetworking handles local browser storage, Cloudflare Pages hosting, and future advertising/consent disclosures."
+  routeKind="legal"
+>
+  <div class="wrap page-head">
+    <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Privacy Policy' }]} />
+    <h1>Privacy Policy</h1>
+  </div>
+  <div class="wrap prose about">
+    <p>
+      This Privacy Policy explains what browser storage and technical network data are involved when you use
+      <strong>{SITE_NAME}</strong> (<code>https://itnetworking.pages.dev</code>), an independent open-source educational
+      website maintained through its <a href={repo.config.repoUrl} rel="noopener noreferrer">public GitHub repository</a>.
+    </p>
+
+    <h2 id="current-status">1. Current advertising status</h2>
+    <p>{modeLabel}</p>
+    <p>
+      No user accounts, login forms, publisher analytics scripts, or cross-site tracking pixels run on this site.
+      Client-side tools (such as subnet calculators, IOS template builders, and the Web Crypto password generator)
+      compute results locally in page memory without sending your inputs or generated outputs to an application backend.
+    </p>
+
+    <h2 id="data-inventory">2. Browser storage &amp; hosting data inventory</h2>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="Browser storage and hosting data inventory">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Mechanism / Component</th>
+            <th scope="col">Where data lives</th>
+            <th scope="col">What is stored or processed</th>
+            <th scope="col">Purpose &amp; retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Theme preference (<code>ptl-theme</code>)</td>
+            <td>Browser <code>localStorage</code></td>
+            <td>Selected theme (<code>light</code> or <code>dark</code>)</td>
+            <td>Preserves visual theme across pages until cleared by you in browser settings</td>
+          </tr>
+          <tr>
+            <td>Practice Center preferences &amp; offline ledger (<code>ptl-practice:prefs:v1</code>, <code>ptl-practice:offline-sets:v1</code>)</td>
+            <td>Browser <code>localStorage</code></td>
+            <td>Selected CCNA blueprint track, study mode, target score, accessibility timer multiplier, cached set metadata</td>
+            <td>Remembering study settings locally; persists until cleared by you</td>
+          </tr>
+          <tr>
+            <td>Practice Center history (<code>ptl-practice</code>)</td>
+            <td>Browser <code>IndexedDB</code></td>
+            <td>Active/completed quiz attempts, domain scores, bookmarks, spaced-review queue, manual lab checklists</td>
+            <td>Local study tracking and JSON backup export/import; stays on your device until you reset or clear site data</td>
+          </tr>
+          <tr>
+            <td>Practice Center offline cache (<code>ptl-practice-offline-v1</code> via <code>/practice/sw.js</code>)</td>
+            <td>Browser Cache Storage</td>
+            <td>Same-origin HTML, scripts, fonts, and set JSON files explicitly saved by you for offline study</td>
+            <td>Scoped strictly to <code>/practice/</code>; ignores cross-origin requests; removable via the Practice Center</td>
+          </tr>
+          <tr>
+            <td>Interactive tools &amp; search (Pagefind / Password generator)</td>
+            <td>In-memory browser execution</td>
+            <td>Calculator inputs, search queries, and Web Crypto random values</td>
+            <td>Processed temporarily in page memory; passwords are never written to URLs, <code>localStorage</code>, or logs</td>
+          </tr>
+          <tr>
+            <td>Static web hosting (Cloudflare Pages)</td>
+            <td>Cloudflare edge infrastructure</td>
+            <td>Standard HTTP request metadata (IP address, requested URL, user-agent, security/TLS signals)</td>
+            <td>Delivering static HTML/assets and network security; governed by <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare&apos;s Privacy Policy</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="your-controls">3. Managing or deleting your local data</h2>
+    <ul>
+      <li>
+        <strong>Practice Center export &amp; reset:</strong> Visit <a href={url('/practice/progress/')}>Practice progress &amp; backups</a> to export a JSON backup, import an earlier backup, clear attempt history, or reset all Practice Center data.
+      </li>
+      <li>
+        <strong>Browser controls:</strong> You can clear <code>localStorage</code>, <code>IndexedDB</code>, Cache Storage, and cookies for this site at any time using your browser&apos;s site data settings.
+      </li>
+      <li>
+        <strong>Separation from ad preferences:</strong> Changing or withdrawing any future advertising consent preferences will never erase your local Practice Center study records.
+      </li>
+    </ul>
+
+    <h2 id="future-advertising">4. Future Google AdSense &amp; certified consent disclosures</h2>
+    <p>
+      The maintainer is preparing this site for a future Google AdSense application. <strong>Live advertisements are not active today.</strong>
+      If Google AdSense is approved and enabled in a future release:
+    </p>
+    <ul>
+      <li>
+        <strong>Third-party vendors &amp; cookies:</strong> Third-party vendors, including Google, may use cookies, web beacons, IP addresses, or device identifiers to serve and measure advertisements when advertising is active and permitted. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
+      </li>
+      <li>
+        <strong>Ad personalization controls:</strong> Users can manage Google ad personalization settings through <a href="https://myadcenter.google.com/" rel="noopener noreferrer">Google My Ad Center</a>.
+      </li>
+      <li>
+        <strong>Certified Consent Management Platform (CMP):</strong> Before any future live ads are activated, a Google-certified CMP (supporting TCF for the EEA/UK/Switzerland, applicable US state privacy/GPP signals, and other regional requirements) must be configured and verified by the site owner. Consent choices remain fail-closed: unknown, denied, error, or withdrawn consent states prevent advertising requests.
+      </li>
+      <li>
+        <strong>Permanently ad-free routes:</strong> Active Practice Center assessment sessions (<code>/practice/session/</code>), results (<code>/practice/results/</code>), personal progress dashboards (<code>/practice/progress/</code>), the password generator (<code>/tools/password-generator/</code>), Network Explorer, search, error, and legal/contact pages never load advertising scripts or display ads. No quiz answers, scores, passwords, or tool inputs are shared with advertising partners.
+      </li>
+      <li>
+        <strong>Younger learners &amp; age-restricted treatment:</strong> Because networking students may include younger learners, the site owner must evaluate audience applicability and Google&apos;s age-restricted ad treatment rules prior to any future activation.
+      </li>
+    </ul>
+
+    <h2 id="contact-and-rights">5. Privacy questions &amp; corrections</h2>
+    <p>
+      For privacy inquiries, copyright concerns, or technical corrections, please review our <a href={url('/contact/')}>Contact &amp; corrections</a> page.
+      <strong>Do not post personal, private, or sensitive information in public GitHub issues.</strong>
+      A dedicated private privacy contact address is pending configuration by the site owner; regional legal compliance (including Philippine Data Privacy Act and international obligations) remains under owner review prior to enabling live advertising.
+    </p>
+  </div>
+</BaseLayout>
+<style>
+  .about { margin-top: var(--sp-5); }
+  .about h2:first-of-type { margin-top: var(--sp-6); }
+</style>
