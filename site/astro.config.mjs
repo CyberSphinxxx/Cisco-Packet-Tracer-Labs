@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from './integrations/sitemap.mjs';
 import { assertAdConfig } from './src/lib/ads/config-core.mjs';
+import { resolveNavMode } from './src/lib/navigation/mode-core.mjs';
 
 // Canonical content lives one level above site/. Resolve it from this file's
 // own location (works on Windows and Linux) and hand it to the content
@@ -35,6 +36,7 @@ if (process.env.PTL_REQUIRE_PRODUCTION_SEO === 'true' && !indexable()) {
 
 // Fail closed on invalid, missing-client verify, non-canonical verify, or production mock ad configurations.
 assertAdConfig(process.env, site);
+resolveNavMode(process.env);
 
 export default defineConfig({
   site,
@@ -49,8 +51,8 @@ export default defineConfig({
     server: { fs: { allow: ['..'] } },
     // Emit every bundled script as a file (never inlined) so the CSP only has
     // to trust the single explicitly marked inline theme script.
-    // One stylesheet for the whole site: cached after the first page, so later
-    // navigations never wait on a render-blocking CSS request.
+    // Phase 02 A/B confirmed shared stylesheet (20.5 KB br) beats cssCodeSplit:true:
+    // splitting regressed mobile-slow section entries by +95 to +211ms due to extra blocking CSS requests.
     build: { assetsInlineLimit: 0, cssCodeSplit: false },
   },
 });

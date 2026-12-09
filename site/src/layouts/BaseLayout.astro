@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { SITE_NAME } from '../lib/site';
 import { resolveAdConfig } from '../lib/ads/config';
+import { resolveNavMode } from '../lib/navigation/mode';
 import { resolvePageMetadata, type RouteKind } from '../lib/seo';
 import { scriptJson } from '../lib/json';
 // The one font file every page needs first (headlines and body text share it).
@@ -68,9 +69,10 @@ const meta = resolvePageMetadata({
 const validLastmod = lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : null;
 const adConfig = resolveAdConfig(process.env, Astro.site);
 const emitAdSenseVerificationMeta = Boolean(adConfig.emitVerificationMeta && adConfig.clientId && meta.indexable && routeKind === 'home');
+const navMode = resolveNavMode(process.env);
 ---
 <!doctype html>
-<html lang="en" class="no-js" data-base={import.meta.env.BASE_URL}>
+<html lang="en" class="no-js" data-base={import.meta.env.BASE_URL} data-nav-mode={navMode}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
