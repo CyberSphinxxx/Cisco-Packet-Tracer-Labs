@@ -4,7 +4,7 @@
  * TypeScript site modules, astro.config.mjs, write-headers.mjs, and adsense-audit.mjs.
  */
 
-export const CANONICAL_ORIGIN = 'https://itnetworking.pages.dev';
+export const CANONICAL_ORIGIN = 'https://netwaypoint.com';
 export const CANONICAL_ADS_TXT_TAG = 'f08c47fec0942fa0';
 
 const CLIENT_ID_RE = /^ca-pub-([0-9]{16})$/;
@@ -100,7 +100,7 @@ function evaluateCanonicalProduction(env, site) {
     return { ok: false, reason: 'redirect deployment (PTL_REDIRECT_TO is set)' };
   }
   if (env.CF_PAGES !== '1' || env.CF_PAGES_BRANCH !== 'main' ||
-      !/^https:\/\/(?:[0-9a-f]{8}\.)?itnetworking\.pages\.dev\/?$/.test(env.CF_PAGES_URL ?? '')) {
+      !/^https:\/\/(?:(?:[0-9a-f]{8}\.)?itnetworking\.pages\.dev|netwaypoint\.com)\/?$/.test(env.CF_PAGES_URL ?? '')) {
     return { ok: false, reason: 'the itnetworking Cloudflare Pages production project and main branch are required' };
   }
   return { ok: true, reason: 'canonical production build' };

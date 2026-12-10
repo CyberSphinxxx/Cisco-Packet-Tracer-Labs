@@ -89,22 +89,22 @@ jobs:
 
       - name: Verify production-like SEO & AdSense build (no external submissions)
         env:
-          PTL_SITE_URL: 'https://itnetworking.pages.dev'
+          PTL_SITE_URL: 'https://netwaypoint.com'
           PTL_REQUIRE_PRODUCTION_SEO: 'true'
           CF_PAGES_BRANCH: 'main'
         run: |
           npm run build
           npm run verify:dist
-          npm run seo:audit -- --mode production --origin https://itnetworking.pages.dev
+          npm run seo:audit -- --mode production --origin https://netwaypoint.com
           npm run adsense:audit -- --mode off
 
       - name: Verify Cloudflare preview branch stays noindex & ad-free
         env:
-          PTL_SITE_URL: 'https://itnetworking.pages.dev'
+          PTL_SITE_URL: 'https://netwaypoint.com'
           CF_PAGES_BRANCH: 'preview-seo-check'
         run: |
           npm run build
-          npm run seo:audit -- --mode preview --origin https://itnetworking.pages.dev
+          npm run seo:audit -- --mode preview --origin https://netwaypoint.com
           npm run adsense:audit -- --mode off
 
       - name: Upload Playwright report on failure

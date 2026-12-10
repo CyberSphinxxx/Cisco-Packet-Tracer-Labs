@@ -6,7 +6,7 @@
  * verified canonical host when --live is passed with an owner-supplied key.
  *
  * Usage:
- *   node scripts/seo-indexnow.mjs [--dry-run] [--live] [--dist dist] [--origin https://itnetworking.pages.dev] [--prev ../.local-state/seo-manifest.json]
+ *   node scripts/seo-indexnow.mjs [--dry-run] [--live] [--dist dist] [--origin https://netwaypoint.com] [--prev ../.local-state/seo-manifest.json]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -132,7 +132,7 @@ if (isCli) {
   const dryRun = !live || args.includes('--dry-run');
   const siteRoot = fileURLToPath(new URL('..', import.meta.url));
   const distDir = path.resolve(siteRoot, opt('dist', 'dist'));
-  const origin = opt('origin', process.env.PTL_SITE_URL || 'https://itnetworking.pages.dev');
+  const origin = opt('origin', process.env.PTL_SITE_URL || 'https://netwaypoint.com');
   const base = (opt('base', process.env.PTL_BASE ?? '/') || '/').replace(/\/?$/, '/');
   const prevPath = path.resolve(siteRoot, opt('prev', '../.local-state/seo-manifest.json'));
 

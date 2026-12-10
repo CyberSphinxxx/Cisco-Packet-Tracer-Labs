@@ -5,7 +5,7 @@
  * importing Astro runtime modules, enforcing fixtures/audit-cases.json rules.
  *
  * Usage:
- *   node scripts/seo-audit.mjs [--dist dist] [--base /] [--origin https://itnetworking.pages.dev] [--mode production|preview|local|maintenance] [--report path.json]
+ *   node scripts/seo-audit.mjs [--dist dist] [--base /] [--origin https://netwaypoint.com] [--mode production|preview|local|maintenance] [--report path.json]
  */
 import fs from 'node:fs';
 import path from 'node:path';

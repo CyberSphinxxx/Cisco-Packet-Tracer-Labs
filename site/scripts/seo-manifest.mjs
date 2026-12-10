@@ -5,7 +5,7 @@
  * against a previous manifest to list added, modified, and deleted public URLs.
  *
  * Usage:
- *   node scripts/seo-manifest.mjs [--dist dist] [--origin https://itnetworking.pages.dev] [--prev ../.local-state/seo-manifest.json] [--out ../.local-state/seo-manifest.json] [--write]
+ *   node scripts/seo-manifest.mjs [--dist dist] [--origin https://netwaypoint.com] [--prev ../.local-state/seo-manifest.json] [--out ../.local-state/seo-manifest.json] [--write]
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -71,7 +71,7 @@ if (isCli) {
   const writeMode = args.includes('--write');
   const siteRoot = fileURLToPath(new URL('..', import.meta.url));
   const distDir = path.resolve(siteRoot, opt('dist', 'dist'));
-  const origin = opt('origin', process.env.PTL_SITE_URL || 'https://itnetworking.pages.dev');
+  const origin = opt('origin', process.env.PTL_SITE_URL || 'https://netwaypoint.com');
   const prevPath = path.resolve(siteRoot, opt('prev', '../.local-state/seo-manifest.json'));
   const outPath = path.resolve(siteRoot, opt('out', '../.local-state/seo-manifest.json'));
 

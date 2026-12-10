@@ -4,7 +4,7 @@
  * Checks status codes, canonical tags, robots directives, sitemap, 404 handling,
  * and legacy domain 301 redirect without mutating anything or using credentials.
  *
- * Usage: node scripts/seo-smoke.mjs [--origin https://itnetworking.pages.dev] [--legacy https://cisco-packet-tracer-labs.pages.dev] [--timeout 8000]
+ * Usage: node scripts/seo-smoke.mjs [--origin https://netwaypoint.com] [--legacy https://itnetworking.pages.dev,https://cisco-packet-tracer-labs.pages.dev] [--timeout 8000]
  */
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -12,8 +12,11 @@ const opt = (name, dflt) => {
   return i === -1 ? dflt : args[i + 1];
 };
 
-const origin = new URL(opt('origin', 'https://itnetworking.pages.dev')).origin;
-const legacy = opt('legacy', 'https://cisco-packet-tracer-labs.pages.dev');
+const origin = new URL(opt('origin', 'https://netwaypoint.com')).origin;
+const legacyList = opt('legacy', 'https://itnetworking.pages.dev,https://cisco-packet-tracer-labs.pages.dev')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const timeoutMs = Number(opt('timeout', '8000'));
 
 async function checkUrl(url, opts = {}) {
@@ -75,12 +78,13 @@ if (!sitemapRes.ok || sitemapRes.status !== 200 || !sitemapRes.body.includes('<u
   failures.push(`${origin}/sitemap.xml missing or invalid`);
 }
 
-if (legacy) {
-  const legRes = await checkUrl(`${new URL(legacy).origin}/tools/ipv4-subnet-calculator/`);
+for (const legacy of legacyList) {
+  const legacyOrigin = new URL(legacy).origin;
+  const legRes = await checkUrl(`${legacyOrigin}/tools/ipv4-subnet-calculator/`);
   if (!legRes.ok || legRes.status !== 301 || legRes.headers.get('location') !== `${origin}/tools/ipv4-subnet-calculator/`) {
-    failures.push(`Legacy redirect check failed: status=${legRes.status}, location=${legRes.headers?.get('location')}`);
+    failures.push(`Legacy redirect check failed for ${legacyOrigin}: status=${legRes.status}, location=${legRes.headers?.get('location')}`);
   } else {
-    console.log(`301 ${legacy}/tools/ipv4-subnet-calculator/ -> ${legRes.headers.get('location')}`);
+    console.log(`301 ${legacyOrigin}/tools/ipv4-subnet-calculator/ -> ${legRes.headers.get('location')}`);
   }
 }
 

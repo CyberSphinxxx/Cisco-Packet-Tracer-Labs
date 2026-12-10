@@ -1093,7 +1093,7 @@ async function main() {
   let liveProbe = null;
   if (runLiveProbe) {
     liveProbe = [];
-    for (const u of ['https://itnetworking.pages.dev/', 'https://itnetworking.pages.dev/tools/', 'https://itnetworking.pages.dev/speculation-rules.json']) {
+    for (const u of ['https://netwaypoint.com/', 'https://netwaypoint.com/tools/', 'https://netwaypoint.com/speculation-rules.json']) {
       const t0 = performance.now();
       try {
         const resp = await fetch(u);
