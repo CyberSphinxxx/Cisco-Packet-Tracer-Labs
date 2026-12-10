@@ -18,7 +18,7 @@ import {
 } from '../../src/lib/ads/consent';
 import { evaluateAdPlacement } from '../../src/lib/ads/policy';
 
-const PROD_SITE = 'https://itnetworking.pages.dev';
+const PROD_SITE = 'https://netwaypoint.com';
 const VALID_ID = 'ca-pub-1234567890123456'; // Local test fixture only.
 const DEPLOYMENT = { CF_PAGES: '1', CF_PAGES_BRANCH: 'main', CF_PAGES_URL: 'https://a1b2c3d4.itnetworking.pages.dev' };
 
@@ -112,6 +112,9 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
       assertAdConfig({ ...baseEnv, PTL_SITE_URL: 'https://example.org' }, 'https://example.org'),
     ).toThrow(/must match canonical/);
     expect(() =>
+      assertAdConfig({ ...baseEnv, PTL_SITE_URL: 'https://itnetworking.pages.dev' }, 'https://itnetworking.pages.dev'),
+    ).toThrow(/must match canonical/);
+    expect(() =>
       assertAdConfig({ ...baseEnv, PTL_SITE_URL: PROD_SITE, PTL_REDIRECT_TO: 'https://other.example' }, PROD_SITE),
     ).toThrow(/redirect deployment/);
     expect(() =>
@@ -134,6 +137,7 @@ describe('AdSense config & verification parsing (cases 1-13)', () => {
     const verify = { PTL_AD_MODE: 'verify', PTL_ADSENSE_CLIENT: VALID_ID };
     expect(() => assertAdConfig(verify, PROD_SITE)).toThrow(/Cloudflare Pages production project/);
     expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, CF_PAGES_URL: 'https://other-project.pages.dev' }, PROD_SITE)).toThrow(/Cloudflare Pages production project/);
+    expect(assertAdConfig({ ...DEPLOYMENT, ...verify, CF_PAGES_URL: 'https://netwaypoint.com', PTL_SITE_URL: PROD_SITE }, PROD_SITE).emitVerificationMeta).toBe(true);
     expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_SITE_URL: `${PROD_SITE}/elsewhere` }, PROD_SITE)).toThrow(/must match canonical/);
     expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_PRODUCTION_BRANCH: 'preview' }, PROD_SITE)).toThrow(/production branch must be main/);
     expect(() => assertAdConfig({ ...DEPLOYMENT, ...verify, PTL_CANONICAL_ORIGIN: 'https://other-project.pages.dev' }, 'https://other-project.pages.dev')).toThrow(/must match canonical/);

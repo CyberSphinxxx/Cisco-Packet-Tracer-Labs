@@ -24,11 +24,15 @@ function readPngDimensions(filePath: string): { width: number; height: number } 
 }
 
 describe('JSON-LD structured data builders', () => {
-  const site = new URL('https://itnetworking.pages.dev');
+  const site = new URL('https://netwaypoint.com');
 
   it('builds valid schema objects without fake ratings or answer keys (P17, P29)', () => {
+    const siteSchema = websiteSchema(site, '/', 'Home description');
+    expect(siteSchema.name).toBe('NetWaypoint');
+    expect(siteSchema.alternateName).toBe('itnetworking');
+    expect((siteSchema.publisher as Record<string, unknown>).name).toBe('NetWaypoint');
     const schemas = [
-      websiteSchema(site, '/', 'Home description'),
+      siteSchema,
       webApplicationSchema({ name: 'IPv4 subnet calculator', description: 'Calc', pathname: '/tools/ipv4-subnet-calculator/', site }),
       techArticleSchema({ headline: 'IPv4 subnetting', description: 'Hub', pathname: '/topics/subnetting/', site, dateModified: '2026-12-09' }),
       quizLandingSchema({ name: 'CCNA Mock 1', description: '80 items', pathname: '/practice/sets/ccna-v1-1-mock-1/', site, itemCount: 80, estimatedMinutes: 120, difficulty: 'Intermediate' }),

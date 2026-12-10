@@ -142,7 +142,7 @@ describe('practice persistence, backup, review & analytics', () => {
     await store.saveSnapshot({ snapshotKey: fin.snapshotKey, setId: exampleMixed.id, setVersion: 1, contentHash: 'h1', savedAt: 5000, set: exampleMixed });
     await store.saveAttempt(fin);
 
-    const exported = await exportBackup(store, 'https://itnetworking.pages.dev');
+    const exported = await exportBackup(store, 'https://netwaypoint.com');
     const json = JSON.stringify(exported);
 
     // Reject prototype pollution
@@ -169,6 +169,13 @@ describe('practice persistence, backup, review & analytics', () => {
     const target2 = createMemoryPracticeStore();
     const okRes = await importBackup(target2, json, 'replace');
     expect(okRes).toMatchObject({ ok: true, importedAttempts: 1 });
+
+    // Legacy itnetworking.pages.dev backup compatibility
+    const legacyBackup = structuredClone(exported);
+    legacyBackup.origin = 'https://itnetworking.pages.dev';
+    const target3 = createMemoryPracticeStore();
+    const legacyRes = await importBackup(target3, JSON.stringify(legacyBackup), 'replace');
+    expect(legacyRes).toMatchObject({ ok: true, importedAttempts: 1 });
   });
 
   it('targeted indexed store reads match full-scan semantics across empty and populated histories', async () => {

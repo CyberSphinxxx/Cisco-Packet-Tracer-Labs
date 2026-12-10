@@ -51,7 +51,7 @@ describe('navigation policy', () => {
   });
 
   it('rejects unsafe, query, external, download, same-doc, and opt-out anchors', () => {
-    const origin = 'https://itnetworking.pages.dev';
+    const origin = 'https://netwaypoint.com';
     const currentHref = `${origin}/tools/`;
 
     const check = (overrides: Record<string, unknown>) =>

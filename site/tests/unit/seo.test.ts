@@ -37,13 +37,13 @@ describe('indexing policy', () => {
   it('fails production gate when origin is missing or indexing is disabled (P02)', () => {
     expect(() => assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true' }, undefined)).toThrow(/Production SEO gate failed/);
     expect(() =>
-      assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true', CF_PAGES_BRANCH: 'preview' }, 'https://itnetworking.pages.dev'),
+      assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true', CF_PAGES_BRANCH: 'preview' }, 'https://netwaypoint.com'),
     ).toThrow(/Production SEO gate failed/);
     expect(() =>
-      assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true', PTL_INDEXING: 'false' }, 'https://itnetworking.pages.dev'),
+      assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true', PTL_INDEXING: 'false' }, 'https://netwaypoint.com'),
     ).toThrow(/Production SEO gate failed/);
     expect(
-      assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true', CF_PAGES_BRANCH: 'main' }, 'https://itnetworking.pages.dev').indexable,
+      assertProductionSeo({ PTL_REQUIRE_PRODUCTION_SEO: 'true', CF_PAGES_BRANCH: 'main' }, 'https://netwaypoint.com').indexable,
     ).toBe(true);
   });
 });
@@ -53,21 +53,21 @@ describe('canonical normalization & injection defense', () => {
     expect(normalizeCanonicalPath('/tools/ipv4-subnet-calculator/?category=ipv4#top')).toBe('/tools/ipv4-subnet-calculator/');
     expect(normalizeCanonicalPath('/preview//labs')).toBe('/preview/labs/');
     expect(normalizeCanonicalPath('/')).toBe('/');
-    expect(normalizeCanonicalUrl('/preview/tools/vlsm-calculator?x=1', new URL('https://itnetworking.pages.dev'))).toBe(
-      'https://itnetworking.pages.dev/preview/tools/vlsm-calculator/',
+    expect(normalizeCanonicalUrl('/preview/tools/vlsm-calculator?x=1', new URL('https://netwaypoint.com'))).toBe(
+      'https://netwaypoint.com/preview/tools/vlsm-calculator/',
     );
   });
 
   it('rejects external or protocol-relative injection', () => {
     expect(() => normalizeCanonicalPath('//evil.example/foo')).toThrow();
     expect(() => normalizeCanonicalPath('https://evil.example/foo')).toThrow();
-    expect(() => absolute('https://evil.example/og.png', new URL('https://itnetworking.pages.dev'))).toThrow();
+    expect(() => absolute('https://evil.example/og.png', new URL('https://netwaypoint.com'))).toThrow();
   });
 });
 
 describe('resolvePageMetadata', () => {
   const prodEnv = { CF_PAGES_BRANCH: 'main' };
-  const prodSite = 'https://itnetworking.pages.dev';
+  const prodSite = 'https://netwaypoint.com';
 
   it('separates Pagefind noSearchIndex from external search indexability (P07)', () => {
     const meta = resolvePageMetadata({
@@ -80,7 +80,7 @@ describe('resolvePageMetadata', () => {
     });
     expect(meta.indexable).toBe(true);
     expect(meta.robots).toBe('index, follow');
-    expect(meta.canonical).toBe('https://itnetworking.pages.dev/tools/');
+    expect(meta.canonical).toBe('https://netwaypoint.com/tools/');
   });
 
   it('marks search, session, personal, and 404 routes non-indexable without canonical (P08, P11)', () => {
@@ -106,12 +106,12 @@ describe('resolvePageMetadata', () => {
 
   it('supports seoTitle override without duplicating brand suffix', () => {
     expect(formatTitle('IPv4 subnet calculator')).toEqual({
-      fullTitle: 'IPv4 subnet calculator | itnetworking',
+      fullTitle: 'IPv4 subnet calculator | NetWaypoint',
       ogTitle: 'IPv4 subnet calculator',
     });
-    expect(formatTitle('IPv4 subnet calculator', 'IPv4 Subnet Calculator & CIDR Range Tool | itnetworking')).toEqual({
-      fullTitle: 'IPv4 Subnet Calculator & CIDR Range Tool | itnetworking',
-      ogTitle: 'IPv4 Subnet Calculator & CIDR Range Tool | itnetworking',
+    expect(formatTitle('IPv4 subnet calculator', 'IPv4 Subnet Calculator & CIDR Range Tool | NetWaypoint')).toEqual({
+      fullTitle: 'IPv4 Subnet Calculator & CIDR Range Tool | NetWaypoint',
+      ogTitle: 'IPv4 Subnet Calculator & CIDR Range Tool | NetWaypoint',
     });
   });
 
@@ -124,8 +124,8 @@ describe('resolvePageMetadata', () => {
       site: prodSite,
       env: prodEnv,
     });
-    expect(meta.canonical).toBe('https://itnetworking.pages.dev/preview/tools/vlsm-calculator/');
-    expect(meta.ogImage).toBe('https://itnetworking.pages.dev/preview/og-default.png');
+    expect(meta.canonical).toBe('https://netwaypoint.com/preview/tools/vlsm-calculator/');
+    expect(meta.ogImage).toBe('https://netwaypoint.com/preview/og-default.png');
   });
 
   it('validates optional Google and Bing verification tokens safely', () => {

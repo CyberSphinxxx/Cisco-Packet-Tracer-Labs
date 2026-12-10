@@ -98,7 +98,7 @@ describe('write-headers.mjs', () => {
     fs.writeFileSync(path.join(dir, 'index.html'), '<script data-csp-allow>theme()</script>');
     const prod = spawnSync(process.execPath, [path.join(SITE_ROOT, 'scripts/write-headers.mjs'), dir], {
       encoding: 'utf8',
-      env: { ...process.env, PTL_SITE_URL: 'https://itnetworking.pages.dev', CF_PAGES_BRANCH: 'main' },
+      env: { ...process.env, PTL_SITE_URL: 'https://netwaypoint.com', CF_PAGES_BRANCH: 'main' },
     });
     const prodHeaders = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
     expect(prod.status, prod.stderr).toBe(0);
@@ -109,7 +109,7 @@ describe('write-headers.mjs', () => {
 
     const prev = spawnSync(process.execPath, [path.join(SITE_ROOT, 'scripts/write-headers.mjs'), dir], {
       encoding: 'utf8',
-      env: { ...process.env, PTL_SITE_URL: 'https://itnetworking.pages.dev', CF_PAGES_BRANCH: 'preview' },
+      env: { ...process.env, PTL_SITE_URL: 'https://netwaypoint.com', CF_PAGES_BRANCH: 'preview' },
     });
     const prevHeaders = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
     fs.rmSync(dir, { recursive: true, force: true });
@@ -139,18 +139,18 @@ describe('write-headers.mjs', () => {
     });
 
     it('sends every path to the same path on the new origin with a 301', () => {
-      const r = build('https://itnetworking.pages.dev');
+      const r = build('https://netwaypoint.com');
       expect(r.status, r.stderr).toBe(0);
-      expect(r.redirects).toBe('/* https://itnetworking.pages.dev/:splat 301\n');
+      expect(r.redirects).toBe('/* https://netwaypoint.com/:splat 301\n');
       expect(r.headers).toBe(true);
     });
 
     it('normalises a trailing slash and surrounding spaces', () => {
-      expect(build('  https://itnetworking.pages.dev/  ').redirects).toBe('/* https://itnetworking.pages.dev/:splat 301\n');
+      expect(build('  https://netwaypoint.com/  ').redirects).toBe('/* https://netwaypoint.com/:splat 301\n');
     });
 
     it('refuses values that are not a plain http(s) origin', () => {
-      for (const bad of ['itnetworking.pages.dev', 'javascript:alert(1)', 'https://a.example/?x=1', 'https://a.example/#x', 'https://user:pw@a.example', 'https://a.example\n/* /evil 200']) {
+      for (const bad of ['netwaypoint.com', 'javascript:alert(1)', 'https://a.example/?x=1', 'https://a.example/#x', 'https://user:pw@a.example', 'https://a.example\n/* /evil 200']) {
         const r = build(bad);
         expect(r.status, bad).toBe(1);
         expect(r.stderr, bad).toContain('PTL_REDIRECT_TO must be');

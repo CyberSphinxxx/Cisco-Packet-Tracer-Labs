@@ -42,7 +42,7 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
       await expect(page.locator('.site-footer .footer-col-heading', { hasText: heading })).toBeVisible();
     }
     const footerLabels = [
-      'About itnetworking',
+      'About NetWaypoint',
       'Privacy Policy',
       'Terms of Use',
       'Licensing & Credits',

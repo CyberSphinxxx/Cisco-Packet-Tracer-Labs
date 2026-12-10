@@ -15,19 +15,19 @@ describe('SEO manifest normalization & diffing', () => {
 
   it('detects added, modified, and deleted public canonical URLs (P23)', () => {
     const prev = {
-      'https://itnetworking.pages.dev/': 'aaa',
-      'https://itnetworking.pages.dev/old-page/': 'bbb',
-      'https://itnetworking.pages.dev/tools/ipv4-subnet-calculator/': 'ccc',
+      'https://netwaypoint.com/': 'aaa',
+      'https://netwaypoint.com/old-page/': 'bbb',
+      'https://netwaypoint.com/tools/ipv4-subnet-calculator/': 'ccc',
     };
     const curr = {
-      'https://itnetworking.pages.dev/': 'aaa',
-      'https://itnetworking.pages.dev/tools/ipv4-subnet-calculator/': 'ddd',
-      'https://itnetworking.pages.dev/topics/subnetting/': 'eee',
+      'https://netwaypoint.com/': 'aaa',
+      'https://netwaypoint.com/tools/ipv4-subnet-calculator/': 'ddd',
+      'https://netwaypoint.com/topics/subnetting/': 'eee',
     };
     const diff = diffManifests(prev, curr);
-    expect(diff.added).toEqual(['https://itnetworking.pages.dev/topics/subnetting/']);
-    expect(diff.modified).toEqual(['https://itnetworking.pages.dev/tools/ipv4-subnet-calculator/']);
-    expect(diff.deleted).toEqual(['https://itnetworking.pages.dev/old-page/']);
+    expect(diff.added).toEqual(['https://netwaypoint.com/topics/subnetting/']);
+    expect(diff.modified).toEqual(['https://netwaypoint.com/tools/ipv4-subnet-calculator/']);
+    expect(diff.deleted).toEqual(['https://netwaypoint.com/old-page/']);
   });
 });
 
@@ -35,24 +35,24 @@ describe('IndexNow filtering, dry-run & mocked HTTP submission (P22)', () => {
   it('rejects foreign origins, query URLs, and private/noindex routes', () => {
     const { accepted, rejected } = filterEligibleUrls(
       [
-        'https://itnetworking.pages.dev/tools/ipv4-subnet-calculator/',
+        'https://netwaypoint.com/tools/ipv4-subnet-calculator/',
         'https://evil.example/tools/ipv4-subnet-calculator/',
-        'https://itnetworking.pages.dev/search/?q=ospf',
-        'https://itnetworking.pages.dev/practice/session/',
-        'https://itnetworking.pages.dev/404/',
+        'https://netwaypoint.com/search/?q=ospf',
+        'https://netwaypoint.com/practice/session/',
+        'https://netwaypoint.com/404/',
       ],
-      'https://itnetworking.pages.dev',
+      'https://netwaypoint.com',
       '/',
     );
-    expect(accepted).toEqual(['https://itnetworking.pages.dev/tools/ipv4-subnet-calculator/']);
+    expect(accepted).toEqual(['https://netwaypoint.com/tools/ipv4-subnet-calculator/']);
     expect(rejected).toHaveLength(4);
   });
 
   it('performs zero network requests in dry-run mode', async () => {
     const fetchSpy = vi.fn();
     const res = await submitIndexNowBatch({
-      host: 'itnetworking.pages.dev',
-      urlList: ['https://itnetworking.pages.dev/topics/subnetting/'],
+      host: 'netwaypoint.com',
+      urlList: ['https://netwaypoint.com/topics/subnetting/'],
       dryRun: true,
       fetchImpl: fetchSpy as unknown as typeof fetch,
     });
@@ -67,10 +67,10 @@ describe('IndexNow filtering, dry-run & mocked HTTP submission (P22)', () => {
       .mockResolvedValueOnce({ status: 429 })
       .mockResolvedValueOnce({ status: 202 });
     const okRes = await submitIndexNowBatch({
-      host: 'itnetworking.pages.dev',
+      host: 'netwaypoint.com',
       key: 'abc123456789',
-      keyLocation: 'https://itnetworking.pages.dev/abc123456789.txt',
-      urlList: ['https://itnetworking.pages.dev/topics/subnetting/'],
+      keyLocation: 'https://netwaypoint.com/abc123456789.txt',
+      urlList: ['https://netwaypoint.com/topics/subnetting/'],
       dryRun: false,
       fetchImpl: retryFetch as unknown as typeof fetch,
       baseDelayMs: 1,
@@ -81,10 +81,10 @@ describe('IndexNow filtering, dry-run & mocked HTTP submission (P22)', () => {
     const authFetch = vi.fn().mockResolvedValue({ status: 403 });
     await expect(
       submitIndexNowBatch({
-        host: 'itnetworking.pages.dev',
+        host: 'netwaypoint.com',
         key: 'abc123456789',
-        keyLocation: 'https://itnetworking.pages.dev/abc123456789.txt',
-        urlList: ['https://itnetworking.pages.dev/topics/subnetting/'],
+        keyLocation: 'https://netwaypoint.com/abc123456789.txt',
+        urlList: ['https://netwaypoint.com/topics/subnetting/'],
         dryRun: false,
         fetchImpl: authFetch as unknown as typeof fetch,
         baseDelayMs: 1,
