@@ -1,6 +1,6 @@
 # Repository Instructions for Contributors and Coding Agents
 
-This repository hosts **itnetworking** (`https://itnetworking.pages.dev`), an open educational library of Cisco Packet Tracer laboratories, networking reference guides, interactive browser tools, and the Practice Center.
+This repository hosts **NetWaypoint** (`https://netwaypoint.com`, formerly `itnetworking`), an open educational library of Cisco Packet Tracer laboratories, networking reference guides, interactive browser tools, and the Practice Center.
 
 ## Canonical Content & Architecture
 
@@ -19,7 +19,7 @@ This repository hosts **itnetworking** (`https://itnetworking.pages.dev`), an op
 - **Original content only:** Never commit proprietary NetAcad `.pka` packages, commercial exam dumps, answer keys, or copied textbook prose. Follow [docs/provenance-and-licensing.md](docs/provenance-and-licensing.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Simulator verification honesty:** Never fabricate Packet Tracer runs, console outputs, or `tested_pass` claims. Labs without live Packet Tracer verification logs in `verification/simulator/` must remain `not_tested`. Use [templates/simulator-evidence.md](templates/simulator-evidence.md).
 - **Practice Center compatibility:** Preserve existing assessment IDs, question IDs, primary scoring domains, LocalStorage keys (`ptl-theme`, `ptl-practice:prefs:v1`, `ptl-practice:offline-sets:v1`), and IndexedDB schema (`ptl-practice` v1). Increment `setVersion` when editing published items.
-- **SEO & AdSense safeguards:** Preserve production canonical URLs (`https://itnetworking.pages.dev`), preview `noindex` safeguards, strict CSP, and fail-closed ad controls (`PTL_AD_MODE=off` default, `LIVE_ADS_HARD_DISABLED = true`, default-deny inventory in [maintenance/policies/advertising-inventory.json](maintenance/policies/advertising-inventory.json)). Never enable live ads or weaken consent gates. Also avoid modifying `docs/binary-subnet-math.md` without re-reviewing its pinned inventory entry.
+- **SEO & AdSense safeguards:** Preserve production canonical URLs (`https://netwaypoint.com`), preview `noindex` safeguards, strict CSP, and fail-closed ad controls (`PTL_AD_MODE=off` default, `LIVE_ADS_HARD_DISABLED = true`, default-deny inventory in [maintenance/policies/advertising-inventory.json](maintenance/policies/advertising-inventory.json)). Never enable live ads or weaken consent gates. Also avoid modifying `docs/binary-subnet-math.md` without re-reviewing its pinned inventory entry.
 - **Authorization boundaries:** Never push, force-push, commit, create PRs, deploy to Cloudflare, rewrite Git history, submit live IndexNow requests, or delete external backups without explicit user authorization. Report security or copyright concerns per [SECURITY.md](SECURITY.md).
 
 ## Required Validation Commands

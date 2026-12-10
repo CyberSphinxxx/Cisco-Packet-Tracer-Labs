@@ -41,22 +41,22 @@ Run builds sequentially (do not run concurrent `astro build` commands against th
    ```
 2. **Canonical production build (`off` mode):**
    ```bash
-   PTL_SITE_URL="https://itnetworking.pages.dev" PTL_REQUIRE_PRODUCTION_SEO="true" CF_PAGES_BRANCH="main" PTL_AD_MODE="off" npm run build
+   PTL_SITE_URL="https://netwaypoint.com" PTL_REQUIRE_PRODUCTION_SEO="true" CF_PAGES_BRANCH="main" PTL_AD_MODE="off" npm run build
    npm run verify:dist
-   npm run seo:audit -- --mode production --origin https://itnetworking.pages.dev
+   npm run seo:audit -- --mode production --origin https://netwaypoint.com
    npm run adsense:audit -- --mode off
    ```
 3. **Preview branch isolation check:**
    ```bash
-   PTL_SITE_URL="https://itnetworking.pages.dev" CF_PAGES_BRANCH="preview-check" PTL_AD_MODE="off" npm run build
-   npm run seo:audit -- --mode preview --origin https://itnetworking.pages.dev
+   PTL_SITE_URL="https://netwaypoint.com" CF_PAGES_BRANCH="preview-check" PTL_AD_MODE="off" npm run build
+   npm run seo:audit -- --mode preview --origin https://netwaypoint.com
    npm run adsense:audit -- --mode off
    ```
 4. **Non-root base path check:**
    ```bash
-   PTL_SITE_URL="https://itnetworking.pages.dev" PTL_BASE="/preview/" PTL_AD_MODE="off" npm run build
+   PTL_SITE_URL="https://netwaypoint.com" PTL_BASE="/preview/" PTL_AD_MODE="off" npm run build
    npm run verify:dist -- --base /preview/
-   npm run seo:audit -- --mode production --origin https://itnetworking.pages.dev --base /preview/
+   npm run seo:audit -- --mode production --origin https://netwaypoint.com --base /preview/
    npm run adsense:audit -- --mode off
    ```
 

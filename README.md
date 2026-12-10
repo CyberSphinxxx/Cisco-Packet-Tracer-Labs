@@ -1,14 +1,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/public/brand/logo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="site/public/brand/logo-light.svg" />
-  <img alt="itnetworking" src="site/public/brand/logo-light.svg" height="44" />
+  <img alt="NetWaypoint" src="site/public/brand/logo-light.svg" height="44" />
 </picture>
 
-# itnetworking
+# NetWaypoint
 
-**Packet Tracer labs and networking tools.** Website: <https://itnetworking.pages.dev>
+**Your path to networking mastery.** Website: <https://netwaypoint.com> *(formerly itnetworking)*
 
-An open, comprehensive, beginner-friendly Cisco Packet Tracer laboratory curriculum and reference library designed for Bachelor of Science in Information Technology (BSIT) students and independent networking learners.
+An open, free platform for learning computer networking through hands-on Cisco Packet Tracer labs, interactive browser tools, CCNA preparation, visual explanations, and structured learning paths — designed for Bachelor of Science in Information Technology (BSIT) students and independent networking learners.
 
 ---
 
@@ -93,7 +93,7 @@ See **[docs/lab-index.md](docs/lab-index.md)** for the complete catalog across a
 
 ## 📝 Networking Practice Center (`/practice/`)
 
-- **49 Assessment Sets / 950 Original Items**: Integrated into the website at [`/practice/`](https://itnetworking.pages.dev/practice/) (`site/src/content/practice/sets/`), spanning CCNA 200-301 v1.1 & v2.0 mocks and domain assessments, ITN/SRWE/ENSA course practice, topic drills, structured skills checks, and troubleshooting scenarios graded completely in the browser.
+- **49 Assessment Sets / 950 Original Items**: Integrated into the website at [`/practice/`](https://netwaypoint.com/practice/) (`site/src/content/practice/sets/`), spanning CCNA 200-301 v1.1 & v2.0 mocks and domain assessments, ITN/SRWE/ENSA course practice, topic drills, structured skills checks, and troubleshooting scenarios graded completely in the browser.
 
 ---
 

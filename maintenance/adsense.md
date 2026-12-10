@@ -1,6 +1,6 @@
 # Google AdSense Readiness & Owner Controls
 
-Operational reference consolidating the repository's AdSense compliance architecture, ownership verification workflow, and remaining owner-controlled steps for `https://itnetworking.pages.dev`.
+Operational reference consolidating the repository's AdSense compliance architecture, ownership verification workflow, and remaining owner-controlled steps for `https://netwaypoint.com`.
 
 > **Current Status:** Live advertising is **hard-disabled** (`LIVE_ADS_HARD_DISABLED = true` in `site/src/lib/ads/consent.ts`). Google AdSense site approval has **not** been obtained or verified, and no ad network scripts are emitted in any mode.
 
@@ -12,7 +12,7 @@ Controlled by `PTL_AD_MODE` and validated fail-closed in `site/src/lib/ads/confi
 |---|---|---|
 | `off` *(default)* | Ad-free across all pages. Zero ad slots, ad scripts, verification tags, or `ads.txt`. | Safe default for local development, CI, and production until ownership verification. |
 | `mock` | Emits inert, labeled preview slots (`Advertisement preview (no live ads)`) only on reviewed routes in [policies/advertising-inventory.json](policies/advertising-inventory.json). | Requires a local `noindex` build with no `PTL_SITE_URL` and no `CF_PAGES*` environment variables. |
-| `verify` | Emits `<meta name="google-adsense-account">` on the indexable canonical homepage only, plus optional root `ads.txt`. | Requires canonical `https://itnetworking.pages.dev`, root `PTL_BASE=/`, `main` branch, Cloudflare Pages `itnetworking` project env vars, and a valid `PTL_ADSENSE_CLIENT` (`ca-pub-` + 16 non-zero digits). |
+| `verify` | Emits `<meta name="google-adsense-account">` on the indexable canonical homepage only, plus optional root `ads.txt`. | Requires canonical `https://netwaypoint.com`, root `PTL_BASE=/`, `main` branch, Cloudflare Pages `itnetworking` project env vars (`CF_PAGES_URL` may still expose `*.itnetworking.pages.dev` or `https://netwaypoint.com`), and a valid `PTL_ADSENSE_CLIENT` (`ca-pub-` + 16 non-zero digits). |
 | Any other value | Fails the build immediately (`Ad configuration gate failed`). | Prevents accidental activation (e.g., `live`, `on`, `true`, newlines). Legacy `PTL_ADS` is ignored. |
 
 ## 2. Placement Policy & Review Inventory
@@ -33,9 +33,9 @@ Controlled by `PTL_AD_MODE` and validated fail-closed in `site/src/lib/ads/confi
 
 Owner-controlled steps before and during AdSense site review:
 
-- [ ] **Resolve remaining owner content, privacy & placement checks:** Confirm provenance for the `PTL-0001` `topology.png` image asset if not separately established and reconcile or document the `PTL-0001` root `.pkt` file-size note (`64,145` B on disk vs `65,846` B in `PTL-0001-SIMULATOR-RESULTS.md`; note that owner confirmation of `.pkt` ownership and CC BY-SA 4.0 redistribution was recorded on `2026-12-10`); confirm Cloudflare request logging, mailbox retention, and younger-audience applicability match `site/src/pages/privacy.astro`; and record owner visual/placement re-review sign-off for `/docs/binary-subnet-math/` following shared-layout updates (including the redesigned multi-column footer and `95ae93a516f2418282f981523771e250d50719ad` baseline). The 950-item independent Practice Center technical/originality review and single-choice option-position rebalancing (`189/188/189/188` across positions `0–3`) are complete.
-- [ ] **Deploy reviewed ad-free baseline (`off` mode):** Deploy with `PTL_SITE_URL=https://itnetworking.pages.dev` and `PTL_REQUIRE_PRODUCTION_SEO=true`. Verify live maintainer contact links (`John Lemar Gonzales`, `johnlemargonzales@gmail.com`), GitHub Issue links, Privacy Policy, HTTPS, sitemap, robots, and Cloudflare bot/WAF settings allowing Google crawlers.
-- [ ] **Register site in AdSense:** Add `itnetworking.pages.dev` in the owner's AdSense dashboard (Cloudflare `pages.dev` is on the Public Suffix List).
+- [ ] **Resolve remaining owner content, privacy & placement checks:** Confirm provenance for the `PTL-0001` `topology.png` image asset if not separately established and reconcile or document the `PTL-0001` root `.pkt` file-size note (`64,145` B on disk vs `65,846` B in `PTL-0001-SIMULATOR-RESULTS.md`; note that owner confirmation of `.pkt` ownership and CC BY-SA 4.0 redistribution was recorded on `2026-12-10`); confirm Cloudflare request logging, mailbox retention, and younger-audience applicability match `site/src/pages/privacy.astro`; and record owner visual/placement re-review sign-off for `/docs/binary-subnet-math/` following shared-layout updates (including the redesigned multi-column footer, NetWaypoint header/footer brand updates, and `95ae93a516f2418282f981523771e250d50719ad` baseline). The 950-item independent Practice Center technical/originality review and single-choice option-position rebalancing (`189/188/189/188` across positions `0–3`) are complete.
+- [ ] **Deploy reviewed ad-free baseline (`off` mode):** Deploy with `PTL_SITE_URL=https://netwaypoint.com` and `PTL_REQUIRE_PRODUCTION_SEO=true`. Verify live maintainer contact links (`John Lemar Gonzales`, `johnlemargonzales@gmail.com`), GitHub Issue links, Privacy Policy, HTTPS, sitemap, robots, and Cloudflare bot/WAF settings allowing Google crawlers.
+- [ ] **Register site in AdSense:** Add `netwaypoint.com` in the owner's AdSense dashboard after connecting the custom domain and verifying HTTPS.
 - [ ] **Enable verification-only build:** In Cloudflare Pages **Production** (`itnetworking` project, `main` branch only), set:
   - `PTL_AD_MODE=verify`
   - `PTL_ADSENSE_CLIENT=<owner ca-pub-################>`

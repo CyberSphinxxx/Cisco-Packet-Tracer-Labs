@@ -1,6 +1,6 @@
 # Repository Maintenance Documentation
 
-Internal operational documentation for **itnetworking** (`https://itnetworking.pages.dev`). These files are tracked for maintainers and contributors, and are excluded from the published website distribution (`site/dist/`).
+Internal operational documentation for **NetWaypoint** (`https://netwaypoint.com`, formerly `itnetworking`). These files are tracked for maintainers and contributors, and are excluded from the published website distribution (`site/dist/`).
 
 ## Contents
 

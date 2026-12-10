@@ -1,6 +1,6 @@
 # Contributing to Cisco Packet Tracer Labs
 
-Thank you for your interest in improving **itnetworking**! This repository provides open, accurate, high-quality educational guides and topologies for BSIT students and independent networking learners.
+Thank you for your interest in improving **NetWaypoint** (formerly itnetworking)! This repository provides open, accurate, high-quality educational guides and topologies for BSIT students and independent networking learners.
 
 ---
 

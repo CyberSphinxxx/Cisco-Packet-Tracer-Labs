@@ -1,5 +1,5 @@
 # ==============================================================================
-# itnetworking (Cisco Packet Tracer labs) - Git Ignore Configuration
+# NetWaypoint (Cisco Packet Tracer labs, formerly itnetworking) - Git Ignore Configuration
 # ==============================================================================
 
 # Python bytecode, packaging, and root-scoped build artifacts

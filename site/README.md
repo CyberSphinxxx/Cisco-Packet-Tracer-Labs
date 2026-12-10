@@ -1,6 +1,6 @@
 # Website (`site/`)
 
-Static [Astro](https://astro.build/) website for **itnetworking** (Packet Tracer labs and networking tools). The name lives in one place: `SITE_NAME`, `SHORT_NAME` and `TAGLINE` in `src/lib/site.ts`. Every page is generated at build time from the canonical repository content:
+Static [Astro](https://astro.build/) website for **NetWaypoint** (formerly `itnetworking`). The name lives in one place: `SITE_NAME`, `SHORT_NAME` and `TAGLINE` in `src/lib/site.ts`. Every page is generated at build time from the canonical repository content:
 
 | Source (edit these) | Generated page |
 |---|---|
@@ -46,14 +46,14 @@ python tools/scan_public_release_hygiene.py --root .
 
 | Variable | Default | Effect |
 |---|---|---|
-| `PTL_SITE_URL` | unset | Production origin, `https://itnetworking.pages.dev`. **Unset means no canonical URLs, no sitemap, `noindex` on every page and `Disallow: /` in robots.txt.** Set it only for the real production deployment. |
+| `PTL_SITE_URL` | unset | Production origin, `https://netwaypoint.com`. **Unset means no canonical URLs, no sitemap, `noindex` on every page and `Disallow: /` in robots.txt.** Set it only for the real production deployment. |
 | `PTL_PRODUCTION_BRANCH` | `main` | On Cloudflare Pages, any other branch (`CF_PAGES_BRANCH`) is built `noindex`. |
 | `PTL_INDEXING` | unset | Set to `false` to force `noindex` even in production. |
 | `PTL_BASE` | `/` | Serve the site under a sub-path. |
 | `PTL_REPO_URL` | `https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs` | Used for "view source" and evidence links. |
 | `PTL_SOURCE_REF` | `CF_PAGES_COMMIT_SHA`, then `GITHUB_SHA`, then `main` | Git ref in GitHub links, so preview builds link to the commit they were built from. |
 | `PTL_REPO_ROOT` | parent of `site/` | Content root (tests point it at fixtures). |
-| `PTL_REDIRECT_TO` | unset | Moved address. When set (e.g. `https://itnetworking.pages.dev`), the build writes `dist/_redirects` containing `/* <origin>/:splat 301`, so every path on this deployment redirects to the same path there. Must be a plain `http(s)` origin; anything else fails the build. |
+| `PTL_REDIRECT_TO` | unset | Moved address. When set (e.g. `https://netwaypoint.com`), the build writes `dist/_redirects` containing `/* <origin>/:splat 301`, so every path on this deployment redirects to the same path there. Must be a plain `http(s)` origin; anything else fails the build. Keep unset on the primary project serving `netwaypoint.com`. |
 | `PTL_AD_MODE` | `off` | `off` disables ads. `mock` produces reviewed inert slots in a local noindex build. `verify` produces ownership proof on the canonical production build. |
 
 ## Design
@@ -83,7 +83,7 @@ The shared site entry loads the explorer through `src/scripts/network-explorer-l
 
 ## Cloudflare Pages
 
-The site lives at **<https://itnetworking.pages.dev>**: the Pages project `itnetworking`, connected to this repository with these settings:
+The site lives at **<https://netwaypoint.com>**: the Pages project `itnetworking` (with `netwaypoint.com` attached as its custom domain), connected to this repository with these settings:
 
 | Setting | Value |
 |---|---|
@@ -91,13 +91,13 @@ The site lives at **<https://itnetworking.pages.dev>**: the Pages project `itnet
 | Root directory | *(repository root, leave empty)*. The build reads `labs/`, `projects/`, `learning-paths/` and `docs/` next to `site/`. |
 | Build command | `cd site && npm ci && npm run build` |
 | Build output directory | `site/dist` |
-| Environment variables | `NODE_VERSION=22` (the v3 build image default is already 22.x), and `PTL_SITE_URL=https://itnetworking.pages.dev` for **Production only** |
+| Environment variables | `NODE_VERSION=22` (the v3 build image default is already 22.x), `PTL_SITE_URL=https://netwaypoint.com`, `PTL_REQUIRE_PRODUCTION_SEO=true`, `PTL_PRODUCTION_BRANCH=main`, and `PTL_AD_MODE=off` for **Production only** |
 
 `dist/_headers` (generated) sets a Content-Security-Policy, `nosniff`, a referrer policy, `attachment` for `.pkt` files and long-lived caching for hashed assets. Preview deployments are `noindex` automatically. Verify on a preview deployment that downloads, search and headers behave as expected before attaching a custom domain.
 
-### The old address
+### Legacy addresses
 
-A `*.pages.dev` name cannot be renamed, so the original project `cisco-packet-tracer-labs` stays, only to forward old links. It builds the same commit with `PTL_REDIRECT_TO=https://itnetworking.pages.dev` (Production) and no `PTL_SITE_URL`, so every `https://cisco-packet-tracer-labs.pages.dev/<path>` answers with a 301 to `https://itnetworking.pages.dev/<path>`. Keep that project; deleting it would break existing links.
+A `*.pages.dev` name cannot be renamed, so the legacy redirect project `cisco-packet-tracer-labs` stays, only to forward old links. It builds the same commit with `PTL_REDIRECT_TO=https://netwaypoint.com` (Production) and no `PTL_SITE_URL`, so every `https://cisco-packet-tracer-labs.pages.dev/<path>` answers with a 301 to `https://netwaypoint.com/<path>`. Do not set `PTL_REDIRECT_TO` on the primary `itnetworking` project while it serves `netwaypoint.com`; see [maintenance/deployment.md](../maintenance/deployment.md) for the hostname-specific redirect architecture for `itnetworking.pages.dev`.
 
 ## Licensing
 

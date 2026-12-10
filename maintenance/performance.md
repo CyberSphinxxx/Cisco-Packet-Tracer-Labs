@@ -1,6 +1,6 @@
 # Navigation & Performance Architecture
 
-Maintainer guide for the navigation, caching, asset delivery, controller lifecycle, and Practice Center storage architecture of **itnetworking** (`https://itnetworking.pages.dev`). Excluded from `site/dist/`.
+Maintainer guide for the navigation, caching, asset delivery, controller lifecycle, and Practice Center storage architecture of **NetWaypoint** (`https://netwaypoint.com`, formerly `itnetworking`). Excluded from `site/dist/`.
 
 ## Selected Architecture: Optimized Native Navigation (`PTL_NAV_MODE=native`)
 
@@ -44,7 +44,7 @@ Raw measurements, CDP traces, and detailed reports live under gitignored `.local
 ## Rollback & Post-Deploy Production Verification
 
 - **Code / build rollback:** Every navigation/performance module is additive or gated cleanly (`lifecycle.ts`, `prefetch.ts`, `headers-policy.mjs`, `mode-core.mjs`). If an optimization causes issues on Pages, roll back via Cloudflare Pages "Rollback to this deployment" on the prior verified green deployment, or revert the PR and re-run `maintenance/release-checklist.md`.
-- **Owner post-deploy checklist (manual production checks on `https://itnetworking.pages.dev`):**
+- **Owner post-deploy checklist (manual production checks on `https://netwaypoint.com`):**
   1. Verify response headers (`Cache-Control`, `Speculation-Rules`, `Content-Security-Policy` hash-only, `X-Robots-Tag`) on `/`, `/labs/`, `/practice/session/`, `/tools/password-generator/`, `/_astro/*`, `/speculation-rules.json`, and `/practice/sw.js`.
   2. Test real unattached Chrome desktop & Android/mobile browsing (where full Speculation Rules prerender & native BFCache activate outside DevTools) across Home -> Tools -> Calculator, Labs -> Lab detail, Practice Hub -> Session -> Progress, and History Back/Forward.
   3. Confirm Search (`/search/` and header modal `/` shortcut), Practice offline SW save/load, and ad mode (`PTL_AD_MODE=off` default) behave cleanly with zero console/CSP errors.

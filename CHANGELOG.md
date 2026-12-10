@@ -1,6 +1,6 @@
 # Changelog
 
-All notable repository milestones for **itnetworking** (`Cisco-Packet-Tracer-Labs`).
+All notable repository milestones for **NetWaypoint** (formerly `itnetworking`; repository `Cisco-Packet-Tracer-Labs`).
 
 ## Unreleased — Repository Maintenance & Structural Cleanup
 

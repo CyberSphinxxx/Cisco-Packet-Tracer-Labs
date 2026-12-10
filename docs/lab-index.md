@@ -1,4 +1,4 @@
-# Lab Index — itnetworking
+# Lab Index — NetWaypoint
 
 This index catalogs the educational Packet Tracer lab guides available in this repository.
 
