@@ -54,10 +54,12 @@ test.describe('Practice Center discovery, filters, and navigation', () => {
 
     await expect(page.locator('[data-hub-starter]')).toBeVisible();
     await expect(page.locator('[data-prac-status]')).toContainText(/Showing (?:all )?49/);
+    await expect(page.locator('.prac-catalog-group')).toHaveCount(6);
 
     // Filter by topic
     await page.locator('[data-prac-track]').selectOption('topic');
     await expect(page.locator('[data-prac-status]')).toContainText('Showing 12 of 49');
+    await expect(page.locator('.prac-catalog-group:not([hidden])')).toHaveCount(1);
 
     // Text filter within topic
     await page.locator('[data-prac-q]').fill('OSPF');
@@ -66,6 +68,7 @@ test.describe('Practice Center discovery, filters, and navigation', () => {
     // Reset filters
     await page.locator('[data-prac-reset]').click();
     await expect(page.locator('[data-prac-status]')).toContainText(/Showing (?:all )?49/);
+    await expect(page.locator('.prac-catalog-group:not([hidden])')).toHaveCount(6);
 
     // Visit CCNA track & toggle v1.1 / v2.0 blueprints
     await page.goto('/practice/ccna/');
@@ -151,11 +154,21 @@ test.describe('Practice runner: item types, study checks, resume, timed isolatio
     await expect(page).toHaveURL(/\/practice\/results\/\?attempt=/);
     await expect(page.locator('[data-res-kpis] .prac-kpi').first()).toBeVisible();
     await expect(page.locator('[data-res-review-list] > *').first()).toBeVisible();
+    await expect(page.locator('[data-res-review-list] .status-badge').first()).toBeVisible();
 
-    // Test review filters on results page
+    // Test review filters on results page (including semantic filters & expand/collapse all)
     await page.locator('[data-review-filter="flagged"]').click();
     await expect(page.locator('[data-res-review-list] > *')).toHaveCount(1);
+    await page.locator('[data-review-filter="incorrect"]').click();
+    await expect(page.locator('[data-res-review-list] [data-grade-state="incorrect"]')).toHaveCount(0);
+    await page.locator('[data-review-filter="partial"]').click();
+    await expect(page.locator('[data-res-review-list] [data-grade-state="partial"]')).toHaveCount(0);
     await page.locator('[data-review-filter="all"]').click();
+
+    await page.locator('[data-res-collapse-all]').click();
+    await expect(page.locator('[data-res-review-list] details[open]')).toHaveCount(0);
+    await page.locator('[data-res-expand-all]').click();
+    await expect(page.locator('[data-res-review-list] details[open]').first()).toBeVisible();
 
     expect(errors).toEqual([]);
   });
