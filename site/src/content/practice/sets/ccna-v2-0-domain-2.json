@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v2-0-domain-2",
   "slug": "ccna-v2-0-domain-2",
@@ -20,7 +20,15 @@
     },
     "cisco-sw": {
       "title": "Cisco Catalyst Switching Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
+    },
+    "ieee8023": {
+      "title": "IEEE 802.3 Ethernet Working Group",
+      "url": "https://www.ieee802.org/3/"
+    },
+    "cisco-l2": {
+      "title": "Cisco Catalyst 9300 IOS XE Layer 2 Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
     }
   },
   "items": [
@@ -31,17 +39,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.a" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0019"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0019"
+      ],
       "explanation": "On Catalyst multilayer switches, 'no switchport' converts a Layer 2 interface into a Layer 3 routed port that accepts an 'ip address'.",
       "options": [
-        { "id": "a", "text": "no switchport" },
-        { "id": "b", "text": "switchport mode routed" },
-        { "id": "c", "text": "interface Vlan 24" },
-        { "id": "d", "text": "ip routing interface" }
+        {
+          "id": "c",
+          "text": "interface Vlan 24"
+        },
+        {
+          "id": "b",
+          "text": "switchport mode routed"
+        },
+        {
+          "id": "a",
+          "text": "no switchport"
+        },
+        {
+          "id": "d",
+          "text": "ip routing interface"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-02",
@@ -50,17 +81,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.d" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0019", "PTL-0049"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.d"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0019",
+        "PTL-0049"
+      ],
       "explanation": "For an SVI to reach up/up, VLAN 40 must exist in the VLAN database AND at least one access or trunk port carrying VLAN 40 must be up/up (forwarding).",
       "options": [
-        { "id": "a", "text": "VLAN 40 does not exist or has zero up/up access or trunk ports carrying it" },
-        { "id": "b", "text": "The SVI requires 'encapsulation dot1q 40'" },
-        { "id": "c", "text": "SVIs cannot use /24 subnet masks" },
-        { "id": "d", "text": "HSRP must be configured before an SVI comes up" }
+        {
+          "id": "c",
+          "text": "SVIs cannot use /24 subnet masks"
+        },
+        {
+          "id": "d",
+          "text": "HSRP must be configured before an SVI comes up"
+        },
+        {
+          "id": "b",
+          "text": "The SVI requires 'encapsulation dot1q 40'"
+        },
+        {
+          "id": "a",
+          "text": "VLAN 40 does not exist or has zero up/up access or trunk ports carrying it"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-03",
@@ -69,9 +124,18 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.b" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0044"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0044"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative SW-A show interfaces trunk",
@@ -79,12 +143,26 @@
       },
       "explanation": "VLAN 50 is omitted from 'Vlans allowed on trunk' on Gi0/1 (only 10, 20, 30, and 99 are allowed). Adding VLAN 50 with 'switchport trunk allowed vlan add 50' restores connectivity.",
       "options": [
-        { "id": "a", "text": "VLAN 50 is missing from the allowed VLAN list on trunk Gi0/1" },
-        { "id": "b", "text": "Native VLAN 99 prevents all tagged traffic" },
-        { "id": "c", "text": "802.1q encapsulation cannot carry VLAN IDs above 40" },
-        { "id": "d", "text": "Port Gi0/1 is in err-disabled state" }
+        {
+          "id": "c",
+          "text": "802.1q encapsulation cannot carry VLAN IDs above 40"
+        },
+        {
+          "id": "a",
+          "text": "VLAN 50 is missing from the allowed VLAN list on trunk Gi0/1"
+        },
+        {
+          "id": "d",
+          "text": "Port Gi0/1 is in err-disabled state"
+        },
+        {
+          "id": "b",
+          "text": "Native VLAN 99 prevents all tagged traffic"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-04",
@@ -93,34 +171,77 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.2.d" }],
-      "sourceIds": ["cisco-sw"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.2.d"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
       "explanation": "A virtualized host carrying multiple VLANs connects to an 802.1Q trunk port with 'allowed vlan 99,110,120,130' and 'native vlan 99' (and PortFast trunk enabled so VM uplinks come up immediately without risking loops).",
       "options": [
-        { "id": "a", "text": "802.1Q trunk with native VLAN 99 and allowed VLANs 99,110,120,130" },
-        { "id": "b", "text": "Access port assigned to VLAN 110 only" },
-        { "id": "c", "text": "Voice VLAN 120 with data VLAN 110" },
-        { "id": "d", "text": "Layer 3 routed port with 'no switchport'" }
+        {
+          "id": "b",
+          "text": "Access port assigned to VLAN 110 only"
+        },
+        {
+          "id": "a",
+          "text": "802.1Q trunk with native VLAN 99 and allowed VLANs 99,110,120,130"
+        },
+        {
+          "id": "c",
+          "text": "Voice VLAN 120 with data VLAN 110"
+        },
+        {
+          "id": "d",
+          "text": "Layer 3 routed port with 'no switchport'"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-05",
       "type": "single",
-      "prompt": "Which IEEE PoE standard specifies up to 30 W at the switch port and 25.5 W at the powered device?",
+      "prompt": "Which IEEE PoE standard must a Catalyst access switchport support to supply up to 30 W at the PSE port and 25.5 W to a dual-radio enterprise wireless access point?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.2.b" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.2.b"
+        }
+      ],
+      "sourceIds": [
+        "ieee8023",
+        "cisco-l2"
+      ],
       "explanation": "802.3af (PoE) supplies up to 15.4 W PSE / 12.95 W PD; 802.3at (PoE+) supplies up to 30 W PSE / 25.5 W PD; 802.3bt Type 3/4 supplies 60 W / 90 W.",
       "options": [
-        { "id": "a", "text": "IEEE 802.3at (PoE+)" },
-        { "id": "b", "text": "IEEE 802.3af (PoE)" },
-        { "id": "c", "text": "IEEE 802.1X" },
-        { "id": "d", "text": "IEEE 802.3ad" }
+        {
+          "id": "a",
+          "text": "IEEE 802.3at (PoE+)"
+        },
+        {
+          "id": "d",
+          "text": "IEEE 802.3ad"
+        },
+        {
+          "id": "c",
+          "text": "IEEE 802.1X"
+        },
+        {
+          "id": "b",
+          "text": "IEEE 802.3af (PoE)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-06",
@@ -129,18 +250,44 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.3" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0024"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.3"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0024"
+      ],
       "explanation": "'show lldp neighbors' (and 'show cdp neighbors') inspect neighbor links, while 'no cdp enable' / 'no lldp transmit' disable discovery advertisements on untrusted/ISP interfaces.",
       "options": [
-        { "id": "a", "text": "show lldp neighbors" },
-        { "id": "b", "text": "no cdp enable on the ISP-facing interface" },
-        { "id": "c", "text": "show mac address-table static" },
-        { "id": "d", "text": "switchport trunk native vlan 1" }
+        {
+          "id": "a",
+          "text": "show lldp neighbors"
+        },
+        {
+          "id": "b",
+          "text": "no cdp enable on the ISP-facing interface"
+        },
+        {
+          "id": "c",
+          "text": "show mac address-table static"
+        },
+        {
+          "id": "d",
+          "text": "switchport trunk native vlan 1"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v20d2-07",
@@ -149,9 +296,18 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.c" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0046"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.c"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0046"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative degraded LACP bundle",
@@ -159,12 +315,26 @@
       },
       "explanation": "Flag '(I)' means Stand-alone—the peer switch interface connected to Gi0/2 is not sending matching LACP PDUs (for instance, LACP is misconfigured or not in channel-group on the remote port).",
       "options": [
-        { "id": "a", "text": "The peer port connected to Gi0/2 is not participating in matching LACP negotiation" },
-        { "id": "b", "text": "Gi0/2 is functioning normally inside the LACP bundle" },
-        { "id": "c", "text": "Port-channel 2 is administratively shut down" },
-        { "id": "d", "text": "LACP supports a maximum of one active physical link" }
+        {
+          "id": "a",
+          "text": "The peer port connected to Gi0/2 is not participating in matching LACP negotiation"
+        },
+        {
+          "id": "c",
+          "text": "Port-channel 2 is administratively shut down"
+        },
+        {
+          "id": "b",
+          "text": "Gi0/2 is functioning normally inside the LACP bundle"
+        },
+        {
+          "id": "d",
+          "text": "LACP supports a maximum of one active physical link"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-08",
@@ -173,18 +343,43 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.5.a" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0045"],
-      "relatedToolSlugs": ["stp-root-bridge-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.5.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0045"
+      ],
+      "relatedToolSlugs": [
+        "stp-root-bridge-calculator"
+      ],
       "explanation": "'spanning-tree vlan 10,20 root primary' lowers the switch's bridge priority (typically to 24576 or 4096 below the current root) to win root election for those VLANs.",
       "options": [
-        { "id": "a", "text": "spanning-tree vlan 10,20 root primary" },
-        { "id": "b", "text": "spanning-tree portfast default" },
-        { "id": "c", "text": "spanning-tree bpduguard enable" },
-        { "id": "d", "text": "spanning-tree mode pvst" }
+        {
+          "id": "a",
+          "text": "spanning-tree vlan 10,20 root primary"
+        },
+        {
+          "id": "d",
+          "text": "spanning-tree mode pvst"
+        },
+        {
+          "id": "b",
+          "text": "spanning-tree portfast default"
+        },
+        {
+          "id": "c",
+          "text": "spanning-tree bpduguard enable"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-09",
@@ -193,17 +388,40 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.5.d" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0017"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.5.d"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0017"
+      ],
       "explanation": "A hub looped across two PortFast access ports forwards BPDUs back into the switch; enabling BPDU Guard err-disables the looped edge port immediately rather than allowing a broadcast storm.",
       "options": [
-        { "id": "a", "text": "BPDU Guard on edge access ports" },
-        { "id": "b", "text": "DTP dynamic desirable mode" },
-        { "id": "c", "text": "OSPF passive-interface" },
-        { "id": "d", "text": "HSRP preempt" }
+        {
+          "id": "d",
+          "text": "BPDU Filter enabled at the global PortFast default setting"
+        },
+        {
+          "id": "b",
+          "text": "Root Guard on downstream edge access ports"
+        },
+        {
+          "id": "c",
+          "text": "Loop Guard configured globally for edge access ports"
+        },
+        {
+          "id": "a",
+          "text": "BPDU Guard on edge access ports"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-10",
@@ -212,17 +430,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.5.a" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0045"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.5.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0045"
+      ],
       "explanation": "A non-root switch selects the port with the lowest cumulative root path cost toward the Root Bridge: Gi0/1 (cost 4 < cost 23).",
       "options": [
-        { "id": "a", "text": "GigabitEthernet0/1 (root path cost 4)" },
-        { "id": "b", "text": "FastEthernet0/1 (root path cost 23)" },
-        { "id": "c", "text": "Both become Root Ports simultaneously" },
-        { "id": "d", "text": "Neither; SW3 elects itself Root Bridge" }
+        {
+          "id": "d",
+          "text": "Neither; SW3 elects itself Root Bridge"
+        },
+        {
+          "id": "b",
+          "text": "FastEthernet0/1 (root path cost 23)"
+        },
+        {
+          "id": "a",
+          "text": "GigabitEthernet0/1 (root path cost 4)"
+        },
+        {
+          "id": "c",
+          "text": "Both become Root Ports simultaneously"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-11",
@@ -231,16 +472,37 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.b" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.b"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "IEEE 802.1Q uses TPID (Tag Protocol Identifier) EtherType 0x8100 before the 2-byte TCI (PCP, DEI, and 12-bit VLAN ID).",
       "options": [
-        { "id": "a", "text": "0x8100" },
-        { "id": "b", "text": "0x0800" },
-        { "id": "c", "text": "0x0806" },
-        { "id": "d", "text": "0x86DD" }
+        {
+          "id": "a",
+          "text": "0x8100"
+        },
+        {
+          "id": "d",
+          "text": "0x86DD"
+        },
+        {
+          "id": "b",
+          "text": "0x0800"
+        },
+        {
+          "id": "c",
+          "text": "0x0806"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-12",
@@ -249,16 +511,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.c" }],
-      "sourceIds": ["cisco-sw"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.c"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
       "explanation": "Including both IP addresses in the hash lets traffic from one client to different servers use different member links. Different flows can still hash to the same link. LACP negotiates bundle membership.",
       "options": [
-        { "id": "a", "text": "port-channel load-balance src-dst-ip" },
-        { "id": "b", "text": "port-channel load-balance src-mac" },
-        { "id": "c", "text": "spanning-tree port-priority 64" },
-        { "id": "d", "text": "channel-protocol pagp" }
+        {
+          "id": "b",
+          "text": "port-channel load-balance src-mac"
+        },
+        {
+          "id": "a",
+          "text": "port-channel load-balance src-dst-ip"
+        },
+        {
+          "id": "c",
+          "text": "spanning-tree port-priority 64"
+        },
+        {
+          "id": "d",
+          "text": "channel-protocol pagp"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-13",
@@ -267,17 +550,40 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.4" }],
-      "sourceIds": ["bp-v2-0"],
-      "relatedLabIds": ["PTL-0049"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.4"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "relatedLabIds": [
+        "PTL-0049"
+      ],
       "explanation": "Because SVI Vlan 10 (192.168.10.1) can reach 192.168.50.1, inter-VLAN routing and the return path to 192.168.10.0/24 work. The fault lies on the Layer 2 path between the host and DSW1 or on the host's own IP/gateway settings.",
       "options": [
-        { "id": "a", "text": "Layer 2 access/trunk path to the host or host gateway configuration" },
-        { "id": "b", "text": "Missing 'ip routing' on DSW1" },
-        { "id": "c", "text": "SVI Vlan 50 is shut down" },
-        { "id": "d", "text": "DNS server failure" }
+        {
+          "id": "b",
+          "text": "Missing 'ip routing' on DSW1"
+        },
+        {
+          "id": "c",
+          "text": "SVI Vlan 50 is shut down"
+        },
+        {
+          "id": "d",
+          "text": "DNS server failure"
+        },
+        {
+          "id": "a",
+          "text": "Layer 2 access/trunk path to the host or host gateway configuration"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-14",
@@ -286,17 +592,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.4" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0016"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.4"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0016"
+      ],
       "explanation": "'show mac address-table' displays dynamic and static MAC-to-port-to-VLAN mappings.",
       "options": [
-        { "id": "a", "text": "show mac address-table" },
-        { "id": "b", "text": "show ip arp" },
-        { "id": "c", "text": "show vlan brief" },
-        { "id": "d", "text": "show interfaces switchport" }
+        {
+          "id": "b",
+          "text": "show ip arp"
+        },
+        {
+          "id": "d",
+          "text": "show interfaces switchport"
+        },
+        {
+          "id": "a",
+          "text": "show mac address-table"
+        },
+        {
+          "id": "c",
+          "text": "show vlan brief"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-15",
@@ -305,16 +634,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.2.b" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.2.b"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "A lightweight AP in Local mode tunnels all client SSID traffic inside CAPWAP back to the central WLC over its single AP management IP, so the switchport only needs an access port on the AP management VLAN.",
       "options": [
-        { "id": "a", "text": "CAPWAP encapsulates all SSID client traffic back to the WLC over the AP's single management VLAN" },
-        { "id": "b", "text": "Local-mode APs cannot pass PoE power over trunk ports" },
-        { "id": "c", "text": "Wireless frames do not use Ethernet MAC addresses" },
-        { "id": "d", "text": "802.1Q tags break WPA2 AES encryption" }
+        {
+          "id": "d",
+          "text": "802.1Q tags break WPA2 AES encryption"
+        },
+        {
+          "id": "c",
+          "text": "Wireless frames do not use Ethernet MAC addresses"
+        },
+        {
+          "id": "a",
+          "text": "CAPWAP encapsulates all SSID client traffic back to the WLC over the AP's single management VLAN"
+        },
+        {
+          "id": "b",
+          "text": "Local-mode APs cannot pass PoE power over trunk ports"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-16",
@@ -323,9 +673,19 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.b" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0018", "PTL-0044"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0018",
+        "PTL-0044"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative switch console log",
@@ -333,12 +693,26 @@
       },
       "explanation": "Untagged frames sent from SW-ACCESS (VLAN 10) arrive untagged at SW-CORE and get placed into VLAN 99—bridging two separate broadcast domains and potentially causing STP loops or unintended traffic leakage.",
       "options": [
-        { "id": "a", "text": "Untagged frames leak between VLAN 10 and VLAN 99, risking STP issues and cross-VLAN exposure" },
-        { "id": "b", "text": "The physical link immediately goes admin-down" },
-        { "id": "c", "text": "Only IPv6 traffic is affected while IPv4 stays isolated" },
-        { "id": "d", "text": "CDP automatically rewrites SW-CORE's native VLAN to 10" }
+        {
+          "id": "a",
+          "text": "Untagged frames leak between VLAN 10 and VLAN 99, risking STP issues and cross-VLAN exposure"
+        },
+        {
+          "id": "d",
+          "text": "CDP automatically rewrites SW-CORE's native VLAN to 10"
+        },
+        {
+          "id": "b",
+          "text": "The physical link immediately goes admin-down"
+        },
+        {
+          "id": "c",
+          "text": "Only IPv6 traffic is affected while IPv4 stays isolated"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-17",
@@ -347,17 +721,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.5.c" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0017"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.5.c"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0017"
+      ],
       "explanation": "PortFast transitions edge ports directly to Forwarding, avoiding DHCP/PXE timeouts caused by STP startup delays.",
       "options": [
-        { "id": "a", "text": "PortFast" },
-        { "id": "b", "text": "Root Guard" },
-        { "id": "c", "text": "Loop Guard" },
-        { "id": "d", "text": "UplinkFast" }
+        {
+          "id": "d",
+          "text": "UplinkFast"
+        },
+        {
+          "id": "a",
+          "text": "PortFast"
+        },
+        {
+          "id": "b",
+          "text": "Root Guard"
+        },
+        {
+          "id": "c",
+          "text": "Loop Guard"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-18",
@@ -366,17 +763,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.1.b" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedToolSlugs": ["vlan-configuration-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.1.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedToolSlugs": [
+        "vlan-configuration-generator"
+      ],
       "explanation": "VLAN IDs 1–4094 are configurable (0 and 4095 are reserved by 802.1Q; 1002–1005 are legacy reserved defaults on Catalyst switches).",
       "options": [
-        { "id": "a", "text": "1 through 4094 (excluding legacy defaults 1002–1005)" },
-        { "id": "b", "text": "0 through 4095" },
-        { "id": "c", "text": "1 through 1000 only" },
-        { "id": "d", "text": "2 through 512" }
+        {
+          "id": "b",
+          "text": "0 through 4095"
+        },
+        {
+          "id": "a",
+          "text": "1 through 4094 (excluding legacy defaults 1002–1005)"
+        },
+        {
+          "id": "c",
+          "text": "1 through 1000 only"
+        },
+        {
+          "id": "d",
+          "text": "2 through 512"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-19",
@@ -385,17 +805,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.5.b" }],
-      "sourceIds": ["cisco-sw"],
-      "relatedLabIds": ["PTL-0045"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.5.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0045"
+      ],
       "explanation": "'show spanning-tree' (or 'show spanning-tree vlan <id>') outputs the Root ID, local Bridge ID, and each interface's STP role, state, and cost.",
       "options": [
-        { "id": "a", "text": "show spanning-tree" },
-        { "id": "b", "text": "show interfaces trunk" },
-        { "id": "c", "text": "show etherchannel port-channel" },
-        { "id": "d", "text": "show vtp status" }
+        {
+          "id": "b",
+          "text": "show interfaces trunk"
+        },
+        {
+          "id": "d",
+          "text": "show vtp status"
+        },
+        {
+          "id": "a",
+          "text": "show spanning-tree"
+        },
+        {
+          "id": "c",
+          "text": "show etherchannel port-channel"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d2-20",
@@ -404,16 +847,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "2.2.c" }],
-      "sourceIds": ["cisco-sw"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "2.2.c"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sw"
+      ],
       "explanation": "The IP phone learns the Voice VLAN ID (60) via CDP/LLDP-MED and sends its voice traffic 802.1Q-tagged in VLAN 60, while forwarding the PC's frames untagged into access VLAN 15.",
       "options": [
-        { "id": "a", "text": "802.1Q-tagged with VLAN ID 60, while PC frames pass untagged into VLAN 15" },
-        { "id": "b", "text": "Untagged in VLAN 60, while PC frames are tagged in VLAN 15" },
-        { "id": "c", "text": "Both voice and PC frames are merged untagged into VLAN 1" },
-        { "id": "d", "text": "Inside an IPsec tunnel directly to the switch" }
+        {
+          "id": "c",
+          "text": "Both voice and PC frames are merged untagged into VLAN 1"
+        },
+        {
+          "id": "d",
+          "text": "Inside an IPsec tunnel directly to the switch"
+        },
+        {
+          "id": "b",
+          "text": "Untagged in VLAN 60, while PC frames are tagged in VLAN 15"
+        },
+        {
+          "id": "a",
+          "text": "802.1Q-tagged with VLAN ID 60, while PC frames pass untagged into VLAN 15"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

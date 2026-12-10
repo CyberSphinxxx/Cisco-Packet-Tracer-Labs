@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-automation-wireless",
   "slug": "topic-automation-wireless",
@@ -14,12 +14,57 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored automation & wireless drill verified against RFC 8259 (JSON), RFC 9110 (HTTP), IEEE 802.11, and Cisco Wireless/DNA Center architectural guides.",
   "sources": {
-    "rfc8259": { "title": "RFC 8259 The JSON Data Interchange Format", "url": "https://www.rfc-editor.org/info/rfc8259" },
-    "rfc9110": { "title": "RFC 9110 HTTP Semantics", "url": "https://www.rfc-editor.org/info/rfc9110" },
-    "ieee80211": { "title": "IEEE 802.11 Wireless LAN Standards & Wi-Fi Security", "url": "https://standards.ieee.org/" },
-    "cisco-capwap": { "title": "Cisco Wireless LAN Controller & CAPWAP Architecture", "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg.html" }
+    "rfc8259": {
+      "title": "RFC 8259 The JSON Data Interchange Format",
+      "url": "https://www.rfc-editor.org/info/rfc8259"
+    },
+    "rfc9110": {
+      "title": "RFC 9110 HTTP Semantics",
+      "url": "https://www.rfc-editor.org/info/rfc9110"
+    },
+    "ieee80211": {
+      "title": "IEEE 802.11 Wireless LAN Standards & Wi-Fi Security",
+      "url": "https://www.ieee802.org/11/"
+    },
+    "cisco-capwap": {
+      "title": "Cisco Wireless LAN Controller & CAPWAP Architecture",
+      "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg.html"
+    },
+    "ansible-net": {
+      "title": "Red Hat Ansible Network Automation Documentation",
+      "url": "https://docs.ansible.com/ansible/latest/network/index.html"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE 17 Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    },
+    "cisco-sda": {
+      "title": "Cisco Software-Defined Access Solution Design Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"
+    },
+    "rfc6241": {
+      "title": "RFC 6241 Network Configuration Protocol (NETCONF)",
+      "url": "https://www.rfc-editor.org/info/rfc6241"
+    },
+    "rfc6242": {
+      "title": "RFC 6242 Using the NETCONF Protocol over Secure Shell (SSH)",
+      "url": "https://www.rfc-editor.org/info/rfc6242"
+    },
+    "rfc6830": {
+      "title": "RFC 6830 The Locator/ID Separation Protocol (LISP)",
+      "url": "https://www.rfc-editor.org/info/rfc6830"
+    },
+    "rfc7348": {
+      "title": "RFC 7348 Virtual eXtensible Local Area Network (VXLAN)",
+      "url": "https://www.rfc-editor.org/info/rfc7348"
+    }
   },
-  "relatedLabIds": ["PTL-0049", "PTL-0050", "PTL-0052", "PTL-0054"],
+  "relatedLabIds": [
+    "PTL-0049",
+    "PTL-0050",
+    "PTL-0052",
+    "PTL-0054"
+  ],
   "items": [
     {
       "id": "t-aw-01",
@@ -27,26 +72,64 @@
       "prompt": "Match each REST API HTTP method to its standard CRUD operation on a network controller resource.",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc9110"],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "POST creates a resource, GET reads/retrieves it, PUT replaces (or creates at URI), and DELETE removes it.",
       "left": [
-        { "id": "p1", "text": "GET" },
-        { "id": "p2", "text": "POST" },
-        { "id": "p3", "text": "PUT" },
-        { "id": "p4", "text": "DELETE" }
+        {
+          "id": "p1",
+          "text": "GET"
+        },
+        {
+          "id": "p2",
+          "text": "POST"
+        },
+        {
+          "id": "p3",
+          "text": "PUT"
+        },
+        {
+          "id": "p4",
+          "text": "DELETE"
+        }
       ],
       "right": [
-        { "id": "c1", "text": "Retrieve existing resource state without modifying it" },
-        { "id": "c2", "text": "Create a new resource or submit an action payload" },
-        { "id": "c3", "text": "Replace/update an entire resource at a known URI" },
-        { "id": "c4", "text": "Remove the target resource" }
+        {
+          "id": "c1",
+          "text": "Retrieve existing resource state without modifying it"
+        },
+        {
+          "id": "c2",
+          "text": "Create a new resource or submit an action payload"
+        },
+        {
+          "id": "c3",
+          "text": "Replace/update an entire resource at a known URI"
+        },
+        {
+          "id": "c4",
+          "text": "Remove the target resource"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "p1", "rightId": "c1" },
-          { "leftId": "p2", "rightId": "c2" },
-          { "leftId": "p3", "rightId": "c3" },
-          { "leftId": "p4", "rightId": "c4" }
+          {
+            "leftId": "p1",
+            "rightId": "c1"
+          },
+          {
+            "leftId": "p2",
+            "rightId": "c2"
+          },
+          {
+            "leftId": "p3",
+            "rightId": "c3"
+          },
+          {
+            "leftId": "p4",
+            "rightId": "c4"
+          }
         ]
       }
     },
@@ -56,15 +139,31 @@
       "prompt": "Which JSON syntax construct represents an ordered list of VLAN IDs (`[10, 20, 30]`), and which delimiter encloses key-value objects?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc8259"],
+      "sourceIds": [
+        "rfc8259"
+      ],
       "explanation": "In RFC 8259 JSON, square brackets `[ ... ]` delimit ordered arrays and curly braces `{ ... }` delimit key-value objects with double-quoted string keys.",
       "options": [
-        { "id": "a", "text": "Square brackets [ ] for ordered arrays and curly braces { } for key-value objects" },
-        { "id": "b", "text": "Parentheses ( ) for arrays and XML angle brackets < > for objects" },
-        { "id": "c", "text": "Single-quoted keys with indentation only" },
-        { "id": "d", "text": "Trailing commas required after every final array item" }
+        {
+          "id": "c",
+          "text": "Single-quoted keys with indentation only"
+        },
+        {
+          "id": "d",
+          "text": "Trailing commas required after every final array item"
+        },
+        {
+          "id": "a",
+          "text": "Square brackets [ ] for ordered arrays and curly braces { } for key-value objects"
+        },
+        {
+          "id": "b",
+          "text": "Parentheses ( ) for arrays and XML angle brackets < > for objects"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-03",
@@ -72,15 +171,31 @@
       "prompt": "If a REST API client sends a request containing an expired bearer token, which HTTP status code does the controller normally return?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc9110"],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "`401 Unauthorized` indicates missing or invalid/expired authentication credentials (`403 Forbidden` means authenticated but lacking authorization).",
       "options": [
-        { "id": "a", "text": "401 Unauthorized" },
-        { "id": "b", "text": "201 Created" },
-        { "id": "c", "text": "404 Not Found" },
-        { "id": "d", "text": "503 Service Unavailable" }
+        {
+          "id": "a",
+          "text": "401 Unauthorized"
+        },
+        {
+          "id": "d",
+          "text": "503 Service Unavailable"
+        },
+        {
+          "id": "b",
+          "text": "201 Created"
+        },
+        {
+          "id": "c",
+          "text": "404 Not Found"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-04",
@@ -88,15 +203,31 @@
       "prompt": "Which network automation tool operates agentlessly over SSH or NETCONF using YAML playbooks and pushes desired device state?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc9110"],
+      "sourceIds": [
+        "ansible-net"
+      ],
       "explanation": "Ansible is agentless—executing tasks from a control node over SSH/NETCONF/RESTCONF using YAML playbooks—whereas Chef/Puppet traditionally use pull agents.",
       "options": [
-        { "id": "a", "text": "Ansible" },
-        { "id": "b", "text": "Puppet Agent" },
-        { "id": "c", "text": "Chef Client" },
-        { "id": "d", "text": "SNMPv1 Trap Daemon" }
+        {
+          "id": "a",
+          "text": "Ansible"
+        },
+        {
+          "id": "b",
+          "text": "Puppet Agent"
+        },
+        {
+          "id": "d",
+          "text": "SNMPv1 Trap Daemon"
+        },
+        {
+          "id": "c",
+          "text": "Chef Client"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-05",
@@ -104,15 +235,31 @@
       "prompt": "In Software-Defined Networking (SDN) and Cisco Catalyst Center (DNA Center), which interface allows external Python scripts and applications to query inventory or push intent policies to the controller?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc9110"],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "Northbound APIs (typically RESTful HTTPS/JSON) expose the controller's abstraction layer to external automation scripts and orchestrators; southbound interfaces (NETCONF, RESTCONF, SSH, OpenFlow) talk down to network devices.",
       "options": [
-        { "id": "a", "text": "Northbound API (REST/JSON)" },
-        { "id": "b", "text": "Southbound CAPWAP data tunnel" },
-        { "id": "c", "text": "Out-of-band console RS-232 port" },
-        { "id": "d", "text": "Data-plane VXLAN encapsulation header" }
+        {
+          "id": "a",
+          "text": "Northbound API (REST/JSON)"
+        },
+        {
+          "id": "b",
+          "text": "Southbound CAPWAP data tunnel"
+        },
+        {
+          "id": "d",
+          "text": "Data-plane VXLAN encapsulation header"
+        },
+        {
+          "id": "c",
+          "text": "Out-of-band console RS-232 port"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-06",
@@ -120,15 +267,31 @@
       "prompt": "In a Split-MAC Cisco wireless deployment using Lightweight APs and a WLC, which two UDP ports carry CAPWAP control and CAPWAP data traffic?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-capwap"],
+      "sourceIds": [
+        "cisco-capwap"
+      ],
       "explanation": "CAPWAP uses UDP port `5246` for DTLS-encrypted control messages and UDP port `5247` for encapsulated client data traffic.",
       "options": [
-        { "id": "a", "text": "UDP 5246 (control) and UDP 5247 (data)" },
-        { "id": "b", "text": "TCP 5246 (control) and TCP 5247 (data)" },
-        { "id": "c", "text": "UDP 1812 (control) and UDP 1813 (data)" },
-        { "id": "d", "text": "UDP 4789 (control) and UDP 830 (data)" }
+        {
+          "id": "d",
+          "text": "UDP 4789 (control) and UDP 830 (data)"
+        },
+        {
+          "id": "a",
+          "text": "UDP 5246 (control) and UDP 5247 (data)"
+        },
+        {
+          "id": "c",
+          "text": "UDP 1812 (control) and UDP 1813 (data)"
+        },
+        {
+          "id": "b",
+          "text": "TCP 5246 (control) and TCP 5247 (data)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-07",
@@ -136,15 +299,31 @@
       "prompt": "In the 2.4 GHz ISM Wi-Fi band, which three 20 MHz channels are non-overlapping in North America and most regulatory domains?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee80211"],
+      "sourceIds": [
+        "ieee80211"
+      ],
       "explanation": "Channels `1`, `6`, and `11` sit 25 MHz apart (each 22 MHz wide) so adjacent cells using 1/6/11 avoid co-channel/adjacent-channel overlap.",
       "options": [
-        { "id": "a", "text": "Channels 1, 6, and 11" },
-        { "id": "b", "text": "Channels 1, 3, and 5" },
-        { "id": "c", "text": "Channels 2, 7, and 12" },
-        { "id": "d", "text": "Channels 36, 40, and 44" }
+        {
+          "id": "c",
+          "text": "Channels 2, 7, and 12"
+        },
+        {
+          "id": "d",
+          "text": "Channels 36, 40, and 44"
+        },
+        {
+          "id": "b",
+          "text": "Channels 1, 3, and 5"
+        },
+        {
+          "id": "a",
+          "text": "Channels 1, 6, and 11"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-08",
@@ -152,15 +331,31 @@
       "prompt": "Which WLC wireless AP mode turns an AP into an edge device at a remote branch that can continue switching local SSID traffic directly onto branch VLANs even if the WAN link to the central WLC drops?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-capwap"],
+      "sourceIds": [
+        "cisco-capwap"
+      ],
       "explanation": "FlexConnect (formerly H-REAP) supports local switching at branch offices and survives WAN CAPWAP controller disconnection.",
       "options": [
-        { "id": "a", "text": "FlexConnect" },
-        { "id": "b", "text": "Sniffer" },
-        { "id": "c", "text": "Rogue Detector" },
-        { "id": "d", "text": "Monitor" }
+        {
+          "id": "b",
+          "text": "Sniffer"
+        },
+        {
+          "id": "d",
+          "text": "Monitor"
+        },
+        {
+          "id": "c",
+          "text": "Rogue Detector"
+        },
+        {
+          "id": "a",
+          "text": "FlexConnect"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-09",
@@ -168,15 +363,31 @@
       "prompt": "What key security improvement does WPA3-Personal introduce over WPA2-Personal (PSK) to prevent offline dictionary attacks against captured 4-way handshakes?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["ieee80211"],
+      "sourceIds": [
+        "ieee80211"
+      ],
       "explanation": "WPA3 replaces WPA2 PSK with Simultaneous Authentication of Equals (SAE, Dragonfly handshake), providing forward secrecy and blocking offline password brute-forcing.",
       "options": [
-        { "id": "a", "text": "Simultaneous Authentication of Equals (SAE) key exchange with forward secrecy" },
-        { "id": "b", "text": "Static 40-bit WEP shared keys rotated monthly" },
-        { "id": "c", "text": "Replacing AES-CCMP with plaintext TKIP frames" },
-        { "id": "d", "text": "Sending PSK passphrases unencrypted inside beacon frames" }
+        {
+          "id": "b",
+          "text": "Static 40-bit WEP shared keys rotated monthly"
+        },
+        {
+          "id": "c",
+          "text": "Replacing AES-CCMP with plaintext TKIP frames"
+        },
+        {
+          "id": "a",
+          "text": "Simultaneous Authentication of Equals (SAE) key exchange with forward secrecy"
+        },
+        {
+          "id": "d",
+          "text": "Sending PSK passphrases unencrypted inside beacon frames"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-10",
@@ -184,15 +395,31 @@
       "prompt": "What switch port type is normally configured on a catalyst switch connecting to a Cisco Lightweight AP operating in Local Mode?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-capwap"],
+      "sourceIds": [
+        "cisco-capwap"
+      ],
       "explanation": "A Local-mode lightweight AP tunnels all wireless SSID traffic back to the WLC inside one CAPWAP tunnel over its single management IP, so its switch port is configured as an access port in the AP management VLAN.",
       "options": [
-        { "id": "a", "text": "Access port assigned to the AP management VLAN" },
-        { "id": "b", "text": "Multi-chassis Layer 3 routed port running BGP" },
-        { "id": "c", "text": "Half-duplex hub port with BPDU Filter enabled" },
-        { "id": "d", "text": "802.1Q trunk carrying every client VLAN directly without CAPWAP" }
+        {
+          "id": "d",
+          "text": "802.1Q trunk carrying every client VLAN directly without CAPWAP"
+        },
+        {
+          "id": "a",
+          "text": "Access port assigned to the AP management VLAN"
+        },
+        {
+          "id": "b",
+          "text": "Multi-chassis Layer 3 routed port running BGP"
+        },
+        {
+          "id": "c",
+          "text": "Half-duplex hub port with BPDU Filter enabled"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-11",
@@ -200,31 +427,65 @@
       "prompt": "In Cisco SD-Access campus fabric architecture, which two overlay protocols separate host IP/MAC reachability resolution from packet forwarding?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-capwap"],
+      "sourceIds": [
+        "cisco-sda",
+        "rfc6830",
+        "rfc7348"
+      ],
       "explanation": "Cisco SD-Access uses LISP for the control plane (Endpoint ID to Routing Locator mapping) and VXLAN for the data-plane encapsulation carrying SGT tags.",
       "options": [
-        { "id": "a", "text": "LISP (control plane) and VXLAN (data plane)" },
-        { "id": "b", "text": "OSPF (control plane) and PPP (data plane)" },
-        { "id": "c", "text": "CAPWAP (control plane) and STP (data plane)" },
-        { "id": "d", "text": "SNMP (control plane) and HDLC (data plane)" }
+        {
+          "id": "d",
+          "text": "SNMP (control plane) and HDLC (data plane)"
+        },
+        {
+          "id": "b",
+          "text": "OSPF (control plane) and PPP (data plane)"
+        },
+        {
+          "id": "c",
+          "text": "CAPWAP (control plane) and STP (data plane)"
+        },
+        {
+          "id": "a",
+          "text": "LISP (control plane) and VXLAN (data plane)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-12",
       "type": "single",
-      "prompt": "Why does IEEE 802.11 Ethernet wireless use CSMA/CA (Collision Avoidance) with RTS/CTS and ACKs instead of Ethernet's wired CSMA/CD?",
+      "prompt": "Why does IEEE 802.11 wireless LAN (Wi-Fi) use CSMA/CA (Collision Avoidance) with RTS/CTS and ACKs instead of wired Ethernet's CSMA/CD?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee80211"],
+      "sourceIds": [
+        "ieee80211"
+      ],
       "explanation": "Half-duplex RF radios cannot transmit and listen reliably for collisions simultaneously and suffer from the hidden-node problem, so Wi-Fi coordinates medium access with CSMA/CA and explicit link-layer ACKs.",
       "options": [
-        { "id": "a", "text": "RF radios cannot reliably detect collisions while transmitting and face hidden nodes" },
-        { "id": "b", "text": "Wi-Fi switches physically enforce full-duplex fiber splitters" },
-        { "id": "c", "text": "CSMA/CA disables encryption on 5 GHz channels" },
-        { "id": "d", "text": "802.11 frames omit destination MAC addresses" }
+        {
+          "id": "d",
+          "text": "802.11 frames omit destination MAC addresses"
+        },
+        {
+          "id": "a",
+          "text": "RF radios cannot reliably detect collisions while transmitting and face hidden nodes"
+        },
+        {
+          "id": "c",
+          "text": "CSMA/CA disables encryption on 5 GHz channels"
+        },
+        {
+          "id": "b",
+          "text": "Wi-Fi switches physically enforce full-duplex fiber splitters"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-13",
@@ -232,16 +493,35 @@
       "prompt": "Select TWO features of WPA2/WPA3-Enterprise (`802.1X/EAP`) compared with Personal (`PSK/SAE`) wireless authentication.",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee80211"],
+      "sourceIds": [
+        "ieee80211"
+      ],
       "selectCount": 2,
       "explanation": "Enterprise mode authenticates individual users/devices via a centralized RADIUS/AAA server using EAP and provides unique per-session/per-user encryption keys.",
       "options": [
-        { "id": "a", "text": "Requires a RADIUS authentication server (such as Cisco ISE)" },
-        { "id": "b", "text": "Authenticates individual users or machine certificates rather than sharing one static group password" },
-        { "id": "c", "text": "Broadcasts the shared encryption passphrase in plain text inside SSID beacons" },
-        { "id": "d", "text": "Eliminates the need for an IP subnet or default gateway" }
+        {
+          "id": "a",
+          "text": "Requires a RADIUS authentication server (such as Cisco ISE)"
+        },
+        {
+          "id": "b",
+          "text": "Authenticates individual users or machine certificates rather than sharing one static group password"
+        },
+        {
+          "id": "c",
+          "text": "Broadcasts the shared encryption passphrase in plain text inside SSID beacons"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates the need for an IP subnet or default gateway"
+        }
       ],
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "t-aw-14",
@@ -249,15 +529,31 @@
       "prompt": "In Ansible, what file defines target managed routers and switches grouped by role (such as `[branch_routers]` and `[core_switches]`)?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc8259"],
+      "sourceIds": [
+        "ansible-net"
+      ],
       "explanation": "The Ansible Inventory file (INI or YAML) lists managed hosts, group names, and host/group connection variables.",
       "options": [
-        { "id": "a", "text": "Inventory file (hosts / inventory.yml)" },
-        { "id": "b", "text": "CAPWAP DTLS certificate store" },
-        { "id": "c", "text": "RESTCONF YANG schema cache" },
-        { "id": "d", "text": "Terraform provider lockfile" }
+        {
+          "id": "a",
+          "text": "Inventory file (hosts / inventory.yml)"
+        },
+        {
+          "id": "d",
+          "text": "Terraform provider lockfile"
+        },
+        {
+          "id": "b",
+          "text": "CAPWAP DTLS certificate store"
+        },
+        {
+          "id": "c",
+          "text": "RESTCONF YANG schema cache"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-aw-15",
@@ -265,15 +561,33 @@
       "prompt": "Which Cisco IOS command enables the model-driven YANG programmability transport over SSH port 830?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc9110"],
+      "sourceIds": [
+        "rfc6241",
+        "rfc6242",
+        "cisco-ios"
+      ],
       "explanation": "`netconf-yang` enables the NETCONF protocol (RFC 6241, TCP port 830 over SSH) backed by YANG data models on IOS XE.",
       "options": [
-        { "id": "a", "text": "netconf-yang" },
-        { "id": "b", "text": "ip http server" },
-        { "id": "c", "text": "snmp-server community public RO" },
-        { "id": "d", "text": "transport output ssh" }
+        {
+          "id": "b",
+          "text": "ip http server"
+        },
+        {
+          "id": "d",
+          "text": "transport output ssh"
+        },
+        {
+          "id": "a",
+          "text": "netconf-yang"
+        },
+        {
+          "id": "c",
+          "text": "snmp-server community public RO"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

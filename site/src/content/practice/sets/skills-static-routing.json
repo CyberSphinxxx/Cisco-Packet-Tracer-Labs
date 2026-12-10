@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "skills-static-routing",
   "slug": "skills-static-routing",
@@ -16,7 +16,7 @@
   "sources": {
     "cisco-static": {
       "title": "Cisco IOS IP Routing — Static Routing Configuration",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"
     }
   },
   "relatedLabIds": [
@@ -92,6 +92,13 @@
       "answer": {
         "values": {
           "cmd": "ip route 10.30.0.0 255.255.255.0 192.0.2.2"
+        },
+        "alternatives": {
+          "cmd": [
+            "ip route 10.30.0.0 255.255.255.0 GigabitEthernet0/0 192.0.2.2",
+            "ip route 10.30.0.0 255.255.255.0 Gi0/0 192.0.2.2",
+            "ip route 10.30.0.0 255.255.255.0 g0/0 192.0.2.2"
+          ]
         }
       }
     },

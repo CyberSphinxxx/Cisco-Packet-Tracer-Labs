@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-ipv4-addressing",
   "slug": "topic-ipv4-addressing",
@@ -14,27 +14,449 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored IPv4 addressing drill verified against RFC 4632, RFC 3021, and IANA IPv4 Special-Purpose Registry.",
   "sources": {
-    "rfc4632": { "title": "RFC 4632 CIDR", "url": "https://www.rfc-editor.org/info/rfc4632" },
-    "rfc3021": { "title": "RFC 3021 /31 Point-to-Point Links", "url": "https://www.rfc-editor.org/info/rfc3021" },
-    "iana-v4": { "title": "IANA IPv4 Special-Purpose Address Registry", "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml" }
+    "rfc4632": {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    "rfc3021": {
+      "title": "RFC 3021 /31 Point-to-Point Links",
+      "url": "https://www.rfc-editor.org/info/rfc3021"
+    },
+    "iana-v4": {
+      "title": "IANA IPv4 Special-Purpose Address Registry",
+      "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml"
+    }
   },
-  "relatedLabIds": ["PTL-0002", "PTL-0015"],
-  "relatedToolSlugs": ["ipv4-subnet-calculator", "ip-address-classifier"],
+  "relatedLabIds": [
+    "PTL-0002",
+    "PTL-0015"
+  ],
+  "relatedToolSlugs": [
+    "ipv4-subnet-calculator",
+    "ip-address-classifier"
+  ],
   "items": [
-    { "id": "t-v4-01", "type": "input", "prompt": "For IPv4 host 10.22.140.75/20, enter the canonical network address.", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["ipv4-subnet-calculator"], "explanation": "/20 mask is 255.255.240.0 (block size 16 in third octet). 140 lies in 128–143, so network = 10.22.128.0.", "answer": { "format": "ipv4", "value": "10.22.128.0" } },
-    { "id": "t-v4-02", "type": "input", "prompt": "Enter the directed broadcast address of 172.24.64.0/19.", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["ipv4-subnet-calculator"], "explanation": "/19 uses block size 32 in the third octet. 64 + 32 - 1 = 95, so broadcast = 172.24.95.255.", "answer": { "format": "ipv4", "value": "172.24.95.255" } },
-    { "id": "t-v4-03", "type": "input", "prompt": "How many usable LAN host addresses exist in a /25 IPv4 subnet?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "explanation": "2^7 - 2 = 128 - 2 = 126 usable hosts.", "answer": { "format": "integer", "value": "126" } },
-    { "id": "t-v4-04", "type": "single", "prompt": "Which IANA special-purpose IPv4 range is designated by RFC 6598 for Carrier-Grade NAT (Shared Address Space)?", "points": 1, "difficulty": "intermediate", "sourceIds": ["iana-v4"], "relatedToolSlugs": ["ip-address-classifier"], "explanation": "100.64.0.0/10 (100.64.0.0 through 100.127.255.255) is reserved by RFC 6598 for service-provider CGNAT.", "options": [{ "id": "a", "text": "100.64.0.0/10" }, { "id": "b", "text": "169.254.0.0/16" }, { "id": "c", "text": "192.88.99.0/24" }, { "id": "d", "text": "198.18.0.0/15" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-05", "type": "single", "prompt": "Which three /24 blocks are designated by RFC 5737 for documentation and educational examples?", "points": 1, "difficulty": "intermediate", "sourceIds": ["iana-v4"], "explanation": "RFC 5737 reserves 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24 (TEST-NET-3) for documentation.", "options": [{ "id": "a", "text": "192.0.2.0/24, 198.51.100.0/24, and 203.0.113.0/24" }, { "id": "b", "text": "10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16" }, { "id": "c", "text": "224.0.0.0/4, 240.0.0.0/4, and 127.0.0.0/8" }, { "id": "d", "text": "8.8.8.0/24, 1.1.1.0/24, and 9.9.9.0/24" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-06", "type": "single", "prompt": "Why does RFC 3021 allow a /31 IPv4 prefix on a point-to-point router link with zero wasted broadcast address?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc3021"], "explanation": "On a two-node point-to-point link, any packet sent by one endpoint automatically goes to the other, so network and broadcast addresses are unnecessary and both /31 addresses are usable.", "options": [{ "id": "a", "text": "Point-to-point links have only two endpoints and need no directed broadcast reservation" }, { "id": "b", "text": "RFC 3021 turns /31 into a 4-address block" }, { "id": "c", "text": "Routers encapsulate /31 links inside IPv6" }, { "id": "d", "text": "/31 disables subnet masks on Ethernet" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-07", "type": "single", "prompt": "Which dotted-decimal IPv4 mask is INVALID because its binary 1-bits are non-contiguous?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["subnet-wildcard-mask-calculator"], "explanation": "255.255.245.0 has fourth/third octet 245 = 11110101 (non-contiguous zeros between ones), which cannot represent a CIDR subnet mask.", "options": [{ "id": "a", "text": "255.255.245.0" }, { "id": "b", "text": "255.255.248.0" }, { "id": "c", "text": "255.255.254.0" }, { "id": "d", "text": "255.255.192.0" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-08", "type": "input", "prompt": "Compute the OSPF/ACL inverse wildcard mask for subnet mask 255.255.240.0 (/20).", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["subnet-wildcard-mask-calculator"], "explanation": "255.255.255.255 - 255.255.240.0 = 0.0.15.255.", "answer": { "format": "ipv4", "value": "0.0.15.255" } },
-    { "id": "t-v4-09", "type": "single", "prompt": "Which IPv4 address represents a host route in a routing table or ACL?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "explanation": "A /32 prefix (mask 255.255.255.255) matches one exact 32-bit IPv4 host address.", "options": [{ "id": "a", "text": "192.168.10.5/32" }, { "id": "b", "text": "192.168.10.5/24" }, { "id": "c", "text": "192.168.10.5/30" }, { "id": "d", "text": "0.0.0.0/0" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-10", "type": "single", "prompt": "Are 10.1.0.0/25 and 10.1.0.128/25 overlapping or non-overlapping adjacent subnets?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["subnet-overlap-checker"], "explanation": "10.1.0.0/25 covers .0–.127 and 10.1.0.128/25 covers .128–.255; they are adjacent and completely disjoint.", "options": [{ "id": "a", "text": "Non-overlapping adjacent subnets" }, { "id": "b", "text": "Partially overlapping at .127" }, { "id": "c", "text": "Identical subnets" }, { "id": "d", "text": "10.1.0.128/25 is contained inside 10.1.0.0/25" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-11", "type": "single", "prompt": "In 192.168.4.0/26, why can a router NOT assign 192.168.4.63 to a workstation NIC?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedLabIds": ["PTL-0047"], "explanation": "In 192.168.4.0/26 (.0–.63), .63 has all host bits set to 1 and is the directed broadcast address.", "options": [{ "id": "a", "text": "192.168.4.63 is the directed broadcast address of 192.168.4.0/26" }, { "id": "b", "text": "192.168.4.63 is reserved for DNS servers only" }, { "id": "c", "text": "Odd numbers cannot be assigned on /26 subnets" }, { "id": "d", "text": "192.168.4.63 is the network ID" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-12", "type": "input", "prompt": "Enter the last usable IPv4 host address in subnet 198.51.100.32/28.", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["ipv4-subnet-calculator"], "explanation": "/28 has block size 16: 198.51.100.32 (network) through 198.51.100.47 (broadcast). Last usable host = 198.51.100.46.", "answer": { "format": "ipv4", "value": "198.51.100.46" } },
-    { "id": "t-v4-13", "type": "single", "prompt": "Which IPv4 block is designated as Multicast address space?", "points": 1, "difficulty": "beginner", "sourceIds": ["iana-v4"], "explanation": "224.0.0.0/4 (224.0.0.0 through 239.255.255.255) is reserved for IPv4 multicast.", "options": [{ "id": "a", "text": "224.0.0.0/4" }, { "id": "b", "text": "172.16.0.0/12" }, { "id": "c", "text": "240.0.0.0/4" }, { "id": "d", "text": "192.168.0.0/16" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-14", "type": "single", "prompt": "What is the exact CIDR decomposition of the inclusive range 192.168.10.0 through 192.168.10.191?", "points": 1, "difficulty": "advanced", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["ip-range-to-cidr"], "explanation": ".0–.127 = 192.168.10.0/25 (128 addresses) and .128–.191 = 192.168.10.128/26 (64 addresses); 128 + 64 = 192 addresses.", "options": [{ "id": "a", "text": "192.168.10.0/25 and 192.168.10.128/26" }, { "id": "b", "text": "192.168.10.0/24" }, { "id": "c", "text": "192.168.10.0/25 and 192.168.10.128/27" }, { "id": "d", "text": "192.168.10.0/26 and 192.168.10.64/26" }], "answer": { "optionId": "a" } },
-    { "id": "t-v4-15", "type": "single", "prompt": "Which destination IPv4 address represents the limited local-network broadcast that routers do NOT forward across subnets?", "points": 1, "difficulty": "beginner", "sourceIds": ["iana-v4"], "explanation": "255.255.255.255 is the limited broadcast address confined to the local broadcast domain.", "options": [{ "id": "a", "text": "255.255.255.255" }, { "id": "b", "text": "0.0.0.0" }, { "id": "c", "text": "127.0.0.1" }, { "id": "d", "text": "224.0.0.1" }], "answer": { "optionId": "a" } }
+    {
+      "id": "t-v4-01",
+      "type": "input",
+      "prompt": "For IPv4 host 10.22.140.75/20, enter the canonical network address.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
+      "explanation": "/20 mask is 255.255.240.0 (block size 16 in third octet). 140 lies in 128–143, so network = 10.22.128.0.",
+      "answer": {
+        "format": "ipv4",
+        "value": "10.22.128.0"
+      }
+    },
+    {
+      "id": "t-v4-02",
+      "type": "input",
+      "prompt": "Enter the directed broadcast address of 172.24.64.0/19.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
+      "explanation": "/19 uses block size 32 in the third octet. 64 + 32 - 1 = 95, so broadcast = 172.24.95.255.",
+      "answer": {
+        "format": "ipv4",
+        "value": "172.24.95.255"
+      }
+    },
+    {
+      "id": "t-v4-03",
+      "type": "input",
+      "prompt": "How many usable LAN host addresses exist in a /25 IPv4 subnet?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "explanation": "2^7 - 2 = 128 - 2 = 126 usable hosts.",
+      "answer": {
+        "format": "integer",
+        "value": "126"
+      }
+    },
+    {
+      "id": "t-v4-04",
+      "type": "single",
+      "prompt": "Which IANA special-purpose IPv4 range is designated by RFC 6598 for Carrier-Grade NAT (Shared Address Space)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-v4"
+      ],
+      "relatedToolSlugs": [
+        "ip-address-classifier"
+      ],
+      "explanation": "100.64.0.0/10 (100.64.0.0 through 100.127.255.255) is reserved by RFC 6598 for service-provider CGNAT.",
+      "options": [
+        {
+          "id": "d",
+          "text": "198.18.0.0/15"
+        },
+        {
+          "id": "c",
+          "text": "192.88.99.0/24"
+        },
+        {
+          "id": "b",
+          "text": "169.254.0.0/16"
+        },
+        {
+          "id": "a",
+          "text": "100.64.0.0/10"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-05",
+      "type": "single",
+      "prompt": "Which three /24 blocks are designated by RFC 5737 for documentation and educational examples?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-v4"
+      ],
+      "explanation": "RFC 5737 reserves 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24 (TEST-NET-3) for documentation.",
+      "options": [
+        {
+          "id": "b",
+          "text": "10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16"
+        },
+        {
+          "id": "d",
+          "text": "8.8.8.0/24, 1.1.1.0/24, and 9.9.9.0/24"
+        },
+        {
+          "id": "a",
+          "text": "192.0.2.0/24, 198.51.100.0/24, and 203.0.113.0/24"
+        },
+        {
+          "id": "c",
+          "text": "224.0.0.0/4, 240.0.0.0/4, and 127.0.0.0/8"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-06",
+      "type": "single",
+      "prompt": "Why does RFC 3021 allow a /31 IPv4 prefix on a point-to-point router link with zero wasted broadcast address?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc3021"
+      ],
+      "explanation": "On a two-node point-to-point link, any packet sent by one endpoint automatically goes to the other, so network and broadcast addresses are unnecessary and both /31 addresses are usable.",
+      "options": [
+        {
+          "id": "d",
+          "text": "/31 disables subnet masks on Ethernet"
+        },
+        {
+          "id": "a",
+          "text": "Point-to-point links have only two endpoints and need no directed broadcast reservation"
+        },
+        {
+          "id": "c",
+          "text": "Routers encapsulate /31 links inside IPv6"
+        },
+        {
+          "id": "b",
+          "text": "RFC 3021 turns /31 into a 4-address block"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-07",
+      "type": "single",
+      "prompt": "Which dotted-decimal IPv4 mask is INVALID because its binary 1-bits are non-contiguous?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "subnet-wildcard-mask-calculator"
+      ],
+      "explanation": "255.255.245.0 has third octet 245 = 11110101 in binary (non-contiguous zeros between ones), which cannot represent a valid CIDR subnet mask.",
+      "options": [
+        {
+          "id": "a",
+          "text": "255.255.245.0"
+        },
+        {
+          "id": "c",
+          "text": "255.255.254.0"
+        },
+        {
+          "id": "b",
+          "text": "255.255.248.0"
+        },
+        {
+          "id": "d",
+          "text": "255.255.192.0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-08",
+      "type": "input",
+      "prompt": "Compute the OSPF/ACL inverse wildcard mask for subnet mask 255.255.240.0 (/20).",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "subnet-wildcard-mask-calculator"
+      ],
+      "explanation": "255.255.255.255 - 255.255.240.0 = 0.0.15.255.",
+      "answer": {
+        "format": "ipv4",
+        "value": "0.0.15.255"
+      }
+    },
+    {
+      "id": "t-v4-09",
+      "type": "single",
+      "prompt": "Which IPv4 address represents a host route in a routing table or ACL?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "explanation": "A /32 prefix (mask 255.255.255.255) matches one exact 32-bit IPv4 host address.",
+      "options": [
+        {
+          "id": "c",
+          "text": "192.168.10.5/30"
+        },
+        {
+          "id": "d",
+          "text": "0.0.0.0/0"
+        },
+        {
+          "id": "a",
+          "text": "192.168.10.5/32"
+        },
+        {
+          "id": "b",
+          "text": "192.168.10.5/24"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-10",
+      "type": "single",
+      "prompt": "Are 10.1.0.0/25 and 10.1.0.128/25 overlapping or non-overlapping adjacent subnets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "subnet-overlap-checker"
+      ],
+      "explanation": "10.1.0.0/25 covers .0–.127 and 10.1.0.128/25 covers .128–.255; they are adjacent and completely disjoint.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Partially overlapping at .127"
+        },
+        {
+          "id": "d",
+          "text": "10.1.0.128/25 is contained inside 10.1.0.0/25"
+        },
+        {
+          "id": "c",
+          "text": "Identical subnets"
+        },
+        {
+          "id": "a",
+          "text": "Non-overlapping adjacent subnets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-11",
+      "type": "single",
+      "prompt": "In 192.168.4.0/26, why can a router NOT assign 192.168.4.63 to a workstation NIC?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedLabIds": [
+        "PTL-0047"
+      ],
+      "explanation": "In 192.168.4.0/26 (.0–.63), .63 has all host bits set to 1 and is the directed broadcast address.",
+      "options": [
+        {
+          "id": "a",
+          "text": "192.168.4.63 is the directed broadcast address of 192.168.4.0/26"
+        },
+        {
+          "id": "d",
+          "text": "192.168.4.63 is the network ID"
+        },
+        {
+          "id": "b",
+          "text": "192.168.4.63 is reserved for DNS servers only"
+        },
+        {
+          "id": "c",
+          "text": "Odd numbers cannot be assigned on /26 subnets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-12",
+      "type": "input",
+      "prompt": "Enter the last usable IPv4 host address in subnet 198.51.100.32/28.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
+      "explanation": "/28 has block size 16: 198.51.100.32 (network) through 198.51.100.47 (broadcast). Last usable host = 198.51.100.46.",
+      "answer": {
+        "format": "ipv4",
+        "value": "198.51.100.46"
+      }
+    },
+    {
+      "id": "t-v4-13",
+      "type": "single",
+      "prompt": "Which IPv4 block is designated as Multicast address space?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "iana-v4"
+      ],
+      "explanation": "224.0.0.0/4 (224.0.0.0 through 239.255.255.255) is reserved for IPv4 multicast.",
+      "options": [
+        {
+          "id": "c",
+          "text": "240.0.0.0/4"
+        },
+        {
+          "id": "a",
+          "text": "224.0.0.0/4"
+        },
+        {
+          "id": "b",
+          "text": "172.16.0.0/12"
+        },
+        {
+          "id": "d",
+          "text": "192.168.0.0/16"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-14",
+      "type": "single",
+      "prompt": "What is the exact CIDR decomposition of the inclusive range 192.168.10.0 through 192.168.10.191?",
+      "points": 1,
+      "difficulty": "advanced",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ip-range-to-cidr"
+      ],
+      "explanation": ".0–.127 = 192.168.10.0/25 (128 addresses) and .128–.191 = 192.168.10.128/26 (64 addresses); 128 + 64 = 192 addresses.",
+      "options": [
+        {
+          "id": "d",
+          "text": "192.168.10.0/26 and 192.168.10.64/26"
+        },
+        {
+          "id": "a",
+          "text": "192.168.10.0/25 and 192.168.10.128/26"
+        },
+        {
+          "id": "b",
+          "text": "192.168.10.0/24"
+        },
+        {
+          "id": "c",
+          "text": "192.168.10.0/25 and 192.168.10.128/27"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-v4-15",
+      "type": "single",
+      "prompt": "Which destination IPv4 address represents the limited local-network broadcast that routers do NOT forward across subnets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "iana-v4"
+      ],
+      "explanation": "255.255.255.255 is the limited broadcast address confined to the local broadcast domain.",
+      "options": [
+        {
+          "id": "c",
+          "text": "127.0.0.1"
+        },
+        {
+          "id": "d",
+          "text": "224.0.0.1"
+        },
+        {
+          "id": "a",
+          "text": "255.255.255.255"
+        },
+        {
+          "id": "b",
+          "text": "0.0.0.0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
   ]
 }

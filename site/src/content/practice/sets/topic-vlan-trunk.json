@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-vlan-trunk",
   "slug": "topic-vlan-trunk",
@@ -14,11 +14,25 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored switching drill verified against IEEE 802.1Q VLAN tagging behavior and Cisco Catalyst trunking documentation.",
   "sources": {
-    "ieee8021q": { "title": "IEEE 802.1Q Bridges and Bridged Networks", "url": "https://standards.ieee.org/" },
-    "cisco-vlan": { "title": "Cisco IOS VLAN and Trunking Configuration Guide", "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg.html" }
+    "ieee8021q": {
+      "title": "IEEE 802.1Q Bridges and Bridged Networks",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "cisco-vlan": {
+      "title": "Cisco IOS VLAN and Trunking Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg.html"
+    }
   },
-  "relatedLabIds": ["PTL-0018", "PTL-0019", "PTL-0020", "PTL-0022"],
-  "relatedToolSlugs": ["vlan-configuration-generator", "router-on-a-stick-generator"],
+  "relatedLabIds": [
+    "PTL-0018",
+    "PTL-0019",
+    "PTL-0020",
+    "PTL-0022"
+  ],
+  "relatedToolSlugs": [
+    "vlan-configuration-generator",
+    "router-on-a-stick-generator"
+  ],
   "items": [
     {
       "id": "t-vt-01",
@@ -26,9 +40,14 @@
       "prompt": "How many bytes does a standard IEEE 802.1Q VLAN tag add to an Ethernet frame?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee8021q"],
+      "sourceIds": [
+        "ieee8021q"
+      ],
       "explanation": "An 802.1Q tag is 4 bytes (2-byte TPID 0x8100 + 2-byte TCI containing PCP, DEI, and 12-bit VID).",
-      "answer": { "format": "integer", "value": "4" }
+      "answer": {
+        "format": "integer",
+        "value": "4"
+      }
     },
     {
       "id": "t-vt-02",
@@ -36,9 +55,18 @@
       "prompt": "Enter the two-byte TPID in hexadecimal for a standard IEEE 802.1Q customer VLAN tag.",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["ieee8021q"],
+      "sourceIds": [
+        "ieee8021q"
+      ],
       "explanation": "TPID 0x8100 indicates that a 4-byte 802.1Q tag follows the source MAC address.",
-      "answer": { "format": "text-exact", "value": "0x8100", "alternatives": ["8100", "0X8100"] }
+      "answer": {
+        "format": "text-exact",
+        "value": "0x8100",
+        "alternatives": [
+          "8100",
+          "0X8100"
+        ]
+      }
     },
     {
       "id": "t-vt-03",
@@ -46,15 +74,31 @@
       "prompt": "How many bits inside the 802.1Q Tag Control Information field store the VLAN ID (VID), allowing values 0–4095?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee8021q"],
+      "sourceIds": [
+        "ieee8021q"
+      ],
       "explanation": "The VID field is 12 bits wide (2^12 = 4096 total IDs; 1–4094 are usable VLAN numbers).",
       "options": [
-        { "id": "a", "text": "12 bits" },
-        { "id": "b", "text": "8 bits" },
-        { "id": "c", "text": "16 bits" },
-        { "id": "d", "text": "10 bits" }
+        {
+          "id": "b",
+          "text": "8 bits"
+        },
+        {
+          "id": "a",
+          "text": "12 bits"
+        },
+        {
+          "id": "c",
+          "text": "16 bits"
+        },
+        {
+          "id": "d",
+          "text": "10 bits"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-04",
@@ -62,15 +106,31 @@
       "prompt": "How are frames belonging to the configured native VLAN transmitted across a standard IEEE 802.1Q trunk by default?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee8021q"],
+      "sourceIds": [
+        "ieee8021q"
+      ],
       "explanation": "Unless `vlan dot1q tag native` is enabled, frames in the native VLAN leave an 802.1Q trunk untagged, and incoming untagged frames are placed in the native VLAN.",
       "options": [
-        { "id": "a", "text": "Untagged without an 802.1Q header" },
-        { "id": "b", "text": "Tagged with VLAN ID 0" },
-        { "id": "c", "text": "Dropped unless encapsulated in GRE" },
-        { "id": "d", "text": "Always tagged with VLAN ID 4095" }
+        {
+          "id": "c",
+          "text": "Dropped unless encapsulated in GRE"
+        },
+        {
+          "id": "d",
+          "text": "Always tagged with VLAN ID 4095"
+        },
+        {
+          "id": "a",
+          "text": "Untagged without an 802.1Q header"
+        },
+        {
+          "id": "b",
+          "text": "Tagged with VLAN ID 0"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-05",
@@ -78,16 +138,34 @@
       "prompt": "What happens when SW1 configures native VLAN 10 and SW2 configures native VLAN 20 on opposite ends of an 802.1Q trunk?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0020"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0020"
+      ],
       "explanation": "Untagged frames sent by SW1 (VLAN 10) arrive untagged at SW2 and get classified into VLAN 20 (VLAN leaking), while CDP/STP complain of a native VLAN mismatch.",
       "options": [
-        { "id": "a", "text": "Traffic leaks between VLAN 10 and VLAN 20 and CDP logs a native VLAN mismatch" },
-        { "id": "b", "text": "The physical Ethernet link immediately loses carrier signal" },
-        { "id": "c", "text": "Switches automatically renumber VLAN 20 to VLAN 10" },
-        { "id": "d", "text": "Only IPv6 frames are dropped" }
+        {
+          "id": "b",
+          "text": "The physical Ethernet link immediately loses carrier signal"
+        },
+        {
+          "id": "a",
+          "text": "Traffic leaks between VLAN 10 and VLAN 20 and CDP logs a native VLAN mismatch"
+        },
+        {
+          "id": "c",
+          "text": "Switches automatically renumber VLAN 20 to VLAN 10"
+        },
+        {
+          "id": "d",
+          "text": "Only IPv6 frames are dropped"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-06",
@@ -95,15 +173,31 @@
       "prompt": "Which DTP administrative combination between two directly connected Catalyst switches forms a trunk link while sending DTP frames from only one side?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "One switch set to `switchport mode dynamic desirable` actively sends DTP proposals, and the neighbor in `dynamic auto` accepts and brings up a trunk.",
       "options": [
-        { "id": "a", "text": "dynamic desirable on one side and dynamic auto on the peer" },
-        { "id": "b", "text": "dynamic auto on both sides" },
-        { "id": "c", "text": "trunk on one side and access on the peer" },
-        { "id": "d", "text": "trunk nonegotiate on one side and dynamic auto on the peer" }
+        {
+          "id": "a",
+          "text": "dynamic desirable on one side and dynamic auto on the peer"
+        },
+        {
+          "id": "b",
+          "text": "dynamic auto on both sides"
+        },
+        {
+          "id": "c",
+          "text": "trunk on one side and access on the peer"
+        },
+        {
+          "id": "d",
+          "text": "trunk nonegotiate on one side and dynamic auto on the peer"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-07",
@@ -111,15 +205,31 @@
       "prompt": "Which command adds VLAN 40 to an existing trunk's allowed list without removing VLANs 10 and 20 that are already allowed?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "`switchport trunk allowed vlan add 40` appends VLAN 40; omitting `add` overwrites the entire allowed list and drops VLANs 10 and 20.",
       "options": [
-        { "id": "a", "text": "switchport trunk allowed vlan add 40" },
-        { "id": "b", "text": "switchport trunk allowed vlan 40" },
-        { "id": "c", "text": "switchport access vlan 40" },
-        { "id": "d", "text": "switchport trunk native vlan 40" }
+        {
+          "id": "b",
+          "text": "switchport trunk allowed vlan 40"
+        },
+        {
+          "id": "a",
+          "text": "switchport trunk allowed vlan add 40"
+        },
+        {
+          "id": "c",
+          "text": "switchport access vlan 40"
+        },
+        {
+          "id": "d",
+          "text": "switchport trunk native vlan 40"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-08",
@@ -127,16 +237,34 @@
       "prompt": "What are the requirements for a Layer 3 Switch Virtual Interface (`interface Vlan30`) to reach the `up/up` state on an SVI-capable switch?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0022"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0022"
+      ],
       "explanation": "VLAN 30 must exist in the VLAN database, not be shut down (`no shutdown`), and have at least one active (`up/up`) forwarding access or trunk port carrying VLAN 30.",
       "options": [
-        { "id": "a", "text": "VLAN 30 exists, the SVI is no shutdown, and at least one forwarding port carries VLAN 30" },
-        { "id": "b", "text": "A dedicated router subinterface must connect over fiber" },
-        { "id": "c", "text": "CDP and VTP must both be enabled globally" },
-        { "id": "d", "text": "Only an IP address needs to be assigned on the SVI" }
+        {
+          "id": "b",
+          "text": "A dedicated router subinterface must connect over fiber"
+        },
+        {
+          "id": "c",
+          "text": "CDP and VTP must both be enabled globally"
+        },
+        {
+          "id": "a",
+          "text": "VLAN 30 exists, the SVI is no shutdown, and at least one forwarding port carries VLAN 30"
+        },
+        {
+          "id": "d",
+          "text": "Only an IP address needs to be assigned on the SVI"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-09",
@@ -144,16 +272,35 @@
       "prompt": "Select TWO security hardening practices for unused access ports and active 802.1Q trunks.",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "selectCount": 2,
       "explanation": "Disabling DTP (`switchport nonegotiate`) on static trunks and placing shut-down unused access ports in an unused blackhole VLAN prevents rogue trunk negotiation and VLAN hopping.",
       "options": [
-        { "id": "a", "text": "Configure switchport nonegotiate on static trunks and switchport mode access on host ports" },
-        { "id": "b", "text": "Assign unused ports to a dedicated unused VLAN and shut them down" },
-        { "id": "c", "text": "Leave all unused ports in VLAN 1 with dynamic auto enabled" },
-        { "id": "d", "text": "Keep native VLAN set to VLAN 1 everywhere for user workstations" }
+        {
+          "id": "a",
+          "text": "Configure switchport nonegotiate on static trunks and switchport mode access on host ports"
+        },
+        {
+          "id": "b",
+          "text": "Assign unused ports to a dedicated unused VLAN and shut them down"
+        },
+        {
+          "id": "c",
+          "text": "Leave all unused ports in VLAN 1 with dynamic auto enabled"
+        },
+        {
+          "id": "d",
+          "text": "Keep native VLAN set to VLAN 1 everywhere for user workstations"
+        }
       ],
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "t-vt-10",
@@ -161,15 +308,31 @@
       "prompt": "In a voice + data access port (`switchport access vlan 10` and `switchport voice vlan 50`), how do Cisco IP phones and PCs share one switch port?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "CDP/LLDP informs the phone of Voice VLAN 50 so phone frames carry an 802.1Q tag for VLAN 50 while daisy-chained PC frames travel untagged in data VLAN 10.",
       "options": [
-        { "id": "a", "text": "Phone voice frames use an 802.1Q tag for VLAN 50 while PC frames arrive untagged in VLAN 10" },
-        { "id": "b", "text": "Both phone and PC frames travel untagged in VLAN 1" },
-        { "id": "c", "text": "The switch assigns the port two simultaneous access IP addresses" },
-        { "id": "d", "text": "Voice frames bypass Ethernet and use serial encapsulation" }
+        {
+          "id": "a",
+          "text": "Phone voice frames use an 802.1Q tag for VLAN 50 while PC frames arrive untagged in VLAN 10"
+        },
+        {
+          "id": "b",
+          "text": "Both phone and PC frames travel untagged in VLAN 1"
+        },
+        {
+          "id": "d",
+          "text": "Voice frames bypass Ethernet and use serial encapsulation"
+        },
+        {
+          "id": "c",
+          "text": "The switch assigns the port two simultaneous access IP addresses"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-11",
@@ -177,32 +340,66 @@
       "prompt": "On a router-on-a-stick subinterface (`interface Gi0/0.20`), which command links the subinterface to tagged VLAN 20?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0021"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0021"
+      ],
       "explanation": "`encapsulation dot1Q 20` tells the router subinterface to accept and send 802.1Q frames tagged with VLAN ID 20.",
       "options": [
-        { "id": "a", "text": "encapsulation dot1Q 20" },
-        { "id": "b", "text": "switchport access vlan 20" },
-        { "id": "c", "text": "switchport trunk allowed vlan 20" },
-        { "id": "d", "text": "ip helper-address vlan 20" }
+        {
+          "id": "b",
+          "text": "switchport access vlan 20"
+        },
+        {
+          "id": "c",
+          "text": "switchport trunk allowed vlan 20"
+        },
+        {
+          "id": "d",
+          "text": "ip helper-address vlan 20"
+        },
+        {
+          "id": "a",
+          "text": "encapsulation dot1Q 20"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-12",
       "type": "single",
-      "prompt": "Which range defines Cisco extended-range VLANs (1006–4094), and which VTP modes historically allow creating them on Catalyst switches?",
+      "prompt": "Which VLAN ID range defines Cisco extended-range VLANs, and which VTP modes allow creating them on Catalyst switches?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "VLANs 1006–4094 are extended-range VLANs, configurable in VTP mode Transparent or Off (and VTPv3 Server).",
       "options": [
-        { "id": "a", "text": "1006–4094; supported in VTP Transparent/Off or VTPv3" },
-        { "id": "b", "text": "1–1005; require VTPv1 Client mode" },
-        { "id": "c", "text": "2048–4096; reserved exclusively for native VLANs" },
-        { "id": "d", "text": "1002–1005; standard Ethernet user data VLANs" }
+        {
+          "id": "c",
+          "text": "2048–4096; reserved exclusively for native VLANs"
+        },
+        {
+          "id": "b",
+          "text": "1–1005; require VTPv1 Client mode"
+        },
+        {
+          "id": "d",
+          "text": "1002–1005; standard Ethernet user data VLANs"
+        },
+        {
+          "id": "a",
+          "text": "1006–4094; supported in VTP Transparent/Off or VTPv3"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-13",
@@ -210,15 +407,31 @@
       "prompt": "Which command verifies which VLANs are currently allowed, active, and forwarding (not STP-pruned) on trunk ports?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "`show interfaces trunk` displays trunk mode, encapsulation, native VLAN, allowed VLANs, active VLANs, and spanning-tree forwarding VLANs.",
       "options": [
-        { "id": "a", "text": "show interfaces trunk" },
-        { "id": "b", "text": "show ip route" },
-        { "id": "c", "text": "show arp" },
-        { "id": "d", "text": "show vtp password" }
+        {
+          "id": "a",
+          "text": "show interfaces trunk"
+        },
+        {
+          "id": "b",
+          "text": "show ip route"
+        },
+        {
+          "id": "c",
+          "text": "show arp"
+        },
+        {
+          "id": "d",
+          "text": "show vtp password"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-14",
@@ -226,15 +439,31 @@
       "prompt": "Before changing the access/trunk mode on a legacy Layer 2/3 Catalyst switch port that fails `switchport mode trunk` with 'encapsulation is Auto', which command must precede it?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "Switches supporting both ISL and 802.1Q reject `switchport mode trunk` until `switchport trunk encapsulation dot1q` is explicitly set.",
       "options": [
-        { "id": "a", "text": "switchport trunk encapsulation dot1q" },
-        { "id": "b", "text": "no ip routing" },
-        { "id": "c", "text": "spanning-tree portfast" },
-        { "id": "d", "text": "duplex half" }
+        {
+          "id": "c",
+          "text": "spanning-tree portfast"
+        },
+        {
+          "id": "b",
+          "text": "no ip routing"
+        },
+        {
+          "id": "d",
+          "text": "duplex half"
+        },
+        {
+          "id": "a",
+          "text": "switchport trunk encapsulation dot1q"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-vt-15",
@@ -242,26 +471,64 @@
       "prompt": "Match each VLAN ID range or reserved ID to its role in Cisco IOS switching.",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-vlan"],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "VLAN 1 is the default VLAN; 2–1001 are user-configurable normal VLANs; 1002–1005 are legacy Token Ring/FDDI defaults; 1006–4094 are extended VLANs.",
       "left": [
-        { "id": "p1", "text": "VLAN 1" },
-        { "id": "p2", "text": "VLANs 2–1001" },
-        { "id": "p3", "text": "VLANs 1002–1005" },
-        { "id": "p4", "text": "VLANs 1006–4094" }
+        {
+          "id": "p1",
+          "text": "VLAN 1"
+        },
+        {
+          "id": "p2",
+          "text": "VLANs 2–1001"
+        },
+        {
+          "id": "p3",
+          "text": "VLANs 1002–1005"
+        },
+        {
+          "id": "p4",
+          "text": "VLANs 1006–4094"
+        }
       ],
       "right": [
-        { "id": "c1", "text": "Default Ethernet VLAN and initial native VLAN" },
-        { "id": "c2", "text": "User-creatable normal-range Ethernet VLANs" },
-        { "id": "c3", "text": "Legacy default FDDI/Token Ring VLANs (cannot delete)" },
-        { "id": "c4", "text": "Extended-range VLANs (stored in running-config / VTPv3)" }
+        {
+          "id": "c1",
+          "text": "Default Ethernet VLAN and initial native VLAN"
+        },
+        {
+          "id": "c2",
+          "text": "User-creatable normal-range Ethernet VLANs"
+        },
+        {
+          "id": "c3",
+          "text": "Legacy default FDDI/Token Ring VLANs (cannot delete)"
+        },
+        {
+          "id": "c4",
+          "text": "Extended-range VLANs (stored in running-config / VTPv3)"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "p1", "rightId": "c1" },
-          { "leftId": "p2", "rightId": "c2" },
-          { "leftId": "p3", "rightId": "c3" },
-          { "leftId": "p4", "rightId": "c4" }
+          {
+            "leftId": "p1",
+            "rightId": "c1"
+          },
+          {
+            "leftId": "p2",
+            "rightId": "c2"
+          },
+          {
+            "leftId": "p3",
+            "rightId": "c3"
+          },
+          {
+            "leftId": "p4",
+            "rightId": "c4"
+          }
         ]
       }
     }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-stp-etherchannel",
   "slug": "topic-stp-etherchannel",
@@ -14,11 +14,28 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored Layer 2 redundancy drill verified against IEEE 802.1w RSTP, IEEE 802.1AX LACP, and Cisco Catalyst documentation.",
   "sources": {
-    "ieee8021w": { "title": "IEEE 802.1Q / 802.1w Rapid Spanning Tree", "url": "https://standards.ieee.org/" },
-    "cisco-l2": { "title": "Cisco Catalyst Layer 2 STP and EtherChannel Configuration Guide", "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html" }
+    "ieee8021w": {
+      "title": "IEEE 802.1Q / 802.1w Rapid Spanning Tree",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "cisco-l2": {
+      "title": "Cisco Catalyst Layer 2 STP and EtherChannel Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
+    },
+    "ieee8021d": {
+      "title": "IEEE 802.1D MAC Bridges & Spanning Tree Protocol",
+      "url": "https://www.ieee802.org/1/"
+    }
   },
-  "relatedLabIds": ["PTL-0023", "PTL-0024", "PTL-0025", "PTL-0026"],
-  "relatedToolSlugs": ["stp-root-bridge-calculator"],
+  "relatedLabIds": [
+    "PTL-0023",
+    "PTL-0024",
+    "PTL-0025",
+    "PTL-0026"
+  ],
+  "relatedToolSlugs": [
+    "stp-root-bridge-calculator"
+  ],
   "items": [
     {
       "id": "t-se-01",
@@ -26,15 +43,36 @@
       "prompt": "Order the Spanning Tree Protocol tie-breakers used by a non-root switch to choose its SINGLE Root Port from most significant (top) to last tie-breaker (bottom).",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["ieee8021w"],
+      "sourceIds": [
+        "ieee8021w"
+      ],
       "explanation": "A switch compares lowest cumulative root path cost first, then lowest sender Bridge ID, lowest sender Port ID, and finally lowest local receiving Port ID.",
       "options": [
-        { "id": "i1", "text": "Lowest cumulative cost to the Root Bridge" },
-        { "id": "i2", "text": "Lowest upstream neighbor Bridge ID" },
-        { "id": "i3", "text": "Lowest upstream neighbor Port ID (priority.port)" },
-        { "id": "i4", "text": "Lowest local receiving Port ID" }
+        {
+          "id": "i1",
+          "text": "Lowest cumulative cost to the Root Bridge"
+        },
+        {
+          "id": "i2",
+          "text": "Lowest upstream neighbor Bridge ID"
+        },
+        {
+          "id": "i3",
+          "text": "Lowest upstream neighbor Port ID (priority.port)"
+        },
+        {
+          "id": "i4",
+          "text": "Lowest local receiving Port ID"
+        }
       ],
-      "answer": { "optionIds": ["i1", "i2", "i3", "i4"] }
+      "answer": {
+        "optionIds": [
+          "i1",
+          "i2",
+          "i3",
+          "i4"
+        ]
+      }
     },
     {
       "id": "t-se-02",
@@ -42,25 +80,47 @@
       "prompt": "In Rapid PVST+ with Extended System ID enabled, what decimal value is placed in the Bridge ID priority field for VLAN 10 when configured with `spanning-tree vlan 10 priority 24576`?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "PVST+ uses Extended System ID: Priority Field = Configured Priority + VLAN ID = 24576 + 10 = 24586.",
-      "answer": { "format": "integer", "value": "24586" }
+      "answer": {
+        "format": "integer",
+        "value": "24586"
+      }
     },
     {
       "id": "t-se-03",
       "type": "single",
-      "prompt": "What is the standard IEEE 802.1w (short) path cost of a 1 Gbps Ethernet interface?",
+      "prompt": "What is the IEEE 802.1D-1998 and Cisco default short STP path cost of a 1 Gbps Ethernet interface?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["ieee8021w"],
-      "explanation": "IEEE 802.1D-1998/802.1w default short costs are: 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2.",
-      "options": [
-        { "id": "a", "text": "4" },
-        { "id": "b", "text": "19" },
-        { "id": "c", "text": "2" },
-        { "id": "d", "text": "100" }
+      "sourceIds": [
+        "ieee8021d",
+        "cisco-l2"
       ],
-      "answer": { "optionId": "a" }
+      "explanation": "IEEE 802.1D-1998 (and Cisco Catalyst default `spanning-tree pathcost method short`) uses: 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2; IEEE 802.1w introduced 32-bit long path costs (e.g., 20,000 for 1 Gbps).",
+      "options": [
+        {
+          "id": "b",
+          "text": "19"
+        },
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-04",
@@ -68,15 +128,31 @@
       "prompt": "In IEEE 802.1w RSTP, which three port states replace legacy 802.1D's Disabled, Blocking, Listening, Learning, and Forwarding states?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["ieee8021w"],
+      "sourceIds": [
+        "ieee8021w"
+      ],
       "explanation": "RSTP collapses Disabled, Blocking, and Listening into a single Discarding state, leaving Discarding, Learning, and Forwarding.",
       "options": [
-        { "id": "a", "text": "Discarding, Learning, Forwarding" },
-        { "id": "b", "text": "Blocking, Listening, Forwarding" },
-        { "id": "c", "text": "Listening, Learning, Alternate" },
-        { "id": "d", "text": "Discarding, Backup, Forwarding" }
+        {
+          "id": "b",
+          "text": "Blocking, Listening, Forwarding"
+        },
+        {
+          "id": "a",
+          "text": "Discarding, Learning, Forwarding"
+        },
+        {
+          "id": "c",
+          "text": "Listening, Learning, Alternate"
+        },
+        {
+          "id": "d",
+          "text": "Discarding, Backup, Forwarding"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-05",
@@ -84,15 +160,31 @@
       "prompt": "Which RSTP port role provides an immediate backup path toward the Root Bridge in case the current Root Port fails?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["ieee8021w"],
+      "sourceIds": [
+        "ieee8021w"
+      ],
       "explanation": "An Alternate port receives a superior BPDU from a different upstream switch and waits in Discarding to take over if the Root Port goes down.",
       "options": [
-        { "id": "a", "text": "Alternate Port" },
-        { "id": "b", "text": "Backup Port" },
-        { "id": "c", "text": "Designated Port" },
-        { "id": "d", "text": "Edge Port" }
+        {
+          "id": "c",
+          "text": "Designated Port"
+        },
+        {
+          "id": "d",
+          "text": "Edge Port"
+        },
+        {
+          "id": "a",
+          "text": "Alternate Port"
+        },
+        {
+          "id": "b",
+          "text": "Backup Port"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-06",
@@ -100,16 +192,34 @@
       "prompt": "Why does Cisco recommend enabling BPDU Guard alongside PortFast on edge access ports?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-l2"],
-      "relatedLabIds": ["PTL-0024"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
+      "relatedLabIds": [
+        "PTL-0024"
+      ],
       "explanation": "PortFast transitions the port directly to Forwarding; if a switch is accidentally plugged in and sends a BPDU, BPDU Guard places the port into `err-disabled` rather than allowing a bridging loop.",
       "options": [
-        { "id": "a", "text": "If an unexpected BPDU arrives on an edge port, the port enters err-disabled to prevent loops" },
-        { "id": "b", "text": "It accelerates LACP negotiation to sub-second speed" },
-        { "id": "c", "text": "It encrypts all STP BPDUs using SHA-256" },
-        { "id": "d", "text": "It converts the access port into a Root Port" }
+        {
+          "id": "b",
+          "text": "It accelerates LACP negotiation to sub-second speed"
+        },
+        {
+          "id": "c",
+          "text": "It encrypts all STP BPDUs using SHA-256"
+        },
+        {
+          "id": "d",
+          "text": "It converts the access port into a Root Port"
+        },
+        {
+          "id": "a",
+          "text": "If an unexpected BPDU arrives on an edge port, the port enters err-disabled to prevent loops"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-07",
@@ -117,15 +227,31 @@
       "prompt": "What does `spanning-tree vlan 10 root primary` actually write into the Catalyst running configuration?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "It is a macro that computes and writes a static `spanning-tree vlan 10 priority <value>` (24576 if current root is 32768, or 4096 lower than the current root).",
       "options": [
-        { "id": "a", "text": "A calculated static lower numeric priority value for VLAN 10" },
-        { "id": "b", "text": "It changes the switch's burnt-in base MAC address" },
-        { "id": "c", "text": "It disables spanning tree on VLAN 10" },
-        { "id": "d", "text": "It turns all ports on the switch into Root Ports" }
+        {
+          "id": "a",
+          "text": "A calculated static lower numeric priority value for VLAN 10"
+        },
+        {
+          "id": "b",
+          "text": "It changes the switch's burnt-in base MAC address"
+        },
+        {
+          "id": "c",
+          "text": "It disables spanning tree on VLAN 10"
+        },
+        {
+          "id": "d",
+          "text": "It turns all ports on the switch into Root Ports"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-08",
@@ -133,16 +259,34 @@
       "prompt": "Which LACP port-channel mode pair successfully negotiates an IEEE 802.3ad/802.1AX EtherChannel between SW1 and SW2?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-l2"],
-      "relatedLabIds": ["PTL-0025"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
+      "relatedLabIds": [
+        "PTL-0025"
+      ],
       "explanation": "In LACP, `active` initiates LACPDU negotiation while `passive` responds to received LACPDUs; `active` + `active` or `active` + `passive` forms an EtherChannel.",
       "options": [
-        { "id": "a", "text": "SW1 active and SW2 passive" },
-        { "id": "b", "text": "SW1 passive and SW2 passive" },
-        { "id": "c", "text": "SW1 active and SW2 desirable" },
-        { "id": "d", "text": "SW1 on and SW2 active" }
+        {
+          "id": "b",
+          "text": "SW1 passive and SW2 passive"
+        },
+        {
+          "id": "c",
+          "text": "SW1 active and SW2 desirable"
+        },
+        {
+          "id": "d",
+          "text": "SW1 on and SW2 active"
+        },
+        {
+          "id": "a",
+          "text": "SW1 active and SW2 passive"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-09",
@@ -150,17 +294,38 @@
       "prompt": "Select TWO interface settings that MUST match across all physical member ports in an EtherChannel bundle.",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-l2"],
-      "relatedLabIds": ["PTL-0026"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
+      "relatedLabIds": [
+        "PTL-0026"
+      ],
       "selectCount": 2,
       "explanation": "Member ports must share speed/duplex, port mode (access vs trunk), native VLAN, and allowed VLAN list. STP Port ID and physical port numbers differ per member.",
       "options": [
-        { "id": "a", "text": "Speed and duplex settings" },
-        { "id": "b", "text": "Allowed VLAN list and native VLAN (for trunk EtherChannels)" },
-        { "id": "c", "text": "Identical physical interface numbers (e.g., Gi0/1 on both switches)" },
-        { "id": "d", "text": "Same burned-in MAC address on every member PHY" }
+        {
+          "id": "a",
+          "text": "Speed and duplex settings"
+        },
+        {
+          "id": "b",
+          "text": "Allowed VLAN list and native VLAN (for trunk EtherChannels)"
+        },
+        {
+          "id": "c",
+          "text": "Identical physical interface numbers (e.g., Gi0/1 on both switches)"
+        },
+        {
+          "id": "d",
+          "text": "Same burned-in MAC address on every member PHY"
+        }
       ],
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "t-se-10",
@@ -168,15 +333,31 @@
       "prompt": "How does Spanning Tree Protocol treat a successfully formed Layer 2 Port-Channel (`Po1`) consisting of two 1 Gbps links?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "STP evaluates the logical Port-Channel interface as one link with lower aggregate cost (e.g., cost 3 on Cisco IOS for two 1G links), rather than blocking one of the physical cables.",
       "options": [
-        { "id": "a", "text": "As a single logical STP port whose BPDUs travel over the bundle without blocking member cables" },
-        { "id": "b", "text": "STP places half of the member links into Alternate Blocking" },
-        { "id": "c", "text": "STP sets the Port-Channel cost to 100 to discourage traffic" },
-        { "id": "d", "text": "STP shuts down both member links unless PortFast is enabled" }
+        {
+          "id": "b",
+          "text": "STP places half of the member links into Alternate Blocking"
+        },
+        {
+          "id": "c",
+          "text": "STP sets the Port-Channel cost to 100 to discourage traffic"
+        },
+        {
+          "id": "a",
+          "text": "As a single logical STP port whose BPDUs travel over the bundle without blocking member cables"
+        },
+        {
+          "id": "d",
+          "text": "STP shuts down both member links unless PortFast is enabled"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-11",
@@ -184,15 +365,31 @@
       "prompt": "Which command verifies member port bundle flags (such as `SU`, `P`, `I`, `s`) on a Catalyst switch?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "`show etherchannel summary` lists the Port-Channel group, protocol (LACP/PAgP/none), and per-member flags like `P` (bundled in port-channel) or `I` (stand-alone).",
       "options": [
-        { "id": "a", "text": "show etherchannel summary" },
-        { "id": "b", "text": "show cdp neighbors" },
-        { "id": "c", "text": "show vlan brief" },
-        { "id": "d", "text": "show ip interface brief" }
+        {
+          "id": "a",
+          "text": "show etherchannel summary"
+        },
+        {
+          "id": "b",
+          "text": "show cdp neighbors"
+        },
+        {
+          "id": "d",
+          "text": "show ip interface brief"
+        },
+        {
+          "id": "c",
+          "text": "show vlan brief"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-12",
@@ -200,15 +397,31 @@
       "prompt": "What prevents EtherChannel load balancing from forwarding two packets of the same TCP session down different physical links and reordering them?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "EtherChannel computes a deterministic hash over frame header fields (MAC/IP/L4 ports per `port-channel load-balance`) so every packet of a given flow takes the same member link.",
       "options": [
-        { "id": "a", "text": "Deterministic per-flow hashing over frame/packet header fields" },
-        { "id": "b", "text": "Strict per-packet round-robin alternation" },
-        { "id": "c", "text": "Sending traffic only on the lowest-numbered interface while idling others" },
-        { "id": "d", "text": "Inserting a TCP sequence shim inside 802.1Q tags" }
+        {
+          "id": "b",
+          "text": "Strict per-packet round-robin alternation"
+        },
+        {
+          "id": "a",
+          "text": "Deterministic per-flow hashing over frame/packet header fields"
+        },
+        {
+          "id": "d",
+          "text": "Inserting a TCP sequence shim inside 802.1Q tags"
+        },
+        {
+          "id": "c",
+          "text": "Sending traffic only on the lowest-numbered interface while idling others"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-13",
@@ -216,15 +429,31 @@
       "prompt": "In PAgP, which two modes negotiate a Cisco-proprietary EtherChannel?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "PAgP uses `desirable` (active) and `auto` (passive). `active`/`passive` belong to standard LACP.",
       "options": [
-        { "id": "a", "text": "desirable and auto" },
-        { "id": "b", "text": "active and passive" },
-        { "id": "c", "text": "static and dynamic" },
-        { "id": "d", "text": "master and standby" }
+        {
+          "id": "a",
+          "text": "desirable and auto"
+        },
+        {
+          "id": "c",
+          "text": "static and dynamic"
+        },
+        {
+          "id": "d",
+          "text": "master and standby"
+        },
+        {
+          "id": "b",
+          "text": "active and passive"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-se-14",
@@ -232,9 +461,14 @@
       "prompt": "What is the standard LACP maximum number of simultaneously active (forwarding) physical links in a single IEEE 802.1AX EtherChannel bundle on typical Catalyst switches?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-l2"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
       "explanation": "Standard EtherChannel supports up to 8 active forwarding links per Port-Channel (LACP can keep up to 8 additional configured links in hot-standby).",
-      "answer": { "format": "integer", "value": "8" }
+      "answer": {
+        "format": "integer",
+        "value": "8"
+      }
     },
     {
       "id": "t-se-15",
@@ -242,16 +476,34 @@
       "prompt": "Which global command converts a Catalyst switch from default PVST+ to Rapid PVST+?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-l2"],
-      "relatedLabIds": ["PTL-0023"],
+      "sourceIds": [
+        "cisco-l2"
+      ],
+      "relatedLabIds": [
+        "PTL-0023"
+      ],
       "explanation": "`spanning-tree mode rapid-pvst` enables IEEE 802.1w per-VLAN rapid spanning tree.",
       "options": [
-        { "id": "a", "text": "spanning-tree mode rapid-pvst" },
-        { "id": "b", "text": "spanning-tree mode mst" },
-        { "id": "c", "text": "spanning-tree portfast default" },
-        { "id": "d", "text": "spanning-tree uplinkfast" }
+        {
+          "id": "d",
+          "text": "spanning-tree uplinkfast"
+        },
+        {
+          "id": "c",
+          "text": "spanning-tree portfast default"
+        },
+        {
+          "id": "a",
+          "text": "spanning-tree mode rapid-pvst"
+        },
+        {
+          "id": "b",
+          "text": "spanning-tree mode mst"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

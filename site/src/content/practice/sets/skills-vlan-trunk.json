@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "skills-vlan-trunk",
   "slug": "skills-vlan-trunk",
@@ -16,7 +16,7 @@
   "sources": {
     "cisco-vlan": {
       "title": "Cisco Catalyst Switch VLAN and Trunk Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg.html"
     }
   },
   "relatedLabIds": [
@@ -179,7 +179,7 @@
       "id": "sk-vt-04",
       "type": "structured",
       "scenarioId": "sk-vt",
-      "prompt": "Task 4: Harden the Gi0/1 trunk by moving the native VLAN to 99 and restricting allowed VLANs to 10 and 99 (without overwriting existing list by accident later).",
+      "prompt": "Task 4: Harden the Gi0/1 trunk by moving the native VLAN to 99 and configuring the initial allowed VLAN list to permit only VLANs 10 and 99.",
       "points": 2,
       "difficulty": "intermediate",
       "sourceIds": [

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v1-1-domain-4",
   "slug": "ccna-v1-1-domain-4",
@@ -29,6 +29,54 @@
     "cisco-services": {
       "title": "Cisco IOS IP Addressing Services Configuration Guide",
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-ipv4-addr-0.html"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE 17 Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    },
+    "cisco-l2sec": {
+      "title": "Cisco Catalyst 9300 IOS XE Security Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html"
+    },
+    "cisco-qos": {
+      "title": "Cisco IOS XE Quality of Service Solutions Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos/cfg/xe-17/qos-xe-17-book.html"
+    },
+    "rfc1350": {
+      "title": "RFC 1350 The TFTP Protocol (Revision 2)",
+      "url": "https://www.rfc-editor.org/info/rfc1350"
+    },
+    "rfc2475": {
+      "title": "RFC 2475 An Architecture for Differentiated Services",
+      "url": "https://www.rfc-editor.org/info/rfc2475"
+    },
+    "rfc3246": {
+      "title": "RFC 3246 An Expedited Forwarding PHB (Per-Hop Behavior)",
+      "url": "https://www.rfc-editor.org/info/rfc3246"
+    },
+    "rfc3414": {
+      "title": "RFC 3414 User-based Security Model (USM) for SNMPv3",
+      "url": "https://www.rfc-editor.org/info/rfc3414"
+    },
+    "rfc4251": {
+      "title": "RFC 4251 The Secure Shell (SSH) Protocol Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4251"
+    },
+    "rfc4594": {
+      "title": "RFC 4594 Configuration Guidelines for DiffServ Service Classes",
+      "url": "https://www.rfc-editor.org/info/rfc4594"
+    },
+    "rfc5424": {
+      "title": "RFC 5424 The Syslog Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc5424"
+    },
+    "rfc5905": {
+      "title": "RFC 5905 Network Time Protocol Version 4",
+      "url": "https://www.rfc-editor.org/info/rfc5905"
+    },
+    "rfc959": {
+      "title": "RFC 959 File Transfer Protocol (FTP)",
+      "url": "https://www.rfc-editor.org/info/rfc959"
     }
   },
   "items": [
@@ -39,17 +87,41 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.1" }],
-      "sourceIds": ["cisco-services"],
-      "relatedLabIds": ["PTL-0020", "PTL-0021"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-services"
+      ],
+      "relatedLabIds": [
+        "PTL-0020",
+        "PTL-0021"
+      ],
       "explanation": "Inside Local is the configured internal address of a host on the inside network. Inside Global is the public/translated IP representing that host to the outside network.",
       "options": [
-        { "id": "a", "text": "Inside local" },
-        { "id": "b", "text": "Inside global" },
-        { "id": "c", "text": "Outside local" },
-        { "id": "d", "text": "Outside global" }
+        {
+          "id": "c",
+          "text": "Outside local"
+        },
+        {
+          "id": "a",
+          "text": "Inside local"
+        },
+        {
+          "id": "b",
+          "text": "Inside global"
+        },
+        {
+          "id": "d",
+          "text": "Outside global"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-02",
@@ -58,9 +130,18 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.1" }],
-      "sourceIds": ["cisco-services"],
-      "relatedLabIds": ["PTL-0043"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-services"
+      ],
+      "relatedLabIds": [
+        "PTL-0043"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative R1 NAT configuration",
@@ -68,12 +149,26 @@
       },
       "explanation": "The 'ip nat inside' and 'ip nat outside' interface directions are reversed: Gi0/0 (LAN) should be 'ip nat inside' and Gi0/1 (WAN) should be 'ip nat outside'.",
       "options": [
-        { "id": "a", "text": "Access-list 1 uses an inverted wildcard mask" },
-        { "id": "b", "text": "The 'ip nat inside' and 'ip nat outside' interface markings are swapped" },
-        { "id": "c", "text": "Dynamic PAT requires a named extended ACL instead of standard ACL 1" },
-        { "id": "d", "text": "The 'overload' keyword disables PAT on GigabitEthernet0/1" }
+        {
+          "id": "d",
+          "text": "The 'overload' keyword disables PAT on GigabitEthernet0/1"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic PAT requires a named extended ACL instead of standard ACL 1"
+        },
+        {
+          "id": "a",
+          "text": "Access-list 1 uses an inverted wildcard mask"
+        },
+        {
+          "id": "b",
+          "text": "The 'ip nat inside' and 'ip nat outside' interface markings are swapped"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d4-03",
@@ -82,17 +177,41 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.2" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0023"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.2"
+        }
+      ],
+      "sourceIds": [
+        "cisco-ios",
+        "rfc5905"
+      ],
+      "relatedLabIds": [
+        "PTL-0023"
+      ],
       "explanation": "'ntp server <ip>' configures the router as an NTP client polling that server. 'ntp master' makes the router act as an authoritative local clock reference.",
       "options": [
-        { "id": "a", "text": "ntp server 198.51.100.10" },
-        { "id": "b", "text": "ntp peer-only 198.51.100.10" },
-        { "id": "c", "text": "ntp master 198.51.100.10" },
-        { "id": "d", "text": "clock timezone 198.51.100.10" }
+        {
+          "id": "a",
+          "text": "ntp server 198.51.100.10"
+        },
+        {
+          "id": "b",
+          "text": "ntp peer-only 198.51.100.10"
+        },
+        {
+          "id": "d",
+          "text": "clock timezone 198.51.100.10"
+        },
+        {
+          "id": "c",
+          "text": "ntp master 198.51.100.10"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-04",
@@ -101,18 +220,45 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.6" }],
-      "sourceIds": ["rfc2131", "cisco-services"],
-      "relatedLabIds": ["PTL-0012", "PTL-0052"],
-      "relatedToolSlugs": ["dhcp-configuration-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.6"
+        }
+      ],
+      "sourceIds": [
+        "rfc2131",
+        "cisco-services"
+      ],
+      "relatedLabIds": [
+        "PTL-0012",
+        "PTL-0052"
+      ],
+      "relatedToolSlugs": [
+        "dhcp-configuration-generator"
+      ],
       "explanation": "'ip helper-address 10.1.50.10' on the client-facing interface relays UDP broadcast protocols (including DHCP UDP 67) as unicasts to the DHCP server.",
       "options": [
-        { "id": "a", "text": "ip helper-address 10.1.50.10" },
-        { "id": "b", "text": "ip dhcp pool 10.1.50.10" },
-        { "id": "c", "text": "ip forward-protocol dhcp 10.1.50.10" },
-        { "id": "d", "text": "ip dhcp relay-server 10.1.50.10" }
+        {
+          "id": "a",
+          "text": "ip helper-address 10.1.50.10"
+        },
+        {
+          "id": "d",
+          "text": "ip dhcp relay-server 10.1.50.10"
+        },
+        {
+          "id": "b",
+          "text": "ip dhcp pool 10.1.50.10"
+        },
+        {
+          "id": "c",
+          "text": "ip forward-protocol dhcp 10.1.50.10"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-05",
@@ -121,17 +267,45 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.3" }],
-      "sourceIds": ["rfc2131"],
-      "relatedLabIds": ["PTL-0012"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.3"
+        }
+      ],
+      "sourceIds": [
+        "rfc2131"
+      ],
+      "relatedLabIds": [
+        "PTL-0012"
+      ],
       "explanation": "RFC 2131 initial lease negotiation follows DORA: Discover (client), Offer (server), Request (client), and Acknowledge (server).",
       "options": [
-        { "id": "req", "text": "DHCPREQUEST" },
-        { "id": "off", "text": "DHCPOFFER" },
-        { "id": "ack", "text": "DHCPACK" },
-        { "id": "disc", "text": "DHCPDISCOVER" }
+        {
+          "id": "req",
+          "text": "DHCPREQUEST"
+        },
+        {
+          "id": "off",
+          "text": "DHCPOFFER"
+        },
+        {
+          "id": "ack",
+          "text": "DHCPACK"
+        },
+        {
+          "id": "disc",
+          "text": "DHCPDISCOVER"
+        }
       ],
-      "answer": { "optionIds": ["disc", "off", "req", "ack"] }
+      "answer": {
+        "optionIds": [
+          "disc",
+          "off",
+          "req",
+          "ack"
+        ]
+      }
     },
     {
       "id": "v11d4-06",
@@ -140,18 +314,43 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.3" }],
-      "sourceIds": ["cisco-services"],
-      "relatedLabIds": ["PTL-0012"],
-      "relatedToolSlugs": ["dhcp-configuration-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.3"
+        }
+      ],
+      "sourceIds": [
+        "cisco-services"
+      ],
+      "relatedLabIds": [
+        "PTL-0012"
+      ],
+      "relatedToolSlugs": [
+        "dhcp-configuration-generator"
+      ],
       "explanation": "Excluded addresses prevent the IOS DHCP server from leasing reserved static IPs (such as the default gateway and servers) to dynamic clients.",
       "options": [
-        { "id": "a", "text": "To prevent those static gateway/server addresses from being leased to clients" },
-        { "id": "b", "text": "To block traffic from .1 through .10 at Layer 3" },
-        { "id": "c", "text": "To assign .1 through .10 exclusively to IPv6 SLAAC hosts" },
-        { "id": "d", "text": "To shorten the DHCP lease timer to 10 minutes" }
+        {
+          "id": "d",
+          "text": "To shorten the DHCP lease timer to 10 minutes"
+        },
+        {
+          "id": "b",
+          "text": "To block traffic from .1 through .10 at Layer 3"
+        },
+        {
+          "id": "a",
+          "text": "To prevent those static gateway/server addresses from being leased to clients"
+        },
+        {
+          "id": "c",
+          "text": "To assign .1 through .10 exclusively to IPv6 SLAAC hosts"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-07",
@@ -160,28 +359,73 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.3" }],
-      "sourceIds": ["rfc1034"],
-      "relatedLabIds": ["PTL-0022"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.3"
+        }
+      ],
+      "sourceIds": [
+        "rfc1034"
+      ],
+      "relatedLabIds": [
+        "PTL-0022"
+      ],
       "explanation": "A maps a name to an IPv4 address; AAAA maps a name to an IPv6 address; CNAME creates an alias to another canonical name; MX identifies mail exchangers.",
       "left": [
-        { "id": "a", "text": "A" },
-        { "id": "aaaa", "text": "AAAA" },
-        { "id": "cname", "text": "CNAME" },
-        { "id": "mx", "text": "MX" }
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "aaaa",
+          "text": "AAAA"
+        },
+        {
+          "id": "cname",
+          "text": "CNAME"
+        },
+        {
+          "id": "mx",
+          "text": "MX"
+        }
       ],
       "right": [
-        { "id": "v4", "text": "Maps hostname to IPv4 address" },
-        { "id": "v6", "text": "Maps hostname to IPv6 address" },
-        { "id": "alias", "text": "Maps alias name to canonical hostname" },
-        { "id": "mail", "text": "Specifies domain mail exchange server" }
+        {
+          "id": "v4",
+          "text": "Maps hostname to IPv4 address"
+        },
+        {
+          "id": "v6",
+          "text": "Maps hostname to IPv6 address"
+        },
+        {
+          "id": "alias",
+          "text": "Maps alias name to canonical hostname"
+        },
+        {
+          "id": "mail",
+          "text": "Specifies domain mail exchange server"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "a", "rightId": "v4" },
-          { "leftId": "aaaa", "rightId": "v6" },
-          { "leftId": "cname", "rightId": "alias" },
-          { "leftId": "mx", "rightId": "mail" }
+          {
+            "leftId": "a",
+            "rightId": "v4"
+          },
+          {
+            "leftId": "aaaa",
+            "rightId": "v6"
+          },
+          {
+            "leftId": "cname",
+            "rightId": "alias"
+          },
+          {
+            "leftId": "mx",
+            "rightId": "mail"
+          }
         ]
       }
     },
@@ -192,16 +436,38 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.4" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.4"
+        }
+      ],
+      "sourceIds": [
+        "rfc3414",
+        "cisco-ios"
+      ],
       "explanation": "SNMPv3 'authPriv' provides authentication (SHA/MD5) and privacy encryption (AES/DES). 'authNoPriv' authenticates without encryption; 'noAuthNoPriv' does neither.",
       "options": [
-        { "id": "a", "text": "noAuthNoPriv" },
-        { "id": "b", "text": "authNoPriv" },
-        { "id": "c", "text": "authPriv" },
-        { "id": "d", "text": "privOnly" }
+        {
+          "id": "a",
+          "text": "noAuthNoPriv"
+        },
+        {
+          "id": "c",
+          "text": "authPriv"
+        },
+        {
+          "id": "b",
+          "text": "authNoPriv"
+        },
+        {
+          "id": "d",
+          "text": "privOnly"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d4-09",
@@ -210,17 +476,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.5" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0023"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc5424",
+        "cisco-ios"
+      ],
+      "relatedLabIds": [
+        "PTL-0023"
+      ],
       "explanation": "Syslog severity 0 (Emergencies) through 4 (Warnings) are sent: configuring a severity level sends that level and all lower-numbered (more severe) levels.",
       "options": [
-        { "id": "a", "text": "Levels 0 through 4 (Emergencies down through Warnings)" },
-        { "id": "b", "text": "Level 4 (Warnings) only" },
-        { "id": "c", "text": "Levels 4 through 7 (Warnings through Debugging)" },
-        { "id": "d", "text": "Levels 5 through 7 (Notifications through Debugging)" }
+        {
+          "id": "b",
+          "text": "Level 4 (Warnings) only"
+        },
+        {
+          "id": "c",
+          "text": "Levels 4 through 7 (Warnings through Debugging)"
+        },
+        {
+          "id": "a",
+          "text": "Levels 0 through 4 (Emergencies down through Warnings)"
+        },
+        {
+          "id": "d",
+          "text": "Levels 5 through 7 (Notifications through Debugging)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-10",
@@ -229,16 +519,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.5" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc5424"
+      ],
       "explanation": "RFC 5424 / Cisco IOS syslog levels: 0 Emergencies, 1 Alerts, 2 Critical, 3 Errors, 4 Warnings, 5 Notifications, 6 Informational, 7 Debugging.",
       "options": [
-        { "id": "a", "text": "Critical" },
-        { "id": "b", "text": "Alerts" },
-        { "id": "c", "text": "Emergencies" },
-        { "id": "d", "text": "Errors" }
+        {
+          "id": "a",
+          "text": "Critical"
+        },
+        {
+          "id": "d",
+          "text": "Errors"
+        },
+        {
+          "id": "b",
+          "text": "Alerts"
+        },
+        {
+          "id": "c",
+          "text": "Emergencies"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d4-11",
@@ -247,16 +558,39 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.7" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc3246",
+        "rfc4594",
+        "cisco-qos"
+      ],
       "explanation": "Expedited Forwarding (EF, DSCP 46) provides strict priority low-latency, low-jitter queuing for voice bearer packets.",
       "options": [
-        { "id": "a", "text": "Expedited Forwarding (EF)" },
-        { "id": "b", "text": "Assured Forwarding 11 (AF11)" },
-        { "id": "c", "text": "Class Selector 0 (CS0 / Best Effort)" },
-        { "id": "d", "text": "Scavenger (CS1)" }
+        {
+          "id": "d",
+          "text": "Scavenger (CS1)"
+        },
+        {
+          "id": "c",
+          "text": "Class Selector 0 (CS0 / Best Effort)"
+        },
+        {
+          "id": "a",
+          "text": "Expedited Forwarding (EF)"
+        },
+        {
+          "id": "b",
+          "text": "Assured Forwarding 11 (AF11)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-12",
@@ -265,16 +599,38 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.7" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-qos",
+        "rfc2475"
+      ],
       "explanation": "Shaping buffers excess packets in queues to smooth bursts (increasing delay slightly while avoiding drops), whereas policing immediately drops or re-marks excess packets without buffering.",
       "options": [
-        { "id": "a", "text": "Shaping buffers excess traffic to delay it; policing drops or re-marks excess packets" },
-        { "id": "b", "text": "Policing buffers excess traffic; shaping drops it immediately" },
-        { "id": "c", "text": "Shaping works only inbound; policing works only outbound" },
-        { "id": "d", "text": "Policing encrypts voice packets before queuing" }
+        {
+          "id": "d",
+          "text": "Policing encrypts voice packets before queuing"
+        },
+        {
+          "id": "a",
+          "text": "Shaping buffers excess traffic to delay it; policing drops or re-marks excess packets"
+        },
+        {
+          "id": "c",
+          "text": "Shaping works only inbound; policing works only outbound"
+        },
+        {
+          "id": "b",
+          "text": "Policing buffers excess traffic; shaping drops it immediately"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-13",
@@ -283,18 +639,45 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.8" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0003"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.8"
+        }
+      ],
+      "sourceIds": [
+        "cisco-l2sec",
+        "rfc4251"
+      ],
+      "relatedLabIds": [
+        "PTL-0003"
+      ],
       "explanation": "IOS requires an 'ip domain-name <name>' (along with a non-default hostname) to generate RSA keys via 'crypto key generate rsa', plus 'transport input ssh' (or all) and authentication on VTY lines.",
       "options": [
-        { "id": "a", "text": "Configure a domain name and generate RSA cryptographic keys" },
-        { "id": "b", "text": "Permit SSH on VTY lines with 'transport input ssh' and configure authentication" },
-        { "id": "c", "text": "Enable Telnet alongside SNMPv1 read-write" },
-        { "id": "d", "text": "Configure a TFTP server on the loopback interface" }
+        {
+          "id": "a",
+          "text": "Configure a domain name and generate RSA cryptographic keys"
+        },
+        {
+          "id": "b",
+          "text": "Permit SSH on VTY lines with 'transport input ssh' and configure authentication"
+        },
+        {
+          "id": "c",
+          "text": "Enable Telnet alongside SNMPv1 read-write"
+        },
+        {
+          "id": "d",
+          "text": "Configure a TFTP server on the loopback interface"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v11d4-14",
@@ -303,18 +686,43 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.9" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0025"],
-      "relatedToolSlugs": ["tcp-udp-port-reference"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.9"
+        }
+      ],
+      "sourceIds": [
+        "rfc1350"
+      ],
+      "relatedLabIds": [
+        "PTL-0025"
+      ],
+      "relatedToolSlugs": [
+        "tcp-udp-port-reference"
+      ],
       "explanation": "TFTP (Trivial File Transfer Protocol) uses UDP port 69 and has no authentication or encryption, making it suitable only for controlled/isolated local transfers.",
       "options": [
-        { "id": "a", "text": "TFTP" },
-        { "id": "b", "text": "SCP" },
-        { "id": "c", "text": "SFTP" },
-        { "id": "d", "text": "FTPS" }
+        {
+          "id": "b",
+          "text": "SCP"
+        },
+        {
+          "id": "c",
+          "text": "SFTP"
+        },
+        {
+          "id": "d",
+          "text": "FTPS"
+        },
+        {
+          "id": "a",
+          "text": "TFTP"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-15",
@@ -323,16 +731,39 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.9" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.9"
+        }
+      ],
+      "sourceIds": [
+        "rfc959",
+        "rfc4251",
+        "cisco-ios"
+      ],
       "explanation": "SCP runs over SSH (TCP 22), encrypting both credentials and configuration files in transit, whereas standard FTP sends credentials and data in cleartext.",
       "options": [
-        { "id": "a", "text": "SCP encrypts authentication and file contents over SSH" },
-        { "id": "b", "text": "SCP uses UDP broadcast so no IP routing is required" },
-        { "id": "c", "text": "SCP automatically compresses running-config into binary .pkt files" },
-        { "id": "d", "text": "FTP cannot transfer files larger than 64 KB" }
+        {
+          "id": "d",
+          "text": "FTP cannot transfer files larger than 64 KB"
+        },
+        {
+          "id": "b",
+          "text": "SCP uses UDP broadcast so no IP routing is required"
+        },
+        {
+          "id": "c",
+          "text": "SCP automatically compresses running-config into binary .pkt files"
+        },
+        {
+          "id": "a",
+          "text": "SCP encrypts authentication and file contents over SSH"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-16",
@@ -341,17 +772,40 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.1" }],
-      "sourceIds": ["cisco-services"],
-      "relatedLabIds": ["PTL-0021"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-services"
+      ],
+      "relatedLabIds": [
+        "PTL-0021"
+      ],
       "explanation": "Inbound packets from the outside arriving with destination 203.0.113.50 (Inside Global) have their destination IP translated to 10.5.1.50 (Inside Local) before forwarding inside.",
       "options": [
-        { "id": "a", "text": "Destination IP is translated from 203.0.113.50 to 10.5.1.50" },
-        { "id": "b", "text": "Source IP is translated from 203.0.113.50 to 10.5.1.50" },
-        { "id": "c", "text": "The packet is dropped because static NAT only permits outbound initiation" },
-        { "id": "d", "text": "Destination MAC is replaced with 203.0.113.50" }
+        {
+          "id": "d",
+          "text": "Destination MAC is replaced with 203.0.113.50"
+        },
+        {
+          "id": "a",
+          "text": "Destination IP is translated from 203.0.113.50 to 10.5.1.50"
+        },
+        {
+          "id": "c",
+          "text": "The packet is dropped because static NAT only permits outbound initiation"
+        },
+        {
+          "id": "b",
+          "text": "Source IP is translated from 203.0.113.50 to 10.5.1.50"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-17",
@@ -360,9 +814,19 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.2" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0023"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.2"
+        }
+      ],
+      "sourceIds": [
+        "rfc5905",
+        "cisco-ios"
+      ],
+      "relatedLabIds": [
+        "PTL-0023"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative show ntp status output",
@@ -370,12 +834,26 @@
       },
       "explanation": "An NTP client's stratum is always one higher than its synchronized reference server. Because the router is stratum 3, its reference 198.51.100.10 is stratum 2.",
       "options": [
-        { "id": "a", "text": "198.51.100.10 is operating at stratum 2" },
-        { "id": "b", "text": "198.51.100.10 is operating at stratum 4" },
-        { "id": "c", "text": "The local router is an atomic stratum 0 clock" },
-        { "id": "d", "text": "NTP synchronization has failed three consecutive polls" }
+        {
+          "id": "b",
+          "text": "198.51.100.10 is operating at stratum 4"
+        },
+        {
+          "id": "d",
+          "text": "NTP synchronization has failed three consecutive polls"
+        },
+        {
+          "id": "a",
+          "text": "198.51.100.10 is operating at stratum 2"
+        },
+        {
+          "id": "c",
+          "text": "The local router is an atomic stratum 0 clock"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-18",
@@ -384,17 +862,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.3" }],
-      "sourceIds": ["cisco-services"],
-      "relatedLabIds": ["PTL-0012"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.3"
+        }
+      ],
+      "sourceIds": [
+        "cisco-services"
+      ],
+      "relatedLabIds": [
+        "PTL-0012"
+      ],
       "explanation": "'show ip dhcp binding' displays active IP addresses, client hardware/client-IDs, lease expiration, and assignment type.",
       "options": [
-        { "id": "a", "text": "show ip dhcp binding" },
-        { "id": "b", "text": "show ip dhcp pool-leases" },
-        { "id": "c", "text": "show ip arp dhcp" },
-        { "id": "d", "text": "show ip helper-address" }
+        {
+          "id": "a",
+          "text": "show ip dhcp binding"
+        },
+        {
+          "id": "c",
+          "text": "show ip arp dhcp"
+        },
+        {
+          "id": "b",
+          "text": "show ip dhcp pool-leases"
+        },
+        {
+          "id": "d",
+          "text": "show ip helper-address"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-19",
@@ -403,17 +904,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.5" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0023"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.5"
+        }
+      ],
+      "sourceIds": [
+        "cisco-ios",
+        "rfc5424"
+      ],
+      "relatedLabIds": [
+        "PTL-0023"
+      ],
       "explanation": "'service timestamps log datetime msec' adds full calendar date, time, and millisecond resolution to syslog entries.",
       "options": [
-        { "id": "a", "text": "service timestamps log datetime msec" },
-        { "id": "b", "text": "logging source-interface Loopback0" },
-        { "id": "c", "text": "service timestamps debug uptime" },
-        { "id": "d", "text": "ntp logging milliseconds" }
+        {
+          "id": "a",
+          "text": "service timestamps log datetime msec"
+        },
+        {
+          "id": "d",
+          "text": "ntp logging milliseconds"
+        },
+        {
+          "id": "b",
+          "text": "logging source-interface Loopback0"
+        },
+        {
+          "id": "c",
+          "text": "service timestamps debug uptime"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d4-20",
@@ -422,16 +947,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "4.1" }],
-      "sourceIds": ["cisco-services"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "4.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-services"
+      ],
       "explanation": "Without 'overload' (PAT), dynamic NAT maps one inside local IP to one inside global IP at a time. Once the pool is exhausted, new outbound flows from untranslated hosts are dropped until an existing entry times out.",
       "options": [
-        { "id": "a", "text": "New flows requiring translation are dropped until an existing pool entry expires" },
-        { "id": "b", "text": "IOS automatically switches to PAT using the outbound interface IP" },
-        { "id": "c", "text": "The router forwards internal RFC 1918 addresses untranslated to the ISP" },
-        { "id": "d", "text": "The oldest active TCP session is immediately reset" }
+        {
+          "id": "a",
+          "text": "New flows requiring translation are dropped until an existing pool entry expires"
+        },
+        {
+          "id": "b",
+          "text": "IOS automatically switches to PAT using the outbound interface IP"
+        },
+        {
+          "id": "c",
+          "text": "The router forwards internal RFC 1918 addresses untranslated to the ISP"
+        },
+        {
+          "id": "d",
+          "text": "The oldest active TCP session is immediately reset"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

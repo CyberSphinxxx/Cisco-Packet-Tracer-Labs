@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v2-0-domain-1",
   "slug": "ccna-v2-0-domain-1",
@@ -29,6 +29,26 @@
     "rfc2131": {
       "title": "RFC 2131 DHCP",
       "url": "https://www.rfc-editor.org/info/rfc2131"
+    },
+    "ieee80211": {
+      "title": "IEEE 802.11 Wireless LAN Working Group",
+      "url": "https://www.ieee802.org/11/"
+    },
+    "cisco-campus": {
+      "title": "Cisco Campus LAN and Wireless LAN Design Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE 17 Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    },
+    "cisco-l2": {
+      "title": "Cisco Catalyst 9300 IOS XE Layer 2 Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
+    },
+    "ieee8023": {
+      "title": "IEEE 802.3 Ethernet Working Group",
+      "url": "https://www.ieee802.org/3/"
     }
   },
   "items": [
@@ -39,16 +59,38 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.1" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.1"
+        }
+      ],
+      "sourceIds": [
+        "ieee8023",
+        "cisco-l2"
+      ],
       "explanation": "When one end is hardcoded to full duplex and the peer falls back to half duplex (because auto-negotiation was disabled on one side), the full-duplex side logs CRC/FCS errors while the half-duplex side logs late collisions.",
       "options": [
-        { "id": "a", "text": "Switchport forced to full duplex while the printer operates at half duplex" },
-        { "id": "b", "text": "Both ends enabled IEEE 802.3u auto-negotiation" },
-        { "id": "c", "text": "The Cat 6a cable is shorter than 5 meters" },
-        { "id": "d", "text": "IPv6 SLAAC is disabled on the printer" }
+        {
+          "id": "b",
+          "text": "Both ends enabled IEEE 802.3u auto-negotiation"
+        },
+        {
+          "id": "d",
+          "text": "IPv6 SLAAC is disabled on the printer"
+        },
+        {
+          "id": "a",
+          "text": "Switchport forced to full duplex while the printer operates at half duplex"
+        },
+        {
+          "id": "c",
+          "text": "The Cat 6a cable is shorter than 5 meters"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-02",
@@ -57,16 +99,38 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.1" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.1"
+        }
+      ],
+      "sourceIds": [
+        "ieee8023",
+        "cisco-ios"
+      ],
       "explanation": "10GBASE-LR uses 1310 nm lasers over single-mode fiber for distances up to 10 km. 10GBASE-SR uses multimode fiber up to ~300–400 m.",
       "options": [
-        { "id": "a", "text": "10GBASE-LR" },
-        { "id": "b", "text": "10GBASE-SR" },
-        { "id": "c", "text": "1000BASE-SX" },
-        { "id": "d", "text": "100BASE-TX" }
+        {
+          "id": "b",
+          "text": "10GBASE-SR"
+        },
+        {
+          "id": "d",
+          "text": "100BASE-TX"
+        },
+        {
+          "id": "c",
+          "text": "1000BASE-SX"
+        },
+        {
+          "id": "a",
+          "text": "10GBASE-LR"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-03",
@@ -75,11 +139,23 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
-      "sourceIds": ["rfc4632"],
-      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.3"
+        }
+      ],
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
       "explanation": "With /25 (block size 128), .140 falls in 192.168.72.128/25 (.128 network, .255 broadcast). The first usable host is 192.168.72.129.",
-      "answer": { "format": "ipv4", "value": "192.168.72.129" }
+      "answer": {
+        "format": "ipv4",
+        "value": "192.168.72.129"
+      }
     },
     {
       "id": "v20d1-04",
@@ -88,17 +164,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
-      "sourceIds": ["rfc2131"],
-      "relatedLabIds": ["PTL-0012"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "rfc2131"
+      ],
+      "relatedLabIds": [
+        "PTL-0012"
+      ],
       "explanation": "169.254.0.0/16 is RFC 3927 APIPA link-local auto-addressing assigned when a client OS fails to receive a response from any DHCPv4 server.",
       "options": [
-        { "id": "a", "text": "The client failed to reach a DHCPv4 server and fell back to APIPA" },
-        { "id": "b", "text": "The client received a valid private corporate lease from VLAN 169" },
-        { "id": "c", "text": "DNS resolution succeeded, but HTTP is blocked" },
-        { "id": "d", "text": "The NIC driver is running in IPv6-only mode" }
+        {
+          "id": "b",
+          "text": "The client received a valid private corporate lease from VLAN 169"
+        },
+        {
+          "id": "a",
+          "text": "The client failed to reach a DHCPv4 server and fell back to APIPA"
+        },
+        {
+          "id": "c",
+          "text": "DNS resolution succeeded, but HTTP is blocked"
+        },
+        {
+          "id": "d",
+          "text": "The NIC driver is running in IPv6-only mode"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-05",
@@ -107,16 +206,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "'ip addr' (or 'ip a') and 'ip route' (or 'ip r') are the modern Linux iproute2 commands for inspecting interface IP addresses and kernel routes.",
       "options": [
-        { "id": "a", "text": "ip addr and ip route" },
-        { "id": "b", "text": "ipconfig /all and route print" },
-        { "id": "c", "text": "show ip interface brief" },
-        { "id": "d", "text": "netsh wlan show profiles" }
+        {
+          "id": "b",
+          "text": "ipconfig /all and route print"
+        },
+        {
+          "id": "d",
+          "text": "netsh wlan show profiles"
+        },
+        {
+          "id": "c",
+          "text": "show ip interface brief"
+        },
+        {
+          "id": "a",
+          "text": "ip addr and ip route"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-06",
@@ -125,17 +245,43 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.5.d" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.5.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-campus",
+        "ieee80211",
+        "bp-v2-0"
+      ],
       "explanation": "Dense barriers cause attenuation/absorption, and metal shafts cause reflection/multipath distortion. 5 GHz attenuates faster through walls than 2.4 GHz.",
       "options": [
-        { "id": "a", "text": "Signal attenuation through dense masonry and metal structures" },
-        { "id": "b", "text": "Multipath reflection off metallic surfaces" },
-        { "id": "c", "text": "STP BPDU loop suppression on the client NIC" },
-        { "id": "d", "text": "ARP cache expiration every 100 milliseconds" }
+        {
+          "id": "a",
+          "text": "Signal attenuation through dense masonry and metal structures"
+        },
+        {
+          "id": "b",
+          "text": "Multipath reflection off metallic surfaces causing inter-symbol distortion"
+        },
+        {
+          "id": "c",
+          "text": "Mandatory fallback to 802.11 DSSS 2 Mbps modulation in clear open air"
+        },
+        {
+          "id": "d",
+          "text": "Automatic conversion from 5 GHz OFDM into unlicensed 900 MHz LoRa beacons"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v20d1-07",
@@ -144,17 +290,40 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.4" }],
-      "sourceIds": ["rfc4862"],
-      "relatedLabIds": ["PTL-0026"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.4"
+        }
+      ],
+      "sourceIds": [
+        "rfc4862"
+      ],
+      "relatedLabIds": [
+        "PTL-0026"
+      ],
       "explanation": "M=0, O=1, A=1 triggers Stateless DHCPv6: the host generates its own IPv6 address via SLAAC from the /64 prefix and contacts a DHCPv6 server only for extra options such as DNS servers.",
       "options": [
-        { "id": "a", "text": "Uses SLAAC for its IPv6 address and Stateless DHCPv6 for DNS/other options" },
-        { "id": "b", "text": "Obtains both its IPv6 address and DNS exclusively from Stateful DHCPv6" },
-        { "id": "c", "text": "Refuses to configure any global unicast address" },
-        { "id": "d", "text": "Falls back to IPv4 APIPA addressing" }
+        {
+          "id": "c",
+          "text": "Refuses to configure any global unicast address"
+        },
+        {
+          "id": "a",
+          "text": "Uses SLAAC for its IPv6 address and Stateless DHCPv6 for DNS/other options"
+        },
+        {
+          "id": "d",
+          "text": "Falls back to IPv4 APIPA addressing"
+        },
+        {
+          "id": "b",
+          "text": "Obtains both its IPv6 address and DNS exclusively from Stateful DHCPv6"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-08",
@@ -163,16 +332,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.2" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.2"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "Containers share the underlying host OS kernel using isolated namespaces and cgroups, making them lighter and faster to start than full VMs that each boot a separate guest OS kernel.",
       "options": [
-        { "id": "a", "text": "Containers share the host OS kernel while isolating user-space processes" },
-        { "id": "b", "text": "Containers emulate separate BIOS firmware and guest kernels per app" },
-        { "id": "c", "text": "VMs cannot connect to virtual switches" },
-        { "id": "d", "text": "Containers only run on bare-metal switches without an OS" }
+        {
+          "id": "b",
+          "text": "Containers emulate separate BIOS firmware and guest kernels per app"
+        },
+        {
+          "id": "d",
+          "text": "Containers only run on bare-metal switches without an OS"
+        },
+        {
+          "id": "c",
+          "text": "VMs cannot connect to virtual switches"
+        },
+        {
+          "id": "a",
+          "text": "Containers share the host OS kernel while isolating user-space processes"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-09",
@@ -181,9 +371,18 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
-      "sourceIds": ["bp-v2-0"],
-      "relatedLabIds": ["PTL-0014"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "relatedLabIds": [
+        "PTL-0014"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative client IP configuration",
@@ -191,12 +390,26 @@
       },
       "explanation": "PC-1's default gateway 10.8.2.1 lies outside its local subnet 10.8.1.0/24, so PC-1 cannot ARP for its gateway and cannot reach remote subnets.",
       "options": [
-        { "id": "a", "text": "The configured default gateway is not in PC-1's local 10.8.1.0/24 subnet" },
-        { "id": "b", "text": "PC-1 has an invalid host IP ending in .25" },
-        { "id": "c", "text": "Subnet mask 255.255.255.0 blocks all ICMP echo replies" },
-        { "id": "d", "text": "PC-2 is occupying the broadcast address" }
+        {
+          "id": "b",
+          "text": "PC-1 has an invalid host IP ending in .25"
+        },
+        {
+          "id": "c",
+          "text": "Subnet mask 255.255.255.0 blocks all ICMP echo replies"
+        },
+        {
+          "id": "a",
+          "text": "The configured default gateway is not in PC-1's local 10.8.1.0/24 subnet"
+        },
+        {
+          "id": "d",
+          "text": "PC-2 is occupying the broadcast address"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-10",
@@ -205,11 +418,23 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.3" }],
-      "sourceIds": ["rfc4632"],
-      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.3"
+        }
+      ],
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
       "explanation": "A /31 block at .18 consists of two usable endpoint addresses: 203.0.113.18 and 203.0.113.19 (no separate network/broadcast reservation under RFC 3021).",
-      "answer": { "format": "ipv4", "value": "203.0.113.19" }
+      "answer": {
+        "format": "ipv4",
+        "value": "203.0.113.19"
+      }
     },
     {
       "id": "v20d1-11",
@@ -218,16 +443,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.5.a" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.5.a"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "Narrower 20 MHz (or at most 40 MHz) channels provide far more non-overlapping channels for dense multi-AP cell planning than 80 MHz or 160 MHz bonded channels.",
       "options": [
-        { "id": "a", "text": "20 MHz" },
-        { "id": "b", "text": "160 MHz" },
-        { "id": "c", "text": "80 + 80 MHz bonded" },
-        { "id": "d", "text": "5 MHz" }
+        {
+          "id": "b",
+          "text": "160 MHz"
+        },
+        {
+          "id": "d",
+          "text": "5 MHz"
+        },
+        {
+          "id": "a",
+          "text": "20 MHz"
+        },
+        {
+          "id": "c",
+          "text": "80 + 80 MHz bonded"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-12",
@@ -236,35 +482,80 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.7" }],
-      "sourceIds": ["rfc2131"],
-      "relatedLabIds": ["PTL-0012", "PTL-0052"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc2131"
+      ],
+      "relatedLabIds": [
+        "PTL-0012",
+        "PTL-0052"
+      ],
       "explanation": "The relay agent inserts its receiving interface's IP address (from 172.22.30.0/24) into the DHCP GIADDR field, which the DHCP server uses to select the matching 172.22.30.0/24 pool.",
       "options": [
-        { "id": "a", "text": "It matches the relay agent's GIADDR field against configured subnet pools" },
-        { "id": "b", "text": "It inspects the client's 802.1Q VLAN tag inside the unicast packet" },
-        { "id": "c", "text": "It leases from the first pool alphabetically" },
-        { "id": "d", "text": "It sends an ARP broadcast across the router boundary" }
+        {
+          "id": "a",
+          "text": "It matches the relay agent's GIADDR field against configured subnet pools"
+        },
+        {
+          "id": "c",
+          "text": "It leases from the first pool alphabetically"
+        },
+        {
+          "id": "b",
+          "text": "It inspects the client's 802.1Q VLAN tag inside the unicast packet"
+        },
+        {
+          "id": "d",
+          "text": "It sends an ARP broadcast across the router boundary"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-13",
       "type": "single",
-      "prompt": "Which IPv6 address must a host use when sending Neighbor Solicitation messages during Duplicate Address Detection (DAD) before its interface IP is confirmed unique?",
+      "prompt": "Which source IPv6 address must a host use when sending Neighbor Solicitation messages during Duplicate Address Detection (DAD) before its interface IP is confirmed unique?",
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.4" }],
-      "sourceIds": ["rfc4862"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.4"
+        }
+      ],
+      "sourceIds": [
+        "rfc4862"
+      ],
       "explanation": "During DAD, the tentative address cannot be used as a source yet, so the host sends Neighbor Solicitation with source address :: (the unspecified IPv6 address).",
       "options": [
-        { "id": "a", "text": ":: (the unspecified address)" },
-        { "id": "b", "text": "::1 (loopback)" },
-        { "id": "c", "text": "ff02::1 (all-nodes multicast)" },
-        { "id": "d", "text": "fe80::ffff" }
+        {
+          "id": "d",
+          "text": "fe80::ffff"
+        },
+        {
+          "id": "b",
+          "text": "::1 (loopback)"
+        },
+        {
+          "id": "a",
+          "text": ":: (the unspecified address)"
+        },
+        {
+          "id": "c",
+          "text": "ff02::1 (all-nodes multicast)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-14",
@@ -273,16 +564,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.1" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.1"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "1000BASE-T transmits and receives simultaneously across all four wire pairs and includes automatic crossover detection (Auto-MDIX) in normal Gigabit negotiation.",
       "options": [
-        { "id": "a", "text": "1000BASE-T uses all four pairs bidirectionally with Auto-MDIX support" },
-        { "id": "b", "text": "Straight-through cables automatically invert pins 1-2 and 3-6 inside RJ-45 plugs" },
-        { "id": "c", "text": "Switches only transmit on pair 4-5 at 1 Gbps" },
-        { "id": "d", "text": "Auto-negotiation disables link integrity pulses" }
+        {
+          "id": "b",
+          "text": "Straight-through cables automatically invert pins 1-2 and 3-6 inside RJ-45 plugs"
+        },
+        {
+          "id": "c",
+          "text": "Switches only transmit on pair 4-5 at 1 Gbps"
+        },
+        {
+          "id": "d",
+          "text": "Auto-negotiation disables link integrity pulses"
+        },
+        {
+          "id": "a",
+          "text": "1000BASE-T uses all four pairs bidirectionally with Auto-MDIX support"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-15",
@@ -291,47 +603,111 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "nslookup/dig queries DNS records; arp -a displays the local IP-to-MAC cache; tracert/traceroute traces Layer 3 hops; netstat/ss lists active sockets and listening ports.",
       "left": [
-        { "id": "dns", "text": "nslookup / dig" },
-        { "id": "arp", "text": "arp -a" },
-        { "id": "tr", "text": "tracert / traceroute" },
-        { "id": "ss", "text": "ss / netstat" }
+        {
+          "id": "dns",
+          "text": "nslookup / dig"
+        },
+        {
+          "id": "arp",
+          "text": "arp -a"
+        },
+        {
+          "id": "tr",
+          "text": "tracert / traceroute"
+        },
+        {
+          "id": "ss",
+          "text": "ss / netstat"
+        }
       ],
       "right": [
-        { "id": "qdns", "text": "Query DNS name resolution records" },
-        { "id": "qarp", "text": "Inspect local IP-to-MAC neighbor table" },
-        { "id": "qtr", "text": "Trace Layer 3 router hops to a destination" },
-        { "id": "qss", "text": "List open TCP/UDP sockets and listening ports" }
+        {
+          "id": "qdns",
+          "text": "Query DNS name resolution records"
+        },
+        {
+          "id": "qarp",
+          "text": "Inspect local IP-to-MAC neighbor table"
+        },
+        {
+          "id": "qtr",
+          "text": "Trace Layer 3 router hops to a destination"
+        },
+        {
+          "id": "qss",
+          "text": "List open TCP/UDP sockets and listening ports"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "dns", "rightId": "qdns" },
-          { "leftId": "arp", "rightId": "qarp" },
-          { "leftId": "tr", "rightId": "qtr" },
-          { "leftId": "ss", "rightId": "qss" }
+          {
+            "leftId": "dns",
+            "rightId": "qdns"
+          },
+          {
+            "leftId": "arp",
+            "rightId": "qarp"
+          },
+          {
+            "leftId": "tr",
+            "rightId": "qtr"
+          },
+          {
+            "leftId": "ss",
+            "rightId": "qss"
+          }
         ]
       }
     },
     {
       "id": "v20d1-16",
       "type": "single",
-      "prompt": "A cloud engineer spins up a Kubernetes pod network overlay on top of virtualized compute hosts. Which virtual switch component connects virtual NICs (vNICs) inside a hypervisor host to physical uplink NICs?",
+      "prompt": "A cloud engineer provisions workloads on virtualized compute hosts. Which software-defined hypervisor networking component connects guest virtual NICs (vNICs) to the physical server uplink NICs?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.2" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.2"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "A virtual switch (vSwitch) inside the hypervisor bridges VM/pod virtual NICs with physical server uplink NICs and enforces VLAN tagging.",
       "options": [
-        { "id": "a", "text": "Hypervisor virtual switch (vSwitch)" },
-        { "id": "b", "text": "Hardware CSU/DSU" },
-        { "id": "c", "text": "PoE midspan injector" },
-        { "id": "d", "text": "Console rollover adapter" }
+        {
+          "id": "d",
+          "text": "Container image registry daemon"
+        },
+        {
+          "id": "a",
+          "text": "Hypervisor virtual switch (vSwitch)"
+        },
+        {
+          "id": "b",
+          "text": "Guest OS loopback interface (`127.0.0.1`)"
+        },
+        {
+          "id": "c",
+          "text": "Hypervisor CPU vCPU scheduler"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-17",
@@ -340,16 +716,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.7" }],
-      "sourceIds": ["rfc2131"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc2131"
+      ],
       "explanation": "At T1 (50% of the lease duration), the client sends a unicast DHCPREQUEST directly to the server that granted the lease. Broadcast DHCPREQUEST occurs during initial DORA or at T2 (87.5%) if T1 failed.",
       "options": [
-        { "id": "a", "text": "Unicast DHCPREQUEST" },
-        { "id": "b", "text": "Broadcast DHCPDISCOVER" },
-        { "id": "c", "text": "Unicast DHCPOFFER" },
-        { "id": "d", "text": "Broadcast DHCPRELEASE" }
+        {
+          "id": "a",
+          "text": "Unicast DHCPREQUEST"
+        },
+        {
+          "id": "b",
+          "text": "Broadcast DHCPDISCOVER"
+        },
+        {
+          "id": "c",
+          "text": "Unicast DHCPOFFER"
+        },
+        {
+          "id": "d",
+          "text": "Broadcast DHCPRELEASE"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-18",
@@ -358,11 +755,23 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.4" }],
-      "sourceIds": ["bp-v2-0"],
-      "relatedToolSlugs": ["ipv6-subnet-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.4"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "relatedToolSlugs": [
+        "ipv6-subnet-calculator"
+      ],
       "explanation": "Borrowing from /48 to /64 gives 64 - 48 = 16 subnet bits, yielding 2^16 = 65536 /64 subnets.",
-      "answer": { "format": "integer", "value": "65536" }
+      "answer": {
+        "format": "integer",
+        "value": "65536"
+      }
     },
     {
       "id": "v20d1-19",
@@ -371,16 +780,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.5.b" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.5.b"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
       "explanation": "SNR (dB) = Signal (dBm) - Noise Floor (dBm) = -67 - (-92) = 25 dB, which is healthy for enterprise voice and data Wi-Fi.",
       "options": [
-        { "id": "a", "text": "25 dB" },
-        { "id": "b", "text": "159 dB" },
-        { "id": "c", "text": "-25 dB" },
-        { "id": "d", "text": "15 dB" }
+        {
+          "id": "a",
+          "text": "25 dB"
+        },
+        {
+          "id": "c",
+          "text": "-25 dB"
+        },
+        {
+          "id": "b",
+          "text": "159 dB"
+        },
+        {
+          "id": "d",
+          "text": "15 dB"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d1-20",
@@ -389,17 +819,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "1.6" }],
-      "sourceIds": ["bp-v2-0"],
-      "relatedLabIds": ["PTL-0037"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "relatedLabIds": [
+        "PTL-0037"
+      ],
       "explanation": "IP reachability works (ping by literal IP succeeds), while hostname resolution fails—pointing directly to DNS client configuration, DNS server availability, or missing A/AAAA records.",
       "options": [
-        { "id": "a", "text": "DNS resolver configuration and DNS server records" },
-        { "id": "b", "text": "Physical Ethernet patch cable pinout" },
-        { "id": "c", "text": "STP root bridge priority" },
-        { "id": "d", "text": "Default gateway MAC address" }
+        {
+          "id": "b",
+          "text": "Physical Ethernet patch cable pinout"
+        },
+        {
+          "id": "a",
+          "text": "DNS resolver configuration and DNS server records"
+        },
+        {
+          "id": "c",
+          "text": "STP root bridge priority"
+        },
+        {
+          "id": "d",
+          "text": "Default gateway MAC address"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

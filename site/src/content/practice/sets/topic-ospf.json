@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-ospf",
   "slug": "topic-ospf",
@@ -14,11 +14,24 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored OSPFv2 drill verified against RFC 2328 and Cisco IOS OSPFv2 documentation.",
   "sources": {
-    "rfc2328": { "title": "RFC 2328 OSPF Version 2", "url": "https://www.rfc-editor.org/info/rfc2328" },
-    "cisco-ospf": { "title": "Cisco IOS OSPF Configuration Guide", "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html" }
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "cisco-ospf": {
+      "title": "Cisco IOS OSPF Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"
+    }
   },
-  "relatedLabIds": ["PTL-0032", "PTL-0033", "PTL-0034"],
-  "relatedToolSlugs": ["ospf-cost-calculator", "subnet-wildcard-mask-calculator"],
+  "relatedLabIds": [
+    "PTL-0032",
+    "PTL-0033",
+    "PTL-0034"
+  ],
+  "relatedToolSlugs": [
+    "ospf-cost-calculator",
+    "subnet-wildcard-mask-calculator"
+  ],
   "items": [
     {
       "id": "t-os-01",
@@ -26,14 +39,31 @@
       "prompt": "Order the OSPFv2 Router ID selection precedence from highest priority (1st) to lowest priority (3rd) when a router initializes its OSPF process.",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc2328"],
+      "sourceIds": [
+        "rfc2328"
+      ],
       "explanation": "OSPF chooses an explicit `router-id` command first, then the highest IPv4 address on an up/up loopback, and finally the highest IPv4 address on an up/up non-loopback interface.",
       "options": [
-        { "id": "i1", "text": "Explicitly configured `router-id` command" },
-        { "id": "i2", "text": "Highest IPv4 address on an active Loopback interface" },
-        { "id": "i3", "text": "Highest IPv4 address on an active non-loopback interface" }
+        {
+          "id": "i1",
+          "text": "Explicitly configured `router-id` command"
+        },
+        {
+          "id": "i2",
+          "text": "Highest IPv4 address on an active Loopback interface"
+        },
+        {
+          "id": "i3",
+          "text": "Highest IPv4 address on an active non-loopback interface"
+        }
       ],
-      "answer": { "optionIds": ["i1", "i2", "i3"] }
+      "answer": {
+        "optionIds": [
+          "i1",
+          "i2",
+          "i3"
+        ]
+      }
     },
     {
       "id": "t-os-02",
@@ -41,10 +71,17 @@
       "prompt": "Using `auto-cost reference-bandwidth 1000` (1000 Mbps reference), what integer OSPF cost is assigned to a 100 Mbps FastEthernet interface?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-ospf"],
-      "relatedToolSlugs": ["ospf-cost-calculator"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedToolSlugs": [
+        "ospf-cost-calculator"
+      ],
       "explanation": "OSPF Cost = Reference Bandwidth / Interface Bandwidth = 1000 Mbps / 100 Mbps = 10.",
-      "answer": { "format": "integer", "value": "10" }
+      "answer": {
+        "format": "integer",
+        "value": "10"
+      }
     },
     {
       "id": "t-os-03",
@@ -52,9 +89,14 @@
       "prompt": "What are the default OSPFv2 Hello and Dead intervals in seconds on a standard Ethernet broadcast network? Enter the Dead interval in seconds.",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc2328"],
+      "sourceIds": [
+        "rfc2328"
+      ],
       "explanation": "On broadcast multi-access networks, OSPF Hello defaults to 10 seconds and Dead interval defaults to 40 seconds (4x Hello).",
-      "answer": { "format": "integer", "value": "40" }
+      "answer": {
+        "format": "integer",
+        "value": "40"
+      }
     },
     {
       "id": "t-os-04",
@@ -62,15 +104,31 @@
       "prompt": "Which two IPv4 multicast addresses do OSPFv2 DRother, DR, and BDR routers listen on over a broadcast Ethernet segment?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc2328"],
+      "sourceIds": [
+        "rfc2328"
+      ],
       "explanation": "`224.0.0.5` is AllSPFRouters and `224.0.0.6` is AllDRouters (used by DRothers to send LSAs to the DR and BDR).",
       "options": [
-        { "id": "a", "text": "224.0.0.5 and 224.0.0.6" },
-        { "id": "b", "text": "224.0.0.1 and 224.0.0.2" },
-        { "id": "c", "text": "224.0.0.9 and 224.0.0.10" },
-        { "id": "d", "text": "224.0.0.18 and 224.0.0.22" }
+        {
+          "id": "d",
+          "text": "224.0.0.18 and 224.0.0.22"
+        },
+        {
+          "id": "b",
+          "text": "224.0.0.1 and 224.0.0.2"
+        },
+        {
+          "id": "c",
+          "text": "224.0.0.9 and 224.0.0.10"
+        },
+        {
+          "id": "a",
+          "text": "224.0.0.5 and 224.0.0.6"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-05",
@@ -78,16 +136,34 @@
       "prompt": "In OSPFv2 `show ip ospf neighbor`, what adjacency state appears normally between two DRother routers connected on the same shared broadcast LAN?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc2328"],
-      "relatedLabIds": ["PTL-0033"],
+      "sourceIds": [
+        "rfc2328"
+      ],
+      "relatedLabIds": [
+        "PTL-0033"
+      ],
       "explanation": "DRother routers exchange bidirectional Hellos with each other (`2WAY/DROTHER`) and only build `FULL` LSDB adjacencies with the DR and BDR.",
       "options": [
-        { "id": "a", "text": "2WAY/DROTHER" },
-        { "id": "b", "text": "INIT/DROTHER" },
-        { "id": "c", "text": "EXSTART/BDR" },
-        { "id": "d", "text": "DOWN/MASTER" }
+        {
+          "id": "c",
+          "text": "EXSTART/BDR"
+        },
+        {
+          "id": "a",
+          "text": "2WAY/DROTHER"
+        },
+        {
+          "id": "b",
+          "text": "INIT/DROTHER"
+        },
+        {
+          "id": "d",
+          "text": "DOWN/MASTER"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-06",
@@ -95,15 +171,31 @@
       "prompt": "If R1 (Router ID 1.1.1.1, priority 1) is already the elected DR on a broadcast LAN, and R2 joins 30 seconds later with priority 200, what happens immediately?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc2328"],
+      "sourceIds": [
+        "rfc2328"
+      ],
       "explanation": "OSPF DR/BDR election is non-preemptive: R1 keeps the DR role until R1 goes down or its OSPF process/interface resets.",
       "options": [
-        { "id": "a", "text": "Nothing changes; R1 remains DR because OSPF DR election is non-preemptive" },
-        { "id": "b", "text": "R2 immediately preempts R1 and forces LSDB rebuild" },
-        { "id": "c", "text": "Both R1 and R2 drop into 2WAY indefinitely" },
-        { "id": "d", "text": "R2 raises its Router ID automatically to preempt" }
+        {
+          "id": "b",
+          "text": "R2 immediately preempts R1 and forces LSDB rebuild"
+        },
+        {
+          "id": "c",
+          "text": "Both R1 and R2 drop into 2WAY indefinitely"
+        },
+        {
+          "id": "d",
+          "text": "R2 raises its Router ID automatically to preempt"
+        },
+        {
+          "id": "a",
+          "text": "Nothing changes; R1 remains DR because OSPF DR election is non-preemptive"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-07",
@@ -111,32 +203,67 @@
       "prompt": "Select TWO parameters that MUST match in OSPF Hello packets for two directly connected routers to form an adjacency.",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc2328"],
+      "sourceIds": [
+        "rfc2328"
+      ],
       "selectCount": 2,
       "explanation": "Hello/Dead timers, Area ID, authentication settings, and subnet mask (on broadcast/NBMA) must match. Router IDs must be unique, and Process IDs are locally significant.",
       "options": [
-        { "id": "a", "text": "Area ID" },
-        { "id": "b", "text": "Hello and Dead interval timers" },
-        { "id": "c", "text": "Locally configured OSPF Process ID" },
-        { "id": "d", "text": "Identical Router ID values" }
+        {
+          "id": "a",
+          "text": "Area ID"
+        },
+        {
+          "id": "b",
+          "text": "Hello and Dead interval timers"
+        },
+        {
+          "id": "c",
+          "text": "Locally configured OSPF Process ID"
+        },
+        {
+          "id": "d",
+          "text": "Identical Router ID values"
+        }
       ],
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "t-os-08",
       "type": "single",
-      "prompt": "What happens when two OSPF peers become stuck in the `EXSTART` / `EXCHANGE` state across an Ethernet link?",
+      "prompt": "What is the most common cause when two OSPF peers become stuck in the `EXSTART` / `EXCHANGE` state across an Ethernet link?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-ospf"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
       "explanation": "Stuck `EXSTART`/`EXCHANGE` almost always indicates an IP MTU mismatch between neighbors (unless `ip ospf mtu-ignore` is configured).",
       "options": [
-        { "id": "a", "text": "Interface IP MTU mismatch between the two neighbors" },
-        { "id": "b", "text": "Passive-interface is enabled on one side" },
-        { "id": "c", "text": "Different locally significant Process IDs" },
-        { "id": "d", "text": "Duplicate default static route on a loopback" }
+        {
+          "id": "c",
+          "text": "Different locally significant Process IDs"
+        },
+        {
+          "id": "a",
+          "text": "Interface IP MTU mismatch between the two neighbors"
+        },
+        {
+          "id": "b",
+          "text": "Passive-interface is enabled on one side"
+        },
+        {
+          "id": "d",
+          "text": "Duplicate default static route on a loopback"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-09",
@@ -144,16 +271,34 @@
       "prompt": "Which command prevents an interface from sending or receiving OSPF Hello packets while still advertising its connected subnet inside area LSAs?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-ospf"],
-      "relatedLabIds": ["PTL-0032"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedLabIds": [
+        "PTL-0032"
+      ],
       "explanation": "`passive-interface` stops OSPF Hello transmission/acceptance on a stub LAN interface while still originating its subnet prefix in Router LSAs.",
       "options": [
-        { "id": "a", "text": "passive-interface GigabitEthernet0/1" },
-        { "id": "b", "text": "ip ospf priority 0" },
-        { "id": "c", "text": "no network 192.168.10.0 0.0.0.255 area 0" },
-        { "id": "d", "text": "default-information originate" }
+        {
+          "id": "a",
+          "text": "passive-interface GigabitEthernet0/1"
+        },
+        {
+          "id": "c",
+          "text": "no network 192.168.10.0 0.0.0.255 area 0"
+        },
+        {
+          "id": "d",
+          "text": "default-information originate"
+        },
+        {
+          "id": "b",
+          "text": "ip ospf priority 0"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-10",
@@ -161,16 +306,34 @@
       "prompt": "How does an edge OSPF router inject an existing default route (`0.0.0.0/0`) into a single-area OSPFv2 domain so internal routers learn an O*E2 default?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-ospf"],
-      "relatedLabIds": ["PTL-0034"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedLabIds": [
+        "PTL-0034"
+      ],
       "explanation": "`default-information originate` (inside `router ospf`) advertises `0.0.0.0/0` as an external Type-5 LSA when a default route exists in the RIB (or unconditionally with `always`).",
       "options": [
-        { "id": "a", "text": "default-information originate" },
-        { "id": "b", "text": "redistribute connected subnets" },
-        { "id": "c", "text": "network 0.0.0.0 255.255.255.255 area 0" },
-        { "id": "d", "text": "ip ospf network point-to-point" }
+        {
+          "id": "b",
+          "text": "redistribute connected subnets"
+        },
+        {
+          "id": "d",
+          "text": "ip ospf network point-to-point"
+        },
+        {
+          "id": "a",
+          "text": "default-information originate"
+        },
+        {
+          "id": "c",
+          "text": "network 0.0.0.0 255.255.255.255 area 0"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-11",
@@ -178,15 +341,31 @@
       "prompt": "Why does configuring `ip ospf network point-to-point` on a dedicated 2-router Ethernet link speed up convergence and simplify the LSDB?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-ospf"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
       "explanation": "Point-to-point OSPF network type skips the Wait timer and DR/BDR election, forming a clean 2-router adjacency immediately without a Type-2 Network LSA.",
       "options": [
-        { "id": "a", "text": "It skips DR/BDR election and wait delays while forming a direct FULL adjacency" },
-        { "id": "b", "text": "It lowers Administrative Distance from 110 to 90" },
-        { "id": "c", "text": "It encrypts OSPF LSAs inside GRE headers" },
-        { "id": "d", "text": "It doubles the default OSPF Dead interval to 80 seconds" }
+        {
+          "id": "d",
+          "text": "It doubles the default OSPF Dead interval to 80 seconds"
+        },
+        {
+          "id": "b",
+          "text": "It lowers Administrative Distance from 110 to 90"
+        },
+        {
+          "id": "a",
+          "text": "It skips DR/BDR election and wait delays while forming a direct FULL adjacency"
+        },
+        {
+          "id": "c",
+          "text": "It encrypts OSPF LSAs inside GRE headers"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-12",
@@ -194,15 +373,31 @@
       "prompt": "After changing an active OSPF router's `router-id` command while the process is already running, which command makes the new Router ID take effect?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-ospf"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
       "explanation": "`clear ip ospf process` tears down and restarts the OSPF process so the newly configured Router ID is adopted.",
       "options": [
-        { "id": "a", "text": "clear ip ospf process" },
-        { "id": "b", "text": "clear arp-cache" },
-        { "id": "c", "text": "show ip ospf interface" },
-        { "id": "d", "text": "debug ip ospf adj" }
+        {
+          "id": "b",
+          "text": "clear arp-cache"
+        },
+        {
+          "id": "c",
+          "text": "show ip ospf interface"
+        },
+        {
+          "id": "d",
+          "text": "debug ip ospf adj"
+        },
+        {
+          "id": "a",
+          "text": "clear ip ospf process"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-13",
@@ -210,16 +405,34 @@
       "prompt": "With default Cisco reference bandwidth (`100` Mbps) unchanged, what OSPF cost is assigned equally to 100 Mbps, 1 Gbps, and 10 Gbps interfaces?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-ospf"],
-      "relatedToolSlugs": ["ospf-cost-calculator"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedToolSlugs": [
+        "ospf-cost-calculator"
+      ],
       "explanation": "Because OSPF cost rounds fractional values below 1 up to 1, `100/100 = 1`, `100/1000 -> 1`, and `100/10000 -> 1`, making FastEthernet and 10G appear equally fast unless reference bandwidth is raised.",
       "options": [
-        { "id": "a", "text": "All three receive an OSPF cost of 1" },
-        { "id": "b", "text": "100, 10, and 1 respectively" },
-        { "id": "c", "text": "10, 1, and 0 respectively" },
-        { "id": "d", "text": "4, 2, and 1 respectively" }
+        {
+          "id": "b",
+          "text": "100, 10, and 1 respectively"
+        },
+        {
+          "id": "c",
+          "text": "10, 1, and 0 respectively"
+        },
+        {
+          "id": "a",
+          "text": "All three receive an OSPF cost of 1"
+        },
+        {
+          "id": "d",
+          "text": "4, 2, and 1 respectively"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-14",
@@ -227,16 +440,34 @@
       "prompt": "Which network statement wildcard pair enables OSPFv2 ONLY on the exact interface IP `172.16.12.1` in Area 0?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-ospf"],
-      "relatedToolSlugs": ["subnet-wildcard-mask-calculator"],
+      "sourceIds": [
+        "cisco-ospf"
+      ],
+      "relatedToolSlugs": [
+        "subnet-wildcard-mask-calculator"
+      ],
       "explanation": "Wildcard `0.0.0.0` requires all 32 bits of the interface IP address to match `172.16.12.1`.",
       "options": [
-        { "id": "a", "text": "network 172.16.12.1 0.0.0.0 area 0" },
-        { "id": "b", "text": "network 172.16.12.0 0.0.0.255 area 0" },
-        { "id": "c", "text": "network 172.16.12.1 255.255.255.255 area 0" },
-        { "id": "d", "text": "network 172.16.0.0 0.0.255.255 area 0" }
+        {
+          "id": "a",
+          "text": "network 172.16.12.1 0.0.0.0 area 0"
+        },
+        {
+          "id": "b",
+          "text": "network 172.16.12.0 0.0.0.255 area 0"
+        },
+        {
+          "id": "d",
+          "text": "network 172.16.0.0 0.0.255.255 area 0"
+        },
+        {
+          "id": "c",
+          "text": "network 172.16.12.1 255.255.255.255 area 0"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-os-15",
@@ -244,15 +475,31 @@
       "prompt": "If `ip ospf priority 0` is configured on an interface of router R3 attached to a broadcast LAN, what role can R3 assume in DR/BDR elections?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc2328"],
+      "sourceIds": [
+        "rfc2328"
+      ],
       "explanation": "Priority `0` makes the router ineligible to become DR or BDR, guaranteeing it remains `DROTHER`.",
       "options": [
-        { "id": "a", "text": "R3 is ineligible to become DR or BDR and remains DROTHER" },
-        { "id": "b", "text": "R3 becomes the automatic DR on tie" },
-        { "id": "c", "text": "R3 stops advertising connected subnets" },
-        { "id": "d", "text": "R3 sets interface OSPF cost to infinity" }
+        {
+          "id": "c",
+          "text": "R3 stops advertising connected subnets"
+        },
+        {
+          "id": "a",
+          "text": "R3 is ineligible to become DR or BDR and remains DROTHER"
+        },
+        {
+          "id": "d",
+          "text": "R3 sets interface OSPF cost to infinity"
+        },
+        {
+          "id": "b",
+          "text": "R3 becomes the automatic DR on tie"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

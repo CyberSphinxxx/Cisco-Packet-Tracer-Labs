@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-flsm-vlsm",
   "slug": "topic-flsm-vlsm",
@@ -14,25 +14,457 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored FLSM/VLSM drill verified against RFC 4632 and our deterministic VLSM engine.",
   "sources": {
-    "rfc4632": { "title": "RFC 4632 CIDR Address Allocation", "url": "https://www.rfc-editor.org/info/rfc4632" }
+    "rfc4632": {
+      "title": "RFC 4632 CIDR Address Allocation",
+      "url": "https://www.rfc-editor.org/info/rfc4632"
+    }
   },
-  "relatedLabIds": ["PTL-0015", "PTL-0047"],
-  "relatedToolSlugs": ["flsm-calculator", "vlsm-calculator", "subnet-overlap-checker"],
+  "relatedLabIds": [
+    "PTL-0015",
+    "PTL-0047"
+  ],
+  "relatedToolSlugs": [
+    "flsm-calculator",
+    "vlsm-calculator",
+    "subnet-overlap-checker"
+  ],
   "items": [
-    { "id": "t-fv-01", "type": "single", "prompt": "When designing a VLSM addressing plan for subnets requiring 60, 12, 28, and 2 hosts from 192.168.100.0/24, in what order should you allocate the blocks?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedLabIds": ["PTL-0015"], "relatedToolSlugs": ["vlsm-calculator"], "explanation": "Allocate from largest host requirement to smallest (60 -> 28 -> 12 -> 2) so each subnet stays cleanly aligned on its natural power-of-two CIDR boundary without fragmentation.", "options": [{ "id": "a", "text": "60, 28, 12, 2 (largest to smallest)" }, { "id": "b", "text": "2, 12, 28, 60 (smallest to largest)" }, { "id": "c", "text": "Alphabetical by department name" }, { "id": "d", "text": "Always /26 for all four subnets" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-02", "type": "input", "prompt": "Enter the prefix length as an integer for the smallest IPv4 subnet that accommodates 50 usable LAN hosts.", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["vlsm-calculator"], "explanation": "50 + 2 = 52 -> smallest power of 2 >= 52 is 64 (2^6), leaving 6 host bits: 32 - 6 = 26 (/26 gives 62 usable hosts).", "answer": { "format": "integer", "value": "26" } },
-    { "id": "t-fv-03", "type": "input", "prompt": "An office needs 14 usable LAN hosts in its smallest subnet. What CIDR prefix length (integer) fits 14 usable hosts exactly with zero wasted host capacity?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "explanation": "2^4 - 2 = 16 - 2 = 14 usable hosts -> /28.", "answer": { "format": "integer", "value": "28" } },
-    { "id": "t-fv-04", "type": "single", "prompt": "What is the maximum number of equal IPv4 subnets that fit in 10.80.0.0/24 if each subnet must support at least 20 usable LAN hosts?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["flsm-calculator"], "explanation": "20 hosts requires 5 host bits (/27 = 30 usable). Borrowing 27 - 24 = 3 bits from /24 creates 2^3 = 8 equal /27 subnets.", "options": [{ "id": "a", "text": "8 subnets (/27)" }, { "id": "b", "text": "4 subnets (/26)" }, { "id": "c", "text": "16 subnets (/28)" }, { "id": "d", "text": "12 subnets" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-05", "type": "input", "prompt": "In 192.168.10.0/24, Subnet A occupies 192.168.10.0/26. Enter the first available CIDR block after A with the smallest address count that supports 25 usable LAN hosts.", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["vlsm-calculator"], "explanation": "Subnet A occupies .0–.63. Subnet B (25 hosts -> /27, block 32) starts right at 192.168.10.64/27.", "answer": { "format": "ipv4-cidr", "value": "192.168.10.64/27" } },
-    { "id": "t-fv-06", "type": "input", "prompt": "After 192.168.10.0/26 and 192.168.10.64/27, allocate Subnet C from the first free aligned block. Give the smallest CIDR block supporting 10 usable LAN hosts.", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["vlsm-calculator"], "explanation": "Subnet B occupies .64–.95. Subnet C (10 hosts -> /28, block 16) starts at 192.168.10.96/28.", "answer": { "format": "ipv4-cidr", "value": "192.168.10.96/28" } },
-    { "id": "t-fv-07", "type": "single", "prompt": "Why is 192.168.10.48/27 an INVALID VLSM subnet boundary?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedLabIds": ["PTL-0047"], "explanation": "A /27 has block size 32, so valid network IDs in the fourth octet must be multiples of 32 (.0, .32, .64, .96, ...). .48 is not divisible by 32.", "options": [{ "id": "a", "text": ".48 is not a multiple of the /27 block size (32); it sits inside 192.168.10.32/27" }, { "id": "b", "text": "192.168.10.0/24 cannot contain /27 subnets" }, { "id": "c", "text": "/27 only supports even fourth octets above 128" }, { "id": "d", "text": "48 is a broadcast address" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-08", "type": "single", "prompt": "A junior engineer proposes assigning 172.16.5.0/26 and 172.16.5.32/27 from parent 172.16.5.0/24. What error is present?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "relatedLabIds": ["PTL-0047"], "relatedToolSlugs": ["subnet-overlap-checker"], "explanation": "172.16.5.0/26 spans .0–.63, which completely contains 172.16.5.32/27 (.32–.63)—an overlapping subnet conflict.", "options": [{ "id": "a", "text": "172.16.5.32/27 overlaps inside 172.16.5.0/26" }, { "id": "b", "text": "172.16.5.32/27 is outside 172.16.5.0/24" }, { "id": "c", "text": "A /27 cannot follow a /26" }, { "id": "d", "text": "Both subnets are public IPs" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-09", "type": "single", "prompt": "Can 192.168.1.0/24 accommodate three LANs requiring 100, 100, and 40 hosts respectively?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["vlsm-calculator"], "explanation": "Each 100-host LAN requires a /25 (128 addresses). Two /25s consume all 256 addresses of the /24 (.0/25 and .128/25), leaving 0 addresses for the 40-host LAN.", "options": [{ "id": "a", "text": "No; two 100-host LANs require two /25 blocks, consuming the entire /24" }, { "id": "b", "text": "Yes; two /26 blocks and one /27 fit inside /24" }, { "id": "c", "text": "Yes; 100 + 100 + 40 = 240 <= 254 so it always fits" }, { "id": "d", "text": "No; a /24 only holds 128 total addresses" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-10", "type": "single", "prompt": "Under FLSM, if you split 172.20.0.0/16 into /22 subnets, how many subnets and how many usable hosts per subnet do you obtain?", "points": 1, "difficulty": "advanced", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["flsm-calculator"], "explanation": "Borrowed bits = 22 - 16 = 6 -> 2^6 = 64 subnets. Host bits = 32 - 22 = 10 -> 2^10 - 2 = 1022 usable hosts per subnet.", "options": [{ "id": "a", "text": "64 subnets, 1022 usable hosts each" }, { "id": "b", "text": "32 subnets, 2046 usable hosts each" }, { "id": "c", "text": "64 subnets, 1024 usable hosts each" }, { "id": "d", "text": "16 subnets, 4094 usable hosts each" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-11", "type": "single", "prompt": "What is the primary advantage of VLSM over FLSM in multi-site enterprise addressing?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc4632"], "explanation": "VLSM matches each subnet mask to its actual host demand (e.g., /30 or /31 for WAN links, /25 for large LANs), minimizing wasted IPv4 space compared to fixed-size FLSM blocks.", "options": [{ "id": "a", "text": "Reduces IPv4 address waste by sizing each subnet mask to its specific host requirement" }, { "id": "b", "text": "Allows classful routing protocols like RIPv1 to skip subnet masks" }, { "id": "c", "text": "Eliminates the need for default gateways" }, { "id": "d", "text": "Automatically summarizes non-contiguous subnets" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-12", "type": "input", "prompt": "What is the exact minimal CIDR summary covering 172.16.32.0/21 and 172.16.40.0/21?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["ip-route-summarization"], "explanation": "32 = 00100000 and 40 = 00101000; combining two aligned /21 blocks yields 172.16.32.0/20.", "answer": { "format": "ipv4-cidr", "value": "172.16.32.0/20" } },
-    { "id": "t-fv-13", "type": "single", "prompt": "In 10.0.0.0/23, a VLSM plan assigns 10.0.0.0/24 to HQ and 10.0.1.0/26 to Branch 1. What continuous free space remains unused in 10.0.0.0/23?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["vlsm-calculator"], "explanation": "10.0.0.0/23 covers 10.0.0.0–10.0.1.255. HQ uses 10.0.0.0/24, Branch 1 uses 10.0.1.0–.63, leaving 10.0.1.64 through 10.0.1.255 (192 addresses: one /26 + one /25).", "options": [{ "id": "a", "text": "10.0.1.64 through 10.0.1.255 (one /26 and one /25)" }, { "id": "b", "text": "10.0.1.128 through 10.0.1.255 only" }, { "id": "c", "text": "Zero free space remains" }, { "id": "d", "text": "10.0.2.0/24" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-14", "type": "single", "prompt": "How many /30 point-to-point WAN subnets can be carved out of a single /26 block?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "explanation": "30 - 26 = 4 bits -> 2^4 = 16 /30 subnets.", "options": [{ "id": "a", "text": "16" }, { "id": "b", "text": "8" }, { "id": "c", "text": "32" }, { "id": "d", "text": "64" }], "answer": { "optionId": "a" } },
-    { "id": "t-fv-15", "type": "single", "prompt": "Which statement about VLSM summary routing is true?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc4632"], "relatedToolSlugs": ["ip-route-summarization"], "explanation": "A single covering supernet works cleanly when child VLSM blocks are contiguous and align under one power-of-two boundary without overlapping other sites.", "options": [{ "id": "a", "text": "Contiguous VLSM subnets under one aligned parent block can be advertised as a single summary route" }, { "id": "b", "text": "VLSM blocks can never be summarized" }, { "id": "c", "text": "Summary routes require all child subnets to have identical masks" }, { "id": "d", "text": "Summary routes always use wildcard 0.0.0.0" }], "answer": { "optionId": "a" } }
+    {
+      "id": "t-fv-01",
+      "type": "single",
+      "prompt": "When designing a VLSM addressing plan for subnets requiring 60, 12, 28, and 2 hosts from 192.168.100.0/24, in what order should you allocate the blocks?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedLabIds": [
+        "PTL-0015"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "Allocate from largest host requirement to smallest (60 -> 28 -> 12 -> 2) so each subnet stays cleanly aligned on its natural power-of-two CIDR boundary without fragmentation.",
+      "options": [
+        {
+          "id": "a",
+          "text": "60, 28, 12, 2 (largest to smallest)"
+        },
+        {
+          "id": "c",
+          "text": "Alphabetical by department name"
+        },
+        {
+          "id": "b",
+          "text": "2, 12, 28, 60 (smallest to largest)"
+        },
+        {
+          "id": "d",
+          "text": "Always /26 for all four subnets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-02",
+      "type": "input",
+      "prompt": "Enter the prefix length as an integer for the smallest IPv4 subnet that accommodates 50 usable LAN hosts.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "50 + 2 = 52 -> smallest power of 2 >= 52 is 64 (2^6), leaving 6 host bits: 32 - 6 = 26 (/26 gives 62 usable hosts).",
+      "answer": {
+        "format": "integer",
+        "value": "26"
+      }
+    },
+    {
+      "id": "t-fv-03",
+      "type": "input",
+      "prompt": "An office needs 14 usable LAN hosts in its smallest subnet. What CIDR prefix length (integer) fits 14 usable hosts exactly with zero wasted host capacity?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "explanation": "2^4 - 2 = 16 - 2 = 14 usable hosts -> /28.",
+      "answer": {
+        "format": "integer",
+        "value": "28"
+      }
+    },
+    {
+      "id": "t-fv-04",
+      "type": "single",
+      "prompt": "What is the maximum number of equal IPv4 subnets that fit in 10.80.0.0/24 if each subnet must support at least 20 usable LAN hosts?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "flsm-calculator"
+      ],
+      "explanation": "20 hosts requires 5 host bits (/27 = 30 usable). Borrowing 27 - 24 = 3 bits from /24 creates 2^3 = 8 equal /27 subnets.",
+      "options": [
+        {
+          "id": "c",
+          "text": "16 subnets (/28)"
+        },
+        {
+          "id": "d",
+          "text": "12 subnets"
+        },
+        {
+          "id": "a",
+          "text": "8 subnets (/27)"
+        },
+        {
+          "id": "b",
+          "text": "4 subnets (/26)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-05",
+      "type": "input",
+      "prompt": "In 192.168.10.0/24, Subnet A occupies 192.168.10.0/26. Enter the first available CIDR block after A with the smallest address count that supports 25 usable LAN hosts.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "Subnet A occupies .0–.63. Subnet B (25 hosts -> /27, block 32) starts right at 192.168.10.64/27.",
+      "answer": {
+        "format": "ipv4-cidr",
+        "value": "192.168.10.64/27"
+      }
+    },
+    {
+      "id": "t-fv-06",
+      "type": "input",
+      "prompt": "After 192.168.10.0/26 and 192.168.10.64/27, allocate Subnet C from the first free aligned block. Give the smallest CIDR block supporting 10 usable LAN hosts.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "Subnet B occupies .64–.95. Subnet C (10 hosts -> /28, block 16) starts at 192.168.10.96/28.",
+      "answer": {
+        "format": "ipv4-cidr",
+        "value": "192.168.10.96/28"
+      }
+    },
+    {
+      "id": "t-fv-07",
+      "type": "single",
+      "prompt": "Why is 192.168.10.48/27 an INVALID VLSM subnet boundary?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedLabIds": [
+        "PTL-0047"
+      ],
+      "explanation": "A /27 has block size 32, so valid network IDs in the fourth octet must be multiples of 32 (.0, .32, .64, .96, ...). .48 is not divisible by 32.",
+      "options": [
+        {
+          "id": "c",
+          "text": "/27 only supports even fourth octets above 128"
+        },
+        {
+          "id": "d",
+          "text": "48 is a broadcast address"
+        },
+        {
+          "id": "b",
+          "text": "192.168.10.0/24 cannot contain /27 subnets"
+        },
+        {
+          "id": "a",
+          "text": ".48 is not a multiple of the /27 block size (32); it sits inside 192.168.10.32/27"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-08",
+      "type": "single",
+      "prompt": "A junior engineer proposes assigning 172.16.5.0/26 and 172.16.5.32/27 from parent 172.16.5.0/24. What error is present?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedLabIds": [
+        "PTL-0047"
+      ],
+      "relatedToolSlugs": [
+        "subnet-overlap-checker"
+      ],
+      "explanation": "172.16.5.0/26 spans .0–.63, which completely contains 172.16.5.32/27 (.32–.63)—an overlapping subnet conflict.",
+      "options": [
+        {
+          "id": "a",
+          "text": "172.16.5.32/27 overlaps inside 172.16.5.0/26"
+        },
+        {
+          "id": "d",
+          "text": "Both subnets are public IPs"
+        },
+        {
+          "id": "b",
+          "text": "172.16.5.32/27 is outside 172.16.5.0/24"
+        },
+        {
+          "id": "c",
+          "text": "A /27 cannot follow a /26"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-09",
+      "type": "single",
+      "prompt": "Can 192.168.1.0/24 accommodate three LANs requiring 100, 100, and 40 hosts respectively?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "Each 100-host LAN requires a /25 (128 addresses). Two /25s consume all 256 addresses of the /24 (.0/25 and .128/25), leaving 0 addresses for the 40-host LAN.",
+      "options": [
+        {
+          "id": "d",
+          "text": "No; a /24 only holds 128 total addresses"
+        },
+        {
+          "id": "b",
+          "text": "Yes; two /26 blocks and one /27 fit inside /24"
+        },
+        {
+          "id": "a",
+          "text": "No; two 100-host LANs require two /25 blocks, consuming the entire /24"
+        },
+        {
+          "id": "c",
+          "text": "Yes; 100 + 100 + 40 = 240 <= 254 so it always fits"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-10",
+      "type": "single",
+      "prompt": "Under FLSM, if you split 172.20.0.0/16 into /22 subnets, how many subnets and how many usable hosts per subnet do you obtain?",
+      "points": 1,
+      "difficulty": "advanced",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "flsm-calculator"
+      ],
+      "explanation": "Borrowed bits = 22 - 16 = 6 -> 2^6 = 64 subnets. Host bits = 32 - 22 = 10 -> 2^10 - 2 = 1022 usable hosts per subnet.",
+      "options": [
+        {
+          "id": "c",
+          "text": "64 subnets, 1024 usable hosts each"
+        },
+        {
+          "id": "b",
+          "text": "32 subnets, 2046 usable hosts each"
+        },
+        {
+          "id": "d",
+          "text": "16 subnets, 4094 usable hosts each"
+        },
+        {
+          "id": "a",
+          "text": "64 subnets, 1022 usable hosts each"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-11",
+      "type": "single",
+      "prompt": "What is the primary advantage of VLSM over FLSM in multi-site enterprise addressing?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "explanation": "VLSM matches each subnet mask to its actual host demand (e.g., /30 or /31 for WAN links, /25 for large LANs), minimizing wasted IPv4 space compared to fixed-size FLSM blocks.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduces IPv4 address waste by sizing each subnet mask to its specific host requirement"
+        },
+        {
+          "id": "d",
+          "text": "Automatically summarizes non-contiguous subnets"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates the need for default gateways"
+        },
+        {
+          "id": "b",
+          "text": "Allows classful routing protocols like RIPv1 to skip subnet masks"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-12",
+      "type": "input",
+      "prompt": "What is the exact minimal CIDR summary covering 172.16.32.0/21 and 172.16.40.0/21?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ip-route-summarization"
+      ],
+      "explanation": "32 = 00100000 and 40 = 00101000; combining two aligned /21 blocks yields 172.16.32.0/20.",
+      "answer": {
+        "format": "ipv4-cidr",
+        "value": "172.16.32.0/20"
+      }
+    },
+    {
+      "id": "t-fv-13",
+      "type": "single",
+      "prompt": "In 10.0.0.0/23, a VLSM plan assigns 10.0.0.0/24 to HQ and 10.0.1.0/26 to Branch 1. What continuous free space remains unused in 10.0.0.0/23?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "vlsm-calculator"
+      ],
+      "explanation": "10.0.0.0/23 covers 10.0.0.0–10.0.1.255. HQ uses 10.0.0.0/24, Branch 1 uses 10.0.1.0–.63, leaving 10.0.1.64 through 10.0.1.255 (192 addresses: one /26 + one /25).",
+      "options": [
+        {
+          "id": "b",
+          "text": "10.0.1.128 through 10.0.1.255 only"
+        },
+        {
+          "id": "a",
+          "text": "10.0.1.64 through 10.0.1.255 (one /26 and one /25)"
+        },
+        {
+          "id": "c",
+          "text": "Zero free space remains"
+        },
+        {
+          "id": "d",
+          "text": "10.0.2.0/24"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-14",
+      "type": "single",
+      "prompt": "How many /30 point-to-point WAN subnets can be carved out of a single /26 block?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "explanation": "30 - 26 = 4 bits -> 2^4 = 16 /30 subnets.",
+      "options": [
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "a",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "32"
+        },
+        {
+          "id": "d",
+          "text": "64"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "t-fv-15",
+      "type": "single",
+      "prompt": "Which statement about VLSM summary routing is true?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ip-route-summarization"
+      ],
+      "explanation": "A single covering supernet works cleanly when child VLSM blocks are contiguous and align under one power-of-two boundary without overlapping other sites.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Summary routes require all child subnets to have identical masks"
+        },
+        {
+          "id": "d",
+          "text": "Summary routes always use wildcard 0.0.0.0"
+        },
+        {
+          "id": "b",
+          "text": "VLSM blocks can never be summarized"
+        },
+        {
+          "id": "a",
+          "text": "Contiguous VLSM subnets under one aligned parent block can be advertised as a single summary route"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "troubleshoot-acl-port",
   "slug": "troubleshoot-acl-port",
@@ -16,11 +16,26 @@
   "sources": {
     "cisco-sec": {
       "title": "Cisco IOS ACL and Switch Port-Security Troubleshooting",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html"
+    },
+    "cisco-acl": {
+      "title": "Cisco IOS XE Security: Access Control Lists Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book.html"
+    },
+    "cisco-l2sec": {
+      "title": "Cisco Catalyst 9300 IOS XE Security Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html"
     }
   },
-  "relatedLabIds": ["PTL-0040", "PTL-0041", "PTL-0042"],
-  "relatedToolSlugs": ["cisco-acl-generator", "subnet-wildcard-mask-calculator"],
+  "relatedLabIds": [
+    "PTL-0040",
+    "PTL-0041",
+    "PTL-0042"
+  ],
+  "relatedToolSlugs": [
+    "cisco-acl-generator",
+    "subnet-wildcard-mask-calculator"
+  ],
   "items": [
     {
       "id": "tr-ap-01",
@@ -29,16 +44,34 @@
       "prompt": "Incident: A new employee swaps docking stations at desk Fa0/8, and the port immediately drops offline. 'show interfaces Fa0/8 status' reads 'err-disabled' and 'show port-security interface Fa0/8' shows 'Security Violation Count: 1'. Why did Fa0/8 go down?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0040"],
+      "sourceIds": [
+        "cisco-l2sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0040"
+      ],
       "explanation": "Fa0/8 had port security enabled with default 'shutdown' violation mode and maximum 1 MAC; connecting a dock/NIC with a second MAC triggered a violation and err-disabled the port.",
       "options": [
-        { "id": "a", "text": "Port security maximum MAC limit was exceeded in 'shutdown' violation mode" },
-        { "id": "b", "text": "DHCP snooping blocked the workstation's IPv4 address" },
-        { "id": "c", "text": "The Cat 6 patch cable failed auto-negotiation" },
-        { "id": "d", "text": "VLAN 1 was deleted from the switch" }
+        {
+          "id": "b",
+          "text": "DHCP snooping blocked the workstation's IPv4 address"
+        },
+        {
+          "id": "d",
+          "text": "VLAN 1 was deleted from the switch"
+        },
+        {
+          "id": "a",
+          "text": "Port security maximum MAC limit was exceeded in 'shutdown' violation mode"
+        },
+        {
+          "id": "c",
+          "text": "The Cat 6 patch cable failed auto-negotiation"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-ap-02",
@@ -47,16 +80,34 @@
       "prompt": "After clearing the unauthorized device (or updating the allowed MAC/maximum), which manual command sequence recovers Fa0/8 from err-disabled state?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0040"],
+      "sourceIds": [
+        "cisco-l2sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0040"
+      ],
       "explanation": "Manual recovery from err-disabled requires entering interface mode for Fa0/8 and executing 'shutdown' followed by 'no shutdown'.",
       "options": [
-        { "id": "a", "text": "shutdown followed by no shutdown on interface Fa0/8" },
-        { "id": "b", "text": "no switchport port-security sticky only" },
-        { "id": "c", "text": "clear mac address-table dynamic only" },
-        { "id": "d", "text": "reload the switch without saving" }
+        {
+          "id": "b",
+          "text": "no switchport port-security sticky only"
+        },
+        {
+          "id": "a",
+          "text": "shutdown followed by no shutdown on interface Fa0/8"
+        },
+        {
+          "id": "d",
+          "text": "reload the switch without saving"
+        },
+        {
+          "id": "c",
+          "text": "clear mac address-table dynamic only"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-ap-03",
@@ -65,8 +116,12 @@
       "prompt": "Meanwhile on router R1, an engineer applies extended ACL SERVER_ACCESS inbound on Gi0/0 (10.10.0.0/24). Inspect the ACL in the exhibit. Users in 10.10.0.0/24 can reach HTTPS on 10.90.0.10, but ALL other traffic (DNS, ping, SSH, internet) from 10.10.0.0/24 breaks. Why?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0041"],
+      "sourceIds": [
+        "cisco-acl"
+      ],
+      "relatedLabIds": [
+        "PTL-0041"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative R1 ACL SERVER_ACCESS",
@@ -74,12 +129,26 @@
       },
       "explanation": "Every Cisco IOS ACL ends with an invisible implicit 'deny ip any any'. Because there is no subsequent permit statement, everything except TCP 443 to 10.90.0.10 is dropped.",
       "options": [
-        { "id": "a", "text": "The implicit 'deny ip any any' at the end of SERVER_ACCESS drops all other traffic" },
-        { "id": "b", "text": "Port 443 conflicts with DNS UDP 53" },
-        { "id": "c", "text": "Inbound ACLs cannot be applied to Gi0/0" },
-        { "id": "d", "text": "Wildcard 0.0.0.255 only permits one host" }
+        {
+          "id": "a",
+          "text": "The implicit 'deny ip any any' at the end of SERVER_ACCESS drops all other traffic"
+        },
+        {
+          "id": "c",
+          "text": "Inbound ACLs cannot be applied to Gi0/0"
+        },
+        {
+          "id": "d",
+          "text": "Wildcard 0.0.0.255 only permits one host"
+        },
+        {
+          "id": "b",
+          "text": "Port 443 conflicts with DNS UDP 53"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-ap-04",
@@ -88,16 +157,35 @@
       "prompt": "Another ACE in a different ACL reads 'deny tcp 10.10.0.0 0.0.0.255 host 10.90.0.20 eq 22', intending to block SSH to 10.90.0.20, but the engineer accidentally typed 'permit ip 10.10.0.0 0.0.0.255 any' ABOVE it. How do you fix this named ACL without deleting and rebuilding the whole list?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0041", "PTL-0042"],
+      "sourceIds": [
+        "cisco-acl"
+      ],
+      "relatedLabIds": [
+        "PTL-0041",
+        "PTL-0042"
+      ],
       "explanation": "Named ACLs support sequence numbers: delete the broad permit or insert the specific deny at a lower sequence number (e.g., '5 deny tcp ...') so it evaluates before '10 permit ip ...'.",
       "options": [
-        { "id": "a", "text": "Insert the specific deny at a lower sequence number (or remove and re-add the broad permit after it)" },
-        { "id": "b", "text": "Run 'ip access-list resequence' with step 10 only" },
-        { "id": "c", "text": "Apply the same ACL outbound on the same interface" },
-        { "id": "d", "text": "Change 'eq 22' to 'eq 23'" }
+        {
+          "id": "b",
+          "text": "Run 'ip access-list resequence' with step 10 only"
+        },
+        {
+          "id": "c",
+          "text": "Apply the same ACL outbound on the same interface"
+        },
+        {
+          "id": "d",
+          "text": "Change 'eq 22' to 'eq 23'"
+        },
+        {
+          "id": "a",
+          "text": "Insert the specific deny at a lower sequence number (or remove and re-add the broad permit after it)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-ap-05",
@@ -106,16 +194,34 @@
       "prompt": "Which command verifies which ACLs and directions ('Inbound' / 'Outbound') are currently attached to router interface Gi0/0?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0041"],
+      "sourceIds": [
+        "cisco-acl"
+      ],
+      "relatedLabIds": [
+        "PTL-0041"
+      ],
       "explanation": "'show ip interface Gi0/0' explicitly prints 'Outgoing access list is ...' and 'Inbound access list is ...'.",
       "options": [
-        { "id": "a", "text": "show ip interface Gi0/0" },
-        { "id": "b", "text": "show ip interface brief" },
-        { "id": "c", "text": "show access-lists summary-only" },
-        { "id": "d", "text": "show ip route" }
+        {
+          "id": "d",
+          "text": "show ip route"
+        },
+        {
+          "id": "b",
+          "text": "show ip interface brief"
+        },
+        {
+          "id": "a",
+          "text": "show ip interface Gi0/0"
+        },
+        {
+          "id": "c",
+          "text": "show access-lists summary-only"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

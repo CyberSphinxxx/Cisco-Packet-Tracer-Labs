@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v1-1-domain-5",
   "slug": "ccna-v1-1-domain-5",
@@ -20,7 +20,35 @@
     },
     "cisco-sec": {
       "title": "Cisco Catalyst & IOS Security Configuration Guides",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html"
+    },
+    "cisco-ise": {
+      "title": "Cisco Identity Services Engine (ISE) Administrator Guides",
+      "url": "https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html"
+    },
+    "cisco-wlc": {
+      "title": "Cisco Catalyst 9800 Wireless Controller Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg.html"
+    },
+    "ieee80211": {
+      "title": "IEEE 802.11 Wireless LAN Working Group",
+      "url": "https://www.ieee802.org/11/"
+    },
+    "ieee8021x": {
+      "title": "IEEE 802.1X Port-Based Network Access Control",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "rfc2865": {
+      "title": "RFC 2865 Remote Authentication Dial In User Service (RADIUS)",
+      "url": "https://www.rfc-editor.org/info/rfc2865"
+    },
+    "rfc4302": {
+      "title": "RFC 4302 IP Authentication Header (AH)",
+      "url": "https://www.rfc-editor.org/info/rfc4302"
+    },
+    "rfc4303": {
+      "title": "RFC 4303 IP Encapsulating Security Payload (ESP)",
+      "url": "https://www.rfc-editor.org/info/rfc4303"
     }
   },
   "items": [
@@ -31,16 +59,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.1" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.1"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Spear phishing (and whaling when targeting senior executives) sends customized, seemingly legitimate messages to specific individuals, unlike broad untargeted phishing.",
       "options": [
-        { "id": "a", "text": "Spear phishing" },
-        { "id": "b", "text": "MAC flooding" },
-        { "id": "c", "text": "SYN flood" },
-        { "id": "d", "text": "VLAN hopping" }
+        {
+          "id": "a",
+          "text": "Spear phishing"
+        },
+        {
+          "id": "d",
+          "text": "VLAN hopping"
+        },
+        {
+          "id": "c",
+          "text": "SYN flood"
+        },
+        {
+          "id": "b",
+          "text": "MAC flooding"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-02",
@@ -49,25 +98,63 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0004", "PTL-0038", "PTL-0039"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0004",
+        "PTL-0038",
+        "PTL-0039"
+      ],
       "explanation": "DHCP snooping blocks rogue DHCP servers; Dynamic ARP Inspection (DAI) validates ARP packets against the DHCP snooping binding table to defeat ARP spoofing; Port Security limits MAC addresses per port to counter MAC flooding.",
       "left": [
-        { "id": "ds", "text": "DHCP Snooping" },
-        { "id": "dai", "text": "Dynamic ARP Inspection (DAI)" },
-        { "id": "psec", "text": "Port Security" }
+        {
+          "id": "ds",
+          "text": "DHCP Snooping"
+        },
+        {
+          "id": "dai",
+          "text": "Dynamic ARP Inspection (DAI)"
+        },
+        {
+          "id": "psec",
+          "text": "Port Security"
+        }
       ],
       "right": [
-        { "id": "rogue", "text": "Rogue DHCP server offers on access ports" },
-        { "id": "arp", "text": "Gratuitous/forged ARP spoofing attacks" },
-        { "id": "cam", "text": "CAM table exhaustion via MAC flooding" }
+        {
+          "id": "rogue",
+          "text": "Rogue DHCP server offers on access ports"
+        },
+        {
+          "id": "arp",
+          "text": "Gratuitous/forged ARP spoofing attacks"
+        },
+        {
+          "id": "cam",
+          "text": "CAM table exhaustion via MAC flooding"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "ds", "rightId": "rogue" },
-          { "leftId": "dai", "rightId": "arp" },
-          { "leftId": "psec", "rightId": "cam" }
+          {
+            "leftId": "ds",
+            "rightId": "rogue"
+          },
+          {
+            "leftId": "dai",
+            "rightId": "arp"
+          },
+          {
+            "leftId": "psec",
+            "rightId": "cam"
+          }
         ]
       }
     },
@@ -78,16 +165,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.8" }],
-      "sourceIds": ["cisco-sec"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.8"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
       "explanation": "TACACS+ uses TCP port 49, encrypts the entire packet payload, and separates authentication, authorization, and accounting (allowing per-command authorization). RADIUS uses UDP and combines authentication and authorization.",
       "options": [
-        { "id": "a", "text": "TACACS+ uses TCP 49, encrypts the full body, and separates auth/authz/acct" },
-        { "id": "b", "text": "RADIUS encrypts the entire packet and provides granular CLI command authorization" },
-        { "id": "c", "text": "TACACS+ runs over UDP 1812/1813 and cannot authorize IOS commands" },
-        { "id": "d", "text": "RADIUS requires RSA certificates on every switchport" }
+        {
+          "id": "c",
+          "text": "TACACS+ runs over UDP 1812/1813 and cannot authorize IOS commands"
+        },
+        {
+          "id": "d",
+          "text": "RADIUS requires RSA certificates on every switchport"
+        },
+        {
+          "id": "b",
+          "text": "RADIUS encrypts the entire packet and provides granular CLI command authorization"
+        },
+        {
+          "id": "a",
+          "text": "TACACS+ uses TCP 49, encrypts the full body, and separates auth/authz/acct"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-04",
@@ -96,10 +204,22 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0041", "PTL-0042"],
-      "relatedToolSlugs": ["cisco-acl-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0041",
+        "PTL-0042"
+      ],
+      "relatedToolSlugs": [
+        "cisco-acl-generator"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative extended ACL",
@@ -107,12 +227,26 @@
       },
       "explanation": "The ACL only permits TCP destination port 80 (HTTP), so TCP 443 (HTTPS) hits the explicit 'deny ip any any log' entry.",
       "options": [
-        { "id": "a", "text": "TCP port 443 is not permitted and hits the deny ip any any statement" },
-        { "id": "b", "text": "Standard ACL syntax must be used for TCP ports" },
-        { "id": "c", "text": "The wildcard 0.0.0.255 matches only .255" },
-        { "id": "d", "text": "Extended ACLs require 'reflect' to permit outbound TCP" }
+        {
+          "id": "d",
+          "text": "Extended ACLs require 'reflect' to permit outbound TCP"
+        },
+        {
+          "id": "a",
+          "text": "TCP port 443 is not permitted and hits the deny ip any any statement"
+        },
+        {
+          "id": "b",
+          "text": "Standard ACL syntax must be used for TCP ports"
+        },
+        {
+          "id": "c",
+          "text": "The wildcard 0.0.0.255 matches only .255"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-05",
@@ -121,17 +255,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0013"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0013"
+      ],
       "explanation": "Standard ACLs filter strictly on source IP, so placing them as close to the destination as possible prevents blocking the source from reaching unrelated subnets.",
       "options": [
-        { "id": "a", "text": "As close to the destination as possible" },
-        { "id": "b", "text": "As close to the source as possible" },
-        { "id": "c", "text": "Only on Layer 2 access ports" },
-        { "id": "d", "text": "Always outbound on the WAN serial interface" }
+        {
+          "id": "b",
+          "text": "As close to the source as possible"
+        },
+        {
+          "id": "c",
+          "text": "Only on Layer 2 access ports"
+        },
+        {
+          "id": "a",
+          "text": "As close to the destination as possible"
+        },
+        {
+          "id": "d",
+          "text": "Always outbound on the WAN serial interface"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-06",
@@ -140,17 +297,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0004", "PTL-0040"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0004",
+        "PTL-0040"
+      ],
       "explanation": "'Protect' silently drops violating frames without incrementing the counter or logging. 'Restrict' drops frames, logs/traps, and increments the counter. 'Shutdown' err-disables the port.",
       "options": [
-        { "id": "a", "text": "Protect" },
-        { "id": "b", "text": "Restrict" },
-        { "id": "c", "text": "Shutdown" },
-        { "id": "d", "text": "Err-disable" }
+        {
+          "id": "d",
+          "text": "Err-disable"
+        },
+        {
+          "id": "b",
+          "text": "Restrict"
+        },
+        {
+          "id": "c",
+          "text": "Shutdown"
+        },
+        {
+          "id": "a",
+          "text": "Protect"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-07",
@@ -159,17 +340,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.1" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0018", "PTL-0007"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0018",
+        "PTL-0007"
+      ],
       "explanation": "Double-tagging relies on the trunk's native VLAN matching an access user's VLAN (usually VLAN 1). Setting the trunk native VLAN to an unused VLAN (e.g., 999) and disabling DTP/forcing access ports prevents it.",
       "options": [
-        { "id": "a", "text": "Change trunk native VLAN to an unused VLAN and keep user ports out of it" },
-        { "id": "b", "text": "Set every user access port to 'switchport mode dynamic auto'" },
-        { "id": "c", "text": "Keep native VLAN as VLAN 1 on all trunks and user ports" },
-        { "id": "d", "text": "Enable PortFast on inter-switch trunk links" }
+        {
+          "id": "d",
+          "text": "Enable PortFast on inter-switch trunk links"
+        },
+        {
+          "id": "c",
+          "text": "Keep native VLAN as VLAN 1 on all trunks and user ports"
+        },
+        {
+          "id": "a",
+          "text": "Change trunk native VLAN to an unused VLAN and keep user ports out of it"
+        },
+        {
+          "id": "b",
+          "text": "Set every user access port to 'switchport mode dynamic auto'"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-08",
@@ -178,17 +383,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0038"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0038"
+      ],
       "explanation": "By default all ports are untrusted when DHCP snooping is enabled. Only uplinks toward legitimate DHCP servers/relays must be marked 'ip dhcp snooping trust'.",
       "options": [
-        { "id": "a", "text": "ip dhcp snooping trust" },
-        { "id": "b", "text": "ip dhcp snooping limit rate 15" },
-        { "id": "c", "text": "ip arp inspection trust-only" },
-        { "id": "d", "text": "switchport port-security maximum 1" }
+        {
+          "id": "b",
+          "text": "ip dhcp snooping limit rate 15"
+        },
+        {
+          "id": "a",
+          "text": "ip dhcp snooping trust"
+        },
+        {
+          "id": "d",
+          "text": "switchport port-security maximum 1"
+        },
+        {
+          "id": "c",
+          "text": "ip arp inspection trust-only"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-09",
@@ -197,17 +425,42 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.9" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.9"
+        }
+      ],
+      "sourceIds": [
+        "ieee80211",
+        "cisco-wlc"
+      ],
       "explanation": "WPA3-Personal replaces PSK with Simultaneous Authentication of Equals (SAE) to defeat offline dictionary attacks and mandates Protected Management Frames (PMF).",
       "options": [
-        { "id": "a", "text": "Uses Simultaneous Authentication of Equals (SAE) instead of standard 4-way PSK" },
-        { "id": "b", "text": "Requires Protected Management Frames (PMF / 802.11w)" },
-        { "id": "c", "text": "Uses TKIP/RC4 encryption for backward compatibility" },
-        { "id": "d", "text": "Requires a RADIUS server for every home/personal SSID" }
+        {
+          "id": "a",
+          "text": "Uses Simultaneous Authentication of Equals (SAE) instead of standard 4-way PSK"
+        },
+        {
+          "id": "b",
+          "text": "Requires Protected Management Frames (PMF / 802.11w)"
+        },
+        {
+          "id": "c",
+          "text": "Uses TKIP/RC4 encryption for backward compatibility"
+        },
+        {
+          "id": "d",
+          "text": "Requires a RADIUS server for every home/personal SSID"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v11d5-10",
@@ -216,16 +469,39 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.9" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.9"
+        }
+      ],
+      "sourceIds": [
+        "ieee8021x",
+        "rfc2865",
+        "cisco-ise"
+      ],
       "explanation": "WPA2/WPA3-Enterprise uses 802.1X/EAP with an authentication server (RADIUS), whereas Personal modes use a shared passphrase/SAE.",
       "options": [
-        { "id": "a", "text": "WPA2/WPA3-Enterprise" },
-        { "id": "b", "text": "WPA2-Personal (PSK)" },
-        { "id": "c", "text": "Open with MAC filtering" },
-        { "id": "d", "text": "WEP-128" }
+        {
+          "id": "d",
+          "text": "WEP-128"
+        },
+        {
+          "id": "b",
+          "text": "WPA2-Personal (PSK)"
+        },
+        {
+          "id": "a",
+          "text": "WPA2/WPA3-Enterprise"
+        },
+        {
+          "id": "c",
+          "text": "Open with MAC filtering"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-11",
@@ -234,16 +510,38 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.5" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc4303",
+        "rfc4302"
+      ],
       "explanation": "ESP (Encapsulating Security Payload, IP protocol 50) provides encryption, integrity, and authentication. AH (IP protocol 51) provides integrity and authentication only, without encryption.",
       "options": [
-        { "id": "a", "text": "ESP (Encapsulating Security Payload)" },
-        { "id": "b", "text": "AH (Authentication Header)" },
-        { "id": "c", "text": "GRE (Generic Routing Encapsulation)" },
-        { "id": "d", "text": "L2TP without IPsec" }
+        {
+          "id": "c",
+          "text": "GRE (Generic Routing Encapsulation)"
+        },
+        {
+          "id": "d",
+          "text": "L2TP without IPsec"
+        },
+        {
+          "id": "b",
+          "text": "AH (Authentication Header)"
+        },
+        {
+          "id": "a",
+          "text": "ESP (Encapsulating Security Payload)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-12",
@@ -252,17 +550,41 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedToolSlugs": ["subnet-wildcard-mask-calculator", "cisco-acl-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedToolSlugs": [
+        "subnet-wildcard-mask-calculator",
+        "cisco-acl-generator"
+      ],
       "explanation": "Wildcard 0.0.1.255 fixes the first 23 bits and ignores the last 9 bits, matching 10.10.0.0/23 (10.10.0.0 through 10.10.1.255).",
       "options": [
-        { "id": "a", "text": "10.10.0.0/24 only" },
-        { "id": "b", "text": "10.10.0.0/23 (10.10.0.0 through 10.10.1.255)" },
-        { "id": "c", "text": "10.10.1.0/24 only" },
-        { "id": "d", "text": "10.10.0.0/16" }
+        {
+          "id": "a",
+          "text": "10.10.0.0/24 only"
+        },
+        {
+          "id": "d",
+          "text": "10.10.0.0/16"
+        },
+        {
+          "id": "c",
+          "text": "10.10.1.0/24 only"
+        },
+        {
+          "id": "b",
+          "text": "10.10.0.0/23 (10.10.0.0 through 10.10.1.255)"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d5-13",
@@ -271,17 +593,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0053"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0053"
+      ],
       "explanation": "Under 'line vty 0 15', 'access-class 15 in' filters incoming remote management sessions. ('ip access-group' is used on physical/SVI routed interfaces, not VTY lines.)",
       "options": [
-        { "id": "a", "text": "access-class 15 in" },
-        { "id": "b", "text": "ip access-group 15 in" },
-        { "id": "c", "text": "transport access-list 15" },
-        { "id": "d", "text": "ssh source-acl 15" }
+        {
+          "id": "a",
+          "text": "access-class 15 in"
+        },
+        {
+          "id": "b",
+          "text": "ip access-group 15 in"
+        },
+        {
+          "id": "d",
+          "text": "ssh source-acl 15"
+        },
+        {
+          "id": "c",
+          "text": "transport access-list 15"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-14",
@@ -290,16 +635,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.2" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.2"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Least privilege grants users, devices, and services only the minimal access required to perform their authorized duties and nothing more.",
       "options": [
-        { "id": "a", "text": "Granting only the minimum permissions necessary for an authorized task" },
-        { "id": "b", "text": "Permitting all traffic internally and filtering only at the internet edge" },
-        { "id": "c", "text": "Using a single shared admin account for audit simplicity" },
-        { "id": "d", "text": "Requiring hardware tokens for public web servers" }
+        {
+          "id": "b",
+          "text": "Permitting all traffic internally and filtering only at the internet edge"
+        },
+        {
+          "id": "a",
+          "text": "Granting only the minimum permissions necessary for an authorized task"
+        },
+        {
+          "id": "c",
+          "text": "Using a single shared admin account for audit simplicity"
+        },
+        {
+          "id": "d",
+          "text": "Requiring hardware tokens for public web servers"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-15",
@@ -308,17 +674,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.1" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0007"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0007"
+      ],
       "explanation": "Unused switchports should be placed in access mode on an unused blackhole VLAN and administratively shut down ('shutdown').",
       "options": [
-        { "id": "a", "text": "switchport mode access, switchport access vlan 999, and shutdown" },
-        { "id": "b", "text": "switchport mode trunk and no cdp enable" },
-        { "id": "c", "text": "switchport nonegotiate and no shutdown" },
-        { "id": "d", "text": "spanning-tree portfast only" }
+        {
+          "id": "a",
+          "text": "switchport mode access, switchport access vlan 999, and shutdown"
+        },
+        {
+          "id": "d",
+          "text": "spanning-tree portfast only"
+        },
+        {
+          "id": "b",
+          "text": "switchport mode trunk and no cdp enable"
+        },
+        {
+          "id": "c",
+          "text": "switchport nonegotiate and no shutdown"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-16",
@@ -327,16 +716,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.4" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.4"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "MFA requires two or more independent authentication factors (e.g., something you know + something you have/are), preventing compromise if a password alone is stolen.",
       "options": [
-        { "id": "a", "text": "To require independent verification factors so a stolen password alone fails" },
-        { "id": "b", "text": "To eliminate the need for TLS certificates on web portals" },
-        { "id": "c", "text": "To replace IPsec ESP encryption in site-to-site tunnels" },
-        { "id": "d", "text": "To permit passwordless local console logins" }
+        {
+          "id": "c",
+          "text": "To replace IPsec ESP encryption in site-to-site tunnels"
+        },
+        {
+          "id": "b",
+          "text": "To eliminate the need for TLS certificates on web portals"
+        },
+        {
+          "id": "a",
+          "text": "To require independent verification factors so a stolen password alone fails"
+        },
+        {
+          "id": "d",
+          "text": "To permit passwordless local console logins"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-17",
@@ -345,17 +755,40 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0039"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0039"
+      ],
       "explanation": "DAI intercepts ARP packets on untrusted ports, checks them against the DHCP Snooping binding database (or static ARP ACLs), and drops invalid/spoofed ARP packets while logging.",
       "options": [
-        { "id": "a", "text": "The switch drops and logs the invalid ARP packet" },
-        { "id": "b", "text": "The switch updates its CAM table with the new MAC anyway" },
-        { "id": "c", "text": "The switch converts the port into a trusted uplink" },
-        { "id": "d", "text": "The switch forwards the ARP request to the default gateway only" }
+        {
+          "id": "b",
+          "text": "The switch updates its CAM table with the new MAC anyway"
+        },
+        {
+          "id": "a",
+          "text": "The switch drops and logs the invalid ARP packet"
+        },
+        {
+          "id": "d",
+          "text": "The switch forwards the ARP request to the default gateway only"
+        },
+        {
+          "id": "c",
+          "text": "The switch converts the port into a trusted uplink"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-18",
@@ -364,9 +797,18 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0041"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0041"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative ACL rule order",
@@ -374,12 +816,26 @@
       },
       "explanation": "IOS evaluates ACLs top-down and stops on the first match. Because 10.1.1.5 matches the broader 'permit 10.1.1.0 0.0.0.255' line first, the deny entry is shadowed and never reached.",
       "options": [
-        { "id": "a", "text": "Traffic from 10.1.1.5 is permitted because the first ACE matches first" },
-        { "id": "b", "text": "Traffic from 10.1.1.5 is denied because host rules override subnet rules" },
-        { "id": "c", "text": "IOS automatically reorders the more specific host entry to line 1" },
-        { "id": "d", "text": "The packet triggers an implicit deny at the end" }
+        {
+          "id": "a",
+          "text": "Traffic from 10.1.1.5 is permitted because the first ACE matches first"
+        },
+        {
+          "id": "d",
+          "text": "The packet triggers an implicit deny at the end"
+        },
+        {
+          "id": "b",
+          "text": "Traffic from 10.1.1.5 is denied because host rules override subnet rules"
+        },
+        {
+          "id": "c",
+          "text": "IOS automatically reorders the more specific host entry to line 1"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-19",
@@ -388,17 +844,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.3" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0008"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.3"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0008"
+      ],
       "explanation": "'enable secret' (and 'username ... secret' / 'enable algorithm-type scrypt secret') uses a one-way cryptographic hash (Type 5/8/9), unlike reversible Type 7 'enable password'.",
       "options": [
-        { "id": "a", "text": "enable secret <password>" },
-        { "id": "b", "text": "enable password 7 <password>" },
-        { "id": "c", "text": "line con 0 password <password>" },
-        { "id": "d", "text": "no service password-encryption" }
+        {
+          "id": "d",
+          "text": "no service password-encryption"
+        },
+        {
+          "id": "a",
+          "text": "enable secret <password>"
+        },
+        {
+          "id": "c",
+          "text": "line con 0 password <password>"
+        },
+        {
+          "id": "b",
+          "text": "enable password 7 <password>"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d5-20",
@@ -407,17 +886,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "5",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "5.7" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0004"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "5.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0004"
+      ],
       "explanation": "Sticky port security dynamically learns connected MAC addresses and writes them into the running configuration as static-like 'switchport port-security mac-address sticky <mac>' entries.",
       "options": [
-        { "id": "a", "text": "Learns connected MACs dynamically and adds them to running-config" },
-        { "id": "b", "text": "Clears all MAC entries every 30 seconds" },
-        { "id": "c", "text": "Disables STP BPDUs on the port" },
-        { "id": "d", "text": "Converts an access port into a trunk" }
+        {
+          "id": "b",
+          "text": "Clears all MAC entries every 30 seconds"
+        },
+        {
+          "id": "d",
+          "text": "Converts an access port into a trunk"
+        },
+        {
+          "id": "a",
+          "text": "Learns connected MACs dynamically and adds them to running-config"
+        },
+        {
+          "id": "c",
+          "text": "Disables STP BPDUs on the port"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

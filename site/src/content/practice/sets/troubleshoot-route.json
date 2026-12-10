@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "troubleshoot-route",
   "slug": "troubleshoot-route",
@@ -16,11 +16,29 @@
   "sources": {
     "cisco-rt": {
       "title": "Cisco IOS IPv4 and IPv6 Static Routing Troubleshooting",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"
+    },
+    "rfc791": {
+      "title": "RFC 791 Internet Protocol (IPv4)",
+      "url": "https://www.rfc-editor.org/info/rfc791"
+    },
+    "rfc4443": {
+      "title": "RFC 4443 Internet Control Message Protocol (ICMPv6)",
+      "url": "https://www.rfc-editor.org/info/rfc4443"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
     }
   },
-  "relatedLabIds": ["PTL-0001", "PTL-0027", "PTL-0048"],
-  "relatedToolSlugs": ["static-route-generator"],
+  "relatedLabIds": [
+    "PTL-0001",
+    "PTL-0027",
+    "PTL-0048"
+  ],
+  "relatedToolSlugs": [
+    "static-route-generator"
+  ],
   "items": [
     {
       "id": "tr-rt-01",
@@ -29,8 +47,13 @@
       "prompt": "Incident: Workstation A (2001:db8:1::10/64) on R1 cannot reach Server B (2001:db8:2::50/64) behind R2. Inspect the exhibit of R1's configuration. Why does R1 fail to install the IPv6 route?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-rt"],
-      "relatedLabIds": ["PTL-0027"],
+      "sourceIds": [
+        "cisco-rt",
+        "rfc4291"
+      ],
+      "relatedLabIds": [
+        "PTL-0027"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative R1 IPv6 config",
@@ -38,30 +61,63 @@
       },
       "explanation": "'ipv6 unicast-routing' is missing from global configuration, so R1 does not forward transit IPv6 packets or install IPv6 static routes for routing.",
       "options": [
-        { "id": "a", "text": "Global 'ipv6 unicast-routing' is not enabled on R1" },
-        { "id": "b", "text": "The prefix 2001:db8:12::/64 cannot be used between routers" },
-        { "id": "c", "text": "IPv6 static routes require wildcard masks" },
-        { "id": "d", "text": "Link-local addresses must be disabled on Gi0/0" }
+        {
+          "id": "c",
+          "text": "IPv6 static routes require wildcard masks"
+        },
+        {
+          "id": "b",
+          "text": "The prefix 2001:db8:12::/64 cannot be used between routers"
+        },
+        {
+          "id": "a",
+          "text": "Global 'ipv6 unicast-routing' is not enabled on R1"
+        },
+        {
+          "id": "d",
+          "text": "Link-local addresses must be disabled on Gi0/0"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-rt-02",
       "type": "single",
       "scenarioId": "tr-rt",
-      "prompt": "After enabling 'ipv6 unicast-routing' on R1, Workstation A still fails to reach Server B. On R2, 'show ipv6 route' lists connected prefixes 2001:db8:12::/64 and 2001:db8:2::/64, plus 'ipv6 route ::/0 2001:db8:12::99'. What is wrong on R2?",
+      "prompt": "After enabling `ipv6 unicast-routing` on R1, Workstation A still fails to reach Server B. On R2, `show running-config` shows `ipv6 route ::/0 2001:db8:12::99`, and `show ipv6 route` lists `S ::/0 [1/0] via 2001:db8:12::99` alongside connected prefixes `2001:db8:12::/64` and `2001:db8:2::/64`. What is wrong on R2?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-rt"],
-      "relatedLabIds": ["PTL-0027"],
+      "sourceIds": [
+        "cisco-rt",
+        "rfc4291"
+      ],
+      "relatedLabIds": [
+        "PTL-0027"
+      ],
       "explanation": "R2's default route next-hop is mistyped as 2001:db8:12::99 instead of R1's real interface IP 2001:db8:12::1, so return traffic cannot reach R1.",
       "options": [
-        { "id": "a", "text": "The default route next hop 2001:db8:12::99 does not match R1's actual address (2001:db8:12::1)" },
-        { "id": "b", "text": "::/0 is invalid syntax for an IPv6 default route" },
-        { "id": "c", "text": "R2 needs an AD of 255 on ::/0" },
-        { "id": "d", "text": "R2 lacks a connected route to 2001:db8:2::/64" }
+        {
+          "id": "a",
+          "text": "The default route next hop 2001:db8:12::99 does not match R1's actual address (2001:db8:12::1)"
+        },
+        {
+          "id": "d",
+          "text": "R2 lacks a connected route to 2001:db8:2::/64"
+        },
+        {
+          "id": "c",
+          "text": "R2 needs an AD of 255 on ::/0"
+        },
+        {
+          "id": "b",
+          "text": "::/0 is invalid syntax for an IPv6 default route"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-rt-03",
@@ -70,15 +126,32 @@
       "prompt": "Meanwhile on IPv4, R1 has 'ip route 10.90.0.0 255.255.255.0 192.0.2.2' and R2 has 'ip route 0.0.0.0 0.0.0.0 192.0.2.1'. A packet arrives at R1 for 10.90.0.50 while R2's LAN interface to 10.90.0.0/24 is shut down, AND R1 ALSO has 'ip route 0.0.0.0 0.0.0.0 192.0.2.2'. What happens if R2 forwards unknown traffic back via its default route to R1?",
       "points": 1,
       "difficulty": "advanced",
-      "sourceIds": ["cisco-rt"],
+      "sourceIds": [
+        "cisco-rt",
+        "rfc791"
+      ],
       "explanation": "R1 forwards 10.90.0.50 to R2; since R2's 10.90.0.0/24 is down, R2 matches its default route 0.0.0.0/0 back to R1—creating a forwarding loop until IP TTL expires.",
       "options": [
-        { "id": "a", "text": "A routing loop occurs between R1 and R2 until the packet TTL reaches zero" },
-        { "id": "b", "text": "R2 automatically summarizes 10.90.0.0/24 and delivers the packet" },
-        { "id": "c", "text": "R1 deletes its static route immediately via BFD" },
-        { "id": "d", "text": "The switch converts the packet to ARP" }
+        {
+          "id": "b",
+          "text": "R2 automatically summarizes 10.90.0.0/24 and delivers the packet"
+        },
+        {
+          "id": "a",
+          "text": "A routing loop occurs between R1 and R2 until the packet TTL reaches zero"
+        },
+        {
+          "id": "c",
+          "text": "R1 deletes its static route immediately via BFD"
+        },
+        {
+          "id": "d",
+          "text": "The switch converts the packet to ARP"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-rt-04",
@@ -87,16 +160,35 @@
       "prompt": "Which command on R1 verifies the exact egress interface and next-hop IP that R1 will use to forward traffic toward 2001:db8:2::50?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-rt"],
-      "relatedLabIds": ["PTL-0027"],
+      "sourceIds": [
+        "cisco-rt",
+        "rfc4291"
+      ],
+      "relatedLabIds": [
+        "PTL-0027"
+      ],
       "explanation": "'show ipv6 route 2001:db8:2::50' displays the exact longest-prefix matching route, next hop, AD, and outgoing interface.",
       "options": [
-        { "id": "a", "text": "show ipv6 route 2001:db8:2::50" },
-        { "id": "b", "text": "show ipv6 neighbors" },
-        { "id": "c", "text": "show mac address-table" },
-        { "id": "d", "text": "show ip interface brief" }
+        {
+          "id": "b",
+          "text": "show ipv6 neighbors"
+        },
+        {
+          "id": "c",
+          "text": "show mac address-table"
+        },
+        {
+          "id": "a",
+          "text": "show ipv6 route 2001:db8:2::50"
+        },
+        {
+          "id": "d",
+          "text": "show ip interface brief"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "tr-rt-05",
@@ -105,16 +197,35 @@
       "prompt": "Once R2's ::/0 route is corrected to 'ipv6 route ::/0 2001:db8:12::1', how does 'traceroute 2001:db8:2::50' from Workstation A look when healthy?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-rt"],
-      "relatedLabIds": ["PTL-0001"],
+      "sourceIds": [
+        "cisco-rt",
+        "rfc4443"
+      ],
+      "relatedLabIds": [
+        "PTL-0001"
+      ],
       "explanation": "A healthy end-to-end traceroute shows Hop 1 = R1 LAN IP, Hop 2 = R2 WAN IP (2001:db8:12::2), and Hop 3 = Server B (2001:db8:2::50).",
       "options": [
-        { "id": "a", "text": "Each hop progresses cleanly from R1 to R2 and terminates at 2001:db8:2::50" },
-        { "id": "b", "text": "All hops repeat R1 and R2 in a 30-hop loop" },
-        { "id": "c", "text": "Hop 1 immediately reports '* * *' with destination unreachable" },
-        { "id": "d", "text": "Hop 2 shows 192.0.2.1 (IPv4) inside an IPv6 traceroute" }
+        {
+          "id": "b",
+          "text": "All hops repeat R1 and R2 in a 30-hop loop"
+        },
+        {
+          "id": "c",
+          "text": "Hop 1 immediately reports '* * *' with destination unreachable"
+        },
+        {
+          "id": "d",
+          "text": "Hop 2 shows 192.0.2.1 (IPv4) inside an IPv6 traceroute"
+        },
+        {
+          "id": "a",
+          "text": "Each hop progresses cleanly from R1 to R2 and terminates at 2001:db8:2::50"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

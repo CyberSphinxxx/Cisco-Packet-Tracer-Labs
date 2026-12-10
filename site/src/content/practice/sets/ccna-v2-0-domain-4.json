@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v2-0-domain-4",
   "slug": "ccna-v2-0-domain-4",
@@ -28,7 +28,47 @@
     },
     "cisco-sec": {
       "title": "Cisco IOS Security Configuration Guides",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html"
+    },
+    "rfc1035": {
+      "title": "RFC 1035 Domain Names - Implementation and Specification",
+      "url": "https://www.rfc-editor.org/info/rfc1035"
+    },
+    "rfc7296": {
+      "title": "RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)",
+      "url": "https://www.rfc-editor.org/info/rfc7296"
+    },
+    "rfc4301": {
+      "title": "RFC 4301 Security Architecture for the Internet Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc4301"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE 17 Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    },
+    "cisco-nat": {
+      "title": "Cisco IOS XE IP Addressing Services: Configuring NAT",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html"
+    },
+    "rfc3022": {
+      "title": "RFC 3022 Traditional IP Network Address Translator (Traditional NAT)",
+      "url": "https://www.rfc-editor.org/info/rfc3022"
+    },
+    "rfc4251": {
+      "title": "RFC 4251 The Secure Shell (SSH) Protocol Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4251"
+    },
+    "rfc4253": {
+      "title": "RFC 4253 The Secure Shell (SSH) Transport Layer Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc4253"
+    },
+    "rfc4303": {
+      "title": "RFC 4303 IP Encapsulating Security Payload (ESP)",
+      "url": "https://www.rfc-editor.org/info/rfc4303"
+    },
+    "rfc8446": {
+      "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/info/rfc8446"
     }
   },
   "items": [
@@ -39,16 +79,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.7.d" }],
-      "sourceIds": ["rfc6105"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.7.d"
+        }
+      ],
+      "sourceIds": [
+        "rfc6105"
+      ],
       "explanation": "IPv6 RA Guard (RFC 6105) inspects ICMPv6 Router Advertisement packets on access switchports and drops RAs received on untrusted host-facing ports.",
       "options": [
-        { "id": "a", "text": "IPv6 RA Guard" },
-        { "id": "b", "text": "IPv4 DHCP Snooping" },
-        { "id": "c", "text": "Dynamic ARP Inspection" },
-        { "id": "d", "text": "OSPFv3 passive-interface" }
+        {
+          "id": "b",
+          "text": "IPv4 DHCP Snooping"
+        },
+        {
+          "id": "a",
+          "text": "IPv6 RA Guard"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic ARP Inspection"
+        },
+        {
+          "id": "d",
+          "text": "OSPFv3 passive-interface"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-02",
@@ -57,16 +118,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.7.c" }],
-      "sourceIds": ["cisco-sec"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.7.c"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
       "explanation": "Storm Control monitors broadcast (and optionally multicast/unknown unicast) ingress rate as a percentage of port bandwidth and suppresses or shuts down traffic when it crosses the configured threshold.",
       "options": [
-        { "id": "a", "text": "Limits broadcast traffic above 10% of port bandwidth to contain broadcast storms" },
-        { "id": "b", "text": "Guarantees 10 Mbps minimum bandwidth to VoIP phones" },
-        { "id": "c", "text": "Encrypts broadcast frames with AES-128" },
-        { "id": "d", "text": "Prevents SSH brute-force logins on VTY lines" }
+        {
+          "id": "d",
+          "text": "Blocks unknown unicast frames once MAC utilization reaches 10 entries"
+        },
+        {
+          "id": "b",
+          "text": "Guarantees 10 Mbps minimum bandwidth to VoIP phones"
+        },
+        {
+          "id": "c",
+          "text": "Reserves 10% of port capacity exclusively for STP BPDUs"
+        },
+        {
+          "id": "a",
+          "text": "Limits broadcast traffic above 10% of port bandwidth to contain broadcast storms"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-03",
@@ -75,16 +157,39 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.2" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.2"
+        }
+      ],
+      "sourceIds": [
+        "rfc4251",
+        "rfc4253",
+        "cisco-ios"
+      ],
       "explanation": "SFTP (SSH File Transfer Protocol) runs as an SSH subsystem on TCP port 22 and provides full interactive directory/file operations over an encrypted channel, unlike SCP (simple copy) or TFTP (unencrypted UDP 69).",
       "options": [
-        { "id": "a", "text": "SFTP" },
-        { "id": "b", "text": "TFTP" },
-        { "id": "c", "text": "FTP" },
-        { "id": "d", "text": "HTTP" }
+        {
+          "id": "d",
+          "text": "HTTP"
+        },
+        {
+          "id": "c",
+          "text": "FTP"
+        },
+        {
+          "id": "b",
+          "text": "TFTP"
+        },
+        {
+          "id": "a",
+          "text": "SFTP"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-04",
@@ -93,16 +198,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.1" }],
-      "sourceIds": ["cisco-sec"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
       "explanation": "IOS attempts login authentication against the TACACS+ server group first, and falls back to the local router username database ONLY if the TACACS+ servers are unreachable.",
       "options": [
-        { "id": "a", "text": "Authenticate via TACACS+ first, falling back to local database only if TACACS+ is unreachable" },
-        { "id": "b", "text": "Require both a TACACS+ password and a local password on every login" },
-        { "id": "c", "text": "Try local database first and never contact TACACS+" },
-        { "id": "d", "text": "Disable authentication on console and VTY lines" }
+        {
+          "id": "d",
+          "text": "Disable authentication on console and VTY lines"
+        },
+        {
+          "id": "a",
+          "text": "Authenticate via TACACS+ first, falling back to local database only if TACACS+ is unreachable"
+        },
+        {
+          "id": "c",
+          "text": "Try local database first and never contact TACACS+"
+        },
+        {
+          "id": "b",
+          "text": "Require both a TACACS+ password and a local password on every login"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-05",
@@ -111,34 +237,81 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.4" }],
-      "sourceIds": ["rfc1034"],
-      "relatedLabIds": ["PTL-0022", "PTL-0037"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.4"
+        }
+      ],
+      "sourceIds": [
+        "rfc1034"
+      ],
+      "relatedLabIds": [
+        "PTL-0022",
+        "PTL-0037"
+      ],
       "explanation": "A CNAME record defines an alias ('app.example.test') pointing to a canonical hostname ('web-prod.example.test'), which must then be resolved to an A or AAAA record.",
       "options": [
-        { "id": "a", "text": "app.example.test is an alias that resolves through web-prod.example.test" },
-        { "id": "b", "text": "web-prod.example.test handles incoming SMTP email for the domain" },
-        { "id": "c", "text": "app.example.test has IPv4 address 300.0.0.1" },
-        { "id": "d", "text": "The DNS server is unreachable for 300 seconds" }
+        {
+          "id": "a",
+          "text": "app.example.test is an alias that resolves through web-prod.example.test"
+        },
+        {
+          "id": "c",
+          "text": "app.example.test has IPv4 address 300.0.0.1"
+        },
+        {
+          "id": "b",
+          "text": "web-prod.example.test handles incoming SMTP email for the domain"
+        },
+        {
+          "id": "d",
+          "text": "The DNS server is unreachable for 300 seconds"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-06",
       "type": "single",
-      "prompt": "Which DNS record type stores human-readable verification strings such as SPF sender policies or domain ownership tokens?",
+      "prompt": "Under CCNA DNS record types (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`), which record specifies the mail server hostname(s) responsible for accepting incoming email for a domain?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "sourceIds": ["rfc1034"],
-      "explanation": "TXT records hold arbitrary text strings such as SPF/DKIM/DMARC records and domain validation tokens.",
-      "options": [
-        { "id": "a", "text": "TXT" },
-        { "id": "b", "text": "PTR" },
-        { "id": "c", "text": "NS" },
-        { "id": "d", "text": "AAAA" }
+      "sourceIds": [
+        "rfc1035",
+        "rfc1034"
       ],
-      "answer": { "optionId": "a" }
+      "explanation": "MX (Mail Exchanger) records route inbound SMTP mail for a domain to designated mail servers (`A`/`AAAA` identify host IPs, `CNAME` aliases names, `NS` delegates zones, `PTR` maps IP-to-name).",
+      "options": [
+        {
+          "id": "a",
+          "text": "MX"
+        },
+        {
+          "id": "b",
+          "text": "PTR"
+        },
+        {
+          "id": "c",
+          "text": "NS"
+        },
+        {
+          "id": "d",
+          "text": "AAAA"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.4"
+        }
+      ]
     },
     {
       "id": "v20d4-07",
@@ -147,17 +320,41 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.3" }],
-      "sourceIds": ["bp-v2-0"],
-      "relatedLabIds": ["PTL-0020"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.3"
+        }
+      ],
+      "sourceIds": [
+        "rfc3022",
+        "cisco-nat"
+      ],
+      "relatedLabIds": [
+        "PTL-0020"
+      ],
       "explanation": "PAT maps each internal flow to a unique translated source TCP/UDP port number on the shared Inside Global IP and tracks the 5-tuple in the NAT translation table.",
       "options": [
-        { "id": "a", "text": "By mapping each session to a distinct translated source TCP port in the NAT table" },
-        { "id": "b", "text": "By assigning each internal host a separate public IPv4 address" },
-        { "id": "c", "text": "By rewriting the destination MAC address inside the remote server" },
-        { "id": "d", "text": "By encapsulating internal traffic in GRE tunnels" }
+        {
+          "id": "a",
+          "text": "By mapping each session to a distinct translated source TCP port in the NAT table"
+        },
+        {
+          "id": "d",
+          "text": "By encapsulating internal traffic in GRE tunnels"
+        },
+        {
+          "id": "b",
+          "text": "By assigning each internal host a separate public IPv4 address"
+        },
+        {
+          "id": "c",
+          "text": "By rewriting the destination MAC address inside the remote server"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-08",
@@ -166,9 +363,18 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0051"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0051"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative edge ACL DMZ-IN",
@@ -176,30 +382,66 @@
       },
       "explanation": "Because 'deny ip any any log' appears on line 1, it matches and drops every packet before line 2 ('permit tcp any host 198.51.100.80 eq 443') is ever evaluated.",
       "options": [
-        { "id": "a", "text": "The 'deny ip any any' line appears before the permit line and drops all traffic first" },
-        { "id": "b", "text": "Extended ACLs cannot match TCP destination port 443" },
-        { "id": "c", "text": "The 'any' source keyword only matches private RFC 1918 addresses" },
-        { "id": "d", "text": "Inbound ACLs do not filter transit packets" }
+        {
+          "id": "b",
+          "text": "Extended ACLs cannot match TCP destination port 443"
+        },
+        {
+          "id": "a",
+          "text": "The 'deny ip any any' line appears before the permit line and drops all traffic first"
+        },
+        {
+          "id": "d",
+          "text": "Inbound ACLs do not filter transit packets"
+        },
+        {
+          "id": "c",
+          "text": "The 'any' source keyword only matches private RFC 1918 addresses"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-09",
       "type": "single",
-      "prompt": "In an IPsec site-to-site VPN tunnel, which phase uses IKE (Internet Key Exchange) over UDP 500/4500 to authenticate peers and negotiate the IPsec Security Associations (SAs)?",
+      "prompt": "In an IPsec site-to-site VPN tunnel, which control-plane mechanism operates over UDP ports 500/4500 to authenticate peers and negotiate cryptographic Security Associations (SAs) before ESP traffic flows?",
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.5" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc7296",
+        "rfc4301"
+      ],
       "explanation": "IKE negotiates Phase 1 (ISAKMP/IKE SA securing the control channel) and Phase 2 (IPsec SAs protecting user data traffic) over UDP 500 (or UDP 4500 with NAT-T).",
       "options": [
-        { "id": "a", "text": "IKE control plane negotiation (Phase 1 and Phase 2)" },
-        { "id": "b", "text": "ARP resolution" },
-        { "id": "c", "text": "CAPWAP data tunneling" },
-        { "id": "d", "text": "OSPF Hello exchange" }
+        {
+          "id": "a",
+          "text": "IKE (Internet Key Exchange) Phase 1 and Phase 2 negotiation"
+        },
+        {
+          "id": "b",
+          "text": "IPsec ESP (IP Protocol 50) bulk payload encapsulation"
+        },
+        {
+          "id": "c",
+          "text": "GRE (Generic Routing Encapsulation) tunnel header framing"
+        },
+        {
+          "id": "d",
+          "text": "RADIUS (UDP 1812) campus wireless 802.1X authorization"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-10",
@@ -208,18 +450,44 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.7.b" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0039"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.7.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0039"
+      ],
       "explanation": "DAI extra validation checks that the ARP sender MAC matches the Ethernet source MAC ('src-mac'), the ARP target MAC matches the Ethernet destination MAC in replies ('dst-mac'), and the ARP IP is valid/non-reserved ('ip').",
       "options": [
-        { "id": "a", "text": "Consistency between Ethernet source MAC and ARP sender hardware address" },
-        { "id": "b", "text": "Validity of sender/target IPv4 addresses (rejecting 0.0.0.0, 255.255.255.255, and multicast)" },
-        { "id": "c", "text": "TCP sequence numbers in HTTP headers" },
-        { "id": "d", "text": "SSH RSA public key fingerprints" }
+        {
+          "id": "a",
+          "text": "Consistency between Ethernet source MAC and ARP sender hardware address"
+        },
+        {
+          "id": "b",
+          "text": "Validity of sender/target IPv4 addresses (rejecting 0.0.0.0, 255.255.255.255, and multicast)"
+        },
+        {
+          "id": "c",
+          "text": "Comparison of incoming ARP target IP against the switchport DHCP snooping binding table (enabled separately by `ip arp inspection vlan`, not this validate keyword)"
+        },
+        {
+          "id": "d",
+          "text": "Validation of Ethernet destination MAC against ARP target hardware address on ARP Request packets (`dst-mac` only inspects ARP Responses)"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v20d4-11",
@@ -228,16 +496,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.4" }],
-      "sourceIds": ["rfc1034"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.4"
+        }
+      ],
+      "sourceIds": [
+        "rfc1034"
+      ],
       "explanation": "PTR (Pointer) records in the in-addr.arpa (IPv4) or ip6.arpa (IPv6) zones map IP addresses back to domain names.",
       "options": [
-        { "id": "a", "text": "PTR" },
-        { "id": "b", "text": "SOA" },
-        { "id": "c", "text": "A" },
-        { "id": "d", "text": "SRV" }
+        {
+          "id": "b",
+          "text": "SOA"
+        },
+        {
+          "id": "a",
+          "text": "PTR"
+        },
+        {
+          "id": "d",
+          "text": "SRV"
+        },
+        {
+          "id": "c",
+          "text": "A"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-12",
@@ -246,36 +535,83 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.7.e" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0004", "PTL-0040"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.7.e"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0004",
+        "PTL-0040"
+      ],
       "explanation": "In 'restrict' mode, the switch drops frames from the unauthorized MAC, keeps the interface up for the two valid MACs, logs a syslog/SNMP alert, and increments the security violation counter.",
       "options": [
-        { "id": "a", "text": "Frames from the third MAC are dropped, the violation counter increments, and the port stays up" },
-        { "id": "b", "text": "The port enters err-disabled state immediately" },
-        { "id": "c", "text": "The oldest learned MAC is evicted so all three work" },
-        { "id": "d", "text": "No counter increment and no syslog message occur" }
+        {
+          "id": "c",
+          "text": "The oldest learned MAC is evicted so all three work"
+        },
+        {
+          "id": "b",
+          "text": "The port enters err-disabled state immediately"
+        },
+        {
+          "id": "a",
+          "text": "Frames from the third MAC are dropped, the violation counter increments, and the port stays up"
+        },
+        {
+          "id": "d",
+          "text": "No counter increment and no syslog message occur"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-13",
       "type": "single",
-      "prompt": "What is the purpose of 'ip dhcp snooping rate 15' on an untrusted Catalyst access port?",
+      "prompt": "What is the purpose of `ip dhcp snooping limit rate 15` on an untrusted Catalyst access port?",
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.7.a" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0038"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.7.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0038"
+      ],
       "explanation": "Rate limiting caps incoming DHCP packets per second on untrusted ports to mitigate DHCP starvation attacks that attempt to exhaust the server's address pool.",
       "options": [
-        { "id": "a", "text": "Mitigates DHCP starvation attacks by capping DHCP packets per second on the port" },
-        { "id": "b", "text": "Sets the DHCP lease duration to 15 hours" },
-        { "id": "c", "text": "Allows 15 rogue DHCP servers on that port" },
-        { "id": "d", "text": "Restricts the interface to 15 Mbps throughput" }
+        {
+          "id": "c",
+          "text": "Allows 15 rogue DHCP servers on that port"
+        },
+        {
+          "id": "b",
+          "text": "Sets the DHCP lease duration to 15 hours"
+        },
+        {
+          "id": "a",
+          "text": "Mitigates DHCP starvation attacks by capping DHCP packets per second on the port"
+        },
+        {
+          "id": "d",
+          "text": "Restricts the interface to 15 Mbps throughput"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-14",
@@ -284,16 +620,37 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.6" }],
-      "sourceIds": ["cisco-sec"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
       "explanation": "The 'established' keyword matches TCP segments that have either the ACK or RST control bit set, allowing return traffic for already-initiated TCP connections while blocking unsolicited TCP SYNs.",
       "options": [
-        { "id": "a", "text": "TCP segments with the ACK or RST flag set" },
-        { "id": "b", "text": "Only initial TCP SYN packets" },
-        { "id": "c", "text": "Any UDP or ICMP reply packet" },
-        { "id": "d", "text": "Packets authenticated by IPsec ESP" }
+        {
+          "id": "d",
+          "text": "Packets authenticated by IPsec ESP"
+        },
+        {
+          "id": "b",
+          "text": "Only initial TCP SYN packets"
+        },
+        {
+          "id": "a",
+          "text": "TCP segments with the ACK or RST flag set"
+        },
+        {
+          "id": "c",
+          "text": "Any UDP or ICMP reply packet"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-15",
@@ -302,17 +659,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0013"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0013"
+      ],
       "explanation": "Extended ACLs can match source IP, destination IP, protocol, and ports; filtering unwanted traffic near the source saves bandwidth across core and WAN links.",
       "options": [
-        { "id": "a", "text": "Drops unauthorized traffic early before it consumes core or WAN bandwidth" },
-        { "id": "b", "text": "Extended ACLs cannot filter on outbound interfaces" },
-        { "id": "c", "text": "Because extended ACLs only inspect destination MAC addresses" },
-        { "id": "d", "text": "To bypass the implicit deny rule" }
+        {
+          "id": "a",
+          "text": "Drops unauthorized traffic early before it consumes core or WAN bandwidth"
+        },
+        {
+          "id": "b",
+          "text": "Extended ACLs cannot filter on outbound interfaces"
+        },
+        {
+          "id": "c",
+          "text": "Because extended ACLs only inspect destination MAC addresses"
+        },
+        {
+          "id": "d",
+          "text": "To bypass the implicit deny rule"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-16",
@@ -321,17 +701,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.7.e" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0040"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.7.e"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0040"
+      ],
       "explanation": "'show port-security interface Gi0/5' prints enforcement status, violation mode, max/current MAC counts, and last source MAC causing a violation.",
       "options": [
-        { "id": "a", "text": "show port-security interface Gi0/5" },
-        { "id": "b", "text": "show mac address-table count" },
-        { "id": "c", "text": "show ip dhcp snooping" },
-        { "id": "d", "text": "show access-lists" }
+        {
+          "id": "c",
+          "text": "show ip dhcp snooping"
+        },
+        {
+          "id": "a",
+          "text": "show port-security interface Gi0/5"
+        },
+        {
+          "id": "b",
+          "text": "show mac address-table count"
+        },
+        {
+          "id": "d",
+          "text": "show access-lists"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-17",
@@ -340,16 +743,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.1" }],
-      "sourceIds": ["cisco-sec"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.1"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
       "explanation": "'secret' (especially Type 9 scrypt) stores a strong one-way salted hash, whereas 'password' stores plaintext or easily reversible Type 7 obfuscation.",
       "options": [
-        { "id": "a", "text": "It stores a strong one-way salted hash instead of plaintext or reversible Type 7" },
-        { "id": "b", "text": "It automatically enables Telnet on VTY 0–4" },
-        { "id": "c", "text": "It bypasses SSH RSA key generation" },
-        { "id": "d", "text": "It shares local passwords automatically across OSPF neighbors" }
+        {
+          "id": "b",
+          "text": "It automatically enables Telnet on VTY 0–4"
+        },
+        {
+          "id": "d",
+          "text": "It shares local passwords automatically across OSPF neighbors"
+        },
+        {
+          "id": "c",
+          "text": "It bypasses SSH RSA key generation"
+        },
+        {
+          "id": "a",
+          "text": "It stores a strong one-way salted hash instead of plaintext or reversible Type 7"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-18",
@@ -358,17 +782,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.3" }],
-      "sourceIds": ["bp-v2-0"],
-      "relatedLabIds": ["PTL-0043"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.3"
+        }
+      ],
+      "sourceIds": [
+        "cisco-nat"
+      ],
+      "relatedLabIds": [
+        "PTL-0043"
+      ],
       "explanation": "'clear ip nat translation *' removes all dynamic NAT/PAT translations from the table (static NAT rules remain configured).",
       "options": [
-        { "id": "a", "text": "clear ip nat translation *" },
-        { "id": "b", "text": "no ip nat inside source" },
-        { "id": "c", "text": "show ip nat statistics" },
-        { "id": "d", "text": "clear ip route *" }
+        {
+          "id": "b",
+          "text": "no ip nat inside source"
+        },
+        {
+          "id": "d",
+          "text": "clear ip route *"
+        },
+        {
+          "id": "c",
+          "text": "show ip nat statistics"
+        },
+        {
+          "id": "a",
+          "text": "clear ip nat translation *"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-19",
@@ -377,16 +824,39 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.5" }],
-      "sourceIds": ["bp-v2-0"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc4303",
+        "rfc7296",
+        "rfc8446"
+      ],
       "explanation": "Most outbound firewalls permit TCP 443 (HTTPS) by default, whereas IPsec ESP (IP protocol 50) or UDP 500/4500 are frequently blocked on public guest networks.",
       "options": [
-        { "id": "a", "text": "Outbound TCP 443 is commonly permitted through guest firewalls while ESP/UDP 500 may be blocked" },
-        { "id": "b", "text": "TLS VPN requires no authentication credentials" },
-        { "id": "c", "text": "TLS VPN operates at Layer 1 without IP addressing" },
-        { "id": "d", "text": "IPsec cannot encrypt IPv4 packets" }
+        {
+          "id": "c",
+          "text": "TLS VPN operates at Layer 1 without IP addressing"
+        },
+        {
+          "id": "b",
+          "text": "TLS VPN requires no authentication credentials"
+        },
+        {
+          "id": "a",
+          "text": "Outbound TCP 443 is commonly permitted through guest firewalls while ESP/UDP 500 may be blocked"
+        },
+        {
+          "id": "d",
+          "text": "IPsec cannot encrypt IPv4 packets"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v20d4-20",
@@ -395,18 +865,43 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "4",
-      "objectiveRefs": [{ "blueprint": "ccna-v2.0", "objective": "4.6" }],
-      "sourceIds": ["cisco-sec"],
-      "relatedLabIds": ["PTL-0050"],
-      "relatedToolSlugs": ["cisco-acl-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v2.0",
+          "objective": "4.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-sec"
+      ],
+      "relatedLabIds": [
+        "PTL-0050"
+      ],
+      "relatedToolSlugs": [
+        "cisco-acl-generator"
+      ],
       "explanation": "Deny the internal RFC 1918 destinations first ('deny ip 172.16.40.0 0.0.0.255 10.0.0.0 0.255.255.255' and 'deny ip ... 172.16.0.0 0.15.255.255'), then 'permit ip 172.16.40.0 0.0.0.255 any' for internet access.",
       "options": [
-        { "id": "a", "text": "Deny internal 10.0.0.0/8 and 172.16.0.0/12 destinations first, then permit 172.16.40.0/24 to any" },
-        { "id": "b", "text": "Permit 172.16.40.0/24 to any on line 1, then deny 10.0.0.0/8 on line 2" },
-        { "id": "c", "text": "Apply a standard ACL outbound on VLAN 40 gateway" },
-        { "id": "d", "text": "Rely solely on the implicit deny at the end without a permit line" }
+        {
+          "id": "d",
+          "text": "Rely solely on the implicit deny at the end without a permit line"
+        },
+        {
+          "id": "b",
+          "text": "Permit 172.16.40.0/24 to any on line 1, then deny 10.0.0.0/8 on line 2"
+        },
+        {
+          "id": "a",
+          "text": "Deny internal 10.0.0.0/8 and 172.16.0.0/12 destinations first, then permit 172.16.40.0/24 to any"
+        },
+        {
+          "id": "c",
+          "text": "Apply a standard ACL outbound on VLAN 40 gateway"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

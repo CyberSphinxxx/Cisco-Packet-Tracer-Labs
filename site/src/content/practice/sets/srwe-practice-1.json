@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "srwe-practice-1",
   "slug": "srwe-practice-1",
@@ -15,35 +15,859 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored from IEEE 802.1Q/802.1w/802.3ad and Cisco Catalyst switching guides (unofficial SRWE alignment).",
   "sources": {
-    "cisco-sw": { "title": "Cisco Catalyst Switching Configuration Guides", "url": "https://www.cisco.com/c/en/us/support/index.html" }
+    "cisco-sw": {
+      "title": "Cisco Catalyst Switching Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
+    },
+    "ieee8021q": {
+      "title": "IEEE 802.1Q Bridges and Bridged Networks",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "ieee8021w": {
+      "title": "IEEE 802.1w / 802.1Q Rapid Spanning Tree Protocol",
+      "url": "https://www.ieee802.org/1/"
+    }
   },
-  "relatedLabIds": ["PTL-0006", "PTL-0009", "PTL-0010", "PTL-0017", "PTL-0019"],
-  "relatedToolSlugs": ["vlan-configuration-generator", "stp-root-bridge-calculator", "router-on-a-stick-generator"],
+  "relatedLabIds": [
+    "PTL-0006",
+    "PTL-0009",
+    "PTL-0010",
+    "PTL-0017",
+    "PTL-0019"
+  ],
+  "relatedToolSlugs": [
+    "vlan-configuration-generator",
+    "stp-root-bridge-calculator",
+    "router-on-a-stick-generator"
+  ],
   "items": [
-    { "id": "srwe1-01", "type": "single", "prompt": "Which Catalyst command displays all configured VLAN IDs, names, status, and assigned access ports without listing trunk ports?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0009"], "explanation": "'show vlan brief' lists active VLANs and access ports; trunk ports appear in 'show interfaces trunk' instead.", "options": [{ "id": "a", "text": "show vlan brief" }, { "id": "b", "text": "show interfaces trunk" }, { "id": "c", "text": "show spanning-tree summary" }, { "id": "d", "text": "show mac address-table" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-02", "type": "single", "prompt": "Where are standard-range VLANs (1–1005) stored on a Catalyst 2960 switch when using VTP server or transparent mode?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "Standard-range VLAN definitions are saved in flash:vlan.dat, separate from startup-config in NVRAM.", "options": [{ "id": "a", "text": "In flash:vlan.dat" }, { "id": "b", "text": "Inside NVRAM startup-config only" }, { "id": "c", "text": "Inside RAM running-config only" }, { "id": "d", "text": "On the TFTP server automatically" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-03", "type": "single", "prompt": "What is the purpose of VLAN 1 by default on Cisco Catalyst switches, and why do hardening guides move user ports and management out of VLAN 1?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0007"], "explanation": "All ports start in VLAN 1 and control protocols (CDP, DTP, VTP, PAgP) use it by default; separating user data and management into dedicated VLANs limits broadcast exposure and double-tagging attacks.", "options": [{ "id": "a", "text": "All ports default to VLAN 1; dedicated user/management VLANs isolate traffic and reduce VLAN-hopping exposure" }, { "id": "b", "text": "VLAN 1 cannot pass IPv4 packets" }, { "id": "c", "text": "VLAN 1 is encrypted while other VLANs are cleartext" }, { "id": "d", "text": "VLAN 1 blocks Spanning Tree BPDUs" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-04", "type": "single", "prompt": "On a Catalyst Layer 3 switch (such as a 3560/3650), why might 'switchport mode trunk' fail with 'Command rejected: An interface whose trunk encapsulation is Auto cannot be configured to trunk mode'?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0019"], "explanation": "Multilayer switches supporting both ISL and 802.1Q require 'switchport trunk encapsulation dot1q' before 'switchport mode trunk'.", "options": [{ "id": "a", "text": "You must first configure 'switchport trunk encapsulation dot1q'" }, { "id": "b", "text": "The port must be shut down permanently" }, { "id": "c", "text": "Multilayer switches do not support 802.1Q trunks" }, { "id": "d", "text": "You must first enter 'no switchport'" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-05", "type": "single", "prompt": "When using Router-on-a-Stick on a single GigabitEthernet link serving 6 busy VLANs, what performance bottleneck can arise?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0010"], "explanation": "Every inter-VLAN packet traverses the single trunk link twice (switch -> router -> switch), halving effective bidirectional bandwidth and sharing one physical link.", "options": [{ "id": "a", "text": "Hairpinning all inter-VLAN flows twice across one shared physical link" }, { "id": "b", "text": "802.1Q tags double the IPv4 header size" }, { "id": "c", "text": "Subinterfaces drop ARP replies automatically" }, { "id": "d", "text": "Routers cannot route more than 2 VLANs" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-06", "type": "single", "prompt": "Which command removes a single VLAN (VLAN 40) from an existing trunk allowed list without affecting VLANs 10, 20, and 30?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "relatedToolSlugs": ["vlan-configuration-generator"], "explanation": "'switchport trunk allowed vlan remove 40' deletes only VLAN 40 while preserving the rest of the allowed list.", "options": [{ "id": "a", "text": "switchport trunk allowed vlan remove 40" }, { "id": "b", "text": "no switchport trunk allowed vlan 40" }, { "id": "c", "text": "switchport trunk allowed vlan except 40" }, { "id": "d", "text": "no vlan 40" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-07", "type": "single", "prompt": "How does Rapid PVST+ (802.1w) achieve sub-second convergence on point-to-point inter-switch links compared to legacy 802.1D?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0017"], "explanation": "802.1w uses an explicit Proposal/Agreement handshake between neighboring switches on point-to-point full-duplex links rather than waiting through 30 seconds of Listening/Learning timers.", "options": [{ "id": "a", "text": "Explicit Proposal/Agreement handshakes on point-to-point links bypass fixed 15s Listening/Learning timers" }, { "id": "b", "text": "It disables loop detection across all trunks" }, { "id": "c", "text": "It replaces BPDUs with ARP broadcasts" }, { "id": "d", "text": "It runs STP only once per week" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-08", "type": "single", "prompt": "In legacy IEEE 802.1D Spanning Tree, what is the default Forward Delay timer duration for each Listening and Learning state?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "Default 802.1D timers: Hello = 2s, Forward Delay = 15s (15s Listening + 15s Learning = 30s), Max Age = 20s.", "options": [{ "id": "a", "text": "15 seconds" }, { "id": "b", "text": "2 seconds" }, { "id": "c", "text": "20 seconds" }, { "id": "d", "text": "40 seconds" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-09", "type": "input", "prompt": "What base bridge priority increment must all manually configured PVST+ / Rapid PVST+ priorities be multiples of?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedToolSlugs": ["stp-root-bridge-calculator"], "explanation": "Extended system ID reserves the lower 12 bits for VLAN ID, so configurable base priorities are multiples of 4096 (0, 4096, 8192, ..., 61440).", "answer": { "format": "integer", "value": "4096" } },
-    { "id": "srwe1-10", "type": "single", "prompt": "Which STP port guard feature prevents an unexpected downstream switch connected to a Designated Port from claiming Root Bridge ownership with a superior BPDU?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "explanation": "Root Guard puts a port into Root-Inconsistent (blocking) state if a superior BPDU arrives on that port, protecting core Root Bridge placement.", "options": [{ "id": "a", "text": "Root Guard" }, { "id": "b", "text": "PortFast" }, { "id": "c", "text": "DTP nonegotiate" }, { "id": "d", "text": "LACP active" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-11", "type": "single", "prompt": "Under Cisco Catalyst PAgP (Port Aggregation Protocol), which mode combination forms a dynamic EtherChannel bundle?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "PAgP uses 'desirable' and 'auto'. Desirable + desirable or desirable + auto negotiates a bundle; auto + auto never initiates.", "options": [{ "id": "a", "text": "Desirable on SW1 paired with Auto on SW2" }, { "id": "b", "text": "Auto on SW1 paired with Auto on SW2" }, { "id": "c", "text": "Active on SW1 paired with Desirable on SW2" }, { "id": "d", "text": "Passive on SW1 paired with Auto on SW2" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-12", "type": "single", "prompt": "Why does STP view an operational 4-link EtherChannel Po1 as a single logical interface rather than four separate physical links?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0006"], "explanation": "STP evaluates the logical Port-channel interface (Po1) with an aggregated lower path cost so all member links forward together without STP blocking 3 of the 4 cables.", "options": [{ "id": "a", "text": "So all bundled links forward traffic together instead of STP blocking redundant links" }, { "id": "b", "text": "Because physical interfaces lose their MAC addresses permanently" }, { "id": "c", "text": "To force all traffic through VLAN 1" }, { "id": "d", "text": "So CDP disables on member ports" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-13", "type": "single", "prompt": "What happens when an engineer configures 'channel-group 1 mode on' on SW1 and 'channel-group 1 mode active' on SW2?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0046"], "explanation": "'mode on' forces static EtherChannel without LACP negotiation, while 'active' expects LACP PDUs—creating a mismatch where SW2 won't bundle with SW1.", "options": [{ "id": "a", "text": "The channel fails to negotiate properly because 'on' sends no LACP PDUs" }, { "id": "b", "text": "LACP forces SW1 into passive mode automatically" }, { "id": "c", "text": "Both links double their duplex speed to 2 Gbps each" }, { "id": "d", "text": "PAgP takes over negotiation" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-14", "type": "single", "prompt": "On a switch running Rapid PVST+, what is the default STP port cost of a 1 Gbps GigabitEthernet interface using short/default IEEE cost calculation?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "explanation": "IEEE 802.1D-1998/short path costs: 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2.", "options": [{ "id": "a", "text": "4" }, { "id": "b", "text": "19" }, { "id": "c", "text": "100" }, { "id": "d", "text": "2" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-15", "type": "single", "prompt": "Which global command switches a Catalyst switch from legacy PVST+ to Rapid PVST+?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0017"], "explanation": "'spanning-tree mode rapid-pvst' enables Rapid PVST+ (802.1w per VLAN).", "options": [{ "id": "a", "text": "spanning-tree mode rapid-pvst" }, { "id": "b", "text": "spanning-tree protocol 802.1w" }, { "id": "c", "text": "spanning-tree rapid enable" }, { "id": "d", "text": "spanning-tree portfast default" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-16", "type": "single", "prompt": "When configuring a multilayer switch for inter-VLAN routing, how is a physical port configured if it needs to carry ONLY Layer 3 point-to-point traffic to an edge router?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0019"], "explanation": "Enter 'no switchport' on the physical interface, assign its IPv4/IPv6 address, and ensure 'no shutdown' and global 'ip routing' are active.", "options": [{ "id": "a", "text": "Configure 'no switchport' and assign an IP address directly to the interface" }, { "id": "b", "text": "Configure 'switchport mode access' and create an SVI" }, { "id": "c", "text": "Configure 'encapsulation dot1Q 1' on the physical switchport" }, { "id": "d", "text": "Use 'ip default-gateway' instead of 'ip routing'" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-17", "type": "multi", "prompt": "Which two conditions must be met for an SVI (interface Vlan 50) on a Catalyst switch to show 'up/up'?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0019"], "explanation": "VLAN 50 must exist and be active in the VLAN database, the SVI must be 'no shutdown', and at least one access or trunk port carrying VLAN 50 must be up and STP forwarding.", "options": [{ "id": "a", "text": "VLAN 50 exists and is active in the switch VLAN database" }, { "id": "b", "text": "At least one Layer 2 access or trunk port carrying VLAN 50 is up and forwarding" }, { "id": "c", "text": "At least 10 hosts are currently plugged into VLAN 50" }, { "id": "d", "text": "CDP is disabled globally" }], "selectCount": 2, "answer": { "optionIds": ["a", "b"] } },
-    { "id": "srwe1-18", "type": "single", "prompt": "Which command displays the negotiated DTP operational mode, administrative mode, and access/native VLAN on a single Catalyst switchport Gi0/7?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "'show interfaces Gi0/7 switchport' prints Administrative Mode, Operational Mode, Access Mode VLAN, Trunking Native Mode VLAN, and Voice VLAN.", "options": [{ "id": "a", "text": "show interfaces Gi0/7 switchport" }, { "id": "b", "text": "show ip interface Gi0/7" }, { "id": "c", "text": "show vlan id 7" }, { "id": "d", "text": "show cdp entry Gi0/7" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-19", "type": "single", "prompt": "Why does 'spanning-tree portfast default' globally apply PortFast ONLY to access ports and NOT to trunk ports?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "explanation": "'spanning-tree portfast default' enables PortFast automatically on non-trunking access ports, protecting inter-switch trunks from immediate-forwarding loops unless 'portfast trunk' is explicitly applied for hypervisors/routers.", "options": [{ "id": "a", "text": "To avoid accidental switching loops on inter-switch trunk uplinks" }, { "id": "b", "text": "Because trunk ports never use Spanning Tree" }, { "id": "c", "text": "Because trunks require half duplex" }, { "id": "d", "text": "Because PortFast only supports VLAN 1" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-20", "type": "single", "prompt": "In a three-switch topology where SW1 is Root Bridge, SW2 has two equal-cost paths to SW1: Fa0/1 (neighbor bridge ID 32769.0001.0001.0001) and Fa0/2 (neighbor bridge ID 32769.0002.0002.0002). How does SW2 break the Root Port tie?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "explanation": "When root path cost ties, STP selects the lowest upstream neighbor Bridge ID (here 32769.0001.0001.0001 on Fa0/1), followed by lowest sender Port ID if connected to the same switch.", "options": [{ "id": "a", "text": "Lowest upstream sender Bridge ID (Fa0/1)" }, { "id": "b", "text": "Highest local interface speed" }, { "id": "c", "text": "Highest upstream Bridge ID (Fa0/2)" }, { "id": "d", "text": "Load-balances across Fa0/1 and Fa0/2 automatically" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-21", "type": "single", "prompt": "What maximum number of active physical member links can belong to a single standard LACP EtherChannel on Catalyst switches (with up to 8 standby)?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-sw"], "explanation": "IEEE 802.3ad / LACP supports up to 8 active forwarding links per Port-channel (and up to 8 additional standby links if 16 ports are configured).", "options": [{ "id": "a", "text": "8 active links" }, { "id": "b", "text": "2 active links" }, { "id": "c", "text": "4 active links" }, { "id": "d", "text": "32 active links" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-22", "type": "single", "prompt": "If a switch receives a frame on an access port in VLAN 15 and needs to send it to an identical MAC address learned in VLAN 25, what does the Layer 2 switch do?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "VLANs are separate Layer 2 broadcast domains with per-VLAN MAC tables; a Layer 2 switch cannot bridge frames directly between VLAN 15 and VLAN 25 without a Layer 3 router/SVI.", "options": [{ "id": "a", "text": "Does not bridge across VLANs; inter-VLAN communication requires a Layer 3 router or SVI" }, { "id": "b", "text": "Forwards directly across the backplane at Layer 2" }, { "id": "c", "text": "Rewrites the 802.1Q tag at Layer 2" }, { "id": "d", "text": "Sends an ARP request across all VLANs" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-23", "type": "single", "prompt": "Which command verifies Layer 2 hardware/Port-channel interface configuration and current operational bandwidth on Port-channel 1?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "'show interfaces Port-channel 1' displays the aggregated bandwidth (e.g., 2000000 Kbit for 2x1G), status, and packet counters.", "options": [{ "id": "a", "text": "show interfaces Port-channel 1" }, { "id": "b", "text": "show vlan id 1" }, { "id": "c", "text": "show ip route" }, { "id": "d", "text": "show standby" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-24", "type": "single", "prompt": "When configuring a Router-on-a-Stick subinterface on R1 for VLAN 30, which order of commands is mandatory or avoids IOS errors?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "relatedLabIds": ["PTL-0010"], "explanation": "IOS refuses 'ip address' on a subinterface until 'encapsulation dot1Q <vlan-id>' is configured first.", "options": [{ "id": "a", "text": "Configure 'encapsulation dot1Q 30' before assigning 'ip address'" }, { "id": "b", "text": "Configure 'ip address' before 'encapsulation dot1Q 30'" }, { "id": "c", "text": "Assign the same IP to the physical interface and subinterface" }, { "id": "d", "text": "Enter 'no shutdown' only on the subinterface, not the physical port" }], "answer": { "optionId": "a" } },
-    { "id": "srwe1-25", "type": "single", "prompt": "Which Rapid PVST+ port role replaces the legacy 802.1D Blocking port as a standby path toward the Root Bridge via a different neighbor switch?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-sw"], "explanation": "802.1w calls the redundant discarding path to the root via another switch an Alternate port (and a redundant port on the same shared segment a Backup port).", "options": [{ "id": "a", "text": "Alternate port" }, { "id": "b", "text": "Designated port" }, { "id": "c", "text": "Edge port" }, { "id": "d", "text": "Root port" }], "answer": { "optionId": "a" } }
+    {
+      "id": "srwe1-01",
+      "type": "single",
+      "prompt": "Which Catalyst command displays all configured VLAN IDs, names, status, and assigned access ports without listing trunk ports?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0009"
+      ],
+      "explanation": "'show vlan brief' lists active VLANs and access ports; trunk ports appear in 'show interfaces trunk' instead.",
+      "options": [
+        {
+          "id": "c",
+          "text": "show spanning-tree summary"
+        },
+        {
+          "id": "b",
+          "text": "show interfaces trunk"
+        },
+        {
+          "id": "a",
+          "text": "show vlan brief"
+        },
+        {
+          "id": "d",
+          "text": "show mac address-table"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-02",
+      "type": "single",
+      "prompt": "Where are standard-range VLANs (1–1005) stored on a Catalyst 2960 switch when using VTP server or transparent mode?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "Standard-range VLAN definitions are saved in flash:vlan.dat, separate from startup-config in NVRAM.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Inside NVRAM startup-config only"
+        },
+        {
+          "id": "c",
+          "text": "Inside RAM running-config only"
+        },
+        {
+          "id": "d",
+          "text": "On the TFTP server automatically"
+        },
+        {
+          "id": "a",
+          "text": "In flash:vlan.dat"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-03",
+      "type": "single",
+      "prompt": "What is the purpose of VLAN 1 by default on Cisco Catalyst switches, and why do hardening guides move user ports and management out of VLAN 1?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw",
+        "ieee8021q"
+      ],
+      "relatedLabIds": [
+        "PTL-0007"
+      ],
+      "explanation": "All ports start in VLAN 1 and control protocols (CDP, DTP, VTP, PAgP) use it by default; separating user data and management into dedicated VLANs limits broadcast exposure and double-tagging attacks.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Moving user ports off VLAN 1 enables automatic 802.1X AES frame encryption across all trunks"
+        },
+        {
+          "id": "d",
+          "text": "VLAN 1 drops Spanning Tree BPDUs when any port joins an EtherChannel trunk bundle"
+        },
+        {
+          "id": "a",
+          "text": "All ports default to VLAN 1; dedicated user/management VLANs isolate traffic and reduce VLAN-hopping exposure"
+        },
+        {
+          "id": "b",
+          "text": "VLAN 1 prevents trunk negotiation on Layer 2 ports unless deleted manually with `no vlan 1`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-04",
+      "type": "single",
+      "prompt": "On a Catalyst Layer 3 switch supporting both ISL and 802.1Q (such as a 3560/3750), why might `switchport mode trunk` fail with `Command rejected: An interface whose trunk encapsulation is Auto cannot be configured to trunk mode`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0019"
+      ],
+      "explanation": "Multilayer switches supporting both ISL and 802.1Q require 'switchport trunk encapsulation dot1q' before 'switchport mode trunk'.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Multilayer switches do not support 802.1Q trunks"
+        },
+        {
+          "id": "a",
+          "text": "You must first configure 'switchport trunk encapsulation dot1q'"
+        },
+        {
+          "id": "d",
+          "text": "You must first enter 'no switchport'"
+        },
+        {
+          "id": "b",
+          "text": "The port must be shut down permanently"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-05",
+      "type": "single",
+      "prompt": "When using Router-on-a-Stick on a single GigabitEthernet link serving 6 busy VLANs, what performance bottleneck can arise?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0010"
+      ],
+      "explanation": "Every inter-VLAN packet traverses the single trunk link twice (switch -> router -> switch), halving effective bidirectional bandwidth and sharing one physical link.",
+      "options": [
+        {
+          "id": "b",
+          "text": "802.1Q tags double the IPv4 header size"
+        },
+        {
+          "id": "c",
+          "text": "Subinterfaces drop ARP replies automatically"
+        },
+        {
+          "id": "a",
+          "text": "Hairpinning all inter-VLAN flows twice across one shared physical link"
+        },
+        {
+          "id": "d",
+          "text": "Routers cannot route more than 2 VLANs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-06",
+      "type": "single",
+      "prompt": "Which command removes a single VLAN (VLAN 40) from an existing trunk allowed list without affecting VLANs 10, 20, and 30?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedToolSlugs": [
+        "vlan-configuration-generator"
+      ],
+      "explanation": "'switchport trunk allowed vlan remove 40' deletes only VLAN 40 while preserving the rest of the allowed list.",
+      "options": [
+        {
+          "id": "c",
+          "text": "switchport trunk allowed vlan except 40"
+        },
+        {
+          "id": "b",
+          "text": "no switchport trunk allowed vlan 40"
+        },
+        {
+          "id": "a",
+          "text": "switchport trunk allowed vlan remove 40"
+        },
+        {
+          "id": "d",
+          "text": "no vlan 40"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-07",
+      "type": "single",
+      "prompt": "How does Rapid PVST+ (802.1w) achieve sub-second convergence on point-to-point inter-switch links compared to legacy 802.1D?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw",
+        "ieee8021w"
+      ],
+      "relatedLabIds": [
+        "PTL-0017"
+      ],
+      "explanation": "802.1w uses an explicit Proposal/Agreement handshake between neighboring switches on point-to-point full-duplex links rather than waiting through 30 seconds of Listening/Learning timers.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Shortens default Hello and Max Age timers to 1 second and 6 seconds on trunks"
+        },
+        {
+          "id": "a",
+          "text": "Explicit Proposal/Agreement handshakes on point-to-point links bypass fixed 15s Listening/Learning timers"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates Blocking roles entirely by bonding parallel uplinks with CDP signaling"
+        },
+        {
+          "id": "d",
+          "text": "Forwards BPDUs across half-duplex hubs only during initial switch bootup"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-08",
+      "type": "single",
+      "prompt": "In legacy IEEE 802.1D Spanning Tree, what is the default Forward Delay timer duration for each Listening and Learning state?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "Default 802.1D timers: Hello = 2s, Forward Delay = 15s (15s Listening + 15s Learning = 30s), Max Age = 20s.",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 seconds"
+        },
+        {
+          "id": "c",
+          "text": "20 seconds"
+        },
+        {
+          "id": "d",
+          "text": "40 seconds"
+        },
+        {
+          "id": "b",
+          "text": "2 seconds"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-09",
+      "type": "input",
+      "prompt": "What base bridge priority increment must all manually configured PVST+ / Rapid PVST+ priorities be multiples of?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedToolSlugs": [
+        "stp-root-bridge-calculator"
+      ],
+      "explanation": "Extended system ID reserves the lower 12 bits for VLAN ID, so configurable base priorities are multiples of 4096 (0, 4096, 8192, ..., 61440).",
+      "answer": {
+        "format": "integer",
+        "value": "4096"
+      }
+    },
+    {
+      "id": "srwe1-10",
+      "type": "single",
+      "prompt": "Which STP port guard feature prevents an unexpected downstream switch connected to a Designated Port from claiming Root Bridge ownership with a superior BPDU?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "Root Guard puts a port into Root-Inconsistent (blocking) state if a superior BPDU arrives on that port, protecting core Root Bridge placement.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Root Guard"
+        },
+        {
+          "id": "c",
+          "text": "DTP nonegotiate"
+        },
+        {
+          "id": "b",
+          "text": "PortFast"
+        },
+        {
+          "id": "d",
+          "text": "LACP active"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-11",
+      "type": "single",
+      "prompt": "Under Cisco Catalyst PAgP (Port Aggregation Protocol), which mode combination forms a dynamic EtherChannel bundle?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "PAgP uses 'desirable' and 'auto'. Desirable + desirable or desirable + auto negotiates a bundle; auto + auto never initiates.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Active on SW1 paired with Desirable on SW2"
+        },
+        {
+          "id": "d",
+          "text": "Passive on SW1 paired with Auto on SW2"
+        },
+        {
+          "id": "b",
+          "text": "Auto on SW1 paired with Auto on SW2"
+        },
+        {
+          "id": "a",
+          "text": "Desirable on SW1 paired with Auto on SW2"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-12",
+      "type": "single",
+      "prompt": "Why does STP view an operational 4-link EtherChannel Po1 as a single logical interface rather than four separate physical links?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0006"
+      ],
+      "explanation": "STP evaluates the logical Port-channel interface (Po1) with an aggregated lower path cost so all member links forward together without STP blocking 3 of the 4 cables.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Because physical interfaces lose their MAC addresses permanently"
+        },
+        {
+          "id": "a",
+          "text": "So all bundled links forward traffic together instead of STP blocking redundant links"
+        },
+        {
+          "id": "c",
+          "text": "To force all traffic through VLAN 1"
+        },
+        {
+          "id": "d",
+          "text": "So CDP disables on member ports"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-13",
+      "type": "single",
+      "prompt": "What happens when an engineer configures 'channel-group 1 mode on' on SW1 and 'channel-group 1 mode active' on SW2?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0046"
+      ],
+      "explanation": "'mode on' forces static EtherChannel without LACP negotiation, while 'active' expects LACP PDUs—creating a mismatch where SW2 won't bundle with SW1.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The channel fails to negotiate properly because 'on' sends no LACP PDUs"
+        },
+        {
+          "id": "d",
+          "text": "PAgP takes over negotiation"
+        },
+        {
+          "id": "c",
+          "text": "Both links double their duplex speed to 2 Gbps each"
+        },
+        {
+          "id": "b",
+          "text": "LACP forces SW1 into passive mode automatically"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-14",
+      "type": "single",
+      "prompt": "On a switch running Rapid PVST+, what is the default STP port cost of a 1 Gbps GigabitEthernet interface using short/default IEEE cost calculation?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "IEEE 802.1D-1998/short path costs: 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2.",
+      "options": [
+        {
+          "id": "d",
+          "text": "2"
+        },
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "19"
+        },
+        {
+          "id": "c",
+          "text": "100"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-15",
+      "type": "single",
+      "prompt": "Which global command switches a Catalyst switch from legacy PVST+ to Rapid PVST+?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0017"
+      ],
+      "explanation": "'spanning-tree mode rapid-pvst' enables Rapid PVST+ (802.1w per VLAN).",
+      "options": [
+        {
+          "id": "c",
+          "text": "spanning-tree rapid enable"
+        },
+        {
+          "id": "b",
+          "text": "spanning-tree protocol 802.1w"
+        },
+        {
+          "id": "d",
+          "text": "spanning-tree portfast default"
+        },
+        {
+          "id": "a",
+          "text": "spanning-tree mode rapid-pvst"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-16",
+      "type": "single",
+      "prompt": "When configuring a multilayer switch for inter-VLAN routing, how is a physical port configured if it needs to carry ONLY Layer 3 point-to-point traffic to an edge router?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0019"
+      ],
+      "explanation": "Enter 'no switchport' on the physical interface, assign its IPv4/IPv6 address, and ensure 'no shutdown' and global 'ip routing' are active.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Configure 'encapsulation dot1Q 1' on the physical switchport"
+        },
+        {
+          "id": "d",
+          "text": "Use 'ip default-gateway' instead of 'ip routing'"
+        },
+        {
+          "id": "b",
+          "text": "Configure 'switchport mode access' and create an SVI"
+        },
+        {
+          "id": "a",
+          "text": "Configure 'no switchport' and assign an IP address directly to the interface"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-17",
+      "type": "multi",
+      "prompt": "Which two conditions must be met for an SVI (interface Vlan 50) on a Catalyst switch to show 'up/up'?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0019"
+      ],
+      "explanation": "VLAN 50 must exist and be active in the VLAN database, the SVI must be 'no shutdown', and at least one access or trunk port carrying VLAN 50 must be up and STP forwarding.",
+      "options": [
+        {
+          "id": "a",
+          "text": "VLAN 50 exists and is active in the switch VLAN database"
+        },
+        {
+          "id": "b",
+          "text": "At least one Layer 2 access or trunk port carrying VLAN 50 is up and forwarding"
+        },
+        {
+          "id": "c",
+          "text": "`ip routing` must be enabled globally even for management-only Layer 2 access switches"
+        },
+        {
+          "id": "d",
+          "text": "Every access port in VLAN 50 must have at least one active workstation transmitting packets"
+        }
+      ],
+      "selectCount": 2,
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "srwe1-18",
+      "type": "single",
+      "prompt": "Which command displays the negotiated DTP operational mode, administrative mode, and access/native VLAN on a single Catalyst switchport Gi0/7?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "'show interfaces Gi0/7 switchport' prints Administrative Mode, Operational Mode, Access Mode VLAN, Trunking Native Mode VLAN, and Voice VLAN.",
+      "options": [
+        {
+          "id": "a",
+          "text": "show interfaces Gi0/7 switchport"
+        },
+        {
+          "id": "d",
+          "text": "show cdp entry Gi0/7"
+        },
+        {
+          "id": "c",
+          "text": "show vlan id 7"
+        },
+        {
+          "id": "b",
+          "text": "show ip interface Gi0/7"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-19",
+      "type": "single",
+      "prompt": "Why does 'spanning-tree portfast default' globally apply PortFast ONLY to access ports and NOT to trunk ports?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "'spanning-tree portfast default' enables PortFast automatically on non-trunking access ports, protecting inter-switch trunks from immediate-forwarding loops unless 'portfast trunk' is explicitly applied for hypervisors/routers.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Because trunk ports never use Spanning Tree"
+        },
+        {
+          "id": "c",
+          "text": "Because trunks require half duplex"
+        },
+        {
+          "id": "d",
+          "text": "Because PortFast only supports VLAN 1"
+        },
+        {
+          "id": "a",
+          "text": "To avoid accidental switching loops on inter-switch trunk uplinks"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-20",
+      "type": "single",
+      "prompt": "In a three-switch topology where SW1 is Root Bridge, SW2 has two equal-cost paths to SW1: Fa0/1 (neighbor bridge ID 32769.0001.0001.0001) and Fa0/2 (neighbor bridge ID 32769.0002.0002.0002). How does SW2 break the Root Port tie?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "When root path cost ties, STP selects the lowest upstream neighbor Bridge ID (here 32769.0001.0001.0001 on Fa0/1), followed by lowest sender Port ID if connected to the same switch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lowest upstream sender Bridge ID (Fa0/1)"
+        },
+        {
+          "id": "b",
+          "text": "Highest local interface speed"
+        },
+        {
+          "id": "d",
+          "text": "Load-balances across Fa0/1 and Fa0/2 automatically"
+        },
+        {
+          "id": "c",
+          "text": "Highest upstream Bridge ID (Fa0/2)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-21",
+      "type": "single",
+      "prompt": "What maximum number of active physical member links can belong to a single standard LACP EtherChannel on Catalyst switches (with up to 8 standby)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "IEEE 802.3ad / LACP supports up to 8 active forwarding links per Port-channel (and up to 8 additional standby links if 16 ports are configured).",
+      "options": [
+        {
+          "id": "d",
+          "text": "32 active links"
+        },
+        {
+          "id": "c",
+          "text": "4 active links"
+        },
+        {
+          "id": "a",
+          "text": "8 active links"
+        },
+        {
+          "id": "b",
+          "text": "2 active links"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-22",
+      "type": "single",
+      "prompt": "If a switch receives a frame on an access port in VLAN 15 and needs to send it to an identical MAC address learned in VLAN 25, what does the Layer 2 switch do?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "VLANs are separate Layer 2 broadcast domains with per-VLAN MAC tables; a Layer 2 switch cannot bridge frames directly between VLAN 15 and VLAN 25 without a Layer 3 router/SVI.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Rewrites the 802.1Q tag at Layer 2"
+        },
+        {
+          "id": "d",
+          "text": "Sends an ARP request across all VLANs"
+        },
+        {
+          "id": "a",
+          "text": "Does not bridge across VLANs; inter-VLAN communication requires a Layer 3 router or SVI"
+        },
+        {
+          "id": "b",
+          "text": "Forwards directly across the backplane at Layer 2"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-23",
+      "type": "single",
+      "prompt": "Which command verifies Layer 2 hardware/Port-channel interface configuration and current operational bandwidth on Port-channel 1?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "'show interfaces Port-channel 1' displays the aggregated bandwidth (e.g., 2000000 Kbit for 2x1G), status, and packet counters.",
+      "options": [
+        {
+          "id": "b",
+          "text": "show vlan id 1"
+        },
+        {
+          "id": "a",
+          "text": "show interfaces Port-channel 1"
+        },
+        {
+          "id": "c",
+          "text": "show ip route"
+        },
+        {
+          "id": "d",
+          "text": "show standby"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-24",
+      "type": "single",
+      "prompt": "When configuring a Router-on-a-Stick subinterface on R1 for VLAN 30, which order of commands is mandatory or avoids IOS errors?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "relatedLabIds": [
+        "PTL-0010"
+      ],
+      "explanation": "IOS refuses 'ip address' on a subinterface until 'encapsulation dot1Q <vlan-id>' is configured first.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Configure 'ip address' before 'encapsulation dot1Q 30'"
+        },
+        {
+          "id": "d",
+          "text": "Enter 'no shutdown' only on the subinterface, not the physical port"
+        },
+        {
+          "id": "c",
+          "text": "Assign the same IP to the physical interface and subinterface"
+        },
+        {
+          "id": "a",
+          "text": "Configure 'encapsulation dot1Q 30' before assigning 'ip address'"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "srwe1-25",
+      "type": "single",
+      "prompt": "Which Rapid PVST+ port role replaces the legacy 802.1D Blocking port as a standby path toward the Root Bridge via a different neighbor switch?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-sw"
+      ],
+      "explanation": "802.1w calls the redundant discarding path to the root via another switch an Alternate port (and a redundant port on the same shared segment a Backup port).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alternate port"
+        },
+        {
+          "id": "b",
+          "text": "Designated port"
+        },
+        {
+          "id": "d",
+          "text": "Root port"
+        },
+        {
+          "id": "c",
+          "text": "Edge port"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "skills-ospf",
   "slug": "skills-ospf",
@@ -20,7 +20,7 @@
     },
     "cisco-ospf": {
       "title": "Cisco IOS IP Routing — OSPF Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"
     }
   },
   "relatedLabIds": [

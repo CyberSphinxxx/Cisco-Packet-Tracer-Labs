@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v1-1-domain-1",
   "slug": "ccna-v1-1-domain-1",
@@ -45,6 +45,34 @@
     "iana-ports": {
       "title": "IANA Service Name and Transport Protocol Port Numbers",
       "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    "cisco-campus": {
+      "title": "Cisco Campus LAN and Wireless LAN Design Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE 17 Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    },
+    "cisco-l2": {
+      "title": "Cisco Catalyst 9300 IOS XE Layer 2 Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
+    },
+    "ieee80211": {
+      "title": "IEEE 802.11 Wireless LAN Working Group",
+      "url": "https://www.ieee802.org/11/"
+    },
+    "ieee8021q": {
+      "title": "IEEE 802.1Q Bridges and Bridged Networks",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "ieee8023": {
+      "title": "IEEE 802.3 Ethernet Working Group",
+      "url": "https://www.ieee802.org/3/"
+    },
+    "rfc5952": {
+      "title": "RFC 5952 IPv6 Address Text Representation",
+      "url": "https://www.rfc-editor.org/info/rfc5952"
     }
   },
   "items": [
@@ -55,16 +83,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2.b" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.2.b"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "The core layer acts as the high-speed backbone interconnecting distribution switches. Access switches connect end hosts, while distribution switches aggregate access uplinks and enforce policy.",
       "options": [
-        { "id": "a", "text": "Access layer" },
-        { "id": "b", "text": "Core layer" },
-        { "id": "c", "text": "Distribution layer" },
-        { "id": "d", "text": "Management plane" }
+        {
+          "id": "b",
+          "text": "Core layer"
+        },
+        {
+          "id": "c",
+          "text": "Distribution layer"
+        },
+        {
+          "id": "a",
+          "text": "Access layer"
+        },
+        {
+          "id": "d",
+          "text": "Management plane"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d1-02",
@@ -73,16 +122,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.3.a" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.3.a"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Copper twisted-pair Ethernet (such as 1000BASE-T) is limited to 100 meters and can suffer electromagnetic interference. Single-mode or multimode optical fiber exceeds 100 m and is immune to EMI.",
       "options": [
-        { "id": "a", "text": "Cat 6 unshielded twisted pair" },
-        { "id": "b", "text": "Cat 5e rollover console cable" },
-        { "id": "c", "text": "Optical fiber cable" },
-        { "id": "d", "text": "Coaxial RG-6 patch lead" }
+        {
+          "id": "a",
+          "text": "Cat 6 unshielded twisted pair"
+        },
+        {
+          "id": "b",
+          "text": "Cat 5e rollover console cable"
+        },
+        {
+          "id": "c",
+          "text": "Optical fiber cable"
+        },
+        {
+          "id": "d",
+          "text": "Coaxial RG-6 patch lead"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d1-03",
@@ -91,17 +161,42 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.5" }],
-      "sourceIds": ["rfc768", "rfc9293"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc768",
+        "rfc9293"
+      ],
       "explanation": "UDP (RFC 768) is connectionless and has a compact 8-byte header without handshake setup, sequence ordering, or retransmission. TCP (RFC 9293) provides connection setup, sequence numbers, and flow control.",
       "options": [
-        { "id": "a", "text": "Uses a three-way SYN/SYN-ACK/ACK handshake before data transfer" },
-        { "id": "b", "text": "Connectionless datagram delivery with lower header overhead" },
-        { "id": "c", "text": "Does not guarantee ordered arrival or retransmit lost datagrams" },
-        { "id": "d", "text": "Adjusts window size dynamically for congestion control" }
+        {
+          "id": "a",
+          "text": "Uses a three-way SYN/SYN-ACK/ACK handshake before data transfer"
+        },
+        {
+          "id": "b",
+          "text": "Connectionless datagram delivery with lower header overhead"
+        },
+        {
+          "id": "c",
+          "text": "Does not guarantee ordered arrival or retransmit lost datagrams"
+        },
+        {
+          "id": "d",
+          "text": "Adjusts window size dynamically for congestion control"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["b", "c"] }
+      "answer": {
+        "optionIds": [
+          "b",
+          "c"
+        ]
+      }
     },
     {
       "id": "v11d1-04",
@@ -110,13 +205,29 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.6" }],
-      "sourceIds": ["rfc4632"],
-      "relatedLabIds": ["PTL-0015"],
-      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedLabIds": [
+        "PTL-0015"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
       "explanation": "A /26 mask (255.255.255.192) uses blocks of 64 in the fourth octet: 0, 64, 128, 192. Address 190 falls in 128–191, so the network ID is 172.16.45.128.",
-      "hints": ["A /26 leaves 2 host bits fewer than /24, giving block size 64 in the fourth octet."],
-      "answer": { "format": "ipv4", "value": "172.16.45.128" }
+      "hints": [
+        "A /26 leaves 2 host bits fewer than /24, giving block size 64 in the fourth octet."
+      ],
+      "answer": {
+        "format": "ipv4",
+        "value": "172.16.45.128"
+      }
     },
     {
       "id": "v11d1-05",
@@ -125,11 +236,23 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.6" }],
-      "sourceIds": ["rfc4632"],
-      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
       "explanation": "A /21 mask (255.255.248.0) has a block size of 8 in the third octet. Starting at 10.44.8.0, the next network is 10.44.16.0, making 10.44.15.255 the broadcast address.",
-      "answer": { "format": "ipv4", "value": "10.44.15.255" }
+      "answer": {
+        "format": "ipv4",
+        "value": "10.44.15.255"
+      }
     },
     {
       "id": "v11d1-06",
@@ -138,17 +261,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.7" }],
-      "sourceIds": ["rfc1918"],
-      "relatedToolSlugs": ["ip-address-classifier"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "relatedToolSlugs": [
+        "ip-address-classifier"
+      ],
       "explanation": "RFC 1918 defines 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0–172.31.255.255), and 192.168.0.0/16. 172.32.0.0/16 is public, 169.254.0.0/16 is link-local, and 100.64.0.0/10 is shared CGNAT space.",
       "options": [
-        { "id": "a", "text": "172.32.10.0/24" },
-        { "id": "b", "text": "169.254.12.0/24" },
-        { "id": "c", "text": "172.20.4.0/24" },
-        { "id": "d", "text": "100.64.1.0/24" }
+        {
+          "id": "d",
+          "text": "100.64.1.0/24"
+        },
+        {
+          "id": "c",
+          "text": "172.20.4.0/24"
+        },
+        {
+          "id": "b",
+          "text": "169.254.12.0/24"
+        },
+        {
+          "id": "a",
+          "text": "172.32.10.0/24"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d1-07",
@@ -157,11 +303,24 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.8" }],
-      "sourceIds": ["rfc4291"],
-      "relatedToolSlugs": ["ipv6-address-converter"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.8"
+        }
+      ],
+      "sourceIds": [
+        "rfc5952",
+        "rfc4291"
+      ],
+      "relatedToolSlugs": [
+        "ipv6-address-converter"
+      ],
       "explanation": "Remove leading zeros in each hextet and compress the leftmost longest run of consecutive zero hextets (here both zero runs have length 2, so the leftmost pair becomes ::): 2001:db8::42:0:0:1.",
-      "answer": { "format": "text-exact", "value": "2001:db8::42:0:0:1" }
+      "answer": {
+        "format": "text-exact",
+        "value": "2001:db8::42:0:0:1"
+      }
     },
     {
       "id": "v11d1-08",
@@ -170,28 +329,73 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.9" }],
-      "sourceIds": ["rfc4291"],
-      "relatedToolSlugs": ["ip-address-classifier"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.9"
+        }
+      ],
+      "sourceIds": [
+        "rfc4291"
+      ],
+      "relatedToolSlugs": [
+        "ip-address-classifier"
+      ],
       "explanation": "2000::/3 is Global Unicast, fc00::/7 (commonly fd00::/8) is Unique Local, fe80::/10 is Link-Local, and ff00::/8 is Multicast.",
       "left": [
-        { "id": "g", "text": "2001:db8:10::1/64" },
-        { "id": "u", "text": "fd12:3456:789a::1/64" },
-        { "id": "l", "text": "fe80::1" },
-        { "id": "m", "text": "ff02::1" }
+        {
+          "id": "g",
+          "text": "2001:db8:10::1/64"
+        },
+        {
+          "id": "u",
+          "text": "fd12:3456:789a::1/64"
+        },
+        {
+          "id": "l",
+          "text": "fe80::1"
+        },
+        {
+          "id": "m",
+          "text": "ff02::1"
+        }
       ],
       "right": [
-        { "id": "gua", "text": "Global Unicast" },
-        { "id": "ula", "text": "Unique Local (ULA)" },
-        { "id": "ll", "text": "Link-Local" },
-        { "id": "mc", "text": "Multicast" }
+        {
+          "id": "gua",
+          "text": "Global Unicast"
+        },
+        {
+          "id": "ula",
+          "text": "Unique Local (ULA)"
+        },
+        {
+          "id": "ll",
+          "text": "Link-Local"
+        },
+        {
+          "id": "mc",
+          "text": "Multicast"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "g", "rightId": "gua" },
-          { "leftId": "u", "rightId": "ula" },
-          { "leftId": "l", "rightId": "ll" },
-          { "leftId": "m", "rightId": "mc" }
+          {
+            "leftId": "g",
+            "rightId": "gua"
+          },
+          {
+            "leftId": "u",
+            "rightId": "ula"
+          },
+          {
+            "leftId": "l",
+            "rightId": "ll"
+          },
+          {
+            "leftId": "m",
+            "rightId": "mc"
+          }
         ]
       }
     },
@@ -202,17 +406,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.13.c" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0016"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.13.c"
+        }
+      ],
+      "sourceIds": [
+        "ieee8021q"
+      ],
+      "relatedLabIds": [
+        "PTL-0016"
+      ],
       "explanation": "An unknown unicast frame is flooded out all other active ports in the same VLAN except the ingress port (Fa0/3).",
       "options": [
-        { "id": "a", "text": "Drops the frame and sends an ICMP unreachable to the source" },
-        { "id": "b", "text": "Floods the frame out all ports in the same VLAN except Fa0/3" },
-        { "id": "c", "text": "Sends an ARP request on behalf of the destination host" },
-        { "id": "d", "text": "Forwards the frame only to the default gateway port" }
+        {
+          "id": "d",
+          "text": "Forwards the frame only to the default gateway port"
+        },
+        {
+          "id": "a",
+          "text": "Drops the frame and sends an ICMP unreachable to the source"
+        },
+        {
+          "id": "c",
+          "text": "Sends an ARP request on behalf of the destination host"
+        },
+        {
+          "id": "b",
+          "text": "Floods the frame out all ports in the same VLAN except Fa0/3"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d1-10",
@@ -221,8 +448,15 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.4" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.4"
+        }
+      ],
+      "sourceIds": [
+        "cisco-ios"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative show ip interface brief output",
@@ -230,12 +464,26 @@
       },
       "explanation": "Status 'up' indicates Layer 1 physical signal is detected, while Protocol 'down' indicates a Layer 2 framing, encapsulation, keepalive, or duplex/speed negotiation mismatch.",
       "options": [
-        { "id": "a", "text": "The shutdown command is configured locally on Gi0/1" },
-        { "id": "b", "text": "No cable is connected to Gi0/1" },
-        { "id": "c", "text": "Physical signal is present, but Layer 2 framing or keepalive failed" },
-        { "id": "d", "text": "An IPv4 address was not assigned to Gi0/1" }
+        {
+          "id": "c",
+          "text": "Physical signal is present, but Layer 2 framing or keepalive failed"
+        },
+        {
+          "id": "a",
+          "text": "The shutdown command is configured locally on Gi0/1"
+        },
+        {
+          "id": "b",
+          "text": "No cable is connected to Gi0/1"
+        },
+        {
+          "id": "d",
+          "text": "An IPv4 address was not assigned to Gi0/1"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d1-11",
@@ -244,16 +492,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.2.c" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.2.c"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "In a spine-and-leaf fabric, every leaf switch connects to every spine switch (no leaf-to-leaf or spine-to-spine links), yielding predictable equal-cost east-west latency.",
       "options": [
-        { "id": "a", "text": "Leaf switches connect directly to one another in a full ring" },
-        { "id": "b", "text": "Every leaf connects to every spine for predictable east-west hop count" },
-        { "id": "c", "text": "Spine switches host end-user workstations directly" },
-        { "id": "d", "text": "Spanning Tree blocks half of all spine-leaf uplinks by design" }
+        {
+          "id": "c",
+          "text": "Spine switches host end-user workstations directly"
+        },
+        {
+          "id": "b",
+          "text": "Every leaf connects to every spine for predictable east-west hop count"
+        },
+        {
+          "id": "d",
+          "text": "Spanning Tree blocks half of all spine-leaf uplinks by design"
+        },
+        {
+          "id": "a",
+          "text": "Leaf switches connect directly to one another in a full ring"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d1-12",
@@ -262,16 +531,38 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.4" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.4"
+        }
+      ],
+      "sourceIds": [
+        "ieee8023",
+        "cisco-ios"
+      ],
       "explanation": "Runts are frames smaller than 64 bytes with a bad FCS, commonly caused by collisions or faulty cabling. Giants exceed 1518 bytes (excluding 802.1Q tag overhead).",
       "options": [
-        { "id": "a", "text": "Giants" },
-        { "id": "b", "text": "Runts" },
-        { "id": "c", "text": "Ignored" },
-        { "id": "d", "text": "Output drops" }
+        {
+          "id": "d",
+          "text": "Output drops"
+        },
+        {
+          "id": "b",
+          "text": "Runts"
+        },
+        {
+          "id": "c",
+          "text": "Ignored"
+        },
+        {
+          "id": "a",
+          "text": "Giants"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d1-13",
@@ -280,27 +571,67 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "sourceIds": ["iana-ports"],
-      "relatedToolSlugs": ["tcp-udp-port-reference"],
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "relatedToolSlugs": [
+        "tcp-udp-port-reference"
+      ],
       "explanation": "IANA assigns TCP 22 to SSH, UDP 69 to TFTP, UDP 161 to SNMP queries, and TCP 443 to HTTPS.",
       "left": [
-        { "id": "ssh", "text": "SSH" },
-        { "id": "tftp", "text": "TFTP" },
-        { "id": "snmp", "text": "SNMP" },
-        { "id": "https", "text": "HTTPS" }
+        {
+          "id": "ssh",
+          "text": "SSH"
+        },
+        {
+          "id": "tftp",
+          "text": "TFTP"
+        },
+        {
+          "id": "snmp",
+          "text": "SNMP"
+        },
+        {
+          "id": "https",
+          "text": "HTTPS"
+        }
       ],
       "right": [
-        { "id": "p22", "text": "TCP 22" },
-        { "id": "p69", "text": "UDP 69" },
-        { "id": "p161", "text": "UDP 161" },
-        { "id": "p443", "text": "TCP 443" }
+        {
+          "id": "p22",
+          "text": "TCP 22"
+        },
+        {
+          "id": "p69",
+          "text": "UDP 69"
+        },
+        {
+          "id": "p161",
+          "text": "UDP 161"
+        },
+        {
+          "id": "p443",
+          "text": "TCP 443"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "ssh", "rightId": "p22" },
-          { "leftId": "tftp", "rightId": "p69" },
-          { "leftId": "snmp", "rightId": "p161" },
-          { "leftId": "https", "rightId": "p443" }
+          {
+            "leftId": "ssh",
+            "rightId": "p22"
+          },
+          {
+            "leftId": "tftp",
+            "rightId": "p69"
+          },
+          {
+            "leftId": "snmp",
+            "rightId": "p161"
+          },
+          {
+            "leftId": "https",
+            "rightId": "p443"
+          }
         ]
       }
     },
@@ -311,16 +642,38 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.1.h" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.1.h"
+        }
+      ],
+      "sourceIds": [
+        "ieee8023",
+        "cisco-l2"
+      ],
       "explanation": "IEEE 802.3af/at/bt PoE delivers DC electrical power alongside Ethernet data over twisted-pair cabling to powered devices like IP phones, cameras, and wireless APs.",
       "options": [
-        { "id": "a", "text": "To double twisted-pair bandwidth beyond 1 Gbps" },
-        { "id": "b", "text": "To supply DC power over Ethernet twisted pairs to edge devices such as APs" },
-        { "id": "c", "text": "To convert multimode fiber signals to copper" },
-        { "id": "d", "text": "To encrypt frames at Layer 1" }
+        {
+          "id": "a",
+          "text": "To double twisted-pair bandwidth beyond 1 Gbps"
+        },
+        {
+          "id": "c",
+          "text": "To convert multimode fiber signals to copper"
+        },
+        {
+          "id": "b",
+          "text": "To supply DC power over Ethernet twisted pairs to edge devices such as APs"
+        },
+        {
+          "id": "d",
+          "text": "To encrypt frames at Layer 1"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d1-15",
@@ -329,16 +682,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.12" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.12"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "A Type 1 (bare-metal) hypervisor runs directly on server hardware without a general-purpose host OS underneath, whereas Type 2 runs as an application on top of a host OS.",
       "options": [
-        { "id": "a", "text": "Type 1 runs directly on physical server hardware without a host OS" },
-        { "id": "b", "text": "Type 1 can only virtualize desktop operating systems" },
-        { "id": "c", "text": "Type 2 provides virtual switches while Type 1 cannot" },
-        { "id": "d", "text": "Type 2 requires dedicated SAN fiber adapters" }
+        {
+          "id": "a",
+          "text": "Type 1 runs directly on physical server hardware without a host OS"
+        },
+        {
+          "id": "d",
+          "text": "Type 2 requires dedicated SAN fiber adapters"
+        },
+        {
+          "id": "c",
+          "text": "Type 2 provides virtual switches while Type 1 cannot"
+        },
+        {
+          "id": "b",
+          "text": "Type 1 can only virtualize desktop operating systems"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d1-16",
@@ -347,17 +721,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.11" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.11"
+        }
+      ],
+      "sourceIds": [
+        "ieee80211"
+      ],
       "explanation": "802.11 wireless networks are shared half-duplex RF media using CSMA/CA collision avoidance. Non-overlapping 20 MHz channels in the 2.4 GHz band are 1, 6, and 11.",
       "options": [
-        { "id": "a", "text": "Wireless LANs operate as half-duplex shared media using CSMA/CA" },
-        { "id": "b", "text": "Channels 1, 6, and 11 are non-overlapping 20 MHz channels in 2.4 GHz" },
-        { "id": "c", "text": "The 2.4 GHz band offers more non-overlapping channels than 5 GHz" },
-        { "id": "d", "text": "CSMA/CD allows simultaneous collision-free transmission on a single channel" }
+        {
+          "id": "a",
+          "text": "Wireless LANs operate as half-duplex shared media using CSMA/CA"
+        },
+        {
+          "id": "b",
+          "text": "Channels 1, 6, and 11 are non-overlapping 20 MHz channels in 2.4 GHz"
+        },
+        {
+          "id": "c",
+          "text": "The 2.4 GHz band offers more non-overlapping channels than 5 GHz"
+        },
+        {
+          "id": "d",
+          "text": "CSMA/CD allows simultaneous collision-free transmission on a single channel"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v11d1-17",
@@ -366,16 +764,43 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.5" }],
-      "sourceIds": ["rfc826", "rfc9293"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc826",
+        "rfc9293"
+      ],
       "explanation": "First PC-A broadcasts an ARP Request to learn the server's MAC; the server replies with a unicast ARP Reply; then PC-A sends TCP SYN; finally the server responds with TCP SYN-ACK.",
       "options": [
-        { "id": "syn", "text": "PC-A sends a TCP SYN segment to the server" },
-        { "id": "arpreq", "text": "PC-A broadcasts an ARP Request for the server IPv4 address" },
-        { "id": "synack", "text": "Server responds with a TCP SYN-ACK segment" },
-        { "id": "arprep", "text": "Server sends a unicast ARP Reply with its MAC address" }
+        {
+          "id": "syn",
+          "text": "PC-A sends a TCP SYN segment to the server"
+        },
+        {
+          "id": "arpreq",
+          "text": "PC-A broadcasts an ARP Request for the server IPv4 address"
+        },
+        {
+          "id": "synack",
+          "text": "Server responds with a TCP SYN-ACK segment"
+        },
+        {
+          "id": "arprep",
+          "text": "Server sends a unicast ARP Reply with its MAC address"
+        }
       ],
-      "answer": { "optionIds": ["arpreq", "arprep", "syn", "synack"] }
+      "answer": {
+        "optionIds": [
+          "arpreq",
+          "arprep",
+          "syn",
+          "synack"
+        ]
+      }
     },
     {
       "id": "v11d1-18",
@@ -384,11 +809,23 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.6" }],
-      "sourceIds": ["rfc4632"],
-      "relatedToolSlugs": ["ipv4-subnet-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.6"
+        }
+      ],
+      "sourceIds": [
+        "rfc4632"
+      ],
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ],
       "explanation": "A /27 leaves 5 host bits: 2^5 = 32 total addresses, minus network and broadcast = 30 usable LAN host addresses.",
-      "answer": { "format": "integer", "value": "30" }
+      "answer": {
+        "format": "integer",
+        "value": "30"
+      }
     },
     {
       "id": "v11d1-19",
@@ -397,36 +834,87 @@
       "points": 1,
       "difficulty": "advanced",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "1.9.d" }],
-      "sourceIds": ["rfc4291"],
-      "relatedLabIds": ["PTL-0026"],
-      "relatedToolSlugs": ["ipv6-eui-64-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.9.d"
+        }
+      ],
+      "sourceIds": [
+        "rfc4291"
+      ],
+      "relatedLabIds": [
+        "PTL-0026"
+      ],
+      "relatedToolSlugs": [
+        "ipv6-eui-64-generator"
+      ],
       "explanation": "Split 001a.2b3c.4d5e in half and insert fffe -> 001a:2bff:fe3c:4d5e. Flip the 7th bit (0x02) of 00 -> 02, giving 021a:2bff:fe3c:4d5e (compressed 21a:2bff:fe3c:4d5e).",
       "options": [
-        { "id": "a", "text": "001a:2bff:fe3c:4d5e" },
-        { "id": "b", "text": "021a:2bff:fe3c:4d5e" },
-        { "id": "c", "text": "021a:2b3c:fffe:4d5e" },
-        { "id": "d", "text": "fe80:2bff:fe3c:4d5e" }
+        {
+          "id": "d",
+          "text": "fe80:2bff:fe3c:4d5e"
+        },
+        {
+          "id": "c",
+          "text": "021a:2b3c:fffe:4d5e"
+        },
+        {
+          "id": "a",
+          "text": "001a:2bff:fe3c:4d5e"
+        },
+        {
+          "id": "b",
+          "text": "021a:2bff:fe3c:4d5e"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d1-20",
       "type": "single",
-      "prompt": "Which network plane is responsible for forwarding user transit packets based on the entries in the CEF FIB table?",
+      "prompt": "During campus LAN forwarding, what fundamental decision boundary separates an access-layer L2 switch from an L3 distribution router?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "1",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3.a" }],
-      "sourceIds": ["bp-v1-1"],
-      "explanation": "The data plane forwards transit traffic using hardware/CEF tables, while the control plane builds routing/MAC tables and the management plane handles administrative access (SSH, SNMP, syslog).",
-      "options": [
-        { "id": "a", "text": "Data plane" },
-        { "id": "b", "text": "Control plane" },
-        { "id": "c", "text": "Management plane" },
-        { "id": "d", "text": "Orchestration plane" }
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.1.a"
+        },
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "1.1.b"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "sourceIds": [
+        "cisco-campus",
+        "bp-v1-1"
+      ],
+      "explanation": "Layer 2 switches forward frames within a VLAN using destination MAC lookups and flood unknown unicasts within that broadcast domain; Layer 3 routers inspect destination IP prefixes across routed subnets and forward based on the routing table.",
+      "options": [
+        {
+          "id": "b",
+          "text": "The L2 switch strips Ethernet headers permanently before sending frames to hosts, whereas the L3 router encapsulates every frame in CAPWAP"
+        },
+        {
+          "id": "c",
+          "text": "The L2 switch drops unknown unicast frames immediately, whereas the L3 router broadcasts unknown IP destinations across every interface"
+        },
+        {
+          "id": "a",
+          "text": "The L2 switch forwards frames within a broadcast domain by destination MAC, whereas the L3 router switches packets between IP subnets using its routing table"
+        },
+        {
+          "id": "d",
+          "text": "The L2 switch evaluates OSPF Type-1 LSAs for host ports, whereas the L3 router relies solely on Spanning Tree BPDUs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

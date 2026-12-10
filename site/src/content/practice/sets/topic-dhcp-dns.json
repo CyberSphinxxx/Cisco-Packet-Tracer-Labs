@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "topic-dhcp-dns",
   "slug": "topic-dhcp-dns",
@@ -14,13 +14,33 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored network-services drill verified against RFC 2131 (DHCPv4), RFC 1035/3596 (DNS), RFC 4861/8415 (SLAAC/DHCPv6), and Cisco IOS IP Addressing Services.",
   "sources": {
-    "rfc2131": { "title": "RFC 2131 Dynamic Host Configuration Protocol", "url": "https://www.rfc-editor.org/info/rfc2131" },
-    "rfc8415": { "title": "RFC 8415 Dynamic Host Configuration Protocol for IPv6", "url": "https://www.rfc-editor.org/info/rfc8415" },
-    "rfc1035": { "title": "RFC 1035 Domain Names - Implementation and Specification", "url": "https://www.rfc-editor.org/info/rfc1035" },
-    "cisco-svc": { "title": "Cisco IOS IP Addressing Services Configuration Guide", "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book.html" }
+    "rfc2131": {
+      "title": "RFC 2131 Dynamic Host Configuration Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc2131"
+    },
+    "rfc8415": {
+      "title": "RFC 8415 Dynamic Host Configuration Protocol for IPv6",
+      "url": "https://www.rfc-editor.org/info/rfc8415"
+    },
+    "rfc1035": {
+      "title": "RFC 1035 Domain Names - Implementation and Specification",
+      "url": "https://www.rfc-editor.org/info/rfc1035"
+    },
+    "cisco-svc": {
+      "title": "Cisco IOS IP Addressing Services Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book.html"
+    }
   },
-  "relatedLabIds": ["PTL-0035", "PTL-0036", "PTL-0037", "PTL-0038"],
-  "relatedToolSlugs": ["dhcp-configuration-generator", "tcp-udp-port-reference"],
+  "relatedLabIds": [
+    "PTL-0035",
+    "PTL-0036",
+    "PTL-0037",
+    "PTL-0038"
+  ],
+  "relatedToolSlugs": [
+    "dhcp-configuration-generator",
+    "tcp-udp-port-reference"
+  ],
   "items": [
     {
       "id": "t-dd-01",
@@ -28,15 +48,36 @@
       "prompt": "Order the four DHCPv4 initial lease exchange messages (DORA) from first packet (top) to fourth packet (bottom).",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc2131"],
+      "sourceIds": [
+        "rfc2131"
+      ],
       "explanation": "A DHCP client sends Discover, receives Offer from servers, broadcasts Request to accept one lease, and receives Ack to finalize.",
       "options": [
-        { "id": "i1", "text": "DHCPDISCOVER (Client to servers)" },
-        { "id": "i2", "text": "DHCPOFFER (Server to client)" },
-        { "id": "i3", "text": "DHCPREQUEST (Client accepts chosen server lease)" },
-        { "id": "i4", "text": "DHCPACK (Server confirms lease parameters)" }
+        {
+          "id": "i1",
+          "text": "DHCPDISCOVER (Client to servers)"
+        },
+        {
+          "id": "i2",
+          "text": "DHCPOFFER (Server to client)"
+        },
+        {
+          "id": "i3",
+          "text": "DHCPREQUEST (Client accepts chosen server lease)"
+        },
+        {
+          "id": "i4",
+          "text": "DHCPACK (Server confirms lease parameters)"
+        }
       ],
-      "answer": { "optionIds": ["i1", "i2", "i3", "i4"] }
+      "answer": {
+        "optionIds": [
+          "i1",
+          "i2",
+          "i3",
+          "i4"
+        ]
+      }
     },
     {
       "id": "t-dd-02",
@@ -44,15 +85,31 @@
       "prompt": "Which UDP destination and source ports carry standard DHCPv4 messages between a client and a server?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc2131"],
+      "sourceIds": [
+        "rfc2131"
+      ],
       "explanation": "DHCPv4 clients listen/send on UDP port 68 and servers listen/send on UDP port 67.",
       "options": [
-        { "id": "a", "text": "UDP 67 (server) and UDP 68 (client)" },
-        { "id": "b", "text": "TCP 67 and TCP 68" },
-        { "id": "c", "text": "UDP 546 (server) and UDP 547 (client)" },
-        { "id": "d", "text": "UDP 53 (server) and UDP 69 (client)" }
+        {
+          "id": "a",
+          "text": "UDP 67 (server) and UDP 68 (client)"
+        },
+        {
+          "id": "d",
+          "text": "UDP 53 (server) and UDP 69 (client)"
+        },
+        {
+          "id": "c",
+          "text": "UDP 546 (server) and UDP 547 (client)"
+        },
+        {
+          "id": "b",
+          "text": "TCP 67 and TCP 68"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-03",
@@ -60,16 +117,34 @@
       "prompt": "Where must `ip helper-address 10.20.0.50` be configured when clients in VLAN 10 (`Gi0/0.10`) need DHCP leases from central server `10.20.0.50` in VLAN 20?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-svc"],
-      "relatedLabIds": ["PTL-0036"],
+      "sourceIds": [
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0036"
+      ],
       "explanation": "`ip helper-address` must go on the client-facing gateway interface (`Gi0/0.10`) where broadcast `DHCPDISCOVER` frames arrive; the router relays them via unicast to `10.20.0.50`.",
       "options": [
-        { "id": "a", "text": "On the client subnet router interface Gi0/0.10" },
-        { "id": "b", "text": "On the DHCP server NIC itself" },
-        { "id": "c", "text": "Only on the server-facing router interface Gi0/0.20" },
-        { "id": "d", "text": "On every Layer 2 access switch port" }
+        {
+          "id": "a",
+          "text": "On the client subnet router interface Gi0/0.10"
+        },
+        {
+          "id": "c",
+          "text": "Only on the server-facing router interface Gi0/0.20"
+        },
+        {
+          "id": "d",
+          "text": "On every Layer 2 access switch port"
+        },
+        {
+          "id": "b",
+          "text": "On the DHCP server NIC itself"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-04",
@@ -77,15 +152,31 @@
       "prompt": "When a Cisco router acting as a DHCP relay agent converts a client's broadcast `DHCPDISCOVER` into a unicast packet toward `10.20.0.50`, how does the DHCP server determine which IP pool subnet to lease from?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc2131"],
+      "sourceIds": [
+        "rfc2131"
+      ],
       "explanation": "The relay fills the DHCP `giaddr` (Gateway IP Address) field with the IP address of the interface on which the broadcast arrived (`Gi0/0.10`), telling the server the client's subnet.",
       "options": [
-        { "id": "a", "text": "The relay sets giaddr to the receiving gateway interface's IP address" },
-        { "id": "b", "text": "The server reads the client's source MAC OUI bytes" },
-        { "id": "c", "text": "The server guesses sequentially starting from Pool 1" },
-        { "id": "d", "text": "The relay adds an 802.1Q VLAN tag onto the unicast IP packet" }
+        {
+          "id": "b",
+          "text": "The server reads the client's source MAC OUI bytes"
+        },
+        {
+          "id": "a",
+          "text": "The relay sets giaddr to the receiving gateway interface's IP address"
+        },
+        {
+          "id": "c",
+          "text": "The server guesses sequentially starting from Pool 1"
+        },
+        {
+          "id": "d",
+          "text": "The relay adds an 802.1Q VLAN tag onto the unicast IP packet"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-05",
@@ -93,16 +184,34 @@
       "prompt": "On a Cisco IOS DHCP server, how do you reserve `192.168.10.1` through `192.168.10.20` for router gateways and static servers so clients never receive them?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-svc"],
-      "relatedLabIds": ["PTL-0035"],
+      "sourceIds": [
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0035"
+      ],
       "explanation": "`ip dhcp excluded-address 192.168.10.1 192.168.10.20` (in global configuration mode) excludes that range from dynamic assignment.",
       "options": [
-        { "id": "a", "text": "ip dhcp excluded-address 192.168.10.1 192.168.10.20" },
-        { "id": "b", "text": "deny-range 192.168.10.1 192.168.10.20 inside the DHCP pool" },
-        { "id": "c", "text": "ip dhcp snooping exclude 192.168.10.1 192.168.10.20" },
-        { "id": "d", "text": "lease exclude 192.168.10.1 192.168.10.20" }
+        {
+          "id": "a",
+          "text": "ip dhcp excluded-address 192.168.10.1 192.168.10.20"
+        },
+        {
+          "id": "d",
+          "text": "lease exclude 192.168.10.1 192.168.10.20"
+        },
+        {
+          "id": "c",
+          "text": "ip dhcp snooping exclude 192.168.10.1 192.168.10.20"
+        },
+        {
+          "id": "b",
+          "text": "deny-range 192.168.10.1 192.168.10.20 inside the DHCP pool"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-06",
@@ -110,9 +219,14 @@
       "prompt": "At what default fraction/percentage of a DHCPv4 lease time T (T1 renewal timer) does a client first attempt unicast `DHCPREQUEST` renewal directly with its issuing server? Enter the percentage integer.",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc2131"],
+      "sourceIds": [
+        "rfc2131"
+      ],
       "explanation": "Per RFC 2131, T1 defaults to 50% (0.5 * lease time) and T2 (rebinding broadcast) defaults to 87.5%.",
-      "answer": { "format": "integer", "value": "50" }
+      "answer": {
+        "format": "integer",
+        "value": "50"
+      }
     },
     {
       "id": "t-dd-07",
@@ -120,16 +234,34 @@
       "prompt": "What combination of IPv6 Router Advertisement (RA) flags tells hosts to use SLAAC for their `/64` IPv6 address while querying a stateless DHCPv6 server only for DNS servers and domain search lists?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc8415"],
-      "relatedLabIds": ["PTL-0037"],
+      "sourceIds": [
+        "rfc8415"
+      ],
+      "relatedLabIds": [
+        "PTL-0037"
+      ],
       "explanation": "Stateless DHCPv6 sets `A = 1` (use prefix for SLAAC), `M = 0` (do NOT get IPv6 address via stateful DHCPv6), and `O = 1` (fetch other config like DNS from DHCPv6).",
       "options": [
-        { "id": "a", "text": "A=1, M=0, O=1" },
-        { "id": "b", "text": "A=0, M=1, O=1" },
-        { "id": "c", "text": "A=1, M=0, O=0" },
-        { "id": "d", "text": "A=0, M=0, O=0" }
+        {
+          "id": "c",
+          "text": "A=1, M=0, O=0"
+        },
+        {
+          "id": "a",
+          "text": "A=1, M=0, O=1"
+        },
+        {
+          "id": "b",
+          "text": "A=0, M=1, O=1"
+        },
+        {
+          "id": "d",
+          "text": "A=0, M=0, O=0"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-08",
@@ -137,15 +269,31 @@
       "prompt": "Which DHCPv6 multicast address do IPv6 clients target to locate local DHCPv6 servers and relay agents (`All_DHCP_Relay_Agents_and_Servers`)?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["rfc8415"],
+      "sourceIds": [
+        "rfc8415"
+      ],
       "explanation": "RFC 8415 designates link-scoped multicast address `ff02::1:2` for all DHCPv6 relay agents and servers.",
       "options": [
-        { "id": "a", "text": "ff02::1:2" },
-        { "id": "b", "text": "ff02::1" },
-        { "id": "c", "text": "ff02::2" },
-        { "id": "d", "text": "ff02::5" }
+        {
+          "id": "d",
+          "text": "ff02::5"
+        },
+        {
+          "id": "b",
+          "text": "ff02::1"
+        },
+        {
+          "id": "c",
+          "text": "ff02::2"
+        },
+        {
+          "id": "a",
+          "text": "ff02::1:2"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-09",
@@ -153,26 +301,64 @@
       "prompt": "Match each DNS Resource Record (RR) type to what it maps or identifies.",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc1035"],
+      "sourceIds": [
+        "rfc1035"
+      ],
       "explanation": "A maps hostname to IPv4, AAAA maps hostname to IPv6, CNAME creates a hostname alias, and PTR supports reverse IP-to-hostname lookups.",
       "left": [
-        { "id": "p1", "text": "A" },
-        { "id": "p2", "text": "AAAA" },
-        { "id": "p3", "text": "CNAME" },
-        { "id": "p4", "text": "PTR" }
+        {
+          "id": "p1",
+          "text": "A"
+        },
+        {
+          "id": "p2",
+          "text": "AAAA"
+        },
+        {
+          "id": "p3",
+          "text": "CNAME"
+        },
+        {
+          "id": "p4",
+          "text": "PTR"
+        }
       ],
       "right": [
-        { "id": "c1", "text": "Hostname to 32-bit IPv4 address" },
-        { "id": "c2", "text": "Hostname to 128-bit IPv6 address" },
-        { "id": "c3", "text": "Alias name to canonical domain name" },
-        { "id": "c4", "text": "Reverse lookup (IP address to hostname)" }
+        {
+          "id": "c1",
+          "text": "Hostname to 32-bit IPv4 address"
+        },
+        {
+          "id": "c2",
+          "text": "Hostname to 128-bit IPv6 address"
+        },
+        {
+          "id": "c3",
+          "text": "Alias name to canonical domain name"
+        },
+        {
+          "id": "c4",
+          "text": "Reverse lookup (IP address to hostname)"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "p1", "rightId": "c1" },
-          { "leftId": "p2", "rightId": "c2" },
-          { "leftId": "p3", "rightId": "c3" },
-          { "leftId": "p4", "rightId": "c4" }
+          {
+            "leftId": "p1",
+            "rightId": "c1"
+          },
+          {
+            "leftId": "p2",
+            "rightId": "c2"
+          },
+          {
+            "leftId": "p3",
+            "rightId": "c3"
+          },
+          {
+            "leftId": "p4",
+            "rightId": "c4"
+          }
         ]
       }
     },
@@ -182,15 +368,31 @@
       "prompt": "Which transport protocol and port carries standard DNS queries for normal hostname resolution (messages <= 512 bytes), and when does DNS typically fall back to TCP port 53?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc1035"],
+      "sourceIds": [
+        "rfc1035"
+      ],
       "explanation": "Standard DNS queries use UDP port 53; zone transfers (AXFR/IXFR) and truncated responses larger than UDP limits switch to TCP port 53.",
       "options": [
-        { "id": "a", "text": "UDP 53 normally; TCP 53 for zone transfers and large/truncated responses" },
-        { "id": "b", "text": "TCP 53 always; UDP 53 only for email MX lookups" },
-        { "id": "c", "text": "UDP 69 normally; TCP 80 for reverse lookups" },
-        { "id": "d", "text": "UDP 123 normally; UDP 5353 only on routers" }
+        {
+          "id": "d",
+          "text": "UDP 123 normally; UDP 5353 only on routers"
+        },
+        {
+          "id": "c",
+          "text": "UDP 69 normally; TCP 80 for reverse lookups"
+        },
+        {
+          "id": "a",
+          "text": "UDP 53 normally; TCP 53 for zone transfers and large/truncated responses"
+        },
+        {
+          "id": "b",
+          "text": "TCP 53 always; UDP 53 only for email MX lookups"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-11",
@@ -198,16 +400,34 @@
       "prompt": "What DHCP Snooping port setting is required on the switch uplink leading toward an authorized DHCP server while user host ports remain untrusted?",
       "points": 1,
       "difficulty": "intermediate",
-      "sourceIds": ["cisco-svc"],
-      "relatedLabIds": ["PTL-0038"],
+      "sourceIds": [
+        "cisco-svc"
+      ],
+      "relatedLabIds": [
+        "PTL-0038"
+      ],
       "explanation": "By default all ports are untrusted when DHCP Snooping is enabled, dropping `DHCPOFFER`/`DHCPACK`. Only links toward legitimate DHCP servers/relays should have `ip dhcp snooping trust`.",
       "options": [
-        { "id": "a", "text": "ip dhcp snooping trust on the uplink toward the legitimate DHCP server" },
-        { "id": "b", "text": "ip dhcp snooping trust on every workstation access port" },
-        { "id": "c", "text": "no ip dhcp snooping verify mac-address on the server NIC" },
-        { "id": "d", "text": "switchport mode dynamic auto on the router link" }
+        {
+          "id": "d",
+          "text": "switchport mode dynamic auto on the router link"
+        },
+        {
+          "id": "a",
+          "text": "ip dhcp snooping trust on the uplink toward the legitimate DHCP server"
+        },
+        {
+          "id": "c",
+          "text": "no ip dhcp snooping verify mac-address on the server NIC"
+        },
+        {
+          "id": "b",
+          "text": "ip dhcp snooping trust on every workstation access port"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-12",
@@ -215,15 +435,31 @@
       "prompt": "Which Cisco IOS command configures a router CLI prompt to query a DNS server at `192.0.2.53` when administrators type hostnames (`ping web1`)?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-svc"],
+      "sourceIds": [
+        "cisco-svc"
+      ],
       "explanation": "`ip domain-lookup` (enabled by default unless disabled) plus `ip name-server 192.0.2.53` resolves hostnames via that DNS server.",
       "options": [
-        { "id": "a", "text": "ip name-server 192.0.2.53 (with ip domain-lookup active)" },
-        { "id": "b", "text": "dns-server 192.0.2.53 in line vty 0 4" },
-        { "id": "c", "text": "ip helper-address 192.0.2.53 globally" },
-        { "id": "d", "text": "ip default-gateway 192.0.2.53" }
+        {
+          "id": "c",
+          "text": "ip helper-address 192.0.2.53 globally"
+        },
+        {
+          "id": "b",
+          "text": "dns-server 192.0.2.53 in line vty 0 4"
+        },
+        {
+          "id": "a",
+          "text": "ip name-server 192.0.2.53 (with ip domain-lookup active)"
+        },
+        {
+          "id": "d",
+          "text": "ip default-gateway 192.0.2.53"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-13",
@@ -231,15 +467,31 @@
       "prompt": "Which DHCPv4 pool command supplies the subnet router IP address (`default-router`) to wireless and wired clients?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-svc"],
+      "sourceIds": [
+        "cisco-svc"
+      ],
       "explanation": "Inside `ip dhcp pool <NAME>`, `default-router <ip>` configures DHCP option 3 (default gateway).",
       "options": [
-        { "id": "a", "text": "default-router 192.168.10.1" },
-        { "id": "b", "text": "ip default-gateway 192.168.10.1" },
-        { "id": "c", "text": "next-hop 192.168.10.1" },
-        { "id": "d", "text": "ip helper-address 192.168.10.1" }
+        {
+          "id": "b",
+          "text": "ip default-gateway 192.168.10.1"
+        },
+        {
+          "id": "d",
+          "text": "ip helper-address 192.168.10.1"
+        },
+        {
+          "id": "c",
+          "text": "next-hop 192.168.10.1"
+        },
+        {
+          "id": "a",
+          "text": "default-router 192.168.10.1"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-14",
@@ -247,15 +499,31 @@
       "prompt": "If a Windows workstation shows an IPv4 address of `169.254.42.19/16`, what does that indicate about DHCPv4?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["rfc2131"],
+      "sourceIds": [
+        "rfc2131"
+      ],
       "explanation": "`169.254.0.0/16` (RFC 3927 APIPA / IPv4 Link-Local) is self-assigned when DHCPDISCOVER receives no DHCPOFFER from any reachable DHCP server.",
       "options": [
-        { "id": "a", "text": "DHCP failed to obtain a lease and the host fell back to APIPA (169.254.0.0/16)" },
-        { "id": "b", "text": "The host received a Carrier-Grade NAT lease from an ISP" },
-        { "id": "c", "text": "DNS resolution succeeded but ARP failed" },
-        { "id": "d", "text": "IPv6 SLAAC assigned an IPv4-mapped address" }
+        {
+          "id": "c",
+          "text": "DNS resolution succeeded but ARP failed"
+        },
+        {
+          "id": "d",
+          "text": "IPv6 SLAAC assigned an IPv4-mapped address"
+        },
+        {
+          "id": "b",
+          "text": "The host received a Carrier-Grade NAT lease from an ISP"
+        },
+        {
+          "id": "a",
+          "text": "DHCP failed to obtain a lease and the host fell back to APIPA (169.254.0.0/16)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "t-dd-15",
@@ -263,15 +531,31 @@
       "prompt": "Which Cisco IOS command verifies active DHCPv4 client IP-to-MAC address leases currently handed out by a router functioning as a DHCP server?",
       "points": 1,
       "difficulty": "beginner",
-      "sourceIds": ["cisco-svc"],
+      "sourceIds": [
+        "cisco-svc"
+      ],
       "explanation": "`show ip dhcp binding` lists leased IPv4 addresses, client MAC/Client-IDs, expiration times, and lease types.",
       "options": [
-        { "id": "a", "text": "show ip dhcp binding" },
-        { "id": "b", "text": "show ip dhcp pool" },
-        { "id": "c", "text": "show ip nat translations" },
-        { "id": "d", "text": "show hosts" }
+        {
+          "id": "c",
+          "text": "show ip nat translations"
+        },
+        {
+          "id": "d",
+          "text": "show hosts"
+        },
+        {
+          "id": "a",
+          "text": "show ip dhcp binding"
+        },
+        {
+          "id": "b",
+          "text": "show ip dhcp pool"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

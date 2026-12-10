@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "skills-inter-vlan",
   "slug": "skills-inter-vlan",
@@ -16,7 +16,7 @@
   "sources": {
     "cisco-roas": {
       "title": "Cisco IOS Inter-VLAN Routing Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg.html"
     }
   },
   "relatedLabIds": [
@@ -171,7 +171,7 @@
       "id": "sk-iv-03",
       "type": "structured",
       "scenarioId": "sk-iv",
-      "prompt": "Task 3: When migrating inter-VLAN routing from Router-on-a-Stick to a Catalyst Layer 3 switch (MLS-1), identify the three essential steps on MLS-1.",
+      "prompt": "Task 3: When migrating inter-VLAN routing from Router-on-a-Stick to a Catalyst Layer 3 switch (MLS-1), identify the three essential steps to route VLAN 20 (`192.168.20.0/24`, using `.1` as the SVI gateway).",
       "points": 3,
       "difficulty": "intermediate",
       "sourceIds": [
@@ -211,7 +211,10 @@
         "alternatives": {
           "svi": [
             "interface vlan 20",
-            "int vlan 20"
+            "int vlan 20",
+            "interface vlan20",
+            "int vlan20",
+            "int Vlan20"
           ]
         }
       }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 2,
   "status": "published",
   "id": "ensa-practice-1",
   "slug": "ensa-practice-1",
@@ -15,36 +15,880 @@
   "sourceAccessDate": "2026-12-09",
   "provenance": "Independently authored from RFC 2328, RFC 3022 (NAPT), and Cisco IOS enterprise routing/security docs (unofficial ENSA alignment).",
   "sources": {
-    "rfc2328": { "title": "RFC 2328 OSPF Version 2", "url": "https://www.rfc-editor.org/info/rfc2328" },
-    "cisco-ensa": { "title": "Cisco IOS Enterprise Routing, ACL & NAT Guides", "url": "https://www.cisco.com/c/en/us/support/index.html" }
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "cisco-ensa": {
+      "title": "Cisco IOS Enterprise Routing, ACL & NAT Guides",
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"
+    },
+    "cisco-ospf": {
+      "title": "Cisco IOS XE OSPF Configuration Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"
+    },
+    "rfc4116": {
+      "title": "RFC 4116 IPv4 Multihoming Practices",
+      "url": "https://www.rfc-editor.org/info/rfc4116"
+    },
+    "rfc3031": {
+      "title": "RFC 3031 Multiprotocol Label Switching Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc3031"
+    },
+    "rfc3032": {
+      "title": "RFC 3032 MPLS Label Stack Encoding",
+      "url": "https://www.rfc-editor.org/info/rfc3032"
+    }
   },
-  "relatedLabIds": ["PTL-0011", "PTL-0013", "PTL-0020", "PTL-0021", "PTL-0051"],
-  "relatedToolSlugs": ["ospf-cost-calculator", "cisco-acl-generator"],
+  "relatedLabIds": [
+    "PTL-0011",
+    "PTL-0013",
+    "PTL-0020",
+    "PTL-0021",
+    "PTL-0051"
+  ],
+  "relatedToolSlugs": [
+    "ospf-cost-calculator",
+    "cisco-acl-generator"
+  ],
   "items": [
-    { "id": "ensa1-01", "type": "single", "prompt": "In OSPFv2, what packet type is sent every 10 seconds (on broadcast/P2P links) to discover neighbors and maintain adjacency liveness?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc2328"], "relatedLabIds": ["PTL-0011"], "explanation": "OSPF Type 1 Hello packets discover neighbors and act as keepalives (default Hello 10s, Dead 40s on broadcast and point-to-point links).", "options": [{ "id": "a", "text": "Hello (Type 1)" }, { "id": "b", "text": "Database Description (Type 2)" }, { "id": "c", "text": "Link State Request (Type 3)" }, { "id": "d", "text": "Link State Acknowledgment (Type 5)" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-02", "type": "single", "prompt": "How can an administrator verify the OSPF Router ID, configured passive interfaces, and reference bandwidth in one command?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0011", "PTL-0030"], "explanation": "'show ip protocols' summarizes routing process parameters including OSPF Router ID, reference bandwidth, advertised networks, and passive interfaces.", "options": [{ "id": "a", "text": "show ip protocols" }, { "id": "b", "text": "show ip ospf neighbor" }, { "id": "c", "text": "show ip route connected" }, { "id": "d", "text": "show interfaces brief" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-03", "type": "single", "prompt": "On a point-to-point serial or Ethernet OSPF link configured with 'ip ospf network point-to-point', what is the neighbor state shown in 'show ip ospf neighbor' when healthy?", "points": 1, "difficulty": "beginner", "sourceIds": ["rfc2328"], "explanation": "Point-to-point links skip DR/BDR election and show state 'FULL/  -' (dash instead of DR/BDR/DROTHER).", "options": [{ "id": "a", "text": "FULL/  -" }, { "id": "b", "text": "2WAY/DROTHER" }, { "id": "c", "text": "EXSTART/BDR" }, { "id": "d", "text": "INIT/DR" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-04", "type": "single", "prompt": "An administrator configures 'ip ospf cost 50' directly under interface Gi0/1 on R1. How does this affect OSPF cost calculation on Gi0/1?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "relatedToolSlugs": ["ospf-cost-calculator"], "explanation": "Explicit 'ip ospf cost <value>' on an interface overrides the auto-cost reference-bandwidth calculation for that specific interface.", "options": [{ "id": "a", "text": "Explicit 'ip ospf cost 50' overrides the auto-cost formula on Gi0/1" }, { "id": "b", "text": "IOS adds 50 on top of the auto-cost value" }, { "id": "c", "text": "Auto-cost reference-bandwidth always overrides interface cost" }, { "id": "d", "text": "Gi0/1 enters passive mode" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-05", "type": "single", "prompt": "In OSPFv2, which authentication configuration enables HMAC-SHA or MD5 message-digest authentication on an interface?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "'ip ospf message-digest-key <id> md5 <key>' paired with 'ip ospf authentication message-digest' (or 'area 0 authentication message-digest') authenticates OSPF packets.", "options": [{ "id": "a", "text": "ip ospf authentication message-digest with ip ospf message-digest-key" }, { "id": "b", "text": "ip ospf priority 255" }, { "id": "c", "text": "ip access-group OSPF in" }, { "id": "d", "text": "transport input ssh" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-06", "type": "single", "prompt": "What does an extended ACL entry 'permit tcp any host 203.0.113.5 range 80 81' match?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "explanation": "The 'range 80 81' operator matches destination TCP ports 80 and 81 toward host 203.0.113.5.", "options": [{ "id": "a", "text": "TCP packets from any source to 203.0.113.5 with destination port 80 or 81" }, { "id": "b", "text": "Any IP packet with source port 80 or 81" }, { "id": "c", "text": "Only ICMP echo traffic to 203.0.113.5" }, { "id": "d", "text": "UDP ports 80 through 81 from 203.0.113.5 only" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-07", "type": "single", "prompt": "What numerical range identifies standard IPv4 numbered ACLs versus extended IPv4 numbered ACLs on Cisco IOS?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0013"], "explanation": "Standard numbered IPv4 ACLs use 1–99 (and 1300–1999); extended numbered IPv4 ACLs use 100–199 (and 2000–2699).", "options": [{ "id": "a", "text": "Standard: 1–99 (1300–1999); Extended: 100–199 (2000–2699)" }, { "id": "b", "text": "Standard: 100–199; Extended: 1–99" }, { "id": "c", "text": "Standard: 1–10; Extended: 11–50" }, { "id": "d", "text": "Standard: 200–299; Extended: 300–399" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-08", "type": "single", "prompt": "What happens if an engineer writes an ACL containing only 'deny host 192.168.1.50' and forgets to add 'permit any' at the bottom before applying it inbound on Gi0/0?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0041"], "explanation": "Because every ACL ends with an implicit 'deny any', an ACL with only deny statements drops 100% of traffic on that interface.", "options": [{ "id": "a", "text": "All IPv4 traffic entering Gi0/0 is dropped due to the implicit deny any" }, { "id": "b", "text": "Only 192.168.1.50 is dropped and everyone else passes" }, { "id": "c", "text": "IOS rejects the 'ip access-group' command" }, { "id": "d", "text": "Only UDP traffic is dropped" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-09", "type": "single", "prompt": "How many distinct ACLs can be applied simultaneously per interface, per Layer 3 protocol (such as IPv4), and per direction (inbound vs outbound)?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "explanation": "Cisco IOS follows the rule of one ACL per interface, per protocol (e.g., IPv4), per direction (one inbound, one outbound).", "options": [{ "id": "a", "text": "One inbound and one outbound IPv4 ACL per interface" }, { "id": "b", "text": "Unlimited inbound ACLs per interface" }, { "id": "c", "text": "One ACL total across the entire router" }, { "id": "d", "text": "Only outbound ACLs are permitted on routers" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-10", "type": "single", "prompt": "In NAT terminology, what does 'Outside Global' refer to?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "Outside Global is the actual public IP address assigned to a destination host on the external internet.", "options": [{ "id": "a", "text": "The public IP address assigned to a remote host on the outside network" }, { "id": "b", "text": "The private IP address of an internal workstation" }, { "id": "c", "text": "The translated public IP of an internal host" }, { "id": "d", "text": "The router's loopback management IP" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-11", "type": "single", "prompt": "Which command creates a Dynamic NAT pool named PUB-POOL spanning 203.0.113.10 through 203.0.113.14 with a /29 mask?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "'ip nat pool PUB-POOL 203.0.113.10 203.0.113.14 netmask 255.255.255.248' defines the pool range and mask.", "options": [{ "id": "a", "text": "ip nat pool PUB-POOL 203.0.113.10 203.0.113.14 netmask 255.255.255.248" }, { "id": "b", "text": "ip nat inside source pool PUB-POOL 203.0.113.10/29" }, { "id": "c", "text": "ip dhcp pool PUB-POOL 203.0.113.10 203.0.113.14" }, { "id": "d", "text": "access-list PUB-POOL permit 203.0.113.10 0.0.0.7" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-12", "type": "single", "prompt": "Why does an enterprise WAN design sometimes deploy dual-homed internet circuits to two different ISPs rather than two links to one ISP?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "explanation": "Dual-homed multi-ISP connectivity eliminates single points of failure at the service provider level (ISP backbone outage or peering failure).", "options": [{ "id": "a", "text": "Eliminates single-provider outage risk by maintaining connectivity if one ISP fails" }, { "id": "b", "text": "Removes the need for NAT or firewalls" }, { "id": "c", "text": "Allows both ISPs to share the same private 10.0.0.0/8 public block" }, { "id": "d", "text": "Doubles Ethernet MTU to 9000 across the public internet" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-13", "type": "single", "prompt": "Which WAN technology uses MPLS labels (Shim headers between Layer 2 and Layer 3) to forward enterprise VPN traffic across a service provider core?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "MPLS (Multiprotocol Label Switching) attaches short fixed-length labels between Layer 2 and Layer 3 headers to switch packets across provider LSRs.", "options": [{ "id": "a", "text": "MPLS" }, { "id": "b", "text": "PPPoE" }, { "id": "c", "text": "CAPWAP" }, { "id": "d", "text": "DTP" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-14", "type": "single", "prompt": "What limitation of plain GRE (Generic Routing Encapsulation) tunnels motivates combining GRE with IPsec (GRE over IPsec)?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "GRE supports multicast/broadcast routing updates (like OSPF) across tunnels, but provides NO encryption; wrapping GRE inside IPsec ESP adds strong confidentiality and integrity.", "options": [{ "id": "a", "text": "GRE encapsulates multicast/routing traffic but provides no encryption without IPsec" }, { "id": "b", "text": "GRE cannot carry IPv4 packets" }, { "id": "c", "text": "GRE drops all TCP traffic" }, { "id": "d", "text": "IPsec cannot encrypt unicast packets without GRE" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-15", "type": "single", "prompt": "In a three-legged perimeter firewall/router design (Inside, DMZ, Outside), why must traffic initiated from the DMZ toward the Inside corporate LAN be strictly denied or tightly restricted?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0051"], "explanation": "DMZ servers are exposed to the public internet and represent a higher compromise risk; denying DMZ-to-Inside initiation prevents a compromised web server from pivoting into internal corporate hosts.", "options": [{ "id": "a", "text": "To prevent a compromised internet-facing DMZ server from pivoting into internal corporate networks" }, { "id": "b", "text": "Because DMZ servers use private MAC addresses" }, { "id": "c", "text": "So external internet users can SSH directly into Inside workstations" }, { "id": "d", "text": "Because NAT cannot translate DMZ addresses" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-16", "type": "single", "prompt": "When running OSPF across a GRE tunnel interface Tunnel0, why might OSPF adjacencies flap or routes disappear if the tunnel destination is learned through the tunnel itself?", "points": 1, "difficulty": "advanced", "sourceIds": ["cisco-ensa"], "explanation": "Recursive routing occurs when the router tries to reach the GRE tunnel's underlay endpoint via the Tunnel0 interface itself, causing the tunnel to collapse and flap repeatedly.", "options": [{ "id": "a", "text": "Recursive routing instability when the tunnel endpoint IP routes through Tunnel0 itself" }, { "id": "b", "text": "GRE tunnels always drop OSPF multicast 224.0.0.5" }, { "id": "c", "text": "Tunnel0 requires an 802.1Q VLAN tag" }, { "id": "d", "text": "OSPF cannot run on /30 tunnel subnets" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-17", "type": "single", "prompt": "What does 'ip access-list resequence CORP_ACL 10 10' perform on a Cisco IOS router?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "Resequences all ACEs in named ACL CORP_ACL starting at sequence 10 and incrementing by 10 (10, 20, 30...), leaving room to insert new rules cleanly.", "options": [{ "id": "a", "text": "Renumbers ACE sequence numbers starting at 10 in increments of 10" }, { "id": "b", "text": "Sorts rules alphabetically by hostname" }, { "id": "c", "text": "Deletes every tenth rule" }, { "id": "d", "text": "Clears ACL hit counters" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-18", "type": "single", "prompt": "Which OSPF packet type contains a complete copy of a requested Link State Advertisement (LSA) sent to synchronize databases?", "points": 1, "difficulty": "intermediate", "sourceIds": ["rfc2328"], "explanation": "Link State Update (LSU, Type 4) carries one or more full LSAs; DBD (Type 2) carries only LSA headers.", "options": [{ "id": "a", "text": "Link State Update (LSU, Type 4)" }, { "id": "b", "text": "Database Description (DBD, Type 2)" }, { "id": "c", "text": "Hello (Type 1)" }, { "id": "d", "text": "Link State Request (LSR, Type 3)" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-19", "type": "single", "prompt": "When configuring Port Address Translation (PAT) with 'ip nat inside source list 1 interface Gi0/1 overload', why is 'overload' mandatory?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0020"], "explanation": "Without 'overload', IOS tries 1-to-1 translation and allows only a single internal host to use Gi0/1's IP at a time; 'overload' multiplexes thousands of sessions via Layer 4 port numbers.", "options": [{ "id": "a", "text": "Enables many-to-one port multiplexing so multiple internal hosts share Gi0/1's single public IP" }, { "id": "b", "text": "Doubles WAN link bandwidth" }, { "id": "c", "text": "Forces IPsec encryption on every NAT session" }, { "id": "d", "text": "Allows external hosts to initiate connections to all internal PCs" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-20", "type": "single", "prompt": "In SD-WAN compared to legacy MPLS-only WAN architectures, what operational advantage comes from application-aware routing over multiple transports (MPLS + broadband internet + LTE)?", "points": 1, "difficulty": "intermediate", "sourceIds": ["cisco-ensa"], "explanation": "SD-WAN continuously measures loss, latency, and jitter per WAN transport and steers critical apps (e.g., voice/SaaS) dynamically onto the healthiest path rather than idling backup circuits.", "options": [{ "id": "a", "text": "Active-active path steering based on real-time packet loss, latency, and jitter SLA policies" }, { "id": "b", "text": "Eliminates IP routing tables on branch edge devices" }, { "id": "c", "text": "Requires every branch to use identical broadband ISPs" }, { "id": "d", "text": "Disables encryption across internet links" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-21", "type": "single", "prompt": "An ACL ACE 'permit tcp 10.0.0.0 0.0.0.255 host 192.168.50.10 eq 22' matches packets with what destination?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedToolSlugs": ["cisco-acl-generator"], "explanation": "Source is 10.0.0.0/24; destination is the single host 192.168.50.10 on TCP port 22 (SSH).", "options": [{ "id": "a", "text": "Host 192.168.50.10 on TCP port 22 (SSH)" }, { "id": "b", "text": "All hosts in 192.168.50.0/24 on UDP port 22" }, { "id": "c", "text": "Any destination except 192.168.50.10" }, { "id": "d", "text": "Host 10.0.0.22 on TCP port 50" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-22", "type": "single", "prompt": "What command verifies OSPFv2 timers, network type, DR/BDR IPs, and interface cost specifically on interface Gi0/0?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0031"], "explanation": "'show ip ospf interface Gi0/0' prints area, Router ID, network type, cost, Hello/Dead timers, DR/BDR, and adjacent neighbor count.", "options": [{ "id": "a", "text": "show ip ospf interface Gi0/0" }, { "id": "b", "text": "show ip route ospf" }, { "id": "c", "text": "show ip ospf database-only" }, { "id": "d", "text": "show interfaces Gi0/0 switchport" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-23", "type": "single", "prompt": "In an IPv4 extended ACL, what does 'any' expand to?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "explanation": "'any' is shorthand for '0.0.0.0 255.255.255.255' (all bits ignored -> matches every IPv4 address).", "options": [{ "id": "a", "text": "0.0.0.0 255.255.255.255" }, { "id": "b", "text": "255.255.255.255 0.0.0.0" }, { "id": "c", "text": "0.0.0.0 0.0.0.0" }, { "id": "d", "text": "127.0.0.0 0.255.255.255" }], "answer": { "optionId": "a" } },
-    { "id": "ensa1-24", "type": "multi", "prompt": "Which two statements accurately characterize DMVPN (Dynamic Multipoint VPN)?", "points": 1, "difficulty": "advanced", "sourceIds": ["cisco-ensa"], "explanation": "DMVPN combines multipoint GRE (mGRE), NHRP (Next Hop Resolution Protocol), and IPsec to dynamically build direct spoke-to-spoke tunnels on demand without pre-configuring static full-mesh point-to-point configs.", "options": [{ "id": "a", "text": "Uses mGRE, NHRP, and IPsec to establish dynamic spoke-to-spoke tunnels" }, { "id": "b", "text": "Reduces hub-router configuration overhead when adding new branch spokes" }, { "id": "c", "text": "Operates exclusively at Layer 2 using DTP" }, { "id": "d", "text": "Prohibits dynamic routing protocols like OSPF or EIGRP" }], "selectCount": 2, "answer": { "optionIds": ["a", "b"] } },
-    { "id": "ensa1-25", "type": "single", "prompt": "Which Cisco IOS command disables CDP globally across all router interfaces to reduce unnecessary topology information leakage on edge routers?", "points": 1, "difficulty": "beginner", "sourceIds": ["cisco-ensa"], "relatedLabIds": ["PTL-0024"], "explanation": "'no cdp run' disables CDP globally on the device; 'no cdp enable' disables CDP on an individual interface.", "options": [{ "id": "a", "text": "no cdp run" }, { "id": "b", "text": "no cdp neighbors" }, { "id": "c", "text": "cdp holdtime 0" }, { "id": "d", "text": "no lldp run-global" }], "answer": { "optionId": "a" } }
+    {
+      "id": "ensa1-01",
+      "type": "single",
+      "prompt": "In OSPFv2, what packet type is sent every 10 seconds (on broadcast/P2P links) to discover neighbors and maintain adjacency liveness?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc2328"
+      ],
+      "relatedLabIds": [
+        "PTL-0011"
+      ],
+      "explanation": "OSPF Type 1 Hello packets discover neighbors and act as keepalives (default Hello 10s, Dead 40s on broadcast and point-to-point links).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hello (Type 1)"
+        },
+        {
+          "id": "c",
+          "text": "Link State Request (Type 3)"
+        },
+        {
+          "id": "b",
+          "text": "Database Description (Type 2)"
+        },
+        {
+          "id": "d",
+          "text": "Link State Acknowledgment (Type 5)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-02",
+      "type": "single",
+      "prompt": "How can an administrator verify the OSPF Router ID, configured passive interfaces, and reference bandwidth in one command?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0011",
+        "PTL-0030"
+      ],
+      "explanation": "'show ip protocols' summarizes routing process parameters including OSPF Router ID, reference bandwidth, advertised networks, and passive interfaces.",
+      "options": [
+        {
+          "id": "c",
+          "text": "show ip route connected"
+        },
+        {
+          "id": "d",
+          "text": "show interfaces brief"
+        },
+        {
+          "id": "b",
+          "text": "show ip ospf neighbor"
+        },
+        {
+          "id": "a",
+          "text": "show ip protocols"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-03",
+      "type": "single",
+      "prompt": "On a point-to-point serial or Ethernet OSPF link configured with 'ip ospf network point-to-point', what is the neighbor state shown in 'show ip ospf neighbor' when healthy?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc2328"
+      ],
+      "explanation": "Point-to-point links skip DR/BDR election and show state 'FULL/  -' (dash instead of DR/BDR/DROTHER).",
+      "options": [
+        {
+          "id": "d",
+          "text": "INIT/DR"
+        },
+        {
+          "id": "c",
+          "text": "EXSTART/BDR"
+        },
+        {
+          "id": "a",
+          "text": "FULL/  -"
+        },
+        {
+          "id": "b",
+          "text": "2WAY/DROTHER"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-04",
+      "type": "single",
+      "prompt": "An administrator configures 'ip ospf cost 50' directly under interface Gi0/1 on R1. How does this affect OSPF cost calculation on Gi0/1?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedToolSlugs": [
+        "ospf-cost-calculator"
+      ],
+      "explanation": "Explicit 'ip ospf cost <value>' on an interface overrides the auto-cost reference-bandwidth calculation for that specific interface.",
+      "options": [
+        {
+          "id": "b",
+          "text": "IOS adds 50 on top of the auto-cost value"
+        },
+        {
+          "id": "c",
+          "text": "Auto-cost reference-bandwidth always overrides interface cost"
+        },
+        {
+          "id": "d",
+          "text": "Gi0/1 enters passive mode"
+        },
+        {
+          "id": "a",
+          "text": "Explicit 'ip ospf cost 50' overrides the auto-cost formula on Gi0/1"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-05",
+      "type": "single",
+      "prompt": "In OSPFv2, which authentication configuration enables MD5 message-digest authentication on an interface?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ospf",
+        "rfc2328"
+      ],
+      "explanation": "'ip ospf message-digest-key <id> md5 <key>' paired with 'ip ospf authentication message-digest' (or 'area 0 authentication message-digest') authenticates OSPF packets.",
+      "options": [
+        {
+          "id": "b",
+          "text": "ip ospf priority 255"
+        },
+        {
+          "id": "d",
+          "text": "transport input ssh"
+        },
+        {
+          "id": "c",
+          "text": "ip access-group OSPF in"
+        },
+        {
+          "id": "a",
+          "text": "ip ospf authentication message-digest with ip ospf message-digest-key"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-06",
+      "type": "single",
+      "prompt": "What does an extended ACL entry 'permit tcp any host 203.0.113.5 range 80 81' match?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "The 'range 80 81' operator matches destination TCP ports 80 and 81 toward host 203.0.113.5.",
+      "options": [
+        {
+          "id": "d",
+          "text": "UDP ports 80 through 81 from 203.0.113.5 only"
+        },
+        {
+          "id": "b",
+          "text": "Any IP packet with source port 80 or 81"
+        },
+        {
+          "id": "c",
+          "text": "Only ICMP echo traffic to 203.0.113.5"
+        },
+        {
+          "id": "a",
+          "text": "TCP packets from any source to 203.0.113.5 with destination port 80 or 81"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-07",
+      "type": "single",
+      "prompt": "What numerical range identifies standard IPv4 numbered ACLs versus extended IPv4 numbered ACLs on Cisco IOS?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0013"
+      ],
+      "explanation": "Standard numbered IPv4 ACLs use 1–99 (and 1300–1999); extended numbered IPv4 ACLs use 100–199 (and 2000–2699).",
+      "options": [
+        {
+          "id": "d",
+          "text": "Standard: 200–299; Extended: 300–399"
+        },
+        {
+          "id": "a",
+          "text": "Standard: 1–99 (1300–1999); Extended: 100–199 (2000–2699)"
+        },
+        {
+          "id": "c",
+          "text": "Standard: 1–10; Extended: 11–50"
+        },
+        {
+          "id": "b",
+          "text": "Standard: 100–199; Extended: 1–99"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-08",
+      "type": "single",
+      "prompt": "What happens if an engineer writes an ACL containing only 'deny host 192.168.1.50' and forgets to add 'permit any' at the bottom before applying it inbound on Gi0/0?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0041"
+      ],
+      "explanation": "Because every ACL ends with an implicit 'deny any', an ACL with only deny statements drops 100% of traffic on that interface.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Only 192.168.1.50 is dropped and everyone else passes"
+        },
+        {
+          "id": "d",
+          "text": "Only UDP traffic is dropped"
+        },
+        {
+          "id": "a",
+          "text": "All IPv4 traffic entering Gi0/0 is dropped due to the implicit deny any"
+        },
+        {
+          "id": "c",
+          "text": "IOS rejects the 'ip access-group' command"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-09",
+      "type": "single",
+      "prompt": "How many distinct ACLs can be applied simultaneously per interface, per Layer 3 protocol (such as IPv4), and per direction (inbound vs outbound)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "Cisco IOS follows the rule of one ACL per interface, per protocol (e.g., IPv4), per direction (one inbound, one outbound).",
+      "options": [
+        {
+          "id": "d",
+          "text": "Only outbound ACLs are permitted on routers"
+        },
+        {
+          "id": "b",
+          "text": "Unlimited inbound ACLs per interface"
+        },
+        {
+          "id": "c",
+          "text": "One ACL total across the entire router"
+        },
+        {
+          "id": "a",
+          "text": "One inbound and one outbound IPv4 ACL per interface"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-10",
+      "type": "single",
+      "prompt": "In NAT terminology, what does 'Outside Global' refer to?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "Outside Global is the actual public IP address assigned to a destination host on the external internet.",
+      "options": [
+        {
+          "id": "d",
+          "text": "The router's loopback management IP"
+        },
+        {
+          "id": "b",
+          "text": "The private IP address of an internal workstation"
+        },
+        {
+          "id": "a",
+          "text": "The public IP address assigned to a remote host on the outside network"
+        },
+        {
+          "id": "c",
+          "text": "The translated public IP of an internal host"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-11",
+      "type": "single",
+      "prompt": "Which command creates a Dynamic NAT pool named PUB-POOL spanning 203.0.113.10 through 203.0.113.14 with a /29 mask?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "'ip nat pool PUB-POOL 203.0.113.10 203.0.113.14 netmask 255.255.255.248' defines the pool range and mask.",
+      "options": [
+        {
+          "id": "d",
+          "text": "access-list PUB-POOL permit 203.0.113.10 0.0.0.7"
+        },
+        {
+          "id": "c",
+          "text": "ip dhcp pool PUB-POOL 203.0.113.10 203.0.113.14"
+        },
+        {
+          "id": "a",
+          "text": "ip nat pool PUB-POOL 203.0.113.10 203.0.113.14 netmask 255.255.255.248"
+        },
+        {
+          "id": "b",
+          "text": "ip nat inside source pool PUB-POOL 203.0.113.10/29"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-12",
+      "type": "single",
+      "prompt": "Why does an enterprise WAN design sometimes deploy multihomed internet circuits to two different ISPs rather than dual-homed links to a single ISP?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc4116",
+        "cisco-ensa"
+      ],
+      "explanation": "Multihomed multi-ISP connectivity eliminates single points of failure at the service provider level (ISP backbone outage or peering failure), whereas dual-homed links to one ISP still share a single provider.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminates single-provider outage risk by maintaining connectivity if one ISP fails"
+        },
+        {
+          "id": "b",
+          "text": "Removes the need for NAT or firewalls"
+        },
+        {
+          "id": "c",
+          "text": "Allows both ISPs to share the same private 10.0.0.0/8 public block"
+        },
+        {
+          "id": "d",
+          "text": "Doubles Ethernet MTU to 9000 across the public internet"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-13",
+      "type": "single",
+      "prompt": "Which WAN technology inserts short fixed-length label shim headers between Layer 2 and Layer 3 to forward enterprise VPN traffic across a service provider core?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc3031",
+        "rfc3032"
+      ],
+      "explanation": "MPLS (Multiprotocol Label Switching) attaches short fixed-length labels between Layer 2 and Layer 3 headers to switch packets across provider LSRs.",
+      "options": [
+        {
+          "id": "c",
+          "text": "CAPWAP"
+        },
+        {
+          "id": "a",
+          "text": "MPLS"
+        },
+        {
+          "id": "b",
+          "text": "PPPoE"
+        },
+        {
+          "id": "d",
+          "text": "DTP"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-14",
+      "type": "single",
+      "prompt": "What limitation of plain GRE (Generic Routing Encapsulation) tunnels motivates combining GRE with IPsec (GRE over IPsec)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "GRE supports multicast/broadcast routing updates (like OSPF) across tunnels, but provides NO encryption; wrapping GRE inside IPsec ESP adds strong confidentiality and integrity.",
+      "options": [
+        {
+          "id": "a",
+          "text": "GRE encapsulates multicast/routing traffic but provides no encryption without IPsec"
+        },
+        {
+          "id": "c",
+          "text": "GRE drops all TCP traffic"
+        },
+        {
+          "id": "d",
+          "text": "IPsec cannot encrypt unicast packets without GRE"
+        },
+        {
+          "id": "b",
+          "text": "GRE cannot carry IPv4 packets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-15",
+      "type": "single",
+      "prompt": "In a three-legged perimeter firewall/router design (Inside, DMZ, Outside), why must traffic initiated from the DMZ toward the Inside corporate LAN be strictly denied or tightly restricted?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0051"
+      ],
+      "explanation": "DMZ servers are exposed to the public internet and represent a higher compromise risk; denying DMZ-to-Inside initiation prevents a compromised web server from pivoting into internal corporate hosts.",
+      "options": [
+        {
+          "id": "a",
+          "text": "To prevent a compromised internet-facing DMZ server from pivoting into internal corporate networks"
+        },
+        {
+          "id": "d",
+          "text": "Because NAT cannot translate DMZ addresses"
+        },
+        {
+          "id": "c",
+          "text": "So external internet users can SSH directly into Inside workstations"
+        },
+        {
+          "id": "b",
+          "text": "Because DMZ servers use private MAC addresses"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-16",
+      "type": "single",
+      "prompt": "When running OSPF across a GRE tunnel interface Tunnel0, why might OSPF adjacencies flap or routes disappear if the tunnel destination is learned through the tunnel itself?",
+      "points": 1,
+      "difficulty": "advanced",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "Recursive routing occurs when the router tries to reach the GRE tunnel's underlay endpoint via the Tunnel0 interface itself, causing the tunnel to collapse and flap repeatedly.",
+      "options": [
+        {
+          "id": "b",
+          "text": "GRE tunnels always drop OSPF multicast 224.0.0.5"
+        },
+        {
+          "id": "c",
+          "text": "Tunnel0 requires an 802.1Q VLAN tag"
+        },
+        {
+          "id": "a",
+          "text": "Recursive routing instability when the tunnel endpoint IP routes through Tunnel0 itself"
+        },
+        {
+          "id": "d",
+          "text": "OSPF cannot run on /30 tunnel subnets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-17",
+      "type": "single",
+      "prompt": "What does 'ip access-list resequence CORP_ACL 10 10' perform on a Cisco IOS router?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "Resequences all ACEs in named ACL CORP_ACL starting at sequence 10 and incrementing by 10 (10, 20, 30...), leaving room to insert new rules cleanly.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Deletes every tenth rule"
+        },
+        {
+          "id": "a",
+          "text": "Renumbers ACE sequence numbers starting at 10 in increments of 10"
+        },
+        {
+          "id": "d",
+          "text": "Clears ACL hit counters"
+        },
+        {
+          "id": "b",
+          "text": "Sorts rules alphabetically by hostname"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-18",
+      "type": "single",
+      "prompt": "Which OSPF packet type contains a complete copy of a requested Link State Advertisement (LSA) sent to synchronize databases?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc2328"
+      ],
+      "explanation": "Link State Update (LSU, Type 4) carries one or more full LSAs; DBD (Type 2) carries only LSA headers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Link State Update (LSU, Type 4)"
+        },
+        {
+          "id": "c",
+          "text": "Hello (Type 1)"
+        },
+        {
+          "id": "d",
+          "text": "Link State Request (LSR, Type 3)"
+        },
+        {
+          "id": "b",
+          "text": "Database Description (DBD, Type 2)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-19",
+      "type": "single",
+      "prompt": "When configuring Port Address Translation (PAT) with 'ip nat inside source list 1 interface Gi0/1 overload', why is 'overload' mandatory?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0020"
+      ],
+      "explanation": "Without 'overload', IOS tries 1-to-1 translation and allows only a single internal host to use Gi0/1's IP at a time; 'overload' multiplexes thousands of sessions via Layer 4 port numbers.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Forces IPsec encryption on every NAT session"
+        },
+        {
+          "id": "a",
+          "text": "Enables many-to-one port multiplexing so multiple internal hosts share Gi0/1's single public IP"
+        },
+        {
+          "id": "b",
+          "text": "Doubles WAN link bandwidth"
+        },
+        {
+          "id": "d",
+          "text": "Allows external hosts to initiate connections to all internal PCs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-20",
+      "type": "single",
+      "prompt": "In SD-WAN compared to legacy MPLS-only WAN architectures, what operational advantage comes from application-aware routing over multiple transports (MPLS + broadband internet + LTE)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "SD-WAN continuously measures loss, latency, and jitter per WAN transport and steers critical apps (e.g., voice/SaaS) dynamically onto the healthiest path rather than idling backup circuits.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Eliminates IP routing tables on branch edge devices"
+        },
+        {
+          "id": "d",
+          "text": "Disables encryption across internet links"
+        },
+        {
+          "id": "c",
+          "text": "Requires every branch to use identical broadband ISPs"
+        },
+        {
+          "id": "a",
+          "text": "Active-active path steering based on real-time packet loss, latency, and jitter SLA policies"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-21",
+      "type": "single",
+      "prompt": "An ACL ACE 'permit tcp 10.0.0.0 0.0.0.255 host 192.168.50.10 eq 22' matches packets with what destination?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedToolSlugs": [
+        "cisco-acl-generator"
+      ],
+      "explanation": "Source is 10.0.0.0/24; destination is the single host 192.168.50.10 on TCP port 22 (SSH).",
+      "options": [
+        {
+          "id": "c",
+          "text": "Any destination except 192.168.50.10"
+        },
+        {
+          "id": "b",
+          "text": "All hosts in 192.168.50.0/24 on UDP port 22"
+        },
+        {
+          "id": "a",
+          "text": "Host 192.168.50.10 on TCP port 22 (SSH)"
+        },
+        {
+          "id": "d",
+          "text": "Host 10.0.0.22 on TCP port 50"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-22",
+      "type": "single",
+      "prompt": "What command verifies OSPFv2 timers, network type, DR/BDR IPs, and interface cost specifically on interface Gi0/0?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0031"
+      ],
+      "explanation": "'show ip ospf interface Gi0/0' prints area, Router ID, network type, cost, Hello/Dead timers, DR/BDR, and adjacent neighbor count.",
+      "options": [
+        {
+          "id": "a",
+          "text": "show ip ospf interface Gi0/0"
+        },
+        {
+          "id": "d",
+          "text": "show interfaces Gi0/0 switchport"
+        },
+        {
+          "id": "b",
+          "text": "show ip route ospf"
+        },
+        {
+          "id": "c",
+          "text": "show ip ospf database-only"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-23",
+      "type": "single",
+      "prompt": "In an IPv4 extended ACL, what does 'any' expand to?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "'any' is shorthand for '0.0.0.0 255.255.255.255' (all bits ignored -> matches every IPv4 address).",
+      "options": [
+        {
+          "id": "d",
+          "text": "127.0.0.0 0.255.255.255"
+        },
+        {
+          "id": "a",
+          "text": "0.0.0.0 255.255.255.255"
+        },
+        {
+          "id": "b",
+          "text": "255.255.255.255 0.0.0.0"
+        },
+        {
+          "id": "c",
+          "text": "0.0.0.0 0.0.0.0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ensa1-24",
+      "type": "multi",
+      "prompt": "Which two statements accurately characterize DMVPN (Dynamic Multipoint VPN)?",
+      "points": 1,
+      "difficulty": "advanced",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "explanation": "DMVPN combines multipoint GRE (mGRE), NHRP (Next Hop Resolution Protocol), and IPsec to dynamically build direct spoke-to-spoke tunnels on demand without pre-configuring static full-mesh point-to-point configs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uses mGRE, NHRP, and IPsec to establish dynamic spoke-to-spoke tunnels"
+        },
+        {
+          "id": "b",
+          "text": "Reduces hub-router configuration overhead when adding new branch spokes"
+        },
+        {
+          "id": "c",
+          "text": "Operates exclusively at Layer 2 using DTP"
+        },
+        {
+          "id": "d",
+          "text": "Prohibits dynamic routing protocols like OSPF or EIGRP"
+        }
+      ],
+      "selectCount": 2,
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "ensa1-25",
+      "type": "single",
+      "prompt": "Which Cisco IOS command disables CDP globally across all router interfaces to reduce unnecessary topology information leakage on edge routers?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ensa"
+      ],
+      "relatedLabIds": [
+        "PTL-0024"
+      ],
+      "explanation": "'no cdp run' disables CDP globally on the device; 'no cdp enable' disables CDP on an individual interface.",
+      "options": [
+        {
+          "id": "b",
+          "text": "no cdp neighbors"
+        },
+        {
+          "id": "a",
+          "text": "no cdp run"
+        },
+        {
+          "id": "d",
+          "text": "no lldp run-global"
+        },
+        {
+          "id": "c",
+          "text": "cdp holdtime 0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
   ]
 }

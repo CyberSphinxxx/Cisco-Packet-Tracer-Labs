@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v1-1-domain-2",
   "slug": "ccna-v1-1-domain-2",
@@ -20,11 +20,23 @@
     },
     "cisco-vlan": {
       "title": "Cisco Catalyst Switching VLAN and Trunk Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/support/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg.html"
     },
     "cisco-wlc": {
       "title": "Cisco Wireless LAN Controller Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/support/wireless/index.html"
+      "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg.html"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE 17 Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    },
+    "ieee8021ab": {
+      "title": "IEEE 802.1AB Link Layer Discovery Protocol (LLDP)",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "ieee8021q": {
+      "title": "IEEE 802.1Q Bridges and Bridged Networks",
+      "url": "https://www.ieee802.org/1/"
     }
   },
   "items": [
@@ -35,17 +47,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2.c" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0018"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.2.c"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0018"
+      ],
       "explanation": "By default, 802.1Q trunks transmit native VLAN frames untagged (unless 'vlan dot1q tag native' is explicitly configured on both ends).",
       "options": [
-        { "id": "a", "text": "Untagged, with no 4-byte 802.1Q header" },
-        { "id": "b", "text": "Tagged with VLAN ID 0" },
-        { "id": "c", "text": "Encapsulated inside ISL headers" },
-        { "id": "d", "text": "Dropped unless allowed-list pruning is disabled" }
+        {
+          "id": "d",
+          "text": "Dropped unless allowed-list pruning is disabled"
+        },
+        {
+          "id": "c",
+          "text": "Encapsulated inside ISL headers"
+        },
+        {
+          "id": "b",
+          "text": "Tagged with VLAN ID 0"
+        },
+        {
+          "id": "a",
+          "text": "Untagged, with no 4-byte 802.1Q header"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-02",
@@ -54,10 +89,21 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2.a" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0044"],
-      "relatedToolSlugs": ["vlan-configuration-generator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.2.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0044"
+      ],
+      "relatedToolSlugs": [
+        "vlan-configuration-generator"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative IOS trunk CLI sequence",
@@ -65,12 +111,26 @@
       },
       "explanation": "Omitting the 'add' keyword replaces the entire allowed VLAN list on the trunk. Only VLAN 30 remains permitted; VLANs 10 and 20 are removed.",
       "options": [
-        { "id": "a", "text": "VLANs 10, 20, and 30" },
-        { "id": "b", "text": "VLAN 30 only" },
-        { "id": "c", "text": "VLAN 1 and VLAN 30" },
-        { "id": "d", "text": "All VLANs except 30" }
+        {
+          "id": "d",
+          "text": "All VLANs except 30"
+        },
+        {
+          "id": "c",
+          "text": "VLAN 1 and VLAN 30"
+        },
+        {
+          "id": "b",
+          "text": "VLAN 30 only"
+        },
+        {
+          "id": "a",
+          "text": "VLANs 10, 20, and 30"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d2-03",
@@ -79,18 +139,44 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2.a" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0018"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.2.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0018"
+      ],
       "explanation": "Dynamic auto on both sides stays in access mode. Trunk + dynamic auto forms a trunk, and dynamic desirable + dynamic auto forms a trunk.",
       "options": [
-        { "id": "a", "text": "Dynamic auto paired with dynamic auto" },
-        { "id": "b", "text": "Static trunk paired with dynamic auto" },
-        { "id": "c", "text": "Dynamic desirable paired with dynamic auto" },
-        { "id": "d", "text": "Static access paired with dynamic desirable" }
+        {
+          "id": "a",
+          "text": "Dynamic auto paired with dynamic auto"
+        },
+        {
+          "id": "b",
+          "text": "Static trunk paired with dynamic auto"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic desirable paired with dynamic auto"
+        },
+        {
+          "id": "d",
+          "text": "Static access paired with dynamic desirable"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["b", "c"] }
+      "answer": {
+        "optionIds": [
+          "b",
+          "c"
+        ]
+      }
     },
     {
       "id": "v11d2-04",
@@ -99,17 +185,41 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.3" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0024"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.3"
+        }
+      ],
+      "sourceIds": [
+        "ieee8021ab",
+        "cisco-ios"
+      ],
+      "relatedLabIds": [
+        "PTL-0024"
+      ],
       "explanation": "LLDP (IEEE 802.1AB) is vendor-neutral and supported across Cisco and non-Cisco devices, whereas CDP is Cisco-proprietary.",
       "options": [
-        { "id": "a", "text": "CDP" },
-        { "id": "b", "text": "LLDP" },
-        { "id": "c", "text": "DTP" },
-        { "id": "d", "text": "VTP" }
+        {
+          "id": "a",
+          "text": "CDP"
+        },
+        {
+          "id": "d",
+          "text": "VTP"
+        },
+        {
+          "id": "c",
+          "text": "DTP"
+        },
+        {
+          "id": "b",
+          "text": "LLDP"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d2-05",
@@ -118,17 +228,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.4" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0006"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.4"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0006"
+      ],
       "explanation": "LACP uses 'active' and 'passive'. At least one side must be 'active' to initiate LACPDU negotiation. Passive + passive never negotiates, and desirable/auto belong to PAgP.",
       "options": [
-        { "id": "a", "text": "SW-A: passive, SW-B: passive" },
-        { "id": "b", "text": "SW-A: active, SW-B: passive" },
-        { "id": "c", "text": "SW-A: desirable, SW-B: active" },
-        { "id": "d", "text": "SW-A: on, SW-B: active" }
+        {
+          "id": "c",
+          "text": "SW-A: desirable, SW-B: active"
+        },
+        {
+          "id": "d",
+          "text": "SW-A: on, SW-B: active"
+        },
+        {
+          "id": "b",
+          "text": "SW-A: active, SW-B: passive"
+        },
+        {
+          "id": "a",
+          "text": "SW-A: passive, SW-B: passive"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d2-06",
@@ -137,9 +270,19 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.4" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0006", "PTL-0046"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.4"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0006",
+        "PTL-0046"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative show etherchannel summary output",
@@ -147,12 +290,26 @@
       },
       "explanation": "In Cisco IOS EtherChannel summary output, 'S' means Layer 2 (switched) and 'U' means in use (operational). '(SD)' indicates Layer 2 down.",
       "options": [
-        { "id": "a", "text": "Layer 3 routed bundle in use" },
-        { "id": "b", "text": "Layer 2 switched bundle in use" },
-        { "id": "c", "text": "Port-channel suspended due to mismatch" },
-        { "id": "d", "text": "Standby redundant member port" }
+        {
+          "id": "b",
+          "text": "Layer 2 switched bundle in use"
+        },
+        {
+          "id": "a",
+          "text": "Layer 3 routed bundle in use"
+        },
+        {
+          "id": "d",
+          "text": "Standby redundant member port"
+        },
+        {
+          "id": "c",
+          "text": "Port-channel suspended due to mismatch"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d2-07",
@@ -161,11 +318,23 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5.a" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedToolSlugs": ["stp-root-bridge-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.5.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedToolSlugs": [
+        "stp-root-bridge-calculator"
+      ],
       "explanation": "With Extended System ID, effective STP priority = base priority + VLAN ID = 24576 + 20 = 24596.",
-      "answer": { "format": "integer", "value": "24596" }
+      "answer": {
+        "format": "integer",
+        "value": "24596"
+      }
     },
     {
       "id": "v11d2-08",
@@ -174,18 +343,43 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5.a" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0045"],
-      "relatedToolSlugs": ["stp-root-bridge-calculator"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.5.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0045"
+      ],
+      "relatedToolSlugs": [
+        "stp-root-bridge-calculator"
+      ],
       "explanation": "When Bridge Priorities tie (all 32768 + 10 = 32778), the switch with the numerically lowest system MAC address wins Root Bridge election: SW3 (0009.8877.6655).",
       "options": [
-        { "id": "a", "text": "SW1" },
-        { "id": "b", "text": "SW2" },
-        { "id": "c", "text": "SW3" },
-        { "id": "d", "text": "None; manual tie-breaking is required" }
+        {
+          "id": "b",
+          "text": "SW2"
+        },
+        {
+          "id": "d",
+          "text": "None; manual tie-breaking is required"
+        },
+        {
+          "id": "c",
+          "text": "SW3"
+        },
+        {
+          "id": "a",
+          "text": "SW1"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d2-09",
@@ -194,25 +388,61 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5.b" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0017"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.5.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0017"
+      ],
       "explanation": "Root port is the best path on a non-root switch toward the root bridge; Designated port forwards downstream onto a segment; Alternate port is a discarding backup path to the root; Backup port is a discarding redundant port on the same shared segment.",
       "left": [
-        { "id": "rp", "text": "Root Port" },
-        { "id": "dp", "text": "Designated Port" },
-        { "id": "ap", "text": "Alternate Port" }
+        {
+          "id": "rp",
+          "text": "Root Port"
+        },
+        {
+          "id": "dp",
+          "text": "Designated Port"
+        },
+        {
+          "id": "ap",
+          "text": "Alternate Port"
+        }
       ],
       "right": [
-        { "id": "best", "text": "Single port on a non-root switch with lowest root path cost" },
-        { "id": "fwd", "text": "Forwarding port on a segment offering the best path toward the root" },
-        { "id": "blk", "text": "Discarding port offering an alternate path via a different switch" }
+        {
+          "id": "best",
+          "text": "Single port on a non-root switch with lowest root path cost"
+        },
+        {
+          "id": "fwd",
+          "text": "Forwarding port on a segment offering the best path toward the root"
+        },
+        {
+          "id": "blk",
+          "text": "Discarding port offering an alternate path via a different switch"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "rp", "rightId": "best" },
-          { "leftId": "dp", "rightId": "fwd" },
-          { "leftId": "ap", "rightId": "blk" }
+          {
+            "leftId": "rp",
+            "rightId": "best"
+          },
+          {
+            "leftId": "dp",
+            "rightId": "fwd"
+          },
+          {
+            "leftId": "ap",
+            "rightId": "blk"
+          }
         ]
       }
     },
@@ -223,17 +453,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5.d" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0017"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.5.d"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0017"
+      ],
       "explanation": "BPDU Guard immediately transitions the port to the err-disabled state upon receiving any BPDU, preventing unauthorized switches from altering the STP topology.",
       "options": [
-        { "id": "a", "text": "The port transitions to err-disabled state" },
-        { "id": "b", "text": "The port silently ignores the BPDU and stays forwarding" },
-        { "id": "c", "text": "The port automatically turns into an 802.1Q trunk" },
-        { "id": "d", "text": "The switch relinquishes Root Bridge status" }
+        {
+          "id": "c",
+          "text": "The port automatically turns into an 802.1Q trunk"
+        },
+        {
+          "id": "b",
+          "text": "The port silently ignores the BPDU and stays forwarding"
+        },
+        {
+          "id": "d",
+          "text": "The switch relinquishes Root Bridge status"
+        },
+        {
+          "id": "a",
+          "text": "The port transitions to err-disabled state"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-11",
@@ -242,16 +495,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.6" }],
-      "sourceIds": ["cisco-wlc"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-wlc"
+      ],
       "explanation": "CAPWAP (Control And Provisioning of Wireless Access Points) tunnels control (UDP 5246) and data (UDP 5247) between lightweight APs and the WLC.",
       "options": [
-        { "id": "a", "text": "CAPWAP" },
-        { "id": "b", "text": "RADIUS" },
-        { "id": "c", "text": "802.1Q" },
-        { "id": "d", "text": "LACP" }
+        {
+          "id": "d",
+          "text": "LACP"
+        },
+        {
+          "id": "a",
+          "text": "CAPWAP"
+        },
+        {
+          "id": "c",
+          "text": "802.1Q"
+        },
+        {
+          "id": "b",
+          "text": "RADIUS"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-12",
@@ -260,16 +534,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.6" }],
-      "sourceIds": ["cisco-wlc"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.6"
+        }
+      ],
+      "sourceIds": [
+        "cisco-wlc"
+      ],
       "explanation": "FlexConnect (formerly H-REAP) allows branch APs to locally switch designated SSIDs and survive WAN disconnection from the central WLC.",
       "options": [
-        { "id": "a", "text": "Local mode" },
-        { "id": "b", "text": "FlexConnect mode" },
-        { "id": "c", "text": "Sniffer mode" },
-        { "id": "d", "text": "Rogue detector mode" }
+        {
+          "id": "c",
+          "text": "Sniffer mode"
+        },
+        {
+          "id": "a",
+          "text": "Local mode"
+        },
+        {
+          "id": "d",
+          "text": "Rogue detector mode"
+        },
+        {
+          "id": "b",
+          "text": "FlexConnect mode"
+        }
       ],
-      "answer": { "optionId": "b" }
+      "answer": {
+        "optionId": "b"
+      }
     },
     {
       "id": "v11d2-13",
@@ -278,16 +573,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.1.a" }],
-      "sourceIds": ["cisco-vlan"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.1.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "The switchport remains 'switchport mode access' with 'switchport access vlan 10' and 'switchport voice vlan 50'. The phone tags voice frames in VLAN 50 and passes untagged PC frames to VLAN 10.",
       "options": [
-        { "id": "a", "text": "Configure mode access with access vlan 10 and voice vlan 50" },
-        { "id": "b", "text": "Configure mode trunk with native vlan 50" },
-        { "id": "c", "text": "Configure two separate access vlans simultaneously" },
-        { "id": "d", "text": "Disable CDP and LLDP so the phone uses VLAN 1" }
+        {
+          "id": "a",
+          "text": "Configure mode access with access vlan 10 and voice vlan 50"
+        },
+        {
+          "id": "d",
+          "text": "Disable CDP and LLDP so the phone uses VLAN 1"
+        },
+        {
+          "id": "c",
+          "text": "Configure two separate access vlans simultaneously"
+        },
+        {
+          "id": "b",
+          "text": "Configure mode trunk with native vlan 50"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-14",
@@ -296,18 +612,44 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.4" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0046"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.4"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0046"
+      ],
       "explanation": "All EtherChannel member links must match in speed/duplex, switchport mode (access vs trunk), native/allowed VLANs (for trunks), and STP settings. Port numbers do not need to match across switches.",
       "options": [
-        { "id": "a", "text": "Speed and duplex settings" },
-        { "id": "b", "text": "Allowed VLAN list and native VLAN on trunks" },
-        { "id": "c", "text": "Identical physical interface numbers on both switches" },
-        { "id": "d", "text": "Identical interface description strings" }
+        {
+          "id": "a",
+          "text": "Speed and duplex settings"
+        },
+        {
+          "id": "b",
+          "text": "Allowed VLAN list and native VLAN on trunks"
+        },
+        {
+          "id": "c",
+          "text": "Identical physical interface numbers on both switches"
+        },
+        {
+          "id": "d",
+          "text": "Identical interface description strings"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v11d2-15",
@@ -316,16 +658,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.7" }],
-      "sourceIds": ["cisco-wlc"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.7"
+        }
+      ],
+      "sourceIds": [
+        "cisco-wlc"
+      ],
       "explanation": "On a Cisco WLC, a Dynamic Interface maps a WLAN (SSID) to a wired VLAN ID and gateway subnet.",
       "options": [
-        { "id": "a", "text": "Dynamic interface" },
-        { "id": "b", "text": "Virtual interface" },
-        { "id": "c", "text": "Service port interface" },
-        { "id": "d", "text": "Redundancy management interface" }
+        {
+          "id": "c",
+          "text": "Service port interface"
+        },
+        {
+          "id": "a",
+          "text": "Dynamic interface"
+        },
+        {
+          "id": "d",
+          "text": "Redundancy management interface"
+        },
+        {
+          "id": "b",
+          "text": "Virtual interface"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-16",
@@ -334,17 +697,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2.a" }],
-      "sourceIds": ["cisco-vlan"],
-      "relatedLabIds": ["PTL-0018"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.2.a"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
+      "relatedLabIds": [
+        "PTL-0018"
+      ],
       "explanation": "Configuring 'switchport mode trunk' forces static trunking, and 'switchport nonegotiate' disables DTP negotiation frames.",
       "options": [
-        { "id": "a", "text": "switchport mode trunk followed by switchport nonegotiate" },
-        { "id": "b", "text": "switchport mode dynamic auto followed by no dtp" },
-        { "id": "c", "text": "switchport mode access followed by switchport nonegotiate" },
-        { "id": "d", "text": "switchport trunk native vlan 999 only" }
+        {
+          "id": "a",
+          "text": "switchport mode trunk followed by switchport nonegotiate"
+        },
+        {
+          "id": "b",
+          "text": "switchport mode dynamic auto followed by no dtp"
+        },
+        {
+          "id": "c",
+          "text": "switchport mode access followed by switchport nonegotiate"
+        },
+        {
+          "id": "d",
+          "text": "switchport trunk native vlan 999 only"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-17",
@@ -353,34 +739,77 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.2.b" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.2.b"
+        }
+      ],
+      "sourceIds": [
+        "ieee8021q",
+        "cisco-vlan"
+      ],
       "explanation": "A standard untagged Ethernet frame is up to 1518 bytes (1500-byte payload + 14-byte header + 4-byte FCS). Inserting the 4-byte 802.1Q tag yields 1522 bytes.",
       "options": [
-        { "id": "a", "text": "1500 bytes" },
-        { "id": "b", "text": "1518 bytes" },
-        { "id": "c", "text": "1522 bytes" },
-        { "id": "d", "text": "1548 bytes" }
+        {
+          "id": "a",
+          "text": "1500 bytes"
+        },
+        {
+          "id": "b",
+          "text": "1518 bytes"
+        },
+        {
+          "id": "c",
+          "text": "1522 bytes"
+        },
+        {
+          "id": "d",
+          "text": "1548 bytes"
+        }
       ],
-      "answer": { "optionId": "c" }
+      "answer": {
+        "optionId": "c"
+      }
     },
     {
       "id": "v11d2-18",
       "type": "single",
-      "prompt": "During WLC management access setup, which configuration maps an out-of-band console/management network on a dedicated service port?",
+      "prompt": "Which Cisco WLC interface provides dedicated out-of-band Ethernet management and recovery access, separate from the Management interface carrying AP CAPWAP traffic?",
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.8" }],
-      "sourceIds": ["cisco-wlc"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.8"
+        }
+      ],
+      "sourceIds": [
+        "cisco-wlc"
+      ],
       "explanation": "The WLC Service Port is dedicated to out-of-band management and recovery (non-routable or dedicated subnet), separate from the Management interface carrying AP CAPWAP control traffic.",
       "options": [
-        { "id": "a", "text": "Service port" },
-        { "id": "b", "text": "AP-manager interface" },
-        { "id": "c", "text": "Virtual interface (192.0.2.1)" },
-        { "id": "d", "text": "Dynamic guest VLAN interface" }
+        {
+          "id": "b",
+          "text": "AP-manager interface"
+        },
+        {
+          "id": "a",
+          "text": "Service port"
+        },
+        {
+          "id": "d",
+          "text": "Dynamic guest VLAN interface"
+        },
+        {
+          "id": "c",
+          "text": "Virtual interface (192.0.2.1)"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d2-19",
@@ -389,15 +818,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.5.b" }],
-      "sourceIds": ["cisco-vlan"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.5.b"
+        }
+      ],
+      "sourceIds": [
+        "cisco-vlan"
+      ],
       "explanation": "Rapid STP (802.1w) consolidates legacy Disabled/Blocking/Listening into Discarding, then Learning (populates MAC table), then Forwarding.",
       "options": [
-        { "id": "fwd", "text": "Forwarding" },
-        { "id": "disc", "text": "Discarding" },
-        { "id": "lrn", "text": "Learning" }
+        {
+          "id": "fwd",
+          "text": "Forwarding"
+        },
+        {
+          "id": "disc",
+          "text": "Discarding"
+        },
+        {
+          "id": "lrn",
+          "text": "Learning"
+        }
       ],
-      "answer": { "optionIds": ["disc", "lrn", "fwd"] }
+      "answer": {
+        "optionIds": [
+          "disc",
+          "lrn",
+          "fwd"
+        ]
+      }
     },
     {
       "id": "v11d2-20",
@@ -406,17 +857,40 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "2",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "2.3" }],
-      "sourceIds": ["bp-v1-1"],
-      "relatedLabIds": ["PTL-0024"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "2.3"
+        }
+      ],
+      "sourceIds": [
+        "cisco-ios"
+      ],
+      "relatedLabIds": [
+        "PTL-0024"
+      ],
       "explanation": "'show cdp neighbors detail' reveals the neighbor's Device ID, management IP address, platform, IOS software version, and local/remote port IDs.",
       "options": [
-        { "id": "a", "text": "Neighbor device ID, management IP address, platform, and port IDs" },
-        { "id": "b", "text": "OSPF router IDs, area numbers, and LSA link-state age" },
-        { "id": "c", "text": "Encrypted local secret hashes and VTY ACLs" },
-        { "id": "d", "text": "Complete switch CAM MAC table entries" }
+        {
+          "id": "a",
+          "text": "Neighbor device ID, management IP address, platform, and port IDs"
+        },
+        {
+          "id": "c",
+          "text": "Encrypted local secret hashes and VTY ACLs"
+        },
+        {
+          "id": "b",
+          "text": "OSPF router IDs, area numbers, and LSA link-state age"
+        },
+        {
+          "id": "d",
+          "text": "Complete switch CAM MAC table entries"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }

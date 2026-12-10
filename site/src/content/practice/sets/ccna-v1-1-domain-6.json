@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ccna-v1-1-domain-6",
   "slug": "ccna-v1-1-domain-6",
@@ -25,6 +25,18 @@
     "rfc9110": {
       "title": "RFC 9110 HTTP Semantics",
       "url": "https://www.rfc-editor.org/info/rfc9110"
+    },
+    "cisco-dnac": {
+      "title": "Cisco Catalyst Center (DNA Center) Documentation",
+      "url": "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/tsd-products-support-series-home.html"
+    },
+    "cisco-sda": {
+      "title": "Cisco Software-Defined Access Solution Design Guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"
+    },
+    "rfc7348": {
+      "title": "RFC 7348 Virtual eXtensible Local Area Network (VXLAN)",
+      "url": "https://www.rfc-editor.org/info/rfc7348"
     }
   },
   "items": [
@@ -35,16 +47,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3.b" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.3.b"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "The Southbound Interface (SBI, e.g., NETCONF, RESTCONF, OpenFlow, SSH) connects the SDN controller down to managed network devices; the Northbound Interface (NBI) exposes REST APIs upward to applications.",
       "options": [
-        { "id": "a", "text": "Southbound interface (SBI)" },
-        { "id": "b", "text": "Northbound interface (NBI)" },
-        { "id": "c", "text": "East-west trunk interface" },
-        { "id": "d", "text": "Data-plane forwarding engine" }
+        {
+          "id": "b",
+          "text": "Northbound interface (NBI)"
+        },
+        {
+          "id": "a",
+          "text": "Southbound interface (SBI)"
+        },
+        {
+          "id": "d",
+          "text": "Data-plane forwarding engine"
+        },
+        {
+          "id": "c",
+          "text": "East-west trunk interface"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-02",
@@ -53,16 +86,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.3"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "The underlay consists of physical switches, routers, and links providing IP reachability (commonly via IS-IS) so VXLAN/LISP overlay tunnels can pass between fabric nodes.",
       "options": [
-        { "id": "a", "text": "Provides physical IP connectivity between fabric switches for overlay tunnels" },
-        { "id": "b", "text": "Carries only end-user wireless SSIDs without IP routing" },
-        { "id": "c", "text": "Replaces REST APIs with manual CLI telnet scripts" },
-        { "id": "d", "text": "Acts exclusively as an external internet firewall" }
+        {
+          "id": "b",
+          "text": "Carries only end-user wireless SSIDs without IP routing"
+        },
+        {
+          "id": "d",
+          "text": "Acts exclusively as an external internet firewall"
+        },
+        {
+          "id": "c",
+          "text": "Replaces REST APIs with manual CLI telnet scripts"
+        },
+        {
+          "id": "a",
+          "text": "Provides physical IP connectivity between fabric switches for overlay tunnels"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-03",
@@ -71,27 +125,70 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
-      "sourceIds": ["rfc9110"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "In RESTful HTTP APIs: GET retrieves (Read), POST creates (Create), PUT replaces/updates (Update), and DELETE removes (Delete).",
       "left": [
-        { "id": "get", "text": "GET" },
-        { "id": "post", "text": "POST" },
-        { "id": "put", "text": "PUT" },
-        { "id": "del", "text": "DELETE" }
+        {
+          "id": "get",
+          "text": "GET"
+        },
+        {
+          "id": "post",
+          "text": "POST"
+        },
+        {
+          "id": "put",
+          "text": "PUT"
+        },
+        {
+          "id": "del",
+          "text": "DELETE"
+        }
       ],
       "right": [
-        { "id": "read", "text": "Retrieve a resource representation" },
-        { "id": "create", "text": "Create a new resource" },
-        { "id": "replace", "text": "Replace or update an existing resource" },
-        { "id": "remove", "text": "Remove a resource" }
+        {
+          "id": "read",
+          "text": "Retrieve a resource representation"
+        },
+        {
+          "id": "create",
+          "text": "Create a new resource"
+        },
+        {
+          "id": "replace",
+          "text": "Replace or update an existing resource"
+        },
+        {
+          "id": "remove",
+          "text": "Remove a resource"
+        }
       ],
       "answer": {
         "pairs": [
-          { "leftId": "get", "rightId": "read" },
-          { "leftId": "post", "rightId": "create" },
-          { "leftId": "put", "rightId": "replace" },
-          { "leftId": "del", "rightId": "remove" }
+          {
+            "leftId": "get",
+            "rightId": "read"
+          },
+          {
+            "leftId": "post",
+            "rightId": "create"
+          },
+          {
+            "leftId": "put",
+            "rightId": "replace"
+          },
+          {
+            "leftId": "del",
+            "rightId": "remove"
+          }
         ]
       }
     },
@@ -102,8 +199,15 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.7" }],
-      "sourceIds": ["rfc8259"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc8259"
+      ],
       "exhibit": {
         "kind": "code",
         "title": "Illustrative switch inventory payload",
@@ -111,12 +215,26 @@
       },
       "explanation": "In RFC 8259 JSON, square brackets [...] enclose an ordered JSON array. Curly braces {...} enclose a JSON object.",
       "options": [
-        { "id": "a", "text": "Array" },
-        { "id": "b", "text": "Object" },
-        { "id": "c", "text": "String" },
-        { "id": "d", "text": "Boolean" }
+        {
+          "id": "b",
+          "text": "Object"
+        },
+        {
+          "id": "c",
+          "text": "String"
+        },
+        {
+          "id": "d",
+          "text": "Boolean"
+        },
+        {
+          "id": "a",
+          "text": "Array"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-05",
@@ -125,16 +243,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.7" }],
-      "sourceIds": ["rfc8259"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc8259"
+      ],
       "explanation": "Strict JSON (RFC 8259) requires double quotes for all object keys and string values and prohibits trailing commas after the final element of an object or array.",
       "options": [
-        { "id": "a", "text": "Strict JSON requires double-quoted strings/keys and no trailing commas" },
-        { "id": "b", "text": "JSON only permits numeric keys" },
-        { "id": "c", "text": "JSON forbids nested objects inside arrays" },
-        { "id": "d", "text": "JSON reserves single quotes for boolean values" }
+        {
+          "id": "d",
+          "text": "JSON reserves single quotes for boolean values"
+        },
+        {
+          "id": "c",
+          "text": "JSON forbids nested objects inside arrays"
+        },
+        {
+          "id": "a",
+          "text": "Strict JSON requires double-quoted strings/keys and no trailing commas"
+        },
+        {
+          "id": "b",
+          "text": "JSON only permits numeric keys"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-06",
@@ -143,16 +282,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
-      "sourceIds": ["rfc9110"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "HTTP 201 Created indicates resource creation succeeded. 200 OK is general success, 401 is Unauthorized, and 404 is Not Found.",
       "options": [
-        { "id": "a", "text": "201 Created" },
-        { "id": "b", "text": "302 Found" },
-        { "id": "c", "text": "401 Unauthorized" },
-        { "id": "d", "text": "503 Service Unavailable" }
+        {
+          "id": "c",
+          "text": "401 Unauthorized"
+        },
+        {
+          "id": "a",
+          "text": "201 Created"
+        },
+        {
+          "id": "d",
+          "text": "503 Service Unavailable"
+        },
+        {
+          "id": "b",
+          "text": "302 Found"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-07",
@@ -161,17 +321,41 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Ansible is agentless—connecting to network devices over SSH or REST/NETCONF APIs from a control node—and writes playbooks in YAML.",
       "options": [
-        { "id": "a", "text": "Agentless architecture communicating over SSH or device APIs" },
-        { "id": "b", "text": "Uses human-readable YAML playbooks" },
-        { "id": "c", "text": "Requires a compiled C agent daemon installed on every Cisco switch" },
-        { "id": "d", "text": "Can only provision cloud storage buckets, not network devices" }
+        {
+          "id": "a",
+          "text": "Agentless architecture communicating over SSH or device APIs"
+        },
+        {
+          "id": "b",
+          "text": "Uses human-readable YAML playbooks"
+        },
+        {
+          "id": "c",
+          "text": "Requires a compiled C agent daemon installed on every Cisco switch"
+        },
+        {
+          "id": "d",
+          "text": "Can only provision cloud storage buckets, not network devices"
+        }
       ],
       "selectCount": 2,
-      "answer": { "optionIds": ["a", "b"] }
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
     },
     {
       "id": "v11d6-08",
@@ -180,16 +364,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "An idempotent operation produces the same desired end state whether run once or many times, applying changes only if drift is detected.",
       "options": [
-        { "id": "a", "text": "Running the same automation repeatedly leaves the target in the same desired state without duplicate changes" },
-        { "id": "b", "text": "Every run erases and rebuilds the switch flash filesystem" },
-        { "id": "c", "text": "Playbooks run simultaneously without authentication" },
-        { "id": "d", "text": "Variables cannot be parameterized across inventories" }
+        {
+          "id": "d",
+          "text": "Variables cannot be parameterized across inventories"
+        },
+        {
+          "id": "b",
+          "text": "Every run erases and rebuilds the switch flash filesystem"
+        },
+        {
+          "id": "c",
+          "text": "Playbooks run simultaneously without authentication"
+        },
+        {
+          "id": "a",
+          "text": "Running the same automation repeatedly leaves the target in the same desired state without duplicate changes"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-09",
@@ -198,16 +403,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "HashiCorp Terraform uses declarative HashiCorp Configuration Language (HCL) and maintains a state file comparing desired vs actual infrastructure.",
       "options": [
-        { "id": "a", "text": "Terraform" },
-        { "id": "b", "text": "LLDP" },
-        { "id": "c", "text": "Postman" },
-        { "id": "d", "text": "Syslog" }
+        {
+          "id": "a",
+          "text": "Terraform"
+        },
+        {
+          "id": "d",
+          "text": "Syslog"
+        },
+        {
+          "id": "b",
+          "text": "LLDP"
+        },
+        {
+          "id": "c",
+          "text": "Postman"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-10",
@@ -216,16 +442,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.2" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.2"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Catalyst Center uses centralized intent-based automation, templates, and assurance telemetry across sites, rather than per-device manual SSH CLI editing.",
       "options": [
-        { "id": "a", "text": "Centralized intent-based policy, automation templates, and assurance across devices" },
-        { "id": "b", "text": "Requires serial console cables attached permanently to every access switch" },
-        { "id": "c", "text": "Disables REST APIs and replaces IP routing with static MAC tables" },
-        { "id": "d", "text": "Operates exclusively inside each switch's ROMMON mode" }
+        {
+          "id": "a",
+          "text": "Centralized intent-based policy, automation templates, and assurance across devices"
+        },
+        {
+          "id": "d",
+          "text": "Operates exclusively inside each switch's ROMMON mode"
+        },
+        {
+          "id": "b",
+          "text": "Requires serial console cables attached permanently to every access switch"
+        },
+        {
+          "id": "c",
+          "text": "Disables REST APIs and replaces IP routing with static MAC tables"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-11",
@@ -234,16 +481,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.4"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Supervised learning trains on labeled input-output pairs. Unsupervised learning finds clusters/anomalies in unlabeled data, while reinforcement learning learns via rewards.",
       "options": [
-        { "id": "a", "text": "Supervised learning" },
-        { "id": "b", "text": "Unsupervised clustering" },
-        { "id": "c", "text": "Zero-label tokenization" },
-        { "id": "d", "text": "Static thresholding" }
+        {
+          "id": "a",
+          "text": "Supervised learning"
+        },
+        {
+          "id": "b",
+          "text": "Unsupervised clustering"
+        },
+        {
+          "id": "d",
+          "text": "Static thresholding"
+        },
+        {
+          "id": "c",
+          "text": "Zero-label tokenization"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-12",
@@ -252,16 +520,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.4"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Generative AI can draft troubleshooting hypotheses or configuration templates, but engineers must review outputs, avoid pasting secrets/PII into unapproved tools, and verify changes before deployment.",
       "options": [
-        { "id": "a", "text": "Drafting change proposals or summaries that engineers validate before production application" },
-        { "id": "b", "text": "Pushing unreviewed generated IOS configs directly to core routers automatically" },
-        { "id": "c", "text": "Uploading live TACACS+ shared secrets and customer logs to public web prompts" },
-        { "id": "d", "text": "Replacing deterministic routing protocols with probabilistic packet forwarding" }
+        {
+          "id": "c",
+          "text": "Uploading live TACACS+ shared secrets and customer logs to public web prompts"
+        },
+        {
+          "id": "b",
+          "text": "Pushing unreviewed generated IOS configs directly to core routers automatically"
+        },
+        {
+          "id": "a",
+          "text": "Drafting change proposals or summaries that engineers validate before production application"
+        },
+        {
+          "id": "d",
+          "text": "Replacing deterministic routing protocols with probabilistic packet forwarding"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-13",
@@ -270,34 +559,76 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
-      "sourceIds": ["rfc9110"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "'Content-Type: application/json' tells the server the media type of the request body. 'Accept' tells the server what response format the client prefers.",
       "options": [
-        { "id": "a", "text": "Content-Type" },
-        { "id": "b", "text": "User-Agent" },
-        { "id": "c", "text": "Location" },
-        { "id": "d", "text": "ETag" }
+        {
+          "id": "d",
+          "text": "ETag"
+        },
+        {
+          "id": "b",
+          "text": "User-Agent"
+        },
+        {
+          "id": "c",
+          "text": "Location"
+        },
+        {
+          "id": "a",
+          "text": "Content-Type"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-14",
       "type": "single",
-      "prompt": "Which HTTP response code range (4xx) indicates a client-side error such as an invalid JSON body, missing authentication token, or bad endpoint URI?",
+      "prompt": "Which HTTP response code range indicates a client-side error such as an invalid JSON body, missing authentication token, or bad endpoint URI?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
-      "sourceIds": ["rfc9110"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "2xx = Success, 3xx = Redirection, 4xx = Client Error (e.g., 400 Bad Request, 401 Unauthorized, 404 Not Found), 5xx = Server Error.",
       "options": [
-        { "id": "a", "text": "4xx" },
-        { "id": "b", "text": "2xx" },
-        { "id": "c", "text": "3xx" },
-        { "id": "d", "text": "5xx" }
+        {
+          "id": "d",
+          "text": "5xx"
+        },
+        {
+          "id": "b",
+          "text": "2xx"
+        },
+        {
+          "id": "a",
+          "text": "4xx"
+        },
+        {
+          "id": "c",
+          "text": "3xx"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-15",
@@ -306,16 +637,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.1" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.1"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "Template-driven automation applies identical syntax, policy order, and validation across every device, reducing configuration drift and human typing errors.",
       "options": [
-        { "id": "a", "text": "Reduces configuration drift and human typos by enforcing repeatable templates" },
-        { "id": "b", "text": "Eliminates the need for IP addressing or routing protocols" },
-        { "id": "c", "text": "Allows routers to operate without running configurations" },
-        { "id": "d", "text": "Automatically repairs broken fiber cables" }
+        {
+          "id": "b",
+          "text": "Eliminates the need for IP addressing or routing protocols"
+        },
+        {
+          "id": "a",
+          "text": "Reduces configuration drift and human typos by enforcing repeatable templates"
+        },
+        {
+          "id": "d",
+          "text": "Automatically repairs broken fiber cables"
+        },
+        {
+          "id": "c",
+          "text": "Allows routers to operate without running configurations"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-16",
@@ -324,16 +676,37 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.5" }],
-      "sourceIds": ["rfc9110"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.5"
+        }
+      ],
+      "sourceIds": [
+        "rfc9110"
+      ],
       "explanation": "Token-based authentication (such as Bearer JWT tokens or controller session tokens like X-Auth-Token) avoids sending raw user passwords on every API request.",
       "options": [
-        { "id": "a", "text": "Bearer token authentication" },
-        { "id": "b", "text": "Unencrypted Telnet pass-through" },
-        { "id": "c", "text": "ARP spoofing verification" },
-        { "id": "d", "text": "SNMPv1 public community string" }
+        {
+          "id": "a",
+          "text": "Bearer token authentication"
+        },
+        {
+          "id": "c",
+          "text": "ARP spoofing verification"
+        },
+        {
+          "id": "b",
+          "text": "Unencrypted Telnet pass-through"
+        },
+        {
+          "id": "d",
+          "text": "SNMPv1 public community string"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-17",
@@ -342,16 +715,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.6" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.6"
+        }
+      ],
+      "sourceIds": [
+        "bp-v1-1"
+      ],
       "explanation": "The Ansible Inventory file defines target hosts, groups, and host/group connection variables.",
       "options": [
-        { "id": "a", "text": "Inventory file" },
-        { "id": "b", "text": "Terraform lockfile" },
-        { "id": "c", "text": "YANG schema" },
-        { "id": "d", "text": "CAPWAP manifest" }
+        {
+          "id": "b",
+          "text": "Terraform lockfile"
+        },
+        {
+          "id": "c",
+          "text": "YANG schema"
+        },
+        {
+          "id": "d",
+          "text": "CAPWAP manifest"
+        },
+        {
+          "id": "a",
+          "text": "Inventory file"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-18",
@@ -360,16 +754,37 @@
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.7" }],
-      "sourceIds": ["rfc8259"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.7"
+        }
+      ],
+      "sourceIds": [
+        "rfc8259"
+      ],
       "explanation": "An ordered collection of interface objects is represented as a JSON array of objects: [ { ... }, { ... } ].",
       "options": [
-        { "id": "a", "text": "As a JSON array containing one JSON object per interface" },
-        { "id": "b", "text": "As comma-separated unquoted lines with trailing semicolons" },
-        { "id": "c", "text": "As XML opening and closing tags" },
-        { "id": "d", "text": "As a single boolean value" }
+        {
+          "id": "a",
+          "text": "As a JSON array containing one JSON object per interface"
+        },
+        {
+          "id": "d",
+          "text": "As a single boolean value"
+        },
+        {
+          "id": "c",
+          "text": "As XML opening and closing tags"
+        },
+        {
+          "id": "b",
+          "text": "As comma-separated unquoted lines with trailing semicolons"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-19",
@@ -378,34 +793,78 @@
       "points": 1,
       "difficulty": "intermediate",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.3" }],
-      "sourceIds": ["bp-v1-1"],
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.3"
+        }
+      ],
+      "sourceIds": [
+        "rfc7348",
+        "cisco-sda"
+      ],
       "explanation": "SD-Access uses VXLAN (with Group Policy IDs / SGTs) for the data-plane overlay and LISP for the control-plane mapping system.",
       "options": [
-        { "id": "a", "text": "VXLAN" },
-        { "id": "b", "text": "DTP" },
-        { "id": "c", "text": "CDP" },
-        { "id": "d", "text": "RIPv2" }
+        {
+          "id": "d",
+          "text": "RIPv2"
+        },
+        {
+          "id": "c",
+          "text": "CDP"
+        },
+        {
+          "id": "a",
+          "text": "VXLAN"
+        },
+        {
+          "id": "b",
+          "text": "DTP"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "answer": {
+        "optionId": "a"
+      }
     },
     {
       "id": "v11d6-20",
       "type": "single",
-      "prompt": "What is the primary operational goal of Cisco Catalyst Center Assurance telemetry?",
+      "prompt": "How does machine learning and predictive AI inside Cisco Catalyst Center Assurance improve campus incident prevention compared to static SNMP thresholds?",
       "points": 1,
       "difficulty": "beginner",
       "primaryDomain": "6",
-      "objectiveRefs": [{ "blueprint": "ccna-v1.1", "objective": "6.4" }],
-      "sourceIds": ["bp-v1-1"],
-      "explanation": "Assurance continuously collects client, AP, switch, and application telemetry to monitor health scores, correlate anomalies, and speed up root-cause isolation.",
-      "options": [
-        { "id": "a", "text": "Correlate network and client telemetry for health monitoring and guided troubleshooting" },
-        { "id": "b", "text": "Disable syslog and SNMP across the entire enterprise" },
-        { "id": "c", "text": "Convert physical fiber links into wireless mesh links" },
-        { "id": "d", "text": "Replace HTTPS with unencrypted HTTP for REST calls" }
+      "objectiveRefs": [
+        {
+          "blueprint": "ccna-v1.1",
+          "objective": "6.4"
+        }
       ],
-      "answer": { "optionId": "a" }
+      "sourceIds": [
+        "cisco-dnac",
+        "bp-v1-1"
+      ],
+      "explanation": "Predictive AI and ML in Catalyst Center Assurance learn historical client, RF, and interface baselines across time to detect true behavioral anomalies early and guide root-cause troubleshooting.",
+      "options": [
+        {
+          "id": "d",
+          "text": "Eliminates the need for spanning-tree protocols by converting Ethernet trunks into wireless mesh links"
+        },
+        {
+          "id": "a",
+          "text": "Continuously models seasonal telemetry baselines to flag emerging anomalies and forecast capacity bottlenecks before outages occur"
+        },
+        {
+          "id": "b",
+          "text": "Replaces HTTPS RESTCONF authentication tokens with unencrypted SNMPv1 strings across campus routers"
+        },
+        {
+          "id": "c",
+          "text": "Automatically pushes unreviewed OSPF area reconfigurations onto core switches every five minutes without approval"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
     }
   ]
 }
