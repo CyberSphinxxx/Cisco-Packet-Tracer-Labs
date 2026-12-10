@@ -42,6 +42,10 @@ This repository operates under a clear open-source dual-license model:
 - **Automation & Quality Tooling:** Licensed under the [MIT License](https://opensource.org/licenses/MIT).
 - See the root [LICENSE](../LICENSE) file for complete legal terms.
 
+### Owner Provenance & Redistribution Confirmation (2026-12-10)
+- **Confirmed Scope:** On 2026-12-10, repository owner **John Lemar Gonzales** (`CyberSphinxxx`) explicitly confirmed ownership of the repository's educational Packet Tracer project files — including the historical `PTL-0001` `.pkt` project (`labs/routing/dual-stack-static-routing/dual-stack-static-routing.pkt`) and the associated `starter.pkt` and `completed.pkt` files — and authorized their public redistribution under **CC BY-SA 4.0**.
+- **Scope Boundaries:** This owner confirmation applies strictly to the confirmed `.pkt` project files above. It does **not** automatically extend to unrelated third-party assets or images whose ownership has not been independently established, and it does not constitute independent third-party copyright verification.
+
 ---
 
 ## 4. Simulator Verification Policy

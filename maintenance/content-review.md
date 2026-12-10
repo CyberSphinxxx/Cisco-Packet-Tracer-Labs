@@ -17,6 +17,7 @@ Standards governing all educational materials across `labs/`, `projects/`, `lear
   - Record verification logs in `verification/simulator/PTL-XXXX-SIMULATOR-RESULTS.md` using [templates/simulator-evidence.md](../templates/simulator-evidence.md), and reference that path in `metadata.json` (`status.simulator_evidence`) and `README.md`.
   - `starter.pkt` and `completed.pkt` must be distinct non-empty binaries for `tested_pass` labs, and `topology.png` must be a valid PNG image.
   - Labs authored and checked against Cisco IOS documentation/RFCs without live Packet Tracer execution must remain `simulator: "not_tested"` with `simulator_evidence: null`.
+- **Owner `.pkt` provenance confirmation (`2026-12-10`):** Owner `John Lemar Gonzales` (`CyberSphinxxx`) confirmed ownership of the educational Packet Tracer `.pkt` project files — including the historical `PTL-0001` `.pkt` project (`labs/routing/dual-stack-static-routing/dual-stack-static-routing.pkt`) and associated `starter.pkt` / `completed.pkt` files — and authorized public redistribution under **CC BY-SA 4.0**. This confirmation is scoped strictly to those `.pkt` files and does not establish independent copyright verification or extend to unrelated third-party assets or images.
 
 ## 3. Practice Center Assessments (`site/src/content/practice/sets/`)
 
