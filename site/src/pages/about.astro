@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getRepository } from '../lib/content/repository';
-import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 const repo = getRepository();
 const licenseUrl = `${repo.config.repoUrl}/blob/${repo.config.sourceRef}/LICENSE`;
 const provenance = repo.docs.find((d) => d.slug === 'provenance-and-licensing');
@@ -71,6 +71,23 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
     <h2 id="privacy">Privacy</h2>
     <p>
       This site has no user accounts, publisher analytics, advertising scripts, or tracking cookies. Calculations, Pagefind search, and Practice Center grading run in your browser. Theme preference (<code>ptl-theme</code>), Practice Center preferences and offline study caches (<code>localStorage</code>, <code>IndexedDB</code>, and scoped Cache Storage under <code>/practice/</code>) stay on your device unless you export a JSON backup. Static files are served via Cloudflare Pages. Read the full <a href={url('/privacy/')}>Privacy Policy</a>, <a href={url('/terms/')}>Terms of Use</a>, and <a href={url('/contact/')}>Contact &amp; Corrections</a> pages for details.
+    </p>
+
+    <h2 id="accessibility">Accessibility statement</h2>
+    <p>
+      {SITE_NAME} is designed to be usable across keyboards, screen sizes, and reading preferences without requiring accounts or third-party scripts:
+    </p>
+    <ul>
+      <li><strong>Keyboard navigation:</strong> Pages include a skip-to-content link, semantic HTML landmarks, visible focus outlines, and keyboard-operable menus, dialogs, and expandable sections.</li>
+      <li><strong>Responsive layouts:</strong> Templates are tested across mobile, tablet, and desktop viewports and 200% zoom, with scoped horizontal scrolling for wide tables and code blocks.</li>
+      <li><strong>Light &amp; dark themes:</strong> Both themes follow system preferences automatically and can be switched in the header using contrast-checked design tokens.</li>
+      <li><strong>Additional support features:</strong> Styles respect <code>prefers-reduced-motion</code> and <code>forced-colors</code>; documentation and trust pages remain readable without JavaScript; Network Explorer provides written conversation transcripts; and the Practice Center includes an optional timer multiplier for timed mocks.</li>
+    </ul>
+    <p>
+      <strong>Known limitations:</strong> Downloadable <code>.pkt</code> activity files require Cisco Packet Tracer, which is external desktop software outside this website&apos;s accessibility control. Complex network topology diagrams and interactive packet animations may still present barriers for some assistive technologies. While automated <code>axe-core</code> checks run in browser tests, automated testing alone does not establish complete WCAG conformance or formal certification.
+    </p>
+    <p>
+      If you encounter an accessibility barrier or need a guide in a clearer structure, please report it through <a href={url('/contact/')}>Contact &amp; Corrections</a> or email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a>.
     </p>
 
     <h2 id="contribute">Report a problem or contribute</h2>

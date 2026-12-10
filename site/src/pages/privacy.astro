@@ -12,6 +12,12 @@ const modeLabel =
     : adConfig.mode === 'verify'
       ? 'Ownership-verification-only build (verify): site verification metadata is published without loading advertising scripts, ad slots, or third-party advertising requests.'
       : 'Advertising is currently disabled (off): no advertising scripts, ad slots, consent popups, or third-party ad network requests are present on this site.';
+const modeSummary =
+  adConfig.mode === 'mock'
+    ? 'Build mode: mock (local visual-preview only). Live advertising is inactive.'
+    : adConfig.mode === 'verify'
+      ? 'Build mode: verify (ownership-verification metadata only). Live advertising is inactive.'
+      : 'Build mode: off. Live advertising is inactive.';
 ---
 <BaseLayout
   title="Privacy Policy"
@@ -28,7 +34,7 @@ const modeLabel =
       <strong>{SITE_MAINTAINER}</strong> operates {SITE_NAME}, an independent networking education website at <code>https://itnetworking.pages.dev</code>.
       For privacy questions or requests, email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a>.
     </p>
-    <p>Effective and revised <time datetime="2026-12-09">9 December 2026</time>. This revision adds the maintainer’s contact details, explains hosting and search requests, and describes how to exercise your privacy rights.</p>
+    <p>Effective and revised <time datetime="2026-12-10">10 December 2026</time>. This revision adds the Privacy &amp; Cookie Settings overview and clarifies local educational storage versus future advertising preferences.</p>
 
     <h2 id="current-status">1. Current advertising status</h2>
     <p>{modeLabel}</p>
@@ -37,6 +43,30 @@ const modeLabel =
       Client-side tools (such as subnet calculators, IOS template builders, and the Web Crypto password generator)
       compute results locally in page memory without sending your inputs or generated outputs to an application backend.
     </p>
+
+    <section id="privacy-settings" class="privacy-settings-box" aria-labelledby="privacy-settings-heading">
+      <h2 id="privacy-settings-heading">Privacy &amp; Cookie Settings</h2>
+      <p>
+        <strong>{modeSummary}</strong> This site does not load Google AdSense scripts, serve advertising cookies, or initialize a consent management platform (CMP) today.
+      </p>
+      <p>
+        <strong>Advertising preferences are separate from your educational records.</strong> Opening privacy settings or changing any future advertising consent preference never deletes your Practice Center history, bookmarks, or theme choice. Destructive resets in the Practice Center always require your explicit confirmation.
+      </p>
+      <ul>
+        <li>
+          <strong>Study history, backups &amp; offline sets:</strong> Visit <a href={url('/practice/progress/')}>Practice progress &amp; backups</a> to export a JSON backup, import saved progress, clear attempt history, or manage offline cached sets.
+        </li>
+        <li>
+          <strong>Visual theme preference:</strong> Switch between light and dark themes at any time using the header theme toggle (stored locally under <code>ptl-theme</code>).
+        </li>
+        <li>
+          <strong>Browser-level storage controls:</strong> You can inspect or clear cookies, <code>localStorage</code>, <code>IndexedDB</code>, Cache Storage, and service workers for this origin in your browser&apos;s site data settings.
+        </li>
+      </ul>
+      <p class="privacy-settings-note">
+        When Google AdSense is approved and enabled in a future release, a Google-certified CMP will replace or attach to the single <em>Privacy &amp; Cookie Settings</em> control in the footer so regional consent and opt-out choices can be managed in one place.
+      </p>
+    </section>
 
     <h2 id="data-inventory">2. Browser storage &amp; hosting data inventory</h2>
     <div class="table-scroll" role="region" tabindex="0" aria-label="Browser storage and hosting data inventory">
@@ -114,8 +144,7 @@ const modeLabel =
 
     <h2 id="future-advertising">4. Future Google AdSense &amp; certified consent disclosures</h2>
     <p>
-      The maintainer is preparing this site for a future Google AdSense application. <strong>Live advertisements are not active today.</strong>
-      If Google AdSense is approved and enabled in a future release:
+      The maintainer is preparing this site for a future Google AdSense application. <strong>Live advertisements, Auto ads, advertising cookies, and third-party tracking are not active today.</strong> Any future launch would use reviewed manual placements only after approval and consent integration:
     </p>
     <ul>
       <li>
@@ -147,4 +176,23 @@ const modeLabel =
 <style>
   .about { margin-top: var(--sp-5); }
   .about h2:first-of-type { margin-top: var(--sp-6); }
+  .privacy-settings-box {
+    margin-top: var(--sp-6);
+    padding: var(--sp-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+  .privacy-settings-box > * + * {
+    margin-top: var(--sp-3);
+  }
+  .privacy-settings-box h2 {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .privacy-settings-note {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
 </style>

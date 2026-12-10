@@ -1,0 +1,476 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getRepository } from '../lib/content/repository';
+import { getPracticeRepository } from '../lib/practice/loader';
+import { IMPLEMENTED_TOOLS } from '../lib/tools/registry';
+import { networkScenarios } from '../lib/network-explorer';
+import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+
+const repo = getRepository();
+const practice = getPracticeRepository();
+const labCount = repo.labs.length;
+const testedCount = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').length;
+const toolCount = IMPLEMENTED_TOOLS.length;
+const setCount = practice.catalog.setCount;
+const itemCount = practice.catalog.itemCount;
+const conversationCount = networkScenarios.length;
+const repoUrl = repo.config.repoUrl;
+const sourceRef = repo.config.sourceRef;
+---
+<BaseLayout
+  title="FAQ & Help"
+  seoTitle="FAQ & Help Center — Packet Tracer Labs, Tools & Practice | itnetworking"
+  description="Answers to common questions about itnetworking, Cisco Packet Tracer labs, browser-local networking tools, the Practice Center, Network Explorer, and privacy."
+  routeKind="about"
+>
+  <div class="wrap page-head">
+    <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'FAQ & Help' }]} />
+    <h1>FAQ &amp; Help</h1>
+    <p class="intro">
+      Practical answers about using {SITE_NAME}, opening Packet Tracer labs, running browser tools, tracking local Practice Center progress, and reporting errors.
+    </p>
+  </div>
+
+  <div class="wrap prose help-page">
+    <nav class="help-nav" aria-label="Help sections">
+      <ul class="chips">
+        <li><a class="chip" href="#general">General</a></li>
+        <li><a class="chip" href="#packet-tracer-labs">Packet Tracer labs</a></li>
+        <li><a class="chip" href="#networking-tools">Networking tools</a></li>
+        <li><a class="chip" href="#practice-center">Practice Center</a></li>
+        <li><a class="chip" href="#network-explorer">Network Explorer</a></li>
+        <li><a class="chip" href="#privacy-support">Privacy &amp; support</a></li>
+      </ul>
+    </nav>
+
+    <section id="general" aria-labelledby="general-heading">
+      <h2 id="general-heading">1. General information</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is {SITE_NAME}?</summary>
+          <div class="faq-body">
+            <p>
+              {SITE_NAME} is an independent, open educational library maintained by <strong>{SITE_MAINTAINER}</strong>.
+              It brings together {labCount} structured Cisco Packet Tracer lab guides, curated <a href={url('/learning-paths/')}>learning paths</a>,
+              {toolCount} browser-based <a href={url('/tools/')}>networking tools</a>, {setCount} self-study sets ({itemCount} items) in the <a href={url('/practice/')}>Practice Center</a>,
+              the <a href={url('/network-explorer/')}>Network Explorer</a> visualizer, and public <a href={url('/docs/')}>reference guides</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is {SITE_NAME} free?</summary>
+          <div class="faq-body">
+            <p>
+              Yes. Every lab guide, downloadable <code>.pkt</code> file, cheat sheet, networking calculator, Practice Center set, and Network Explorer lesson is free to use.
+              Educational content is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer">CC BY-SA 4.0</a>,
+              and website/tooling source code is licensed under <a href="https://opensource.org/licenses/MIT" rel="license noopener noreferrer">MIT</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is {SITE_NAME} affiliated with Cisco?</summary>
+          <div class="faq-body">
+            <p>
+              No. This is an independent educational project. It is not affiliated with, sponsored by, endorsed by, or certified by Cisco Systems, Inc. or the Cisco Networking Academy.
+              Cisco, Cisco IOS, Cisco Packet Tracer, and CCNA are trademarks of Cisco Systems, Inc. Completing materials here does not confer any official certification.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need an account?</summary>
+          <div class="faq-body">
+            <p>
+              No. There are no user accounts, logins, or paywalls on {SITE_NAME}. All pages load directly, and Practice Center progress is stored locally in your own browser.
+              (Note: downloading Cisco Packet Tracer itself from Cisco&apos;s official portal requires a free Cisco Networking Academy / Skills for All registration.)
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Who is the platform intended for?</summary>
+          <div class="faq-body">
+            <p>
+              The materials are written for BSIT and computer networking students, CCNA self-learners, and anyone building foundational skills in IPv4/IPv6 addressing, switching, routing, network services, and security.
+              If you are brand new, start with the <a href={url('/docs/getting-started/')}>Getting Started guide</a> or the beginner learning path.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="packet-tracer-labs" aria-labelledby="labs-heading">
+      <h2 id="labs-heading">2. Packet Tracer labs</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I install Cisco Packet Tracer?</summary>
+          <div class="faq-body">
+            <p>
+              Cisco Packet Tracer is proprietary software distributed separately by Cisco Systems, Inc. and is not hosted in this repository.
+              Follow the <a href={url('/docs/installation/')}>Installation Guide</a> to download it directly from Cisco&apos;s official Skills for All / NetAcad portal, then review <a href={url('/docs/getting-started/')}>Getting Started</a> before opening your first lab.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between starter and completed files?</summary>
+          <div class="faq-body">
+            <p>
+              On each lab page, <code>starter.pkt</code> provides the pre-wired topology and baseline setup so you can perform the configuration tasks yourself.
+              <code>completed.pkt</code> contains the finished reference configuration for comparison or troubleshooting after you attempt the lab. Clean-text configuration files are also available on each lab page.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What does simulator verification status mean?</summary>
+          <div class="faq-body">
+            <p>
+              Each lab displays its actual verification status from metadata rather than assuming every activity was run live.
+              <strong>Tested in Packet Tracer</strong> ({testedCount} of {labCount} labs) means the topology and configurations were executed inside Cisco Packet Tracer and recorded in a tracked verification report linked from the lab page.
+              See <a href={url('/about/#simulator-status')}>About &amp; licensing</a> for full status definitions.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which Packet Tracer versions are supported?</summary>
+          <div class="faq-body">
+            <p>
+              Labs target Cisco Packet Tracer <strong>8.2 or newer</strong> (and tracked verification runs in this repository were executed on Packet Tracer 9.0.1).
+              Older versions of Packet Tracer may refuse to open <code>.pkt</code> files saved in a newer version; if that happens, update your Packet Tracer installation or build the topology manually using the lab&apos;s addressing table and clean-text <code>configs/</code>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I reuse or share these labs for classes or study groups?</summary>
+          <div class="faq-body">
+            <p>
+              Yes. Educational lab guides, documentation, topologies, and diagrams are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer">CC BY-SA 4.0</a>.
+              You may share and adapt them provided you credit the Cisco Packet Tracer Labs Contributors, link to the license, note any changes made, and distribute adaptations under the same license.
+              See <a href={url('/about/#licensing')}>Licensing &amp; Credits</a> and <a href={url('/docs/provenance-and-licensing/')}>Provenance &amp; Licensing</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What should I do if a .pkt file fails to download or open?</summary>
+          <div class="faq-body">
+            <p>
+              First verify that your browser saved the full <code>.pkt</code> file (not an HTML page) and that you are opening it inside Cisco Packet Tracer 8.2+ rather than double-clicking without Packet Tracer associated.
+              You can also inspect the plain-text startup/running configs and <a href={url('/docs/troubleshooting/')}>Troubleshooting Guide</a> on the site. If a file link is broken or corrupted, report it via <a href={url('/contact/')}>Contact &amp; Corrections</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="networking-tools" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">3. Networking tools</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do the networking tools run locally in my browser?</summary>
+          <div class="faq-body">
+            <p>
+              Yes. All {toolCount} interactive tools in <a href={url('/tools/')}>Networking tools</a> — including IPv4/IPv6 subnet calculators, VLSM/FLSM planners, wildcard calculators, Cisco IOS config generators, and the Web Crypto password generator — execute purely in client-side JavaScript inside your browser.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are my tool inputs or generated passwords sent anywhere?</summary>
+          <div class="faq-body">
+            <p>
+              No. Tool inputs, calculated subnets, generated IOS commands, and generated passwords remain in page memory and are never transmitted to an application backend or advertising script.
+              If you use a Copy button, the result is placed on your device clipboard. See the <a href={url('/privacy/#data-inventory')}>Privacy Policy</a> for details.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I paste generated Cisco IOS configurations straight into production equipment?</summary>
+          <div class="faq-body">
+            <p>
+              Not without careful review. Configuration generators produce educational starting templates for Cisco Packet Tracer and authorized lab topologies.
+              Always review interfaces, subnet masks, routing boundaries, ACL order, and security credentials before deploying anything to real hardware, and only configure networks you are authorized to administer. See <a href={url('/terms/#authorized-environments')}>Terms of Use</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do the networking tools work offline?</summary>
+          <div class="faq-body">
+            <p>
+              Once a tool page is loaded in your browser, calculations continue to work without further network requests because all logic runs client-side.
+              However, {SITE_NAME} does not currently install a site-wide offline service worker for tool pages; dedicated offline caching is provided specifically for the <a href={url('/practice/')}>Practice Center</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="practice-center" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">4. Practice Center</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are Practice Center questions official Cisco exam items?</summary>
+          <div class="faq-body">
+            <p>
+              No. All {setCount} sets ({itemCount} items) are original, unofficial study assessments authored from public RFCs, IEEE standards, and official Cisco documentation.
+              They are designed for self-study and feedback, not as certification exam dumps, and passing mocks here does not guarantee passing an exam.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which CCNA blueprints and tracks are included?</summary>
+          <div class="faq-body">
+            <p>
+              The <a href={url('/practice/')}>Practice Center</a> includes full-length and domain sets aligned to <strong>CCNA 200-301 v1.1</strong> and <strong>CCNA 200-301 v2.0</strong> (<a href={url('/practice/ccna/')}>CCNA preparation</a>),
+              alongside ITN, SRWE, and ENSA course assessments, focused topic drills, practical skills checks, and troubleshooting scenarios.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where are my quiz attempts, bookmarks, and preferences saved?</summary>
+          <div class="faq-body">
+            <p>
+              Everything stays on your device in your browser: preferences and offline set metadata in <code>localStorage</code> (<code>ptl-practice:prefs:v1</code>, <code>ptl-practice:offline-sets:v1</code>), and quiz attempts, domain scores, bookmarks, spaced-review items, and manual lab checklists in <code>IndexedDB</code> (<code>ptl-practice</code>).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does offline assessment support work?</summary>
+          <div class="faq-body">
+            <p>
+              The Practice Center registers a scoped service worker (<code>/practice/sw.js</code>) that manages a Cache Storage cache (<code>ptl-practice-offline-v1</code>).
+              When you save a set for offline study, its public question data and Practice Center shell assets are cached on your device so you can run that set offline.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I back up or restore my Practice Center history?</summary>
+          <div class="faq-body">
+            <p>
+              Open <a href={url('/practice/progress/')}>Practice progress &amp; backups</a> and choose <strong>Export JSON backup</strong> before clearing browser data or switching devices.
+              On another browser or device, upload that JSON file (up to 20 MB) on the same page using either <em>Merge by ID</em> or <em>Replace existing history</em>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What if I spot an incorrect question, answer key, or explanation?</summary>
+          <div class="faq-body">
+            <p>
+              Report the set name, question ID, and technical reference via <a href={`${repoUrl}/issues/new/choose`} rel="noopener noreferrer">GitHub Issues</a> or email via <a href={url('/contact/')}>Contact &amp; Corrections</a>.
+              When published items are corrected, the set&apos;s version is incremented so previously saved attempts retain accurate context.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="network-explorer" aria-labelledby="explorer-heading">
+      <h2 id="explorer-heading">5. Network Explorer</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does Network Explorer teach?</summary>
+          <div class="faq-body">
+            <p>
+              <a href={url('/network-explorer/')}>Network Explorer</a> is an interactive packet-flow atlas showing step-by-step how requests travel across hosts, switches, routers, firewalls, and servers—helping connect protocol theory to real lab configurations.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What network conversations are available?</summary>
+          <div class="faq-body">
+            <p>
+              It currently includes <strong>{conversationCount} conversations</strong> covering topics such as DNS, HTTP/HTTPS &amp; TLS, Wi-Fi, DHCP &amp; DHCP relay, ARP, Ping/ICMP, IPv4 ACLs, NAT/PAT, VLANs &amp; inter-VLAN routing, IPv6, SSH, and operations protocols (NTP, Syslog, TFTP, DMZ).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does Network Explorer differ from Cisco Packet Tracer?</summary>
+          <div class="faq-body">
+            <p>
+              Network Explorer is a curated teaching illustration with fixed scenarios—you cannot build arbitrary custom topologies or type free-form Cisco IOS CLI commands in it.
+              Use it alongside the <a href={url('/labs/')}>Packet Tracer labs</a> to visualize packet paths before or after configuring devices in Packet Tracer.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I navigate Network Explorer?</summary>
+          <div class="faq-body">
+            <p>
+              Select a conversation from the library list (or filter by keyword/category), then use <strong>Play</strong>, <strong>Previous</strong>, <strong>Next step</strong>, <strong>Replay</strong>, and the playback speed control (0.5&times;, 1&times;, 2&times;).
+              Click any device node on the canvas to inspect its role. Full written transcripts for all {conversationCount} conversations remain readable on the page even without JavaScript.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="privacy-support" aria-labelledby="privacy-support-heading">
+      <h2 id="privacy-support-heading">6. Privacy, advertising &amp; support</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are advertisements active on {SITE_NAME} right now?</summary>
+          <div class="faq-body">
+            <p>
+              No. Live advertisements, Auto ads, advertising cookies, and third-party ad network scripts are inactive.
+              The site is preparing for a future Google AdSense review, and any future advertising would use reviewed manual placements and a Google-certified consent platform.
+              See <a href={url('/privacy/#privacy-settings')}>Privacy &amp; Cookie Settings</a> and <a href={url('/privacy/#future-advertising')}>future advertising disclosures</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What does the site store in my browser?</summary>
+          <div class="faq-body">
+            <p>
+              Only local functional preferences and study data: visual theme (<code>ptl-theme</code>), homepage animation tab preference, Practice Center settings/offline ledger in <code>localStorage</code>, Practice Center attempt history in <code>IndexedDB</code>, and any sets you explicitly save for offline study in Cache Storage.
+              The full storage inventory is documented in the <a href={url('/privacy/#data-inventory')}>Privacy Policy</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I manage or delete my local data?</summary>
+          <div class="faq-body">
+            <p>
+              Visit <a href={url('/privacy/#privacy-settings')}>Privacy &amp; Cookie Settings</a> for an overview, or open <a href={url('/practice/progress/')}>Practice progress &amp; backups</a> to export, reset, or remove offline sets.
+              You can also clear site data (<code>localStorage</code>, <code>IndexedDB</code>, Cache Storage, cookies) directly in your browser settings.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I report a technical error or broken page?</summary>
+          <div class="faq-body">
+            <p>
+              Open an issue on <a href={`${repoUrl}/issues/new/choose`} rel="noopener noreferrer">GitHub Issues</a> with the page URL and steps to reproduce.
+              Do not post personal information, passwords, or private student records in public GitHub issues. See <a href={url('/contact/')}>Contact &amp; Corrections</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I report a copyright, privacy, or security concern?</summary>
+          <div class="faq-body">
+            <p>
+              Use the private contact channel by emailing <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a> (see <a href={url('/contact/#security-copyright')}>Contact &amp; Corrections</a> and the <a href={`${repoUrl}/blob/${sourceRef}/SECURITY.md`} rel="noopener noreferrer">Security Policy</a>).
+              Include the relevant page or file URL without sending credentials or identity documents in your initial message.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I contribute improvements or new labs?</summary>
+          <div class="faq-body">
+            <p>
+              Read the <a href={`${repoUrl}/blob/${sourceRef}/CONTRIBUTING.md`} rel="noopener noreferrer">Contributing Guide</a> before opening a pull request.
+              All contributed labs, guides, and practice items must be original work (never proprietary NetAcad <code>.pka</code> files or exam dumps) and pass the repository&apos;s validation checks.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .help-page {
+    margin-top: var(--sp-5);
+  }
+
+  .help-nav {
+    margin-bottom: var(--sp-5);
+  }
+
+  .help-page section + section {
+    margin-top: var(--sp-6);
+  }
+
+  .help-page h2 {
+    margin-top: 0;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-3);
+  }
+
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-code);
+    background: var(--surface);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    min-height: 2.75rem;
+    padding: var(--sp-3) var(--sp-4);
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  .faq-item[open] summary {
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item summary:hover {
+    background: var(--chip-active);
+    border-radius: var(--radius-code);
+  }
+
+  .faq-item[open] summary:hover {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .faq-body {
+    padding: var(--sp-3) var(--sp-4) var(--sp-4);
+    color: var(--ink-2);
+  }
+
+  .faq-body > :first-child {
+    margin-top: 0;
+  }
+
+  .faq-body > :last-child {
+    margin-bottom: 0;
+  }
+</style>

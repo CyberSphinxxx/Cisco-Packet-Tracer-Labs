@@ -19,6 +19,14 @@ export type ConsentState =
 
 export const LIVE_ADS_HARD_DISABLED = true as const;
 
+/**
+ * Single footer entry selectors reserved for a future Google-certified CMP integration.
+ * A future certified CMP must bind to or replace this single entry rather than adding a
+ * duplicate privacy settings link.
+ */
+export const PRIVACY_SETTINGS_ENTRY_SELECTOR = '[data-privacy-settings-entry]' as const;
+export const PRIVACY_SETTINGS_LINK_SELECTOR = '[data-privacy-settings-link]' as const;
+
 export interface ConsentContext {
   adMode: AdMode;
   offline: boolean;
