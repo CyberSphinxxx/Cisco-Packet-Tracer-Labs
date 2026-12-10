@@ -1,17 +1,32 @@
 ---
 import { KIND_LABELS } from '../../lib/practice/blueprints';
+import { formatBlueprintLabel, getSetDisplaySummary } from '../../lib/practice/display-copy';
 import type { CatalogEntry } from '../../lib/practice/types';
 import { difficultyLabel, url } from '../../lib/site';
 
 interface Props {
   set: CatalogEntry;
   compact?: boolean;
-  headingLevel?: 2 | 3;
+  headingLevel?: 2 | 3 | 4;
 }
 const { set, compact = false, headingLevel = 3 } = Astro.props;
-const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
+const HeadingTag = headingLevel === 2 ? 'h2' : headingLevel === 4 ? 'h4' : 'h3';
 const detailHref = url(`/practice/sets/${set.slug}/`);
 const kindLabel = KIND_LABELS[set.kind];
+const bpLabel = formatBlueprintLabel(set.blueprint);
+const diffLabel = difficultyLabel(set.difficulty);
+const displaySummary = getSetDisplaySummary(set);
+const unitLabel = set.kind === 'mock' || set.kind === 'domain' || set.kind === 'course' ? 'questions' : 'items';
+const countText = `${set.itemCount} ${set.itemCount === 1 ? unitLabel.slice(0, -1) : unitLabel}`;
+const searchText = [
+  set.title,
+  set.description,
+  displaySummary,
+  kindLabel,
+  bpLabel ?? '',
+  set.blueprint ?? '',
+  diffLabel,
+].join(' ').toLowerCase();
 ---
 {compact ? (
   <article
@@ -25,24 +40,25 @@ const kindLabel = KIND_LABELS[set.kind];
     data-difficulty={set.difficulty}
     data-minutes={String(set.estimatedMinutes)}
     data-title={set.title.toLowerCase()}
+    data-search-text={searchText}
   >
-    <div>
-      <div class="prac-set-tags">
-        <span class="tag tag-orange">{kindLabel}</span>
-        {set.blueprint && <span class="tag">{set.blueprint}</span>}
-        <span class="tag">{difficultyLabel(set.difficulty)}</span>
+    <div class="prac-exam-row-main">
+      <div class="prac-set-eyebrow">
+        <span class="prac-kind-pill">{kindLabel}</span>
+        {bpLabel && <span class="prac-meta-sep" aria-hidden="true">·</span>}
+        {bpLabel && <span>{bpLabel}</span>}
+        <span class="prac-meta-sep" aria-hidden="true">·</span>
+        <span>{diffLabel}</span>
       </div>
-      <HeadingTag class="prac-set-title" style="margin-top:0.35rem;">
+      <HeadingTag class="prac-set-title">
         <a href={detailHref}>{set.title}</a>
       </HeadingTag>
-      <p class="prac-set-desc">{set.description}</p>
+      <p class="prac-set-desc">{displaySummary}</p>
     </div>
-    <div style="display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;">
-      <span style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--muted);">
-        {set.itemCount} items · {set.estimatedMinutes} min
-      </span>
-      <span class="tag" data-set-local-status={set.id} hidden></span>
-      <a class="btn prac-btn-sm" href={detailHref}>Open set</a>
+    <div class="prac-exam-row-side">
+      <span class="prac-meta-text">{countText} · {set.estimatedMinutes} min</span>
+      <span class="status-badge" data-set-local-status={set.id} hidden></span>
+      <a class="btn prac-btn-sm" data-set-action={set.id} href={detailHref}>View assessment →</a>
     </div>
   </article>
 ) : (
@@ -57,22 +73,27 @@ const kindLabel = KIND_LABELS[set.kind];
     data-difficulty={set.difficulty}
     data-minutes={String(set.estimatedMinutes)}
     data-title={set.title.toLowerCase()}
+    data-search-text={searchText}
   >
-    <div>
+    <div class="prac-set-body">
       <div class="prac-set-top">
-        <div class="prac-set-tags">
-          <span class="tag tag-orange">{kindLabel}</span>
-          {set.blueprint && <span class="tag">{set.blueprint}</span>}
-          <span class="tag">{difficultyLabel(set.difficulty)}</span>
+        <div class="prac-set-eyebrow">
+          <span class="prac-kind-pill">{kindLabel}</span>
+          {bpLabel && (
+            <>
+              <span class="prac-meta-sep" aria-hidden="true">·</span>
+              <span>{bpLabel}</span>
+            </>
+          )}
         </div>
-        <span class="tag" data-set-local-status={set.id} hidden></span>
+        <span class="status-badge" data-set-local-status={set.id} hidden></span>
       </div>
       <HeadingTag class="prac-set-title"><a href={detailHref}>{set.title}</a></HeadingTag>
-      <p class="prac-set-desc">{set.description}</p>
+      <p class="prac-set-desc">{displaySummary}</p>
     </div>
     <div class="prac-set-foot">
-      <span>{set.itemCount} {set.itemCount === 1 ? 'item' : 'items'} · {set.estimatedMinutes} min</span>
-      <a href={detailHref}>Start or details →</a>
+      <span class="prac-meta-text">{countText} · {set.estimatedMinutes} min · {diffLabel}</span>
+      <a class="prac-set-action" data-set-action={set.id} href={detailHref}>View assessment →</a>
     </div>
   </article>
 )}

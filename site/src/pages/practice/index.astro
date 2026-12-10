@@ -6,6 +6,7 @@ import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.ast
 import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
 import SetCard from '../../components/practice/SetCard.astro';
 import { TRACK_META } from '../../lib/practice/blueprints';
+import { groupCatalogSets } from '../../lib/practice/display-copy';
 import { getPracticeRepository } from '../../lib/practice/loader';
 import { url } from '../../lib/site';
 import { seoPolicy } from '../../lib/seo';
@@ -16,6 +17,7 @@ const practice = getPracticeRepository();
 const sets = practice.catalog.sets;
 const totalSets = practice.catalog.setCount;
 const totalItems = practice.catalog.itemCount;
+const catalogGroups = groupCatalogSets(sets);
 
 const tracks = (['ccna', 'course', 'topic', 'skills', 'troubleshooting'] as const).map((id) => {
   const meta = TRACK_META[id];
@@ -161,8 +163,27 @@ const jsonLd = [
       </div>
 
       {totalSets > 0 ? (
-        <div class="prac-sets-grid">
-          {sets.map((set) => <SetCard set={set} />)}
+        <div class="prac-catalog-groups" data-catalog-groups>
+          {catalogGroups.map((group) => (
+            <section
+              class="prac-catalog-group"
+              data-catalog-group={group.id}
+              aria-labelledby={`group-head-${group.id}`}
+            >
+              <div class="prac-group-head">
+                <div>
+                  <h3 id={`group-head-${group.id}`}>{group.title}</h3>
+                  <p>{group.subtitle}</p>
+                </div>
+                <span class="prac-group-count" data-group-count>
+                  {group.sets.length} {group.sets.length === 1 ? 'set' : 'sets'}
+                </span>
+              </div>
+              <div class="prac-sets-grid">
+                {group.sets.map((set) => <SetCard set={set} headingLevel={4} />)}
+              </div>
+            </section>
+          ))}
         </div>
       ) : (
         <div class="prac-card">

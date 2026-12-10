@@ -32,52 +32,75 @@ import '../../styles/practice.css';
     <div class="prac-card js-only" data-results-error hidden>
       <h1 style="font-size:var(--fs-xl);">Result unavailable</h1>
       <p class="prac-lead" data-results-error-msg></p>
-      <div style="margin-top:var(--sp-4);display:flex;gap:var(--sp-2);">
+      <div class="prac-actions-row">
         <a class="btn btn-primary" href={url('/practice/')}>Practice Center</a>
         <a class="btn" href={url('/practice/progress/')}>Progress &amp; history</a>
       </div>
     </div>
 
     <div class="js-only" data-results-content hidden>
-      <header class="prac-head">
-        <div>
-          <span class="tag tag-orange">Practice results</span>
+      <header class="prac-head prac-res-head">
+        <div class="prac-res-head-main">
+          <div class="prac-res-status-row">
+            <span class="status-badge" data-res-status-badge></span>
+            <span class="prac-meta-text" data-res-date></span>
+          </div>
           <h1 data-res-title>Assessment results</h1>
           <p class="prac-lead" data-res-meta></p>
         </div>
-        <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
+        <div class="prac-actions-row">
           <button type="button" class="btn btn-primary prac-btn-sm" data-res-retry-missed hidden>Retry missed</button>
           <a class="btn prac-btn-sm" data-res-retake href="#">Retake full set</a>
-          <a class="btn prac-btn-sm" href={url('/practice/progress/')}>Progress</a>
+          <a class="btn prac-btn-sm" href={url('/practice/progress/')}>Progress &amp; history</a>
         </div>
       </header>
 
-      <div class="prac-kpi-grid" data-res-kpis></div>
-      <p class="prac-banner" data-res-benchmark></p>
+      <div class="prac-kpi-grid prac-res-kpis" data-res-kpis></div>
+      <p class="prac-banner" data-res-benchmark hidden></p>
 
-      <section class="prac-card" data-res-domains hidden style="margin-bottom:var(--sp-5);">
+      <section class="prac-card prac-res-section" data-res-domains hidden>
         <h2>Blueprint domain breakdown</h2>
         <div class="prac-domain-bars" data-res-domain-list></div>
-        <p class="prac-banner prac-banner-warn" data-res-weak-note hidden style="margin-top:var(--sp-3);"></p>
+        <p class="prac-banner prac-banner-warn" data-res-weak-note hidden></p>
       </section>
 
-      <section class="prac-card" data-res-related hidden style="margin-bottom:var(--sp-5);">
+      <section class="prac-card prac-res-section" data-res-related hidden>
         <h2>Recommended remediation</h2>
         <div class="prac-set-tags" data-res-related-links></div>
       </section>
 
-      <section aria-labelledby="review-items-heading">
-        <div class="prac-head" style="margin-bottom:var(--sp-3);">
-          <h2 id="review-items-heading" style="font-size:var(--fs-lg);">Question-by-question review</h2>
+      <section class="prac-res-review-section" aria-labelledby="review-items-heading">
+        <div class="prac-res-review-header">
+          <div>
+            <h2 id="review-items-heading">Question-by-question review</h2>
+            <p class="prac-meta-text" data-res-filter-note>
+              “Missed &amp; incomplete” includes incorrect, partial-credit, and unanswered items (matching Retry missed).
+            </p>
+          </div>
           <div class="prac-segmented" role="group" aria-label="Filter reviewed items">
             <button type="button" class="prac-seg-btn" data-review-filter="all" aria-pressed="true">All</button>
             <button type="button" class="prac-seg-btn" data-review-filter="missed" aria-pressed="false">Missed</button>
+            <button type="button" class="prac-seg-btn" data-review-filter="incorrect" aria-pressed="false">Incorrect</button>
+            <button type="button" class="prac-seg-btn" data-review-filter="partial" aria-pressed="false">Partial</button>
             <button type="button" class="prac-seg-btn" data-review-filter="flagged" aria-pressed="false">Flagged</button>
             <button type="button" class="prac-seg-btn" data-review-filter="correct" aria-pressed="false">Correct</button>
             <button type="button" class="prac-seg-btn" data-review-filter="unanswered" aria-pressed="false">Unanswered</button>
           </div>
         </div>
-        <div data-res-review-list></div>
+
+        <div class="prac-review-toolbar">
+          <p class="prac-review-count" role="status" aria-live="polite" data-res-review-count></p>
+          <div class="prac-review-bulk-actions">
+            <button type="button" class="btn prac-btn-sm" data-res-expand-all>Expand all</button>
+            <button type="button" class="btn prac-btn-sm" data-res-collapse-all>Collapse all</button>
+          </div>
+        </div>
+
+        <div class="prac-review-list" data-res-review-list></div>
+        <div class="prac-card prac-review-empty" data-res-review-empty hidden>
+          <p style="margin:0 0 var(--sp-3);"><strong>No questions match the selected filter.</strong></p>
+          <button type="button" class="btn prac-btn-sm" data-res-clear-filter>Show all questions</button>
+        </div>
       </section>
     </div>
 

@@ -6,6 +6,7 @@ import {
 } from '../../lib/practice/analytics';
 import { buildVirtualReviewSet, createAttempt } from '../../lib/practice/attempt';
 import { exportBackup, importBackup } from '../../lib/practice/backup';
+import { formatBlueprintLabel } from '../../lib/practice/display-copy';
 import { reconcileReviewVersions, selectDueReviewItems } from '../../lib/practice/review';
 import {
   clearPrefs,
@@ -15,7 +16,7 @@ import {
   requestPersistentStorage,
 } from '../../lib/practice/storage';
 import type { PracticeCatalog, PublicSetPayload, QuizBlueprintId, SetSnapshot } from '../../lib/practice/types';
-import { appUrl, el, formatDurationMs, formatShortDate, newAttemptId, newSeed, svgEl } from './ui-shared';
+import { appUrl, createStatusBadge, el, formatDurationMs, formatShortDate, newAttemptId, newSeed, svgEl } from './ui-shared';
 
 function renderTrendSvg(points: ReturnType<typeof computeRecentTrend>): HTMLElement {
   const w = 600;
@@ -313,11 +314,32 @@ async function initProgressPage() {
       location.href = appUrl(`/practice/session/?attempt=${encodeURIComponent(att.id)}`);
     });
 
-    const ul = el('ul');
-    for (const d of due.slice(0, 15)) {
-      ul.append(el('li', undefined, `${d.setSlug} (${d.itemId}) — last outcome: ${d.lastOutcome}`));
+    const titleBySlug = new Map(catalogSets.map((s) => [s.slug, s.title]));
+    const list = el('div', 'prac-review-queue-list');
+    for (const d of due.slice(0, 12)) {
+      const row = el('div', 'prac-review-queue-row');
+      const left = el('div');
+      left.append(
+        el('div', 'prac-review-queue-title', titleBySlug.get(d.setSlug) ?? d.setSlug),
+        el('div', 'prac-review-queue-meta', `Item ${d.itemId} · Streak ${d.streak}`),
+      );
+      const outcomeBadge =
+        d.lastOutcome === 'correct'
+          ? createStatusBadge('ok', 'check', 'Prior: Correct')
+          : d.lastOutcome === 'partial'
+            ? createStatusBadge('warn', 'partial', 'Prior: Partial')
+            : d.lastOutcome === 'unanswered'
+              ? createStatusBadge('neutral', 'minus', 'Prior: Unanswered')
+              : createStatusBadge('err', 'x', 'Prior: Incorrect');
+      row.append(left, outcomeBadge);
+      list.append(row);
     }
-    reviewMount.append(ul);
+    reviewMount.append(list);
+    if (due.length > 12) {
+      const more = el('p', 'prac-meta-text', `Showing next 12 of ${due.length} due items.`);
+      more.style.margin = 'var(--sp-2) 0 0';
+      reviewMount.append(more);
+    }
   }
 
   // Bookmarks
@@ -349,21 +371,35 @@ async function initProgressPage() {
   } else {
     const wrap = el('div', 'prac-table-wrap');
     const table = el('table', 'prac-table');
-    table.innerHTML =
-      '<thead><tr><th>Date</th><th>Assessment</th><th>Version</th><th>Mode</th><th>Score</th><th>Duration</th><th>Actions</th></tr></thead>';
+    const thead = document.createElement('thead');
+    const htr = document.createElement('tr');
+    for (const h of ['Date', 'Assessment', 'Track', 'Mode', 'Score', 'Duration', 'Actions']) {
+      htr.append(el('th', undefined, h));
+    }
+    thead.append(htr);
+    table.append(thead);
     const tbody = document.createElement('tbody');
     for (const a of finalized) {
       const tr = document.createElement('tr');
+      const met = (a.summary?.percent ?? 0) >= prefs.targetPercent;
+      const scoreTd = document.createElement('td');
+      const scoreWrap = el('div', 'prac-table-score');
+      scoreWrap.append(
+        createStatusBadge(met ? 'ok' : 'info', met ? 'check' : 'minus', `${a.summary!.percent}%`),
+        el('span', 'prac-meta-text', `${a.summary!.earnedPoints}/${a.summary!.possiblePoints} pts`),
+      );
+      scoreTd.append(scoreWrap);
+
       tr.append(
         el('td', undefined, formatShortDate(a.completedAt ?? a.lastSavedAt)),
         el('td', undefined, a.setTitle),
-        el('td', undefined, a.blueprint ?? 'Independent'),
-        el('td', undefined, a.mode),
-        el('td', undefined, `${a.summary!.percent}% (${a.summary!.earnedPoints}/${a.summary!.possiblePoints})`),
+        el('td', undefined, formatBlueprintLabel(a.blueprint) ?? 'Independent'),
+        el('td', undefined, a.mode.charAt(0).toUpperCase() + a.mode.slice(1)),
+        scoreTd,
         el('td', undefined, formatDurationMs(a.summary!.durationMs)),
       );
       const actTd = document.createElement('td');
-      const view = el('a', 'btn prac-btn-sm', 'Review');
+      const view = el('a', 'btn prac-btn-sm', 'Review →');
       view.href = appUrl(`/practice/results/?attempt=${encodeURIComponent(a.id)}`);
       actTd.append(view);
       tr.append(actTd);

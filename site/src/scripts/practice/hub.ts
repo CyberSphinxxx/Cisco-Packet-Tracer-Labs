@@ -3,7 +3,7 @@ import { createAttempt, buildVirtualReviewSet } from '../../lib/practice/attempt
 import { latestAttemptBySet } from '../../lib/practice/analytics';
 import { getPracticeStore, loadPrefs } from '../../lib/practice/storage';
 import type { PublicSetPayload, SetSnapshot } from '../../lib/practice/types';
-import { appUrl, el, formatShortDate, newAttemptId, newSeed } from './ui-shared';
+import { appUrl, createStatusIcon, el, formatShortDate, newAttemptId, newSeed } from './ui-shared';
 
 async function initHub(ctx: ControllerContext) {
   const root = document.querySelector<HTMLElement>('[data-practice-hub]');
@@ -21,6 +21,7 @@ async function initHub(ctx: ControllerContext) {
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-prac-reset]');
   const emptyResetBtn = root.querySelector<HTMLButtonElement>('[data-prac-empty-reset]');
   const cards = [...root.querySelectorAll<HTMLElement>('[data-set-card]')];
+  const groups = [...root.querySelectorAll<HTMLElement>('[data-catalog-group]')];
 
   const applyFilters = () => {
     const q = (qInput?.value ?? '').trim().toLowerCase();
@@ -32,13 +33,13 @@ async function initHub(ctx: ControllerContext) {
 
     let visible = 0;
     for (const card of cards) {
-      const title = card.dataset.title ?? '';
+      const searchText = card.dataset.searchText ?? card.dataset.title ?? '';
       const cTrack = card.dataset.track ?? '';
       const cBp = card.dataset.blueprint ?? 'none';
       const cDiff = card.dataset.difficulty ?? '';
       const cMin = Number(card.dataset.minutes ?? '0');
 
-      const okQ = !q || title.includes(q) || (card.textContent ?? '').toLowerCase().includes(q);
+      const okQ = !q || searchText.includes(q) || (card.textContent ?? '').toLowerCase().includes(q);
       const okTr = tr === 'all' || cTrack === tr;
       const okBp = bp === 'all' || cBp === bp;
       const okDiff = diff === 'all' || cDiff === diff;
@@ -51,6 +52,16 @@ async function initHub(ctx: ControllerContext) {
       const show = okQ && okTr && okBp && okDiff && okDur;
       card.hidden = !show;
       if (show) visible++;
+    }
+
+    for (const group of groups) {
+      const groupCards = [...group.querySelectorAll<HTMLElement>('[data-set-card]')];
+      const groupVisible = groupCards.filter((c) => !c.hidden).length;
+      group.hidden = groupVisible === 0;
+      const countEl = group.querySelector<HTMLElement>('[data-group-count]');
+      if (countEl) {
+        countEl.textContent = `${groupVisible} ${groupVisible === 1 ? 'set' : 'sets'}`;
+      }
     }
 
     if (statusEl) {
@@ -222,13 +233,25 @@ async function initHub(ctx: ControllerContext) {
     const sid = badge.dataset.setLocalStatus ?? '';
     const att = latest.get(sid);
     if (!att) continue;
+    const card = badge.closest<HTMLElement>('[data-set-card]');
+    const actionLink = card?.querySelector<HTMLAnchorElement>('[data-set-action]');
+    badge.replaceChildren();
     if (att.status === 'active') {
-      badge.textContent = 'In progress';
-      badge.className = 'tag tag-orange';
+      badge.className = 'status-badge status-warn';
+      badge.append(createStatusIcon('partial'), el('span', undefined, 'In progress'));
       badge.hidden = false;
+      if (actionLink) {
+        actionLink.textContent = 'Resume assessment →';
+        actionLink.href = appUrl(`/practice/session/?attempt=${encodeURIComponent(att.id)}`);
+        actionLink.setAttribute('data-no-prerender', '');
+      }
     } else if (att.summary) {
-      badge.textContent = `Last: ${att.summary.percent}%`;
-      badge.className = att.summary.percent >= targetPct ? 'tag tag-green' : 'tag tag-blue';
+      const metTarget = att.summary.percent >= targetPct;
+      badge.className = metTarget ? 'status-badge status-ok' : 'status-badge status-info';
+      badge.append(
+        createStatusIcon(metTarget ? 'check' : 'minus'),
+        el('span', undefined, `Last: ${att.summary.percent}%`),
+      );
       badge.hidden = false;
     }
   }

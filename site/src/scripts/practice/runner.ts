@@ -28,7 +28,7 @@ import type {
   SingleAnswer,
   StructuredFieldFormat,
 } from '../../lib/practice/types';
-import { appUrl, el, elRich, formatDurationMs, renderExhibit } from './ui-shared';
+import { appUrl, createStatusBadge, el, elRich, formatDurationMs, renderExhibit } from './ui-shared';
 
 const FORMAT_HINTS: Record<StructuredFieldFormat, string> = {
   ipv4: 'IPv4 dotted decimal (e.g. 192.0.2.10)',
@@ -297,62 +297,65 @@ async function initRunner() {
   const renderFeedbackPanel = (item: QuizItem, grade: ItemGradeResult): HTMLElement => {
     const box = el('div', 'prac-feedback');
     box.classList.add(grade.correct ? 'is-ok' : grade.partial ? 'is-partial' : 'is-err');
-    const heading = el(
-      'p',
-      undefined,
-      grade.correct
-        ? `Correct (${grade.earnedPoints} / ${grade.possiblePoints} pt)`
-        : grade.partial
-          ? `Partial credit (${grade.earnedPoints} / ${grade.possiblePoints} pt)`
-          : grade.invalid
-            ? `Invalid input (${grade.validationError ?? '0 points'})`
-            : `Incorrect (${grade.earnedPoints} / ${grade.possiblePoints} pt)`,
-    );
-    heading.style.fontWeight = '700';
-    heading.style.margin = '0 0 var(--sp-2)';
-    box.append(heading);
+
+    const pts = `${grade.earnedPoints} / ${grade.possiblePoints} ${grade.possiblePoints === 1 ? 'pt' : 'pts'}`;
+    const head = el('div', 'prac-feedback-head');
+    if (grade.correct) {
+      head.append(createStatusBadge('ok', 'check', `Correct · ${pts}`));
+    } else if (grade.partial) {
+      head.append(createStatusBadge('warn', 'partial', `Partial credit · ${pts}`));
+    } else if (grade.invalid) {
+      head.append(createStatusBadge('err', 'x', `Invalid input · ${grade.validationError ?? '0 pts'}`));
+    } else {
+      head.append(createStatusBadge('err', 'x', `Incorrect · ${pts}`));
+    }
+    box.append(head);
 
     if (item.type === 'input' && !grade.correct) {
       const ans = item.answer as InputAnswer;
-      box.append(el('p', undefined, `Expected: ${formatExpectedDisplay(ans.format, ans.value)}`));
+      const p = el('p', undefined, `Expected answer: `);
+      p.style.margin = '0';
+      p.append(el('code', 'prac-inline-code', formatExpectedDisplay(ans.format, ans.value)));
+      box.append(p);
     } else if (item.type === 'matching' && !grade.correct) {
       const ans = item.answer as MatchingAnswer;
       const rightMap = new Map((item.right ?? []).map((r) => [r.id, r.text]));
       const leftMap = new Map((item.left ?? []).map((l) => [l.id, l.text]));
       const ul = el('ul');
-      ul.style.margin = '0 0 var(--sp-2)';
+      ul.style.margin = '0';
+      ul.style.paddingLeft = '1.25rem';
       for (const pair of ans.pairs) {
-        ul.append(el('li', undefined, `${leftMap.get(pair.leftId)} -> ${rightMap.get(pair.rightId)}`));
+        ul.append(el('li', undefined, `${leftMap.get(pair.leftId)} → ${rightMap.get(pair.rightId)}`));
       }
       box.append(ul);
     } else if (item.type === 'ordering' && !grade.correct) {
       const ans = item.answer as OrderingAnswer;
       const optMap = new Map((item.options ?? []).map((o) => [o.id, o.text]));
       const ol = el('ol');
-      ol.style.margin = '0 0 var(--sp-2)';
+      ol.style.margin = '0';
+      ol.style.paddingLeft = '1.35rem';
       for (const oid of ans.optionIds) {
         ol.append(el('li', undefined, optMap.get(oid) ?? oid));
       }
       box.append(ol);
     } else if (item.type === 'structured' && grade.fieldDetails) {
       const ul = el('ul');
-      ul.style.margin = '0 0 var(--sp-2)';
+      ul.style.margin = '0';
+      ul.style.paddingLeft = '1.25rem';
       for (const fd of grade.fieldDetails) {
-        const statusTxt = fd.correct ? 'Correct' : fd.answered ? `Expected: ${fd.expectedDisplay}` : `Unanswered (Expected: ${fd.expectedDisplay})`;
-        ul.append(el('li', undefined, `${fd.label}: ${fd.earnedPoints}/${fd.possiblePoints} pt (${statusTxt})`));
+        const statusTxt = fd.correct ? 'Correct' : fd.answered ? `Expected: ${fd.expectedDisplay}` : `Blank (Expected: ${fd.expectedDisplay})`;
+        ul.append(el('li', undefined, `${fd.label}: ${fd.earnedPoints}/${fd.possiblePoints} pt — ${statusTxt}`));
       }
       box.append(ul);
     }
 
-    const exp = elRich('p', undefined, item.explanation);
-    exp.style.margin = 'var(--sp-2) 0';
+    const exp = elRich('p', 'prac-feedback-exp', item.explanation);
     box.append(exp);
 
     if (item.sourceIds.length > 0) {
-      const srcWrap = el('p');
+      const srcWrap = el('p', 'prac-review-sources');
       srcWrap.style.margin = '0';
-      srcWrap.style.fontSize = 'var(--fs-xs)';
-      srcWrap.append(el('strong', undefined, 'Sources: '));
+      srcWrap.append(el('span', 'prac-review-sources-label', 'Sources: '));
       item.sourceIds.forEach((sid, idx) => {
         const src = set.sources[sid];
         if (!src) return;
@@ -403,11 +406,18 @@ async function initRunner() {
 
     // Question header
     const qHead = el('div', 'prac-q-head');
-    const metaTags = el('div', 'prac-set-tags');
-    metaTags.append(el('span', 'tag', `${item.points} ${item.points === 1 ? 'pt' : 'pts'}`));
-    metaTags.append(el('span', 'tag', item.difficulty));
+    const metaTags = el('div', 'prac-set-eyebrow');
+    const diffLabel = item.difficulty.charAt(0).toUpperCase() + item.difficulty.slice(1);
+    metaTags.append(
+      el('span', 'prac-kind-pill is-blue', `${item.points} ${item.points === 1 ? 'pt' : 'pts'}`),
+      el('span', 'prac-meta-sep', '·'),
+      el('span', undefined, diffLabel),
+    );
     if (item.primaryDomain && set.blueprint) {
-      metaTags.append(el('span', 'tag tag-blue', domainLabel(set.blueprint, item.primaryDomain)));
+      metaTags.append(
+        el('span', 'prac-meta-sep', '·'),
+        el('span', undefined, domainLabel(set.blueprint, item.primaryDomain)),
+      );
     }
     qHead.append(metaTags);
 
@@ -473,7 +483,7 @@ async function initRunner() {
       fs.style.border = '0';
       fs.style.padding = '0';
       fs.style.margin = '0';
-      const leg = el('legend', 'sr-only', 'Choose one answer');
+      const leg = el('legend', 'visually-hidden', 'Choose one answer');
       fs.append(leg);
 
       const order = attempt.optionOrders[item.id] ?? (item.options ?? []).map((o) => o.id);
@@ -508,7 +518,7 @@ async function initRunner() {
       fs.style.border = '0';
       fs.style.padding = '0';
       fs.style.margin = '0';
-      fs.append(el('legend', 'sr-only', `Select ${item.selectCount ?? 2} options`));
+      fs.append(el('legend', 'visually-hidden', `Select ${item.selectCount ?? 2} options`));
 
       const order = attempt.optionOrders[item.id] ?? (item.options ?? []).map((o) => o.id);
       const optMap = new Map((item.options ?? []).map((o) => [o.id, o]));
