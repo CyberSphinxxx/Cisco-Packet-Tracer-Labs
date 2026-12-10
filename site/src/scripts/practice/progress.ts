@@ -436,7 +436,7 @@ async function initProgressPage() {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `itnetworking-practice-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `netwaypoint-practice-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     backupMsg.textContent = `Exported ${payload.attempts.length} attempt(s) and ${payload.review.length} review item(s).`;
