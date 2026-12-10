@@ -42,7 +42,7 @@ h1{margin:54px 0 0;font-size:${titleSize}px;line-height:1.06;letter-spacing:-2.6
 .note{position:absolute;left:88px;right:88px;bottom:52px;font-family:M;font-size:19px;color:#5c616a}
 </style></head><body>
 <div class="top">
-  <div class="brand"><img class="brand-logo" src="data:image/svg+xml;base64,${logoLight}" alt="itnetworking" /></div>
+  <div class="brand"><img class="brand-logo" src="data:image/svg+xml;base64,${logoLight}" alt="NetWaypoint" /></div>
   <div class="kicker">${esc(kicker)}</div>
 </div>
 <h1>${esc(title)}</h1>
@@ -53,13 +53,6 @@ h1{margin:54px 0 0;font-size:${titleSize}px;line-height:1.06;letter-spacing:-2.6
 
 /** @type {{ outPath: string; kicker: string; title: string; chip: string; note: string; accent?: string; chipBg?: string }[]} */
 const cards = [
-  {
-    outPath: path.join(root, 'public', 'og-default.png'),
-    kicker: 'PACKET TRACER & TOOLS',
-    title: 'Learn networking by configuring real topologies.',
-    chip: 'S1(config-if)# no shutdown',
-    note: 'Packet Tracer labs, tools, and practice assessments. Independent project, not affiliated with Cisco.',
-  },
   {
     outPath: path.join(ogDir, 'tools.png'),
     kicker: 'BROWSER SUITE',
