@@ -1,79 +1,323 @@
 ---
 import { getRepository } from '../lib/content/repository';
-import { SITE_NAME, TAGLINE, url } from '../lib/site';
+import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+
 const repo = getRepository();
+const currentYear = new Date().getFullYear();
+const capstoneRoute = repo.projects[0]?.route ?? url('/projects/small-office-network/');
 ---
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-about">
-      <p class="footer-brand">
-        <a class="footer-logo-link" href={url('/')} aria-label={SITE_NAME}>
-          <img class="footer-logo footer-logo-light" src={url('/brand/logo-light.svg')} alt="" width="1058" height="192" decoding="async" />
-          <img class="footer-logo footer-logo-dark" src={url('/brand/logo-dark.svg')} alt="" width="1058" height="192" decoding="async" />
-        </a>
-        <span class="footer-tagline">{TAGLINE}</span>
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="wrap footer-main">
+    <div class="footer-brand-col">
+      <a class="footer-logo-link" href={url('/')} aria-label={SITE_NAME}>
+        <img class="footer-logo footer-logo-light" src={url('/brand/logo-light.svg')} alt="" width="1058" height="192" decoding="async" />
+        <img class="footer-logo footer-logo-dark" src={url('/brand/logo-dark.svg')} alt="" width="1058" height="192" decoding="async" />
+      </a>
+      <p class="footer-description">
+        Free, practical networking education for students, aspiring IT professionals and independent learners.
       </p>
-      <p>
-        An independent educational project. Not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc.
-        Cisco and Packet Tracer are trademarks of Cisco Systems, Inc. The <code>.pkt</code> files require Cisco Packet Tracer, which you install separately.
-      </p>
-      <p>
-        Lab guides, documentation, topologies and diagrams: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer">CC BY-SA 4.0</a>.
-        Tooling and website code: MIT. <a href={url('/about/')}>Licensing and credits</a>.
-      </p>
+      <p class="footer-supporting">Independent. Open source. Free to learn.</p>
+      <ul class="footer-channels" aria-label="Public channels">
+        <li><a href={repo.config.repoUrl} rel="noopener noreferrer">GitHub</a></li>
+        <li><a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a></li>
+      </ul>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <ul>
-        <li><a href={url('/labs/')}>All labs</a></li>
-        <li><a href={url('/learning-paths/')}>Learning paths</a></li>
-        <li><a href={url('/topics/')}>Topic hubs</a></li>
-        <li><a href={url('/references/')}>Cheat sheets</a></li>
-        <li><a href={url('/docs/')}>Reference guides</a></li>
-        <li><a href={url('/tools/')}>Networking tools</a></li>
-        <li><a href={url('/practice/')}>Practice Center</a></li>
-        <li><a href={url('/network-explorer/')}>Network explorer</a></li>
-        <li><a href={repo.config.repoUrl} rel="noopener noreferrer">Source on GitHub</a></li>
-      </ul>
-      <p class="footer-trust-heading">Transparency &amp; policies</p>
-      <ul class="footer-trust-links">
-        <li><a href={url('/about/')}>About</a></li>
-        <li><a href={url('/privacy/')}>Privacy</a></li>
-        <li><a href={url('/terms/')}>Terms</a></li>
-        <li><a href={url('/contact/')}>Contact</a></li>
-      </ul>
+
+    <nav class="footer-columns" aria-label="Footer">
+      <div class="footer-col">
+        <h2 class="footer-col-heading">Learn</h2>
+        <ul>
+          <li><a href={url('/labs/')}>Lab activities</a></li>
+          <li><a href={url('/learning-paths/')}>Learning paths</a></li>
+          <li><a href={url('/topics/')}>Topic hubs</a></li>
+          <li><a href={url('/docs/')}>Reference guides</a></li>
+          <li><a href={url('/references/')}>Cheat sheets</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col-heading">Practice &amp; Tools</h2>
+        <ul>
+          <li><a href={url('/tools/')}>Networking tools</a></li>
+          <li><a href={url('/practice/')}>Practice Center</a></li>
+          <li><a href={url('/network-explorer/')}>Network Explorer</a></li>
+          <li><a href={url('/practice/ccna/')}>CCNA preparation</a></li>
+          <li><a href={capstoneRoute}>Capstone projects</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col-heading">Resources &amp; Support</h2>
+        <ul>
+          <li><a href={url('/docs/getting-started/')}>Getting started</a></li>
+          <li><a href={url('/help/')}>FAQ &amp; Help</a></li>
+          <li><a href={url('/contact/')}>Contact &amp; Corrections</a></li>
+          <li><a href={`${repo.config.repoUrl}/issues/new/choose`} rel="noopener noreferrer">Report an issue</a></li>
+          <li><a href={`${repo.config.repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.md`} rel="noopener noreferrer">Contributing guide</a></li>
+          <li><a href={repo.config.repoUrl} rel="noopener noreferrer">Source on GitHub</a></li>
+          <li><a href={`${repo.config.repoUrl}/blob/${repo.config.sourceRef}/SECURITY.md`} rel="noopener noreferrer">Security policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col-heading">Transparency &amp; Policies</h2>
+        <ul class="footer-trust-links">
+          <li><a href={url('/about/')}>About itnetworking</a></li>
+          <li><a href={url('/privacy/')}>Privacy Policy</a></li>
+          <li><a href={url('/terms/')}>Terms of Use</a></li>
+          <li><a href={url('/about/#licensing')}>Licensing &amp; Credits</a></li>
+          <li><a href={url('/about/#independence')}>Non-Affiliation Notice</a></li>
+          <li><a href={url('/about/#accessibility')}>Accessibility Statement</a></li>
+          <li data-privacy-settings-entry>
+            <a href={url('/privacy/#privacy-settings')} data-privacy-settings-link>Privacy &amp; Cookie Settings</a>
+          </li>
+        </ul>
+      </div>
     </nav>
   </div>
+
+  <div class="wrap">
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <p class="footer-copyright">
+          &copy; {currentYear} {SITE_MAINTAINER} &middot; {SITE_NAME}.
+          Educational content: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer">CC BY-SA 4.0</a>
+          &middot; Source code: <a href="https://opensource.org/licenses/MIT" rel="license noopener noreferrer">MIT</a>.
+        </p>
+        <p class="footer-disclaimer">
+          Independent educational project. Not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc.
+          Cisco, Packet Tracer, and CCNA are trademarks of Cisco Systems, Inc. Packet Tracer is installed separately.
+        </p>
+      </div>
+      <a class="footer-top-link" href="#top">Back to top</a>
+    </div>
+  </div>
 </footer>
+
 <style>
   .site-footer {
     margin-top: var(--sp-8);
     border-top: 1px solid var(--line);
+    background: var(--bg);
     color: var(--muted);
     font-size: var(--fs-sm);
   }
-  .site-footer a { color: var(--ink-2); }
-  .site-footer a:hover { color: var(--ink); }
-  .footer-inner {
+
+  .site-footer a {
+    color: var(--ink-2);
+    text-underline-offset: 0.2em;
+  }
+
+  .site-footer a:hover {
+    color: var(--ink);
+  }
+
+  .footer-main {
     display: grid;
-    gap: var(--sp-5) var(--sp-7);
     grid-template-columns: minmax(0, 1fr);
-    padding-block: var(--sp-6) var(--sp-7);
+    gap: var(--sp-6) var(--sp-7);
+    padding-block: var(--sp-7) var(--sp-6);
   }
-  @media (min-width: 48rem) { .footer-inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
-  .footer-about { max-width: 62ch; }
-  .footer-about p { margin: 0 0 var(--sp-3); }
-  .footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0 0 var(--sp-3); }
-  .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
-  .footer-logo { display: block; height: 1.375rem; width: auto; }
-  .footer-logo-dark { display: none; }
+
+  .footer-brand-col {
+    min-width: 0;
+    max-width: 42ch;
+  }
+
+  .footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    text-decoration: none;
+  }
+
+  .footer-logo {
+    display: block;
+    height: 1.375rem;
+    width: auto;
+  }
+
+  .footer-logo-dark {
+    display: none;
+  }
+
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .footer-logo-light { display: none; }
-    :global(:root:not([data-theme='light'])) .footer-logo-dark { display: block; }
+    :global(:root:not([data-theme='light'])) .footer-logo-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .footer-logo-dark {
+      display: block;
+    }
   }
-  :global(:root[data-theme='dark']) .footer-logo-light { display: none; }
-  :global(:root[data-theme='dark']) .footer-logo-dark { display: block; }
-  .footer-tagline { margin-left: 0; color: var(--muted); font-weight: 400; letter-spacing: 0; }
-  .footer-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
-  .footer-trust-heading { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .footer-nav .footer-trust-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+
+  :global(:root[data-theme='dark']) .footer-logo-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .footer-logo-dark {
+    display: block;
+  }
+
+  .footer-description {
+    margin: var(--sp-3) 0 0;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .footer-supporting {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .footer-channels {
+    list-style: none;
+    margin: var(--sp-4) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-4);
+  }
+
+  .footer-channels a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5) var(--sp-5);
+    min-width: 0;
+  }
+
+  .footer-col {
+    min-width: 0;
+  }
+
+  .footer-col-heading {
+    margin: 0 0 var(--sp-3);
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .footer-col li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding-block: 0.15rem;
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .footer-col li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-3) var(--sp-5);
+    padding-block: var(--sp-4) var(--sp-5);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-xs);
+    line-height: 1.55;
+  }
+
+  .footer-legal {
+    flex: 1 1 32rem;
+    min-width: 0;
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+  .footer-copyright,
+  .footer-disclaimer {
+    margin: 0;
+  }
+
+  .footer-copyright {
+    color: var(--ink-2);
+  }
+
+  .footer-disclaimer {
+    color: var(--muted);
+    max-width: 78ch;
+  }
+
+  .footer-top-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .footer-top-link:hover {
+    border-color: var(--muted);
+    background: var(--chip-active);
+    color: var(--ink);
+  }
+
+  @media (min-width: 23.5rem) {
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-6) var(--sp-5);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .footer-brand-col {
+      max-width: 58ch;
+    }
+
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-6) var(--sp-6);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .footer-columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-5);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .footer-main {
+      grid-template-columns: minmax(15.5rem, 1.35fr) minmax(0, 3fr);
+      gap: var(--sp-7);
+      align-items: start;
+    }
+
+    .footer-brand-col {
+      max-width: 30ch;
+    }
+  }
 </style>
