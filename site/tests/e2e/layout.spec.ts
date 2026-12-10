@@ -14,8 +14,9 @@ const PAGES = [
   '/privacy/',
   '/terms/',
   '/contact/',
+  '/help/',
 ];
-const WIDTHS = [320, 360, 390, 768, 1024, 1440];
+const WIDTHS = [320, 360, 390, 768, 1024, 1280, 1440];
 
 test.describe('responsive layout', () => {
   // Viewports are set inside each test, so one browser project is enough.

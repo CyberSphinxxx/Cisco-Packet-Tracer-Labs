@@ -135,13 +135,14 @@ const PROTECTED_ROUTE_RE = [
   /^privacy\/index\.html$/,
   /^terms\/index\.html$/,
   /^contact\/index\.html$/,
+  /^help\/index\.html$/,
   /^search\/index\.html$/,
   /^404\.html$/,
   /^topics\/.*index\.html$/,
   /^references\/.*index\.html$/,
 ];
 
-const TRUST_PAGES = ['about/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html'];
+const TRUST_PAGES = ['about/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html', 'help/index.html'];
 for (const tp of TRUST_PAGES) {
   if (!fs.existsSync(path.join(distDir, tp))) {
     addError(`missing required trust page: ${tp}`);

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.ADSENSE_SCREENSHOT_DIR || '';
 
-const TRUST_PAGES = ['/about/', '/privacy/', '/terms/', '/contact/'];
+const TRUST_PAGES = ['/about/', '/privacy/', '/terms/', '/contact/', '/help/'];
 const PROTECTED_ROUTES = [
   '/practice/session/',
   '/practice/results/',
@@ -19,6 +19,7 @@ const PROTECTED_ROUTES = [
   '/privacy/',
   '/terms/',
   '/contact/',
+  '/help/',
   '/search/?q=VLAN',
 ];
 const REPRESENTATIVE_ROUTES = [
@@ -34,13 +35,35 @@ const REVIEWED_MOCK_ROUTE = '/docs/binary-subnet-math/';
 const AD_MODE = process.env.PTL_AD_MODE || 'off';
 
 test.describe('Trust, privacy, legal pages & footer navigation', () => {
-  test('footer trust links are reachable across pages without header clutter', async ({ page }) => {
+  test('footer columns and trust links are reachable on desktop and mobile without header clutter', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
-    for (const label of ['About', 'Privacy', 'Terms', 'Contact']) {
-      await expect(page.locator('.site-footer .footer-trust-links a', { hasText: label })).toBeVisible();
+    for (const heading of ['Learn', 'Practice & Tools', 'Resources & Support', 'Transparency & Policies']) {
+      await expect(page.locator('.site-footer .footer-col-heading', { hasText: heading })).toBeVisible();
     }
+    const footerLabels = [
+      'About itnetworking',
+      'Privacy Policy',
+      'Terms of Use',
+      'Licensing & Credits',
+      'Non-Affiliation Notice',
+      'Accessibility Statement',
+      'Privacy & Cookie Settings',
+      'FAQ & Help',
+      'Contact & Corrections',
+      'Back to top',
+    ];
+    for (const label of footerLabels) {
+      await expect(page.locator('.site-footer a', { hasText: label })).toBeVisible();
+    }
+    await expect(page.locator('.site-footer [data-privacy-settings-link]')).toHaveCount(1);
     // Header top-level nav remains clean (6 links)
     await expect(page.locator('#site-nav ul a')).toHaveCount(6);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const label of footerLabels) {
+      await expect(page.locator('.site-footer a', { hasText: label })).toBeVisible();
+    }
 
     for (const routePath of TRUST_PAGES) {
       const res = await page.goto(routePath);
@@ -52,6 +75,40 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
         await page.screenshot({ path: path.join(SCREENSHOT_DIR, `off_${slug}.png`), fullPage: true });
       }
     }
+  });
+
+  test('Privacy & Cookie Settings footer link opens disclosure without deleting local learning records', async ({ page }) => {
+    await page.goto('/practice/');
+    await page.evaluate(() => {
+      localStorage.setItem('ptl-theme', 'dark');
+      localStorage.setItem('ptl-practice:prefs:v1', JSON.stringify({ schemaVersion: 1, preferredMode: 'study' }));
+    });
+    const settingsLink = page.locator('.site-footer [data-privacy-settings-link]');
+    await settingsLink.scrollIntoViewIfNeeded();
+    await settingsLink.click();
+    await expect(page).toHaveURL(/\/privacy\/#privacy-settings$/);
+    const settingsBox = page.locator('#privacy-settings');
+    await expect(settingsBox).toBeVisible();
+    await expect(settingsBox).toContainText('Live advertising is inactive');
+    await expect(settingsBox).toContainText('never deletes your Practice Center history');
+    const stored = await page.evaluate(() => ({
+      theme: localStorage.getItem('ptl-theme'),
+      prefs: localStorage.getItem('ptl-practice:prefs:v1'),
+    }));
+    expect(stored.theme).toBe('dark');
+    expect(stored.prefs).toContain('"preferredMode":"study"');
+  });
+
+  test('FAQ & Help disclosures expand via click and keyboard', async ({ page }) => {
+    await page.goto('/help/');
+    const firstSummary = page.locator('.faq-item summary').first();
+    const firstDetails = page.locator('.faq-item').first();
+    await expect(firstDetails).not.toHaveAttribute('open', '');
+    await firstSummary.click();
+    await expect(firstDetails).toHaveAttribute('open', '');
+    await firstSummary.focus();
+    await page.keyboard.press('Enter');
+    await expect(firstDetails).not.toHaveAttribute('open', '');
   });
 
   test('trust pages are readable with JavaScript disabled (case 28)', async ({ browser }) => {
@@ -76,7 +133,7 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
     }
     await expect(page.getByRole('link', { name: 'Open a GitHub Issue' })).toBeVisible();
     await page.goto('/privacy/');
-    await expect(page.locator('time[datetime="2026-12-09"]')).toBeVisible();
+    await expect(page.locator('time[datetime="2026-12-10"]')).toBeVisible();
     await expect(page.locator('main')).toContainText('hosting request metadata');
   });
 
@@ -94,6 +151,9 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
       await page.emulateMedia({ colorScheme: scheme });
       for (const routePath of TRUST_PAGES) {
         await page.goto(routePath);
+        if (routePath === '/help/') {
+          await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => ((d as HTMLDetailsElement).open = true)));
+        }
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
           .analyze();
@@ -105,7 +165,7 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
     });
   }
 
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 768, 1280, 1440]) {
     test(`trust pages have zero horizontal overflow at ${width}px`, async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop', 'runs across explicit viewports on desktop project');
       await page.setViewportSize({ width, height: 900 });

@@ -70,7 +70,7 @@ for (const f of fs.readdirSync(path.join(repoRoot, 'learning-paths')).filter((f)
 for (const f of fs.readdirSync(path.join(repoRoot, 'docs')).filter((f) => f.endsWith('.md'))) {
   expected.push(`docs/${f.replace(/\.md$/, '')}/index.html`);
 }
-expected.push('about/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html');
+expected.push('about/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html', 'help/index.html');
 expected.push('tools/index.html');
 const registrySrc = fs.readFileSync(path.join(siteRoot, 'src/lib/tools/registry.ts'), 'utf8');
 for (const m of registrySrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)) {

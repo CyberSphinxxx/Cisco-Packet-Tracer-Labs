@@ -13,6 +13,7 @@ const PAGES = [
   '/docs/',
   '/docs/cisco-ios-cheatsheet/',
   '/about/',
+  '/help/',
   '/search/?q=OSPF',
   '/does-not-exist/',
 ];
