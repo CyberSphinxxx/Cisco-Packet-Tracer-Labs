@@ -57,7 +57,7 @@ Run builds sequentially (do not run concurrent `astro build` commands against th
    PTL_SITE_URL="https://netwaypoint.com" PTL_BASE="/preview/" PTL_AD_MODE="off" npm run build
    npm run verify:dist -- --base /preview/
    npm run seo:audit -- --mode production --origin https://netwaypoint.com --base /preview/
-   npm run adsense:audit -- --mode off
+   npm run adsense:audit -- --mode off --base /preview/
    ```
 
 ## 4. Browser E2E, Accessibility & Offline Checks (run from `site/`)

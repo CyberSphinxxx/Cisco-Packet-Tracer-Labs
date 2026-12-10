@@ -3,7 +3,7 @@
  * Post-build AdSense readiness & publisher-policy compliance audit for site/dist/.
  *
  * Usage:
- *   node scripts/adsense-audit.mjs [--dist dist] [--mode off|mock|verify] [--expect-client ca-pub-...] [--expect-ads-txt true|false] [--report path.json]
+ *   node scripts/adsense-audit.mjs [--dist dist] [--base /] [--mode off|mock|verify] [--expect-client ca-pub-...] [--expect-ads-txt true|false] [--report path.json]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +21,8 @@ const inventory = JSON.parse(fs.readFileSync(new URL('../../maintenance/policies
 const approvedSlots = new Map(inventory.reviewedRoutes.filter((review) => review.status === 'reviewed')
   .map((review) => [`${review.pathname.slice(1)}index.html`, review.placementId]));
 const distDir = path.resolve(siteRoot, opt('dist', 'dist'));
+const rawBase = opt('base', process.env.PTL_BASE ?? '/') || '/';
+const base = `/${rawBase}`.replace(/\/+/g, '/').replace(/\/?$/, '/');
 const mode = opt('mode', process.env.PTL_AD_MODE || 'off');
 const expectClient = opt('expect-client', process.env.PTL_ADSENSE_CLIENT || '');
 const expectAdsTxt = opt('expect-ads-txt', process.env.PTL_ADSENSE_ADS_TXT_LINE ? 'true' : process.env.PTL_ADSENSE_ADS_TXT || 'false') === 'true';
@@ -41,6 +43,7 @@ const addError = (msg) => errors.push(msg);
 const validClient = parseAdSenseClient(expectClient);
 if (!['off', 'mock', 'verify'].includes(mode)) addError(`invalid audit mode: ${mode}`);
 if (mode === 'verify' && !validClient) addError('verify audit requires a valid --expect-client');
+if (mode === 'verify' && base !== '/') addError('verify mode requires root --base /');
 
 const allFiles = walk(distDir);
 const rel = (f) => path.relative(distDir, f).split(path.sep).join('/');
@@ -215,7 +218,7 @@ for (const file of htmlFiles) {
   }
 
   // Trust footer links check on every standard page (except 404 still has BaseLayout footer)
-  for (const href of ['/about/', '/privacy/', '/terms/', '/contact/']) {
+  for (const href of [`${base}about/`, `${base}privacy/`, `${base}terms/`, `${base}contact/`]) {
     if (!html.includes(`href="${href}"`)) {
       addError(`${r}: missing footer/page trust link to ${href}`);
     }
@@ -249,6 +252,7 @@ if (mode === 'mock') {
 
 const summary = {
   mode,
+  base,
   dist: path.relative(process.cwd(), distDir) || '.',
   htmlPages: htmlFiles.length,
   adSlotPages,

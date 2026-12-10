@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -231,5 +232,56 @@ describe('Consent readiness fail-closed state machine (cases 19-21, 24, 30)', ()
     expect(removeSpy).toHaveBeenCalledTimes(1);
     expect(res.canInitializeAds).toBe(false);
     expect(res.reason).toBe('consent-withdrawn');
+  });
+});
+
+describe('adsense-audit CLI base-path awareness', () => {
+  const siteRoot = fileURLToPath(new URL('../../', import.meta.url));
+  const auditScript = join(siteRoot, 'scripts', 'adsense-audit.mjs');
+
+  it('validates base-prefixed trust links for non-root --base /preview/ and fails if a trust link is missing', () => {
+    const dist = mkdtempSync(join(tmpdir(), 'ptl-adsense-base-'));
+    try {
+      const trustFooter =
+        '<a href="/preview/about/">About</a><a href="/preview/privacy/">Privacy</a><a href="/preview/terms/">Terms</a><a href="/preview/contact/">Contact</a>';
+      const csp =
+        "default-src 'self'; connect-src 'self'; frame-ancestors 'none'";
+      writeFileSync(join(dist, '_headers'), `/*\n  Content-Security-Policy: ${csp}\n`);
+      writeFileSync(
+        join(dist, 'index.html'),
+        `<!doctype html><html><head><meta name="robots" content="noindex"></head><body>${trustFooter}</body></html>`,
+      );
+      for (const page of ['about', 'privacy', 'terms', 'contact', 'help']) {
+        mkdirSync(join(dist, page), { recursive: true });
+        const extra = page === 'privacy' ? '<p>Advertising is currently disabled</p>' : '';
+        writeFileSync(
+          join(dist, page, 'index.html'),
+          `<!doctype html><html><head><meta name="robots" content="noindex"></head><body>${extra}${trustFooter}</body></html>`,
+        );
+      }
+
+      const passRun = spawnSync(
+        process.execPath,
+        [auditScript, '--dist', dist, '--mode', 'off', '--base', '/preview/'],
+        { encoding: 'utf8', cwd: siteRoot },
+      );
+      expect(passRun.status, passRun.stderr).toBe(0);
+      expect(passRun.stdout).toContain('"base": "/preview/"');
+
+      // Missing trust link must still fail (assertion is never bypassed)
+      writeFileSync(
+        join(dist, 'index.html'),
+        '<!doctype html><html><head><meta name="robots" content="noindex"></head><body><a href="/preview/about/">About</a></body></html>',
+      );
+      const failRun = spawnSync(
+        process.execPath,
+        [auditScript, '--dist', dist, '--mode', 'off', '--base', '/preview/'],
+        { encoding: 'utf8', cwd: siteRoot },
+      );
+      expect(failRun.status).toBe(1);
+      expect(failRun.stderr).toContain('missing footer/page trust link to /preview/privacy/');
+    } finally {
+      rmSync(dist, { recursive: true, force: true });
+    }
   });
 });
