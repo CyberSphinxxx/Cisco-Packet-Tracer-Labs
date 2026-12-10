@@ -26,10 +26,10 @@ const { idPrefix, autofocus = false } = Astro.props;
   .search-results { list-style: none; margin: var(--sp-3) 0 0; padding: 0; }
   /* Reserve room on the search page so results arriving do not push the footer (CLS). */
   :global(.search-page) .search-results { min-height: 60vh; }
-  .search-results :global(.search-result) { padding-block: var(--sp-4); border-top: 1px solid var(--line-subtle); }
-  .search-results :global(.search-result-type) { margin: 0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); }
-  .search-results :global(.search-result-title) { font-weight: 600; font-size: 1.0625rem; color: var(--ink); }
-  .search-results :global(.search-result-excerpt) { margin: var(--sp-1) 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+  .search-results :global(.search-result) { padding-block: var(--sp-4-5); border-top: 1px solid var(--line-subtle); }
+  .search-results :global(.search-result-type) { margin: 0 0 0.2rem; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); }
+  .search-results :global(.search-result-title) { font-weight: 600; font-size: 1.0625rem; color: var(--ink); line-height: 1.35; }
+  .search-results :global(.search-result-excerpt) { margin: var(--sp-2) 0 0; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.55; max-width: 68ch; }
   .search-results :global(mark) { background: var(--mark); color: var(--ink); padding: 0 0.1em; border-radius: 2px; }
   .search-results :global(.search-result-sections) { margin: var(--sp-2) 0 0; padding-left: 1.1em; font-size: var(--fs-sm); display: grid; gap: var(--sp-1); }
   .search-results :global(.search-result-sections a) { color: var(--link); }

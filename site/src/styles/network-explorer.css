@@ -279,10 +279,12 @@
 .nx-answers button { display: flex; align-items: center; gap: .7rem; border: 1px solid var(--line-strong); padding: .75rem .85rem; border-radius: 8px; background: var(--bg); color: var(--ink-2); font: 400 .9375rem/1.5 var(--font-sans); cursor: pointer; text-align: start; min-height: 50px; }
 .nx-answers button > span { font: 400 .8125rem var(--font-mono); flex: none; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 4px; width: 25px; height: 25px; }
 .nx-answers button:hover:not([aria-disabled='true']) { border-color: var(--tag-blue); color: var(--ink); }
-.nx-answers button[data-result='correct'] { color: var(--tag-green); background: var(--tag-green-bg); border-color: var(--tag-green); }
-.nx-answers button[data-result='incorrect'] { color: var(--tag-orange); background: var(--tag-orange-bg); border-color: var(--tag-orange); }
+.nx-answers button[data-result='correct'] { color: var(--status-ok-ink); background: var(--status-ok-bg); border-color: var(--status-ok-line); font-weight: 500; }
+.nx-answers button[data-result='incorrect'] { color: var(--status-err-ink); background: var(--status-err-bg); border-color: var(--status-err-line); font-weight: 500; }
 .nx-answers button[aria-disabled='true'] { cursor: default; }
-.nx-check-feedback { padding: .9rem 1rem; border-inline-start: 2px solid var(--tag-blue); background: var(--tag-blue-bg); color: var(--ink); font-size: .9375rem; margin: 1rem 0 .5rem; }
+.nx-check-feedback { padding: .9rem 1rem; border-inline-start: 3px solid var(--status-info-line); background: var(--status-info-bg); color: var(--ink); font-size: .9375rem; line-height: 1.55; margin: 1rem 0 .5rem; border-radius: 0 6px 6px 0; }
+.nx-check-feedback[data-result='correct'] { border-inline-start-color: var(--status-ok-accent); background: var(--status-ok-bg); color: var(--status-ok-ink); }
+.nx-check-feedback[data-result='incorrect'] { border-inline-start-color: var(--status-err-accent); background: var(--status-err-bg); color: var(--status-err-ink); }
 .no-js .nx-explorer-layout { grid-template-columns: 1fr; }
 @media (max-width: 74rem) {
   .nx-explorer-layout { grid-template-columns: 13.5rem minmax(0, 1fr); gap: 1rem; }

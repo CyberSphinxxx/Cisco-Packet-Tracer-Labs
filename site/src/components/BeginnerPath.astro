@@ -23,7 +23,7 @@ const curve = labs.map((_, i) => i === 0 ? `M ${x(i)} ${y(i)}` : `C ${x(i - 1) +
   <section class="bp" aria-labelledby="bp-title" data-beginner-path data-selected-lab="0">
     <div class="bp-head">
       <div><p class="bp-eyebrow">A guided place to start</p><h2 id="bp-title">Your first {labs.length === 7 ? 'seven' : labs.length} connections.</h2></div>
-      <div class="bp-head-actions"><span class="bp-sum">{labs.length} labs · {totalTimeLabel(labs)}</span><a class="bp-start" href={first.route}>Start with lab 1 <span aria-hidden="true">↗</span></a></div>
+      <div class="bp-head-actions"><span class="bp-sum">{labs.length} labs · {totalTimeLabel(labs)}</span><a class="bp-start" href={first.route}>Start with lab 1 <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="bp-stages" style={`--n: ${labs.length}`} aria-hidden="true">
       {stages.map((stage, i) => <div class="bp-stage" data-bp-stage={stage.title} data-active={i === 0 ? 'true' : 'false'} style={`grid-column: span ${stage.end - stage.start}`}><span class="bp-stage-number">{pad(i)}</span><span>{stage.title}</span><span class="bp-stage-range">Labs {stage.start + 1}–{stage.end}</span></div>)}
@@ -52,7 +52,7 @@ const curve = labs.map((_, i) => i === 0 ? `M ${x(i)} ${y(i)}` : `C ${x(i - 1) +
       <div class="bp-preview-copy"><p class="bp-preview-kicker" data-bp-kicker>Previewing lab 1 · {stageFor(0).title}{first.minutes != null ? ` · ${first.minutes} min` : ''}</p><h3 data-bp-preview-title>{shortLabTitle(first.title, first.id)}</h3><p class="bp-preview-description" data-bp-description>{summary(first)}</p></div>
       <a class="bp-open" href={first.route} data-bp-open>Open lab 1 <span aria-hidden="true">→</span></a>
     </div>
-    <div class="bp-foot"><a class="bp-path-link" href={path.route}>View the {path.title.toLowerCase()} <span aria-hidden="true">↗</span></a><div class="bp-motion-controls"><span class="bp-hint js-only" data-bp-hint>Choose a station to preview a lab</span><button class="bp-toggle js-only" type="button" data-bp-toggle disabled><span class="bp-toggle-symbol" aria-hidden="true">Ⅱ</span><span data-bp-toggle-label>Pause animation</span></button></div></div>
+    <div class="bp-foot"><a class="bp-path-link" href={path.route}>View the {path.title.toLowerCase()} <span aria-hidden="true">→</span></a><div class="bp-motion-controls"><span class="bp-hint js-only" data-bp-hint>Choose a station to preview a lab</span><button class="bp-toggle js-only" type="button" data-bp-toggle disabled><span class="bp-toggle-symbol" aria-hidden="true">Ⅱ</span><span data-bp-toggle-label>Pause animation</span></button></div></div>
     <span class="visually-hidden" aria-live="polite" data-bp-announcement></span>
   </section>
 )}

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getDocDisplayLabel, getDocDisplaySummary } from '../../lib/content/doc-display-copy';
 import { getRepository } from '../../lib/content/repository';
 import { url } from '../../lib/site';
 import { seoPolicy } from '../../lib/seo';
@@ -42,28 +43,115 @@ const jsonLd = [
     <p class="intro">Practical references for the moments before, during, and after a lab.</p>
     <nav class="guide-jumps" aria-label="Guide groups">{groups.map((group) => <a href={`#${group.id}`}>{group.title} <span aria-hidden="true">↓</span></a>)}</nav>
   </div>
-  <div class="wrap">
-    {groups.map((group, index) => <section class="guide-group" aria-labelledby={group.id}><div class="guide-group-head"><span class="guide-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h2 id={group.id}>{group.title}</h2><p>{group.description}</p></div><span class="guide-count">{group.items.length} guides</span></div><ul class:list={['docs', group.items.length === 4 && 'docs-pairs']}>{group.items.map((d) => <li><h3><a href={d.route}>{d.title}<span aria-hidden="true">↗</span></a></h3>{d.summary && <p>{d.summary}</p>}</li>)}</ul></section>)}
+  <div class="wrap guides-wrap">
+    {groups.map((group, index) => (
+      <section class="guide-group" aria-labelledby={group.id}>
+        <div class="guide-group-head">
+          <span class="guide-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h2 id={group.id}>{group.title}</h2>
+            <p>{group.description}</p>
+          </div>
+          <span class="guide-count">{group.items.length} {group.items.length === 1 ? 'guide' : 'guides'}</span>
+        </div>
+        <ul class="docs">
+          {group.items.map((d) => {
+            const summary = getDocDisplaySummary(d.slug, d.summary);
+            const label = getDocDisplayLabel(d.slug);
+            return (
+              <li class="doc-card">
+                <div class="doc-card-body">
+                  <h3>
+                    <a href={d.route}>
+                      <span>{d.title}</span>
+                      <span class="doc-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </h3>
+                  {summary && <p class="doc-summary">{summary}</p>}
+                </div>
+                {label && <p class="doc-meta">{label}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
   </div>
 </BaseLayout>
 <style>
+  .guides-wrap { padding-bottom: var(--sp-7); }
   .guide-jumps { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 1.5rem; }
-  .guide-jumps a { font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; }
+  .guide-jumps a { font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; font-weight: 500; }
   .guide-jumps a:hover { color: var(--link); text-decoration: underline; }
-  .guide-jumps span { margin-left: .4rem; color: var(--muted); }
-  .guide-group { margin-top: 3rem; }
-  .guide-group-head { display: flex; align-items: start; gap: 1rem; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; margin-bottom: 1.25rem; }
-  .guide-number { font: 400 var(--fs-sm) var(--font-mono); color: var(--tag-green); padding-top: .3rem; }
+  .guide-jumps span { margin-left: .35rem; color: var(--muted); }
+  .guide-group { margin-top: var(--sp-7); }
+  .guide-group-head { display: flex; align-items: start; gap: 1rem; border-top: 1px solid var(--line-strong); padding-top: var(--sp-5); margin-bottom: var(--sp-4-5); }
+  .guide-number { font: 500 var(--fs-sm) var(--font-mono); color: var(--tag-green); padding-top: .2rem; }
   .guide-group h2 { font-size: var(--fs-lg); }
-  .guide-group-head p { margin: .4rem 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
-  .guide-count { margin-left: auto; white-space: nowrap; font-size: var(--fs-xs); color: var(--muted); padding-top: .3rem; }
-  .docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
-  @media(min-width:48rem) { .docs-pairs { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-  .docs li { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
-  .docs h3 { font-size: var(--fs-md); letter-spacing: -0.02em; }
-  .docs h3 a { text-decoration: none; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-  .docs h3 a span { color: var(--muted); font-size: 1rem; flex: none; }
-  .docs h3 a:hover { text-decoration: underline; }
-  .docs p { margin: var(--sp-2) 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
-  @media(max-width:35rem) { .guide-group-head { flex-wrap: wrap; } .guide-group-head > div { flex: 1; min-width: 0; } .guide-count { display: none; } }
+  .guide-group-head p { margin: .35rem 0 0; color: var(--ink-2); font-size: var(--fs-sm); max-width: 60ch; }
+  .guide-count { margin-left: auto; white-space: nowrap; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); padding-top: .2rem; }
+  .docs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4-5);
+  }
+  @media (min-width: 48rem) {
+    .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .doc-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    transition: border-color var(--dur) var(--ease);
+  }
+  @media (min-width: 40rem) {
+    .doc-card { padding: var(--sp-5); }
+  }
+  .doc-card:hover { border-color: var(--line-strong); }
+  .doc-card-body { display: grid; gap: var(--sp-2); }
+  .docs h3 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    text-wrap: normal;
+  }
+  .docs h3 a {
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--sp-3);
+  }
+  .docs h3 a .doc-arrow { color: var(--muted); font-size: 1rem; flex: none; transition: transform var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .docs h3 a:hover { color: var(--link); text-decoration: underline; }
+  .docs h3 a:hover .doc-arrow { color: var(--link); transform: translateX(2px); }
+  .doc-summary {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.58;
+    max-width: 56ch;
+  }
+  .doc-meta {
+    margin: 0;
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--line-subtle);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  @media (max-width: 35rem) {
+    .guide-group-head { flex-wrap: wrap; }
+    .guide-group-head > div { flex: 1; min-width: 0; }
+    .guide-count { display: none; }
+  }
 </style>

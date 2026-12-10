@@ -11,6 +11,8 @@ export const getStaticPaths = (() => getRepository().paths.map((path) => ({ para
 const { path } = Astro.props as { path: LearningPath };
 const KIND: Record<string, string> = { lab: 'Lab', doc: 'Guide', project: 'Capstone', path: 'Path', other: 'Link' };
 const labSteps = path.steps.filter((s) => s.labId).map((s) => labById(s.labId!)!);
+const guideCount = path.steps.filter((s) => s.kind === 'doc').length;
+const projectCount = path.steps.filter((s) => s.kind === 'project').length;
 const totalMinutes = labSteps.reduce((n, l) => n + (l.minutes ?? 0), 0);
 const unknownTime = labSteps.some((l) => l.minutes == null);
 const hours = Math.floor(totalMinutes / 60);
@@ -52,44 +54,148 @@ const jsonLd = [
     <h1>{path.title}</h1>
     {path.summary && <p class="lead">{path.summary}</p>}
     <p class="facts">
-      {path.steps.length} steps, {labSteps.length} labs{total && <>, about {total} of lab work{unknownTime && ' (some labs have no estimate)'}</>}.
+      {path.steps.length} steps · {labSteps.length} {labSteps.length === 1 ? 'lab' : 'labs'}
+      {guideCount > 0 && ` · ${guideCount} ${guideCount === 1 ? 'guide' : 'guides'}`}
+      {projectCount > 0 && ` · ${projectCount} ${projectCount === 1 ? 'capstone' : 'capstones'}`}
+      {total && <> · about {total} of lab work{unknownTime && ' (some labs have no estimate)'}</>}
     </p>
     <span hidden data-pagefind-filter="type">Learning path</span>
   </header>
   <section slot="before" class="glance" aria-labelledby="glance-title" data-pagefind-ignore>
-    <h2 id="glance-title">Path at a glance</h2>
-    {groups.map((g) => (
-      <div class="group">
-        {g.name && <h3>{g.name}</h3>}
-        <ol class="steps" start={g.steps[0].order}>
-          {g.steps.map((s) => {
-            const lab = s.labId ? labById(s.labId) : undefined;
-            return (
-              <li class={`step step-${s.kind}`}>
-                <span class="kind">{KIND[s.kind]}</span>
-                <a href={s.url}>{s.label}</a>
-                {lab && <span class="step-meta">{difficultyLabel(lab.difficulty)}{lab.minutes != null && `, ${lab.minutes} min`}</span>}
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    ))}
+    <div class="glance-head">
+      <h2 id="glance-title">Curriculum outline</h2>
+      <span class="glance-total">{path.steps.length} steps</span>
+    </div>
+    {groups.map((g) => {
+      const firstOrder = g.steps[0].order;
+      const lastOrder = g.steps[g.steps.length - 1].order;
+      return (
+        <div class="group">
+          {g.name && (
+            <div class="group-head">
+              <h3>{g.name}</h3>
+              <span class="group-range">
+                {firstOrder === lastOrder ? `Step ${firstOrder}` : `Steps ${firstOrder}–${lastOrder}`} · {g.steps.length} {g.steps.length === 1 ? 'step' : 'steps'}
+              </span>
+            </div>
+          )}
+          <ol class="steps" start={firstOrder}>
+            {g.steps.map((s) => {
+              const lab = s.labId ? labById(s.labId) : undefined;
+              return (
+                <li class={`step step-${s.kind}`}>
+                  <span class="step-num" aria-hidden="true">{String(s.order).padStart(2, '0')}</span>
+                  <span class="kind">{KIND[s.kind]}</span>
+                  <a class="step-link" href={s.url}>{s.label}</a>
+                  {lab && (
+                    <span class="step-meta">
+                      {difficultyLabel(lab.difficulty)}{lab.minutes != null && ` · ${lab.minutes} min`}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      );
+    })}
   </section>
 </ArticleLayout>
 <style>
   .path-header { margin-top: var(--sp-4); }
-  .path-header h1 { margin-top: var(--sp-3); max-width: 22ch; }
-  .lead { font-size: var(--fs-md); color: var(--ink-2); max-width: 62ch; margin: var(--sp-4) 0 0; line-height: 1.5; }
-  .facts { color: var(--muted); margin: var(--sp-3) 0 0; }
-  .glance { max-width: var(--measure); padding: var(--sp-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
-  .glance h2 { font-size: var(--fs-lg); }
-  .group h3 { font-size: var(--fs-sm); color: var(--muted); font-weight: 600; margin-top: var(--sp-4); }
-  .steps { margin: var(--sp-2) 0 0; padding-left: 2em; display: grid; gap: var(--sp-2); }
-  .steps li::marker { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
-  .step { display: list-item; }
-  .kind { display: inline-block; min-width: 4.8em; margin-right: var(--sp-1); font-size: var(--fs-xs); color: var(--muted); }
-  .step-lab .kind { color: var(--tag-green); font-weight: 600; }
-  .step-project .kind { color: var(--tag-orange); font-weight: 600; }
-  .step-meta { margin-left: var(--sp-2); font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .path-header h1 { margin-top: var(--sp-3); max-width: 24ch; }
+  .lead { font-size: var(--fs-md); color: var(--ink-2); max-width: 62ch; margin: var(--sp-4) 0 0; line-height: 1.55; }
+  .facts { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+  .glance {
+    max-width: var(--measure);
+    padding: var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  @media (min-width: 40rem) {
+    .glance { padding: var(--sp-5); }
+  }
+  .glance-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .glance-head h2 { font-size: var(--fs-lg); }
+  .glance-total { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .group + .group { margin-top: var(--sp-5); }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-1) var(--sp-3);
+    margin: var(--sp-4) 0 var(--sp-2);
+  }
+  .group-head h3 {
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .group-range { font-size: var(--fs-xs); color: var(--muted); }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 2rem 4.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .step:hover {
+    background: var(--bg);
+    border-color: var(--line-subtle);
+  }
+  @media (min-width: 44rem) {
+    .step {
+      grid-template-columns: 2rem 4.5rem minmax(0, 1fr) auto;
+    }
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .kind {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .step-lab .kind { color: var(--tag-green); }
+  .step-doc .kind { color: var(--tag-blue); }
+  .step-project .kind { color: var(--tag-orange); }
+  .step-link {
+    color: var(--ink);
+    font-size: 0.96875rem;
+    line-height: 1.45;
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .step-link:hover { color: var(--link); text-decoration: underline; }
+  .step-meta {
+    grid-column: 3 / -1;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  @media (min-width: 44rem) {
+    .step-meta { grid-column: auto; justify-self: end; }
+  }
 </style>

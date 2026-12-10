@@ -17,6 +17,18 @@ const jsonLd = [
     items: repo.paths.map((p) => ({ name: p.title, path: p.route })),
   }),
 ];
+
+const KIND_LABELS: Record<string, string> = {
+  lab: 'Lab',
+  doc: 'Guide',
+  project: 'Capstone',
+  path: 'Path',
+  other: 'Link',
+};
+
+function plural(n: number, singular: string, pluralForm = `${singular}s`): string {
+  return `${n} ${n === 1 ? singular : pluralForm}`;
+}
 ---
 <BaseLayout
   title="Learning paths"
@@ -33,19 +45,47 @@ const jsonLd = [
     <h1>Learning paths</h1>
     <p class="intro">Each path is a curated order through the labs and reference guides. Pick the one that matches where you are starting from.</p>
   </div>
-  <div class="wrap">
+  <div class="wrap path-catalog-wrap">
     <ol class="paths">
       {repo.paths.map((p) => {
-        const labs = p.steps.filter((s) => s.kind === 'lab');
+        const labCount = p.steps.filter((s) => s.kind === 'lab').length;
+        const guideCount = p.steps.filter((s) => s.kind === 'doc').length;
+        const projectCount = p.steps.filter((s) => s.kind === 'project').length;
+        const breakdown = [
+          plural(p.steps.length, 'step'),
+          labCount > 0 ? plural(labCount, 'lab') : null,
+          guideCount > 0 ? plural(guideCount, 'guide') : null,
+          projectCount > 0 ? plural(projectCount, 'capstone') : null,
+        ].filter(Boolean);
         return (
-          <li>
-            <h2><a href={p.route}>{p.title}</a></h2>
-            {p.summary && <p>{p.summary}</p>}
-            <p class="count">{p.steps.length} steps: {labs.length} labs{p.steps.length - labs.length > 0 && `, ${p.steps.length - labs.length} guides or projects`}</p>
-            <ol class="preview">
-              {p.steps.slice(0, 4).map((s) => <li><a href={s.url}>{s.label}</a></li>)}
-              {p.steps.length > 4 && <li class="more"><a href={p.route}>{p.steps.length - 4} more steps</a></li>}
-            </ol>
+          <li class="path-card">
+            <div class="path-overview">
+              <div>
+                <p class="path-facts">{breakdown.join(' · ')}</p>
+                <h2><a href={p.route}>{p.title}</a></h2>
+                {p.summary && <p class="path-summary">{p.summary}</p>}
+              </div>
+              <div class="path-actions">
+                <a class="btn btn-primary" href={p.route}>Open learning path →</a>
+              </div>
+            </div>
+            <div class="path-preview-box">
+              <p class="path-preview-label">First steps</p>
+              <ol class="preview">
+                {p.steps.slice(0, 4).map((s, idx) => (
+                  <li class={`preview-item kind-${s.kind}`}>
+                    <span class="preview-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+                    <span class="preview-kind">{KIND_LABELS[s.kind] ?? 'Step'}</span>
+                    <a href={s.url}>{s.label}</a>
+                  </li>
+                ))}
+              </ol>
+              {p.steps.length > 4 && (
+                <p class="preview-more">
+                  <a href={p.route}>View all {p.steps.length} steps →</a>
+                </p>
+              )}
+            </div>
           </li>
         );
       })}
@@ -53,14 +93,114 @@ const jsonLd = [
   </div>
 </BaseLayout>
 <style>
-  .paths { list-style: none; margin: var(--sp-6) 0 0; padding: 0; display: grid; gap: 1.25rem; }
-  .paths > li { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
-  .paths h2 { font-size: var(--fs-xl); letter-spacing: -0.025em; }
-  .paths h2 a { text-decoration: none; }
-  .paths h2 a:hover { text-decoration: underline; }
-  .paths p { margin: var(--sp-2) 0 0; max-width: 70ch; color: var(--ink-2); }
-  .paths .count { color: var(--muted); font-size: var(--fs-sm); }
-  .preview { margin: var(--sp-3) 0 0; padding-left: 1.4em; font-size: var(--fs-sm); display: grid; gap: var(--sp-1); }
-  .preview .more { list-style: none; margin-left: -1.4em; }
-  .preview .more a { color: var(--link); }
+  .path-catalog-wrap { padding-bottom: var(--sp-7); }
+  .paths { list-style: none; margin: var(--sp-6) 0 0; padding: 0; display: grid; gap: var(--sp-5); }
+  .path-card {
+    display: grid;
+    gap: var(--sp-4-5);
+    padding: var(--sp-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .path-card:hover { border-color: var(--line-strong); }
+  @media (min-width: 40rem) {
+    .path-card { padding: var(--sp-5); }
+  }
+  @media (min-width: 54rem) {
+    .path-card {
+      grid-template-columns: minmax(0, 1.12fr) minmax(19rem, 0.88fr);
+      gap: var(--sp-6);
+      align-items: start;
+    }
+  }
+  .path-overview {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    height: 100%;
+  }
+  .path-facts {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .path-card h2 {
+    margin-top: var(--sp-2);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: normal;
+  }
+  .path-card h2 a { text-decoration: none; color: var(--ink); }
+  .path-card h2 a:hover { color: var(--link); text-decoration: underline; }
+  .path-summary {
+    margin: var(--sp-2) 0 0;
+    max-width: 56ch;
+    color: var(--ink-2);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+  }
+  .path-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .path-preview-box {
+    padding: var(--sp-4);
+    border: 1px solid var(--line-subtle);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  .path-preview-label {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .preview {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: var(--fs-sm);
+  }
+  .preview-item {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.45rem;
+    line-height: 1.45;
+  }
+  .preview-num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .preview-kind {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 3.4em;
+  }
+  .preview-item.kind-lab .preview-kind { color: var(--tag-green); }
+  .preview-item.kind-doc .preview-kind { color: var(--tag-blue); }
+  .preview-item.kind-project .preview-kind { color: var(--tag-orange); }
+  .preview-item a {
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .preview-item a:hover { color: var(--link); text-decoration: underline; }
+  .preview-more {
+    margin: var(--sp-3) 0 0;
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--line-subtle);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .preview-more a { color: var(--link); text-decoration: none; }
+  .preview-more a:hover { text-decoration: underline; }
 </style>

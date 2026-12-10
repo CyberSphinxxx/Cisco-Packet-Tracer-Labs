@@ -171,7 +171,9 @@ function mountNetworkExplorer(root: HTMLElement) {
 
   function resetQuestion() {
     answered = false;
-    get('[data-check-feedback]').hidden = true;
+    const feedback = get('[data-check-feedback]');
+    feedback.hidden = true;
+    delete feedback.dataset.result;
     get('[data-check-reset]').hidden = true;
     all<HTMLButtonElement>('[data-answer]').forEach((button) => { button.setAttribute('aria-pressed', 'false'); button.removeAttribute('aria-disabled'); delete button.dataset.result; });
   }
@@ -344,8 +346,10 @@ function mountNetworkExplorer(root: HTMLElement) {
       if (Number(answer.dataset.answer) === check.answer) answer.dataset.result = 'correct';
       else if (answer === button) answer.dataset.result = 'incorrect';
     });
+    const feedback = get('[data-check-feedback]');
+    feedback.dataset.result = correct ? 'correct' : 'incorrect';
     write('[data-check-feedback]', `${correct ? 'Correct.' : 'Not quite.'} ${check.explanation}`);
-    get('[data-check-feedback]').hidden = false;
+    feedback.hidden = false;
     get('[data-check-reset]').hidden = false;
   });
   get('[data-check-reset]').addEventListener('click', () => { resetQuestion(); get('[data-answer]').focus(); });
@@ -372,7 +376,7 @@ function mountNetworkExplorer(root: HTMLElement) {
     if (wasPlaying) play();
   });
   if (typeof reducedMotion.addEventListener === 'function') reducedMotion.addEventListener('change', () => goTo(index));
-  else reducedMotion.addListener(() => goTo(index));
+  else if ('onchange' in reducedMotion) reducedMotion.onchange = () => goTo(index);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
   // No background playback; returning to the diagram leaves the user in control.

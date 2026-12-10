@@ -18,7 +18,7 @@
 
 .seo-hub-grid {
   display: grid;
-  gap: var(--sp-4);
+  gap: var(--sp-4-5);
   margin-top: var(--sp-5);
   grid-template-columns: minmax(0, 1fr);
 }
@@ -40,7 +40,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--sp-3);
-  padding: var(--sp-5);
+  padding: var(--sp-4);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -49,20 +49,38 @@
   transition: border-color var(--dur) var(--ease);
 }
 
+@media (min-width: 40rem) {
+  .seo-hub-card {
+    padding: var(--sp-5);
+  }
+}
+
 .seo-hub-card:hover {
   border-color: var(--line-strong);
 }
 
+.seo-hub-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
 .seo-hub-card h2 {
   font-size: var(--fs-md);
-  margin: var(--sp-2) 0 0;
+  line-height: 1.32;
+  margin: var(--sp-1) 0 0;
+  text-wrap: normal;
 }
 
 .seo-hub-card p {
   margin: var(--sp-2) 0 0;
   color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .seo-hub-meta {

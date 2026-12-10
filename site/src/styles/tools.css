@@ -3,14 +3,14 @@
  * Reuses design tokens from tokens.css.
  */
 :root {
-  --tool-err-bg: #fef3f2;
-  --tool-err-ink: #b42318;
-  --tool-err-line: #f5c2be;
-  --tool-warn-bg: var(--tag-orange-bg);
-  --tool-warn-ink: var(--tag-orange);
-  --tool-warn-line: #edc496;
-  --tool-ok-bg: var(--tag-green-bg);
-  --tool-ok-ink: var(--tag-green);
+  --tool-err-bg: var(--status-err-bg);
+  --tool-err-ink: var(--status-err-ink);
+  --tool-err-line: var(--status-err-line);
+  --tool-warn-bg: var(--status-warn-bg);
+  --tool-warn-ink: var(--status-warn-ink);
+  --tool-warn-line: var(--status-warn-line);
+  --tool-ok-bg: var(--status-ok-bg);
+  --tool-ok-ink: var(--status-ok-ink);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -156,7 +156,7 @@
 
 .tools-grid {
   display: grid;
-  gap: var(--sp-4);
+  gap: var(--sp-4-5);
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -183,6 +183,12 @@
   text-decoration: none;
   color: var(--ink);
   transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+@media (min-width: 40rem) {
+  .tool-card {
+    padding: var(--sp-5);
+  }
 }
 
 .tool-card:hover {
@@ -213,14 +219,15 @@
   margin-top: var(--sp-1);
   font-size: var(--fs-md);
   font-weight: 650;
-  line-height: 1.25;
+  line-height: 1.3;
+  text-wrap: normal;
 }
 
 .tool-card-desc {
   margin: 0;
   color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   flex: 1;
 }
 
@@ -508,16 +515,21 @@
 .tool-kv-grid {
   display: grid;
   gap: var(--sp-3);
-  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
   margin: 0;
 }
 
 .tool-kv {
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 0.9rem;
   border-radius: var(--radius-btn);
   border: 1px solid var(--line);
   background: var(--bg);
   min-width: 0;
+}
+
+.tool-kv:first-child {
+  border-color: var(--status-info-line);
+  background: var(--surface);
 }
 
 .tool-kv dt {
@@ -528,10 +540,11 @@
 }
 
 .tool-kv dd {
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
