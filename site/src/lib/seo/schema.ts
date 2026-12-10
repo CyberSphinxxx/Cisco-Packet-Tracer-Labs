@@ -5,7 +5,17 @@ export function publisherRef(site: URL | null) {
   return {
     '@type': 'Organization',
     name: SITE_NAME,
-    ...(site ? { url: absolute('/', site) } : {}),
+    ...(site
+      ? {
+          url: absolute('/', site),
+          logo: {
+            '@type': 'ImageObject',
+            url: absolute('/brand/app-icon-512.png', site),
+            width: 512,
+            height: 512,
+          },
+        }
+      : {}),
   };
 }
 

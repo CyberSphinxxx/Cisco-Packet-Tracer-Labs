@@ -16,6 +16,7 @@ fs.mkdirSync(ogDir, { recursive: true });
 const font = (p) => fs.readFileSync(new URL(`../node_modules/${p}`, import.meta.url)).toString('base64');
 const sans = font('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2');
 const mono = font('@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2');
+const logoLight = fs.readFileSync(path.join(root, 'public', 'brand', 'logo-light.svg')).toString('base64');
 
 const esc = (s) =>
   String(s)
@@ -33,16 +34,15 @@ html,body{margin:0;width:1200px;height:630px}
 body{background:#fbfaf7;color:#16181d;font-family:S;box-sizing:border-box;padding:76px 88px;position:relative;overflow:hidden;
   background-image:radial-gradient(circle,#e7e3da 1.4px,transparent 1.7px);background-size:24px 24px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:700;letter-spacing:-1px}
-.logo{width:48px;height:48px;border-radius:13px;background:#16181d;display:flex;align-items:center;justify-content:center}
-.dot{width:15px;height:15px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 5px rgba(60,207,122,.25)}
+.brand{display:flex;align-items:center}
+.brand-logo{display:block;height:44px;width:auto}
 .kicker{font-family:M;font-size:20px;color:#4b515c;text-transform:uppercase;letter-spacing:.08em}
 h1{margin:54px 0 0;font-size:${titleSize}px;line-height:1.06;letter-spacing:-2.6px;font-weight:700;font-stretch:92%;max-width:1000px}
 .tag{display:inline-block;margin-top:34px;font-family:M;font-size:22px;padding:8px 16px;border-radius:8px;background:${chipBg};color:${accent}}
 .note{position:absolute;left:88px;right:88px;bottom:52px;font-family:M;font-size:19px;color:#5c616a}
 </style></head><body>
 <div class="top">
-  <div class="brand"><span class="logo"><span class="dot"></span></span>itnetworking</div>
+  <div class="brand"><img class="brand-logo" src="data:image/svg+xml;base64,${logoLight}" alt="itnetworking" /></div>
   <div class="kicker">${esc(kicker)}</div>
 </div>
 <h1>${esc(title)}</h1>

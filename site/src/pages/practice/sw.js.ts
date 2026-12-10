@@ -12,6 +12,7 @@ const BASE_PATH = ${JSON.stringify(base)};
 const PRACTICE_SCOPE = ${JSON.stringify(practiceScope)};
 const ASTRO_PREFIX = BASE_PATH + '_astro/';
 const FONTS_PREFIX = BASE_PATH + 'fonts/';
+const BRAND_PREFIX = BASE_PATH + 'brand/';
 const FAVICON_PATH = BASE_PATH + 'favicon.svg';
 const HASHED_ASSET_RE = /\\.[A-Za-z0-9_-]{6,}\\.(?:js|mjs|css|woff2?)$/;
 
@@ -50,7 +51,7 @@ self.addEventListener('fetch', (event) => {
 
   const p = url.pathname;
   const inPractice = p.startsWith(PRACTICE_SCOPE);
-  const inAssets = p.startsWith(ASTRO_PREFIX) || p.startsWith(FONTS_PREFIX) || p === FAVICON_PATH;
+  const inAssets = p.startsWith(ASTRO_PREFIX) || p.startsWith(FONTS_PREFIX) || p.startsWith(BRAND_PREFIX) || p === FAVICON_PATH;
 
   if (req.mode === 'navigate') {
     if (!inPractice) return;

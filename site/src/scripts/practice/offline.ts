@@ -34,15 +34,16 @@ function collectAssetUrlsFromText(text: string, sourceUrl: string): string[] {
   const found = new Set<string>();
   const astroPrefix = appUrl('/_astro/');
   const fontsPrefix = appUrl('/fonts/');
+  const brandPrefix = appUrl('/brand/');
   const originUrl = new URL(sourceUrl, location.origin);
 
-  // Absolute or base-prefixed _astro/ and fonts/ URLs in HTML, JS, or CSS
+  // Absolute or base-prefixed _astro/, fonts/, and brand/ URLs in HTML, JS, or CSS
   for (const m of text.matchAll(/(?:href|src)=["']([^"']+)["']|url\(["']?([^"')]+)["']?\)/g)) {
     const raw = (m[1] ?? m[2] ?? '').split('#')[0].split('?')[0];
     if (!raw || raw.startsWith('data:')) continue;
     try {
       const resolved = new URL(raw, originUrl).pathname;
-      if (resolved.startsWith(astroPrefix) || resolved.startsWith(fontsPrefix) || resolved === appUrl('/favicon.svg')) {
+      if (resolved.startsWith(astroPrefix) || resolved.startsWith(fontsPrefix) || resolved.startsWith(brandPrefix) || resolved === appUrl('/favicon.svg')) {
         found.add(resolved);
       }
     } catch {

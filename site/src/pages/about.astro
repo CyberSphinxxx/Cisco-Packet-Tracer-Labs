@@ -19,6 +19,10 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
     <h1>About {SITE_NAME}</h1>
   </div>
   <div class="wrap prose about">
+    <div class="about-brand">
+      <img class="about-logo about-logo-light" src={url('/brand/logo-light.svg')} alt="" width="1058" height="192" decoding="async" />
+      <img class="about-logo about-logo-dark" src={url('/brand/logo-dark.svg')} alt="" width="1058" height="192" decoding="async" />
+    </div>
     <p>
       {SITE_NAME} is an open collection of Cisco Packet Tracer labs, networking tools and practice exercises for students and independent learners.
       <strong>{SITE_MAINTAINER}</strong> maintains the project with contributors to the <a href={repo.config.repoUrl} rel="noopener noreferrer">public GitHub repository</a>.
@@ -79,5 +83,14 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
 </BaseLayout>
 <style>
   .about { margin-top: var(--sp-5); }
+  .about-brand { margin-bottom: var(--sp-4); }
+  .about-logo { display: block; height: 2rem; width: auto; }
+  .about-logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .about-logo-light { display: none; }
+    :global(:root:not([data-theme='light'])) .about-logo-dark { display: block; }
+  }
+  :global(:root[data-theme='dark']) .about-logo-light { display: none; }
+  :global(:root[data-theme='dark']) .about-logo-dark { display: block; }
   .about h2:first-of-type { margin-top: var(--sp-6); }
 </style>

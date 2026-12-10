@@ -10,9 +10,9 @@ const start = startLab(repo);
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href={url('/')}>
-      <span class="logo" aria-hidden="true"><span class="logo-dot"></span></span>
-      <span class="brand-text">{SHORT_NAME}</span>
+    <a class="brand" href={url('/')} aria-label={SHORT_NAME}>
+      <img class="brand-logo brand-logo-light" src={url('/brand/logo-light.svg')} alt="" width="1058" height="192" decoding="async" />
+      <img class="brand-logo brand-logo-dark" src={url('/brand/logo-dark.svg')} alt="" width="1058" height="192" decoding="async" />
     </a>
 
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -63,30 +63,23 @@ const start = startLab(repo);
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    min-height: 2.375rem;
     flex: none;
-    color: var(--ink);
     text-decoration: none;
-    font-size: 1.1875rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
   }
-  /* Logo: clean green square matching the design. */
-  .logo {
-    width: 10px;
-    height: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .brand-logo {
+    display: block;
+    height: 1.75rem;
+    width: auto;
     flex: none;
   }
-  .logo-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    background: var(--brand-mark, var(--accent));
+  .brand-logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .brand-logo-light { display: none; }
+    :global(:root:not([data-theme='light'])) .brand-logo-dark { display: block; }
   }
+  :global(:root[data-theme='dark']) .brand-logo-light { display: none; }
+  :global(:root[data-theme='dark']) .brand-logo-dark { display: block; }
   .site-nav { flex: 1; min-width: 0; }
   .site-nav ul {
     display: flex;
@@ -161,6 +154,7 @@ const start = startLab(repo);
   @media (max-width: 63.99rem) {
     .header-inner { flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding-block: 0.6rem; min-height: 0; }
     .brand { margin-right: auto; }
+    .brand-logo { height: 1.625rem; }
     .header-tools { order: 1; }
     .site-nav { order: 2; flex-basis: 100%; }
     .bar-only { display: none !important; }
@@ -192,12 +186,10 @@ const start = startLab(repo);
     }
   }
   @media (max-width: 26.25rem) {
+    .brand-logo { height: 1.375rem; }
     .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
   @media (min-width: 64rem) {
     .menu-toggle { display: none !important; }
-  }
-  @media (forced-colors: active) {
-    .logo-dot { forced-color-adjust: none; background: CanvasText; }
   }
 </style>

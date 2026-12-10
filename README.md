@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/public/brand/logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="site/public/brand/logo-light.svg" />
+  <img alt="itnetworking" src="site/public/brand/logo-light.svg" height="44" />
+</picture>
+
 # itnetworking
 
 **Packet Tracer labs and networking tools.** Website: <https://itnetworking.pages.dev>

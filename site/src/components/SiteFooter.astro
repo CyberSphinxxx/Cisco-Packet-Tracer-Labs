@@ -6,7 +6,13 @@ const repo = getRepository();
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-about">
-      <p class="footer-name">{SITE_NAME} <span class="footer-tagline">{TAGLINE}</span></p>
+      <p class="footer-brand">
+        <a class="footer-logo-link" href={url('/')} aria-label={SITE_NAME}>
+          <img class="footer-logo footer-logo-light" src={url('/brand/logo-light.svg')} alt="" width="1058" height="192" decoding="async" />
+          <img class="footer-logo footer-logo-dark" src={url('/brand/logo-dark.svg')} alt="" width="1058" height="192" decoding="async" />
+        </a>
+        <span class="footer-tagline">{TAGLINE}</span>
+      </p>
       <p>
         An independent educational project. Not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc.
         Cisco and Packet Tracer are trademarks of Cisco Systems, Inc. The <code>.pkt</code> files require Cisco Packet Tracer, which you install separately.
@@ -56,8 +62,17 @@ const repo = getRepository();
   @media (min-width: 48rem) { .footer-inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
   .footer-about { max-width: 62ch; }
   .footer-about p { margin: 0 0 var(--sp-3); }
-  .footer-name { color: var(--ink); font-weight: 700; font-size: var(--fs-base); letter-spacing: -0.02em; }
-  .footer-tagline { margin-left: var(--sp-2); color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0 0 var(--sp-3); }
+  .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
+  .footer-logo { display: block; height: 1.375rem; width: auto; }
+  .footer-logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .footer-logo-light { display: none; }
+    :global(:root:not([data-theme='light'])) .footer-logo-dark { display: block; }
+  }
+  :global(:root[data-theme='dark']) .footer-logo-light { display: none; }
+  :global(:root[data-theme='dark']) .footer-logo-dark { display: block; }
+  .footer-tagline { margin-left: 0; color: var(--muted); font-weight: 400; letter-spacing: 0; }
   .footer-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
   .footer-trust-heading { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .footer-nav .footer-trust-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
