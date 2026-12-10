@@ -3,7 +3,7 @@ import type { ToolSeoContent } from './seo-content';
 export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   'ipv6-cidr-calculator': {
     slug: 'ipv6-cidr-calculator',
-    seoTitle: 'IPv6 CIDR Calculator — 128-Bit Prefix Range & Exact Counts | itnetworking',
+    seoTitle: 'IPv6 CIDR Calculator — 128-Bit Prefix Range & Exact Counts | NetWaypoint',
     metaDescription:
       'Calculate IPv6 network boundaries, RFC 5952 compressed and expanded forms, and exact 128-bit BigInt address counts without IPv4 broadcast subtraction.',
     whenToUse:
@@ -47,7 +47,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ipv6-address-converter': {
     slug: 'ipv6-address-converter',
-    seoTitle: 'IPv6 Address Converter — RFC 5952 Compress & Expand | itnetworking',
+    seoTitle: 'IPv6 Address Converter — RFC 5952 Compress & Expand | NetWaypoint',
     metaDescription:
       'Expand IPv6 addresses to full 32-hex notation and compress them to canonical RFC 5952 form with leftmost zero-run tie-breaking.',
     whenToUse:
@@ -78,7 +78,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ipv6-subnet-calculator': {
     slug: 'ipv6-subnet-calculator',
-    seoTitle: 'IPv6 Subnet Calculator — /48 to /64 Prefix Pagination | itnetworking',
+    seoTitle: 'IPv6 Subnet Calculator — /48 to /64 Prefix Pagination | NetWaypoint',
     metaDescription:
       'Plan IPv6 subnetting across /0 to /128 boundaries with exact BigInt counts, nibble-boundary guidance, and instant index jump pagination.',
     whenToUse:
@@ -114,7 +114,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ipv6-eui-64-generator': {
     slug: 'ipv6-eui-64-generator',
-    seoTitle: 'IPv6 EUI-64 Generator — MAC to Modified EUI-64 Interface ID | itnetworking',
+    seoTitle: 'IPv6 EUI-64 Generator — MAC to Modified EUI-64 Interface ID | NetWaypoint',
     metaDescription:
       'Convert a 48-bit unicast MAC address into a 64-bit IPv6 modified EUI-64 interface identifier with FF:FE insertion and U/L bit flip step-by-step.',
     whenToUse:
@@ -149,7 +149,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'cisco-acl-generator': {
     slug: 'cisco-acl-generator',
-    seoTitle: 'Cisco ACL Generator — Standard & Extended IOS Access Lists | itnetworking',
+    seoTitle: 'Cisco ACL Generator — Standard & Extended IOS Access Lists | NetWaypoint',
     metaDescription:
       'Generate educational named standard or extended Cisco IOS IPv4 access lists with first-match ordering, implicit deny reminder, and interface binding.',
     whenToUse:
@@ -184,7 +184,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'vlan-configuration-generator': {
     slug: 'vlan-configuration-generator',
-    seoTitle: 'Cisco VLAN Configuration Generator — Access Ports & 802.1Q Trunks | itnetworking',
+    seoTitle: 'Cisco VLAN Configuration Generator — Access Ports & 802.1Q Trunks | NetWaypoint',
     metaDescription:
       'Generate validated Cisco IOS VLAN definitions, switchport access assignments, and 802.1Q trunk commands with native and allowed VLAN checks.',
     whenToUse:
@@ -218,7 +218,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'dhcp-configuration-generator': {
     slug: 'dhcp-configuration-generator',
-    seoTitle: 'Cisco DHCP Configuration Generator — IOS Pool & Helper Relay | itnetworking',
+    seoTitle: 'Cisco DHCP Configuration Generator — IOS Pool & Helper Relay | NetWaypoint',
     metaDescription:
       'Build Cisco IOS DHCPv4 pools with excluded-address ranges, default gateway, DNS server, and ip helper-address relay commands.',
     whenToUse:
@@ -252,7 +252,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'static-route-generator': {
     slug: 'static-route-generator',
-    seoTitle: 'Cisco Static Route Generator — IPv4, IPv6 & Floating Routes | itnetworking',
+    seoTitle: 'Cisco Static Route Generator — IPv4, IPv6 & Floating Routes | NetWaypoint',
     metaDescription:
       'Generate IPv4 and IPv6 Cisco IOS static and floating backup routes with administrative distance and IPv6 link-local interface validation.',
     whenToUse:
@@ -286,7 +286,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ospf-cost-calculator': {
     slug: 'ospf-cost-calculator',
-    seoTitle: 'OSPF Cost Calculator — Reference Bandwidth & Multi-Hop Metric | itnetworking',
+    seoTitle: 'OSPF Cost Calculator — Reference Bandwidth & Multi-Hop Metric | NetWaypoint',
     metaDescription:
       'Compute Cisco OSPFv2 interface costs from auto-cost reference-bandwidth and link speeds, and sum multi-hop path costs.',
     whenToUse:
@@ -322,7 +322,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'stp-root-bridge-calculator': {
     slug: 'stp-root-bridge-calculator',
-    seoTitle: 'STP Root Bridge Calculator — Bridge ID & PVST+ Election | itnetworking',
+    seoTitle: 'STP Root Bridge Calculator — Bridge ID & PVST+ Election | NetWaypoint',
     metaDescription:
       'Predict Cisco PVST+ Spanning Tree root bridge elections using VLAN extended system ID (priority + VLAN) and lowest bridge MAC tie-breaking.',
     whenToUse:
@@ -358,7 +358,7 @@ export const IPV6_CISCO_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'router-on-a-stick-generator': {
     slug: 'router-on-a-stick-generator',
-    seoTitle: 'Router-on-a-Stick Generator — Cisco 802.1Q Subinterface Config | itnetworking',
+    seoTitle: 'Router-on-a-Stick Generator — Cisco 802.1Q Subinterface Config | NetWaypoint',
     metaDescription:
       'Generate Cisco IOS 802.1Q router subinterface commands and matching switch trunk configuration with native VLAN and subnet overlap checks.',
     whenToUse:

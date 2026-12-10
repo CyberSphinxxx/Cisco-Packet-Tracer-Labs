@@ -29,7 +29,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'subnetting',
     title: 'IPv4 subnetting',
-    seoTitle: 'IPv4 Subnetting Hub — Calculators, VLSM, Drills & Packet Tracer Labs | itnetworking',
+    seoTitle: 'IPv4 Subnetting Hub — Calculators, VLSM, Drills & Packet Tracer Labs | NetWaypoint',
     description:
       'Master IPv4 CIDR boundaries, FLSM, VLSM, and wildcard masks with calculators, worked examples, topic quizzes, cheat sheets, and Packet Tracer labs.',
     summary: 'Divide IPv4 networks cleanly using CIDR, FLSM, and largest-first VLSM without address collisions.',
@@ -64,7 +64,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'ipv6',
     title: 'IPv6 addressing',
-    seoTitle: 'IPv6 Addressing Hub — CIDR, RFC 5952, SLAAC, EUI-64 & Labs | itnetworking',
+    seoTitle: 'IPv6 Addressing Hub — CIDR, RFC 5952, SLAAC, EUI-64 & Labs | NetWaypoint',
     description:
       'Learn 128-bit IPv6 prefix planning, RFC 5952 address compression, modified EUI-64, SLAAC, and dual-stack routing with tools, quizzes, and Packet Tracer labs.',
     summary: 'Plan /48 and /64 IPv6 allocations, normalize RFC 5952 addresses, and verify SLAAC and OSPFv3 topologies.',
@@ -98,7 +98,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'vlan',
     title: 'VLAN and trunking',
-    seoTitle: 'VLAN & 802.1Q Trunking Hub — Generators, Quizzes & Switching Labs | itnetworking',
+    seoTitle: 'VLAN & 802.1Q Trunking Hub — Generators, Quizzes & Switching Labs | NetWaypoint',
     description:
       'Build and troubleshoot IEEE 802.1Q VLANs, access ports, native VLANs, and router-on-a-stick inter-VLAN routing with generators, labs, and assessments.',
     summary: 'Segment broadcast domains with VLANs, configure 802.1Q trunks safely, and route between VLANs.',
@@ -131,7 +131,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'switching',
     title: 'Ethernet switching',
-    seoTitle: 'Ethernet Switching Hub — STP Root Bridge, LACP & Layer 2 Labs | itnetworking',
+    seoTitle: 'Ethernet Switching Hub — STP Root Bridge, LACP & Layer 2 Labs | NetWaypoint',
     description:
       'Master MAC address learning, Rapid STP root bridge election, PortFast, BPDU Guard, and LACP EtherChannel with calculators, quizzes, and Packet Tracer labs.',
     summary: 'Design loop-free, redundant Layer 2 topologies using Rapid PVST+, PortFast/BPDU Guard, and LACP.',
@@ -164,7 +164,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'routing',
     title: 'IP routing',
-    seoTitle: 'IP Routing Hub — Static Routes, Summarization, AD & Packet Tracer Labs | itnetworking',
+    seoTitle: 'IP Routing Hub — Static Routes, Summarization, AD & Packet Tracer Labs | NetWaypoint',
     description:
       'Understand longest-prefix matching, administrative distance, IPv4/IPv6 static and floating routes, and CIDR summarization with tools, quizzes, and labs.',
     summary: 'Forward packets across multi-hop networks using longest-prefix match, static routes, and route summaries.',
@@ -197,7 +197,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'ospf',
     title: 'OSPF routing',
-    seoTitle: 'OSPF Routing Hub — Cost Calculator, Adjacency Troubleshooting & Labs | itnetworking',
+    seoTitle: 'OSPF Routing Hub — Cost Calculator, Adjacency Troubleshooting & Labs | NetWaypoint',
     description:
       'Configure and troubleshoot OSPFv2 and OSPFv3: reference bandwidth costs, DR/BDR elections, passive interfaces, and neighbor states with Packet Tracer labs.',
     summary: 'Master single-area OSPFv2/v3 metric tuning, DR/BDR election, passive interfaces, and adjacency debugging.',
@@ -231,7 +231,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'dhcp',
     title: 'DHCP',
-    seoTitle: 'DHCP Hub — DORA Flow, IOS Pool Generator, Helper Relay & Labs | itnetworking',
+    seoTitle: 'DHCP Hub — DORA Flow, IOS Pool Generator, Helper Relay & Labs | NetWaypoint',
     description:
       'Learn DHCPv4 DORA lease negotiation, excluded-address reservations, ip helper-address relays, DHCPv6, and DHCP Snooping with tools, explorer, and labs.',
     summary: 'Automate host IP assignment with IOS DHCP pools, relay agents across VLANs, and DHCP snooping defense.',
@@ -264,7 +264,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'access-control-lists',
     title: 'Access control lists',
-    seoTitle: 'Cisco ACL Hub — Wildcard Masks, Extended ACL Generator & Labs | itnetworking',
+    seoTitle: 'Cisco ACL Hub — Wildcard Masks, Extended ACL Generator & Labs | NetWaypoint',
     description:
       'Build and troubleshoot Cisco IOS standard and extended IPv4 ACLs with wildcard mask calculators, traffic-matrix labs, and security quizzes.',
     summary: 'Filter IPv4 traffic precisely using top-down first-match ACE ordering, wildcard masks, and interface placement.',
@@ -297,7 +297,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'network-security',
     title: 'Network security',
-    seoTitle: 'Network Security Hub — SSH, Port Security, DAI, DHCP Snooping & Labs | itnetworking',
+    seoTitle: 'Network Security Hub — SSH, Port Security, DAI, DHCP Snooping & Labs | NetWaypoint',
     description:
       'Harden Cisco switches and management planes with SSHv2, Port Security, DHCP Snooping, Dynamic ARP Inspection, and ACLs using guides, quizzes, and Packet Tracer labs.',
     summary: 'Secure management access and Layer 2 edge ports against spoofing, rogue DHCP, and unauthorized MACs.',
@@ -330,7 +330,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'network-fundamentals',
     title: 'Network fundamentals',
-    seoTitle: 'Network Fundamentals Hub — OSI Model, Binary Math, ARP & Beginner Labs | itnetworking',
+    seoTitle: 'Network Fundamentals Hub — OSI Model, Binary Math, ARP & Beginner Labs | NetWaypoint',
     description:
       'Start networking with the OSI and TCP/IP models, encapsulation, MAC/ARP forwarding, binary/hex math, and beginner Cisco Packet Tracer labs.',
     summary: 'Build core intuition for OSI/TCP-IP layers, Ethernet framing, ARP resolution, and Cisco IOS CLI basics.',
@@ -364,7 +364,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'ip-services',
     title: 'IP services',
-    seoTitle: 'IP Services Hub — NAT/PAT, DNS, NTP, Syslog, Ports & Packet Tracer Labs | itnetworking',
+    seoTitle: 'IP Services Hub — NAT/PAT, DNS, NTP, Syslog, Ports & Packet Tracer Labs | NetWaypoint',
     description:
       'Configure and verify essential network services: NAT/PAT translation, DNS records, NTP time sync, Syslog monitoring, TFTP backups, and TCP/UDP ports.',
     summary: 'Master edge NAT/PAT, DNS resolution, NTP/Syslog management, and standard TCP/UDP port assignments.',
@@ -398,7 +398,7 @@ export const TOPIC_HUBS: TopicHub[] = [
   {
     slug: 'troubleshooting',
     title: 'Network troubleshooting',
-    seoTitle: 'Network Troubleshooting Hub — Structured Workflow, Cases & Labs | itnetworking',
+    seoTitle: 'Network Troubleshooting Hub — Structured Workflow, Cases & Labs | NetWaypoint',
     description:
       'Diagnose gateway, VLAN, STP, LACP, routing, OSPF, DHCP, NAT, and ACL faults systematically with interactive troubleshooting cases and Packet Tracer labs.',
     summary: 'Isolate Layer 1–7 faults faster using repeatable OSI isolation, Cisco show commands, and diagnostic cases.',

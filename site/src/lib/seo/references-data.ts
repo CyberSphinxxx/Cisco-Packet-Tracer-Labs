@@ -31,7 +31,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'ipv4-subnet-mask-cheat-sheet',
     topicSlug: 'subnetting',
     title: 'IPv4 subnet mask cheat sheet',
-    seoTitle: 'IPv4 Subnet Mask Cheat Sheet — CIDR, Wildcard & /31 /32 Table | itnetworking',
+    seoTitle: 'IPv4 Subnet Mask Cheat Sheet — CIDR, Wildcard & /31 /32 Table | NetWaypoint',
     description:
       'Printable IPv4 CIDR subnet mask cheat sheet covering /8 to /32 masks, wildcard masks, block sizes, usable host counts, and RFC 3021 /31 point-to-point rules.',
     summary: 'Quick-reference IPv4 CIDR prefix table, block sizes, wildcard inversions, and VLSM sizing rules.',
@@ -82,7 +82,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'ipv6-addressing-cheat-sheet',
     topicSlug: 'ipv6',
     title: 'IPv6 addressing cheat sheet',
-    seoTitle: 'IPv6 Addressing Cheat Sheet — Prefixes, Scopes & RFC 5952 Rules | itnetworking',
+    seoTitle: 'IPv6 Addressing Cheat Sheet — Prefixes, Scopes & RFC 5952 Rules | NetWaypoint',
     description:
       'Printable IPv6 addressing cheat sheet covering GUA, ULA, Link-Local, multicast scopes, RFC 5952 compression rules, /64 vs /127 prefixes, and EUI-64.',
     summary: 'IPv6 address scopes, multicast addresses, RFC 5952 shortening rules, and IOS verification commands.',
@@ -127,7 +127,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'vlan-configuration-reference',
     topicSlug: 'vlan',
     title: 'VLAN configuration reference',
-    seoTitle: 'Cisco VLAN & 802.1Q Trunk Configuration Reference | itnetworking',
+    seoTitle: 'Cisco VLAN & 802.1Q Trunk Configuration Reference | NetWaypoint',
     description:
       'Printable Cisco IOS VLAN, access port, voice VLAN, 802.1Q trunking, native VLAN, and Router-on-a-Stick subinterface command reference.',
     summary: 'Switchport access/trunk commands, native VLAN safety notes, and Router-on-a-Stick syntax.',
@@ -174,7 +174,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'stp-and-etherchannel-reference',
     topicSlug: 'switching',
     title: 'STP and EtherChannel reference',
-    seoTitle: 'STP & LACP EtherChannel Reference — Bridge ID, Roles & Modes | itnetworking',
+    seoTitle: 'STP & LACP EtherChannel Reference — Bridge ID, Roles & Modes | NetWaypoint',
     description:
       'Printable Spanning Tree Protocol (RSTP/PVST+) and LACP EtherChannel cheat sheet with port roles, Bridge ID tie-breakers, and compatibility matrix.',
     summary: 'Root election rules, Rapid PVST+ port states, PortFast/BPDU Guard, and LACP/PAgP pairing matrix.',
@@ -217,7 +217,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'static-routing-reference',
     topicSlug: 'routing',
     title: 'Static routing reference',
-    seoTitle: 'Cisco Static Routing Reference — AD Table, IPv4/IPv6 & Floating Routes | itnetworking',
+    seoTitle: 'Cisco Static Routing Reference — AD Table, IPv4/IPv6 & Floating Routes | NetWaypoint',
     description:
       'Printable IP routing reference covering longest-prefix match, default Administrative Distance table, IPv4/IPv6 static routes, and floating backup syntax.',
     summary: 'Administrative Distance values, longest-prefix selection, and static/default route templates.',
@@ -261,7 +261,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'ospf-configuration-reference',
     topicSlug: 'ospf',
     title: 'OSPF configuration reference',
-    seoTitle: 'OSPF Configuration & Neighbor States Reference | itnetworking',
+    seoTitle: 'OSPF Configuration & Neighbor States Reference | NetWaypoint',
     description:
       'Printable Cisco OSPFv2/OSPFv3 reference: neighbor state machine, reference bandwidth cost formula, DR/BDR election, passive-interface, and verification.',
     summary: 'OSPF neighbor states, adjacency requirements, metric formula, and essential debug/show commands.',
@@ -306,7 +306,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'dhcp-troubleshooting-checklist',
     topicSlug: 'dhcp',
     title: 'DHCP troubleshooting checklist',
-    seoTitle: 'DHCP Troubleshooting Checklist — DORA, Relay & Snooping | itnetworking',
+    seoTitle: 'DHCP Troubleshooting Checklist — DORA, Relay & Snooping | NetWaypoint',
     description:
       'Printable DHCPv4 & DHCPv6 troubleshooting checklist covering DORA packet flow, excluded-address reservations, ip helper-address relays, and pool exhaustion.',
     summary: 'Step-by-step DORA diagnostic checklist for local pools, VLAN relays, and DHCP snooping.',
@@ -343,7 +343,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'acl-wildcard-mask-cheat-sheet',
     topicSlug: 'access-control-lists',
     title: 'ACL wildcard mask cheat sheet',
-    seoTitle: 'Cisco ACL & Wildcard Mask Cheat Sheet — Ordered Match & Examples | itnetworking',
+    seoTitle: 'Cisco ACL & Wildcard Mask Cheat Sheet — Ordered Match & Examples | NetWaypoint',
     description:
       'Printable Cisco IOS ACL cheat sheet: standard vs extended placement, wildcard bitmask rules, host/any shortcuts, and top-down troubleshooting.',
     summary: 'Wildcard mask shortcuts, standard vs extended ACL ranges, and first-match verification.',
@@ -384,7 +384,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'cisco-ios-security-command-reference',
     topicSlug: 'network-security',
     title: 'Cisco IOS security command reference',
-    seoTitle: 'Cisco IOS Security Command Reference — SSHv2, Port Security & DAI | itnetworking',
+    seoTitle: 'Cisco IOS Security Command Reference — SSHv2, Port Security & DAI | NetWaypoint',
     description:
       'Printable Cisco IOS hardening checklist and command reference for SSHv2 management, switchport port security, DHCP snooping, and Dynamic ARP Inspection.',
     summary: 'Hardening commands for SSH management, edge port security, DHCP snooping, and DAI.',
@@ -430,7 +430,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'osi-model-and-binary-reference-chart',
     topicSlug: 'network-fundamentals',
     title: 'OSI model and binary reference chart',
-    seoTitle: 'OSI Model, TCP/IP & 8-Bit Binary Reference Chart | itnetworking',
+    seoTitle: 'OSI Model, TCP/IP & 8-Bit Binary Reference Chart | NetWaypoint',
     description:
       'Printable OSI 7-layer vs TCP/IP 4-layer model comparison, PDU names, encapsulation order, and 8-bit binary/hexadecimal octet reference chart.',
     summary: 'OSI vs TCP/IP layers, PDUs, encapsulation flow, and 128-to-1 positional binary bit weights.',
@@ -462,7 +462,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'tcp-udp-ports-cheat-sheet',
     topicSlug: 'ip-services',
     title: 'TCP/UDP ports cheat sheet',
-    seoTitle: 'Common TCP & UDP Ports Cheat Sheet — SSH, DNS, DHCP, HTTP, SNMP | itnetworking',
+    seoTitle: 'Common TCP & UDP Ports Cheat Sheet — SSH, DNS, DHCP, HTTP, SNMP | NetWaypoint',
     description:
       'Printable cheat sheet of essential TCP and UDP service ports (FTP, SSH, Telnet, SMTP, DNS, DHCP, TFTP, HTTP, HTTPS, NTP, SNMP, Syslog) from IANA.',
     summary: 'Core well-known TCP and UDP port numbers, transport roles, and Cisco ACL keywords.',
@@ -500,7 +500,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'packet-tracer-troubleshooting-checklist',
     topicSlug: 'troubleshooting',
     title: 'Packet Tracer troubleshooting checklist',
-    seoTitle: 'Packet Tracer Troubleshooting Checklist — L1 to L7 Isolation | itnetworking',
+    seoTitle: 'Packet Tracer Troubleshooting Checklist — L1 to L7 Isolation | NetWaypoint',
     description:
       'Printable systematic Packet Tracer & Cisco IOS troubleshooting checklist mapping symptoms from Layer 1 links to VLANs, STP, routing, NAT, and ACLs.',
     summary: 'Repeatable L1-to-L7 diagnostic checklist with exact Cisco IOS verification commands.',

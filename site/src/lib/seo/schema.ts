@@ -26,6 +26,7 @@ export function websiteSchema(site: URL | null, base: string, description: strin
     '@type': 'WebSite',
     ...(homeUrl ? { '@id': `${homeUrl}#website`, url: homeUrl } : {}),
     name: SITE_NAME,
+    alternateName: 'itnetworking',
     description,
     inLanguage: 'en',
     publisher: publisherRef(site),

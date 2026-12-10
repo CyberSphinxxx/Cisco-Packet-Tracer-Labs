@@ -3,7 +3,7 @@ import type { ToolSeoContent } from './seo-content';
 export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   'password-generator': {
     slug: 'password-generator',
-    seoTitle: 'Local Password Generator — Unbiased Web Crypto CSPRNG | itnetworking',
+    seoTitle: 'Local Password Generator — Unbiased Web Crypto CSPRNG | NetWaypoint',
     metaDescription:
       'Generate strong random passwords locally in your browser using crypto.getRandomValues() with rejection sampling and zero storage, logging, or network calls.',
     whenToUse:
@@ -37,7 +37,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'mac-address-converter': {
     slug: 'mac-address-converter',
-    seoTitle: 'MAC Address Converter — Cisco Dotted, Colon & Hyphen Formats | itnetworking',
+    seoTitle: 'MAC Address Converter — Cisco Dotted, Colon & Hyphen Formats | NetWaypoint',
     metaDescription:
       'Convert 48-bit MAC addresses between IEEE colon, hyphen, plain hex, and Cisco xxxx.xxxx.xxxx notation while inspecting I/G and U/L OUI bits.',
     whenToUse:
@@ -69,7 +69,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'number-base-converter': {
     slug: 'number-base-converter',
-    seoTitle: 'Binary, Decimal & Hex Converter — Exact BigInt Radix Tool | itnetworking',
+    seoTitle: 'Binary, Decimal & Hex Converter — Exact BigInt Radix Tool | NetWaypoint',
     metaDescription:
       'Convert nonnegative integers up to 256 bits across binary, decimal, and hexadecimal with exact BigInt arithmetic and 8/16/32-bit padding checks.',
     whenToUse:
@@ -104,7 +104,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'bandwidth-transfer-calculator': {
     slug: 'bandwidth-transfer-calculator',
-    seoTitle: 'Bandwidth & File Transfer Time Calculator — SI & Binary Units | itnetworking',
+    seoTitle: 'Bandwidth & File Transfer Time Calculator — SI & Binary Units | NetWaypoint',
     metaDescription:
       'Estimate theoretical wire-rate file transfer times across decimal (KB-TB) and binary (KiB-TiB) units with link efficiency adjustments.',
     whenToUse:
@@ -138,7 +138,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'tcp-udp-port-reference': {
     slug: 'tcp-udp-port-reference',
-    seoTitle: 'TCP & UDP Port Reference — Searchable Common Network Ports | itnetworking',
+    seoTitle: 'TCP & UDP Port Reference — Searchable Common Network Ports | NetWaypoint',
     metaDescription:
       'Search well-known TCP and UDP port numbers (SSH, DNS, DHCP, HTTP, HTTPS, SNMP, Syslog) with transport protocol and dated IANA registry context.',
     whenToUse:
@@ -168,7 +168,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ipv4-subnetting-practice': {
     slug: 'ipv4-subnetting-practice',
-    seoTitle: 'IPv4 Subnetting Practice — Unlimited Random Drills & Hints | itnetworking',
+    seoTitle: 'IPv4 Subnetting Practice — Unlimited Random Drills & Hints | NetWaypoint',
     metaDescription:
       'Practice finding IPv4 network ID, subnet mask, usable host range, and broadcast address with randomized drills, progressive hints, and step-by-step checks.',
     whenToUse:
@@ -199,7 +199,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'vlsm-practice': {
     slug: 'vlsm-practice',
-    seoTitle: 'VLSM Practice Exercises — Randomized Subnet Allocation Drill | itnetworking',
+    seoTitle: 'VLSM Practice Exercises — Randomized Subnet Allocation Drill | NetWaypoint',
     metaDescription:
       'Practice variable-length subnet masking by designing valid, non-overlapping subnet plans for randomized host counts with instant overlap and bounds checking.',
     whenToUse:
@@ -234,7 +234,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'binary-conversion-practice': {
     slug: 'binary-conversion-practice',
-    seoTitle: 'Binary Conversion Practice — Octet & Hex Drills | itnetworking',
+    seoTitle: 'Binary Conversion Practice — Octet & Hex Drills | NetWaypoint',
     metaDescription:
       'Drill decimal-to-binary, binary-to-decimal, and hexadecimal conversions at 8-, 16-, or 32-bit widths with instant positional weight feedback.',
     whenToUse:
@@ -263,7 +263,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ip-addressing-planner': {
     slug: 'ip-addressing-planner',
-    seoTitle: 'IP Addressing Planner — Multi-Subnet Table, VLAN & CSV Export | itnetworking',
+    seoTitle: 'IP Addressing Planner — Multi-Subnet Table, VLAN & CSV Export | NetWaypoint',
     metaDescription:
       'Design and validate multi-subnet IPv4/IPv6 addressing tables with VLAN IDs, usable gateway checks, overlap detection, and spreadsheet-safe CSV/JSON export.',
     whenToUse:

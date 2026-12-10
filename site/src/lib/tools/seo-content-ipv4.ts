@@ -3,7 +3,7 @@ import type { ToolSeoContent } from './seo-content';
 export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   'ipv4-subnet-calculator': {
     slug: 'ipv4-subnet-calculator',
-    seoTitle: 'IPv4 Subnet Calculator — CIDR, Host Range & Wildcard Mask | itnetworking',
+    seoTitle: 'IPv4 Subnet Calculator — CIDR, Host Range & Wildcard Mask | NetWaypoint',
     metaDescription:
       'Calculate IPv4 network address, broadcast, usable host range, wildcard mask, and 32-bit binary boundaries with RFC 3021 /31 and /32 support.',
     whenToUse:
@@ -65,7 +65,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ipv4-address-converter': {
     slug: 'ipv4-address-converter',
-    seoTitle: 'IPv4 Address Converter — Dotted Decimal, Binary, Integer & Hex | itnetworking',
+    seoTitle: 'IPv4 Address Converter — Dotted Decimal, Binary, Integer & Hex | NetWaypoint',
     metaDescription:
       'Convert IPv4 addresses accurately between dotted decimal, 32-bit binary, unsigned 32-bit integer, and hexadecimal with per-octet positional weights.',
     whenToUse:
@@ -107,7 +107,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'binary-to-dotted-decimal': {
     slug: 'binary-to-dotted-decimal',
-    seoTitle: 'Binary to Dotted Decimal IPv4 Converter — Bit-Weight Breakdown | itnetworking',
+    seoTitle: 'Binary to Dotted Decimal IPv4 Converter — Bit-Weight Breakdown | NetWaypoint',
     metaDescription:
       'Convert four 8-bit binary octets or a 32-bit IPv4 bitstring to dotted decimal with explicit 128-64-32-16-8-4-2-1 positional weights.',
     whenToUse:
@@ -137,7 +137,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'flsm-calculator': {
     slug: 'flsm-calculator',
-    seoTitle: 'FLSM Calculator — Equal Fixed-Length IPv4 Subnetting | itnetworking',
+    seoTitle: 'FLSM Calculator — Equal Fixed-Length IPv4 Subnetting | NetWaypoint',
     metaDescription:
       'Divide a parent IPv4 CIDR block into equal fixed-length subnets by target subnet count or minimum usable hosts per subnet with lazy pagination.',
     whenToUse:
@@ -175,7 +175,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'vlsm-calculator': {
     slug: 'vlsm-calculator',
-    seoTitle: 'VLSM Calculator with Steps — Variable-Length Subnet Masking | itnetworking',
+    seoTitle: 'VLSM Calculator with Steps — Variable-Length Subnet Masking | NetWaypoint',
     metaDescription:
       'Allocate variable-length IPv4 subnets largest-first inside a parent CIDR block with alignment checks, RFC 3021 /31 links, and address utilization breakdown.',
     whenToUse:
@@ -213,7 +213,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'subnet-wildcard-mask-calculator': {
     slug: 'subnet-wildcard-mask-calculator',
-    seoTitle: 'Wildcard Mask & Subnet Mask Calculator — CIDR Inverse Mask | itnetworking',
+    seoTitle: 'Wildcard Mask & Subnet Mask Calculator — CIDR Inverse Mask | NetWaypoint',
     metaDescription:
       'Convert between CIDR prefix lengths, contiguous IPv4 subnet masks, and Cisco IOS OSPF/ACL wildcard masks with binary bit comparison.',
     whenToUse:
@@ -248,7 +248,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ip-route-summarization': {
     slug: 'ip-route-summarization',
-    seoTitle: 'IP Route Summarization Calculator — Exact Union & Covering Supernet | itnetworking',
+    seoTitle: 'IP Route Summarization Calculator — Exact Union & Covering Supernet | NetWaypoint',
     metaDescription:
       'Compute both the exact minimal CIDR union and the single covering supernet for multiple IPv4 routes, warning when extra unlisted space is covered.',
     whenToUse:
@@ -279,7 +279,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ip-range-to-cidr': {
     slug: 'ip-range-to-cidr',
-    seoTitle: 'IP Range to CIDR Converter — Exact Minimal Block Decomposition | itnetworking',
+    seoTitle: 'IP Range to CIDR Converter — Exact Minimal Block Decomposition | NetWaypoint',
     metaDescription:
       'Convert an inclusive IPv4 start and end address range into the exact minimal set of non-overlapping CIDR blocks.',
     whenToUse:
@@ -315,7 +315,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'ip-address-classifier': {
     slug: 'ip-address-classifier',
-    seoTitle: 'IP Address Classifier — Private, Public & IANA Special-Use Scope | itnetworking',
+    seoTitle: 'IP Address Classifier — Private, Public & IANA Special-Use Scope | NetWaypoint',
     metaDescription:
       'Classify IPv4 and IPv6 addresses against dated IANA special-purpose registries using longest-prefix match, including RFC 1918, CGNAT, ULA, and link-local.',
     whenToUse:
@@ -349,7 +349,7 @@ export const IPV4_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'subnet-overlap-checker': {
     slug: 'subnet-overlap-checker',
-    seoTitle: 'Subnet Overlap Checker — IPv4 & IPv6 CIDR Conflict Detector | itnetworking',
+    seoTitle: 'Subnet Overlap Checker — IPv4 & IPv6 CIDR Conflict Detector | NetWaypoint',
     metaDescription:
       'Detect overlapping, nested, and duplicate IPv4 or IPv6 subnets across labeled prefixes while keeping adjacent blocks clear.',
     whenToUse:

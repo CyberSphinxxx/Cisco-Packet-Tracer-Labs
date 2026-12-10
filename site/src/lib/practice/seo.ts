@@ -68,7 +68,7 @@ export function buildPracticeSetSeo(entry: CatalogEntry): PracticeSetSeo {
   const kindLabel = KIND_LABELS[entry.kind];
   const trackLabel = TRACK_META[entry.track].label;
   const bpSuffix = entry.blueprint ? ` (${BLUEPRINTS[entry.blueprint].shortLabel})` : '';
-  const seoTitle = `${entry.title}${bpSuffix} — ${entry.itemCount}-Item Practice ${kindLabel} | itnetworking`;
+  const seoTitle = `${entry.title}${bpSuffix} — ${entry.itemCount}-Item Practice ${kindLabel} | NetWaypoint`;
 
   const rawDesc = `${entry.description} ${entry.itemCount} scored items, ~${entry.estimatedMinutes} min, browser-graded in study, timed, or untimed mode.`;
   const description = rawDesc.length <= 165 ? rawDesc : `${entry.description} (${entry.itemCount} items, ${entry.estimatedMinutes} min, local grading).`.slice(0, 165);

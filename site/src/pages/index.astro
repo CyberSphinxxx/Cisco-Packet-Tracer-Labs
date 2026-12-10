@@ -11,20 +11,18 @@ import { seoPolicy } from '../lib/seo';
 import { websiteSchema } from '../lib/seo/schema';
 
 const repo = getRepository();
-const labCount = repo.labs.length;
-const capstone = repo.projects[0];
 const beginner = beginnerPath(repo);
 const beginnerLabs = pathLabs(beginner, repo);
 const topics = labTopics(repo).slice(0, 18);
 const homeTools = featuredTools(IMPLEMENTED_TOOLS);
 const toolCount = IMPLEMENTED_TOOLS.length;
-const description = `${labCount} original Cisco Packet Tracer labs${capstone ? ' and a capstone project' : ''} with starter topologies, step-by-step guides, verification checks, 30 browser tools, and Practice Center assessments.`;
+const description = 'Learn computer networking with free Packet Tracer labs, subnetting calculators, CCNA practice exams, interactive network visualizations, and structured learning paths.';
 const policy = seoPolicy(process.env, Astro.site);
 const homeJsonLd = [websiteSchema(policy.site, import.meta.env.BASE_URL, description)];
 ---
 <BaseLayout
   title={`${SITE_NAME}: ${TAGLINE}`}
-  seoTitle={`${SITE_NAME} — Free Cisco Packet Tracer Labs, Networking Tools & CCNA Practice`}
+  seoTitle="NetWaypoint | Free Networking Labs, Tools & CCNA Practice"
   description={description}
   routeKind="home"
   jsonLd={homeJsonLd}

@@ -14,7 +14,7 @@ const cat = getRepository().categories.find((c) => c.slug === lab.category)!;
 ---
 <ArticleLayout
   title={`${lab.id} verification guide`}
-  seoTitle={`${lab.id} Verification Guide — ${lab.title} | itnetworking`}
+  seoTitle={`${lab.id} Verification Guide — ${lab.title} | NetWaypoint`}
   description={`Assembly checklist, expected show outputs, and negative tests for ${lab.id}: ${lab.title}.`}
   routeKind="lab-verification"
   crumbs={[{ label: 'Home', href: url('/') }, { label: 'Labs', href: url('/labs/') }, { label: cat.label, href: cat.route }, { label: lab.id, href: lab.route }, { label: 'Verification' }]}
