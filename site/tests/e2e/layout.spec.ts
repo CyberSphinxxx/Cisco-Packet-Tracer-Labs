@@ -11,6 +11,9 @@ const PAGES = [
   '/docs/cisco-ios-cheatsheet/',
   '/docs/coverage-matrix/',
   '/about/',
+  '/privacy/',
+  '/terms/',
+  '/contact/',
 ];
 const WIDTHS = [320, 360, 390, 768, 1024, 1440];
 
