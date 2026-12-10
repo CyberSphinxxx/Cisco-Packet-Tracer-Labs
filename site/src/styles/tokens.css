@@ -53,6 +53,26 @@
   --ls-preview-bg: #fcfbf8;  /* search preview pane */
   --brand-mark: #1a9a55;     /* the square in the logo */
 
+  /* --- semantic status roles (WCAG AA >= 4.5:1 text, >= 3:1 borders) ------- */
+  --status-ok-bg: #e8f7ef;
+  --status-ok-ink: #116936;
+  --status-ok-line: #a8dec0;
+  --status-ok-accent: #188a48;
+  --status-err-bg: #fef2f1;
+  --status-err-ink: #b42318;
+  --status-err-line: #f5c2be;
+  --status-err-accent: #d92d20;
+  --status-warn-bg: #fdf2e6;
+  --status-warn-ink: #9a4b06;
+  --status-warn-line: #ecc291;
+  --status-warn-accent: #c7670a;
+  --status-neutral-bg: #f1efe9;
+  --status-neutral-ink: #464b54;
+  --status-neutral-line: #dcd7cc;
+  --status-info-bg: #ebf2fe;
+  --status-info-ink: #1b54b2;
+  --status-info-line: #b6cef8;
+
   /* --- type ------------------------------------------------------------------ */
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'DM Mono', 'DM Mono Fallback', ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
@@ -76,6 +96,7 @@
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
   --sp-4: 1rem;
+  --sp-4-5: 1.25rem;
   --sp-5: 1.5rem;
   --sp-6: 2rem;
   --sp-7: 3rem;
@@ -131,6 +152,24 @@
     --shadow-term: 0 1px 0 #1d2026, 0 14px 32px -22px rgb(0 0 0 / 0.75);
     --ls-preview-bg: #14171b;
     --brand-mark: #3ccf7a;
+    --status-ok-bg: #112d1f;
+    --status-ok-ink: #6ee7a8;
+    --status-ok-line: #215e3d;
+    --status-ok-accent: #4cd48c;
+    --status-err-bg: #361518;
+    --status-err-ink: #fda4af;
+    --status-err-line: #7a2a31;
+    --status-err-accent: #f87171;
+    --status-warn-bg: #352311;
+    --status-warn-ink: #f7b874;
+    --status-warn-line: #6d471d;
+    --status-warn-accent: #f0a65a;
+    --status-neutral-bg: #20242b;
+    --status-neutral-ink: #c6cbd3;
+    --status-neutral-line: #363c47;
+    --status-info-bg: #13233d;
+    --status-info-ink: #97bdff;
+    --status-info-line: #274472;
   }
 }
 
@@ -169,6 +208,24 @@
   --shadow-term: 0 1px 0 #1d2026, 0 14px 32px -22px rgb(0 0 0 / 0.75);
   --ls-preview-bg: #14171b;
   --brand-mark: #3ccf7a;
+  --status-ok-bg: #112d1f;
+  --status-ok-ink: #6ee7a8;
+  --status-ok-line: #215e3d;
+  --status-ok-accent: #4cd48c;
+  --status-err-bg: #361518;
+  --status-err-ink: #fda4af;
+  --status-err-line: #7a2a31;
+  --status-err-accent: #f87171;
+  --status-warn-bg: #352311;
+  --status-warn-ink: #f7b874;
+  --status-warn-line: #6d471d;
+  --status-warn-accent: #f0a65a;
+  --status-neutral-bg: #20242b;
+  --status-neutral-ink: #c6cbd3;
+  --status-neutral-line: #363c47;
+  --status-info-bg: #13233d;
+  --status-info-ink: #97bdff;
+  --status-info-line: #274472;
   color-scheme: dark;
 }
 

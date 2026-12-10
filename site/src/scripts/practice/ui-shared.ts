@@ -52,6 +52,45 @@ export function svgEl<K extends keyof SVGElementTagNameMap>(
   return node;
 }
 
+export type StatusKind = 'ok' | 'err' | 'warn' | 'neutral' | 'info';
+export type StatusIconName = 'check' | 'x' | 'partial' | 'minus' | 'flag';
+
+export function createStatusIcon(kind: StatusIconName): SVGSVGElement {
+  const svg = svgEl('svg', {
+    width: 14,
+    height: 14,
+    viewBox: '0 0 16 16',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': 2,
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  });
+  if (kind === 'check') {
+    svg.append(svgEl('path', { d: 'M3.2 8.4 6.5 11.7 12.8 4.6' }));
+  } else if (kind === 'x') {
+    svg.append(svgEl('path', { d: 'M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8' }));
+  } else if (kind === 'partial') {
+    svg.append(svgEl('circle', { cx: 8, cy: 8, r: 5.5 }), svgEl('path', { d: 'M8 5v3l2 1.5' }));
+  } else if (kind === 'minus') {
+    svg.append(svgEl('path', { d: 'M3.5 8h9' }));
+  } else {
+    svg.append(svgEl('path', { d: 'M3.5 14V2.5M3.5 3h8l-1.5 2.5L11.5 8h-8' }));
+  }
+  return svg;
+}
+
+export function createStatusBadge(
+  kind: StatusKind,
+  icon: StatusIconName,
+  label: string,
+): HTMLSpanElement {
+  const badge = el('span', `status-badge status-${kind}`);
+  badge.append(createStatusIcon(icon), el('span', undefined, label));
+  return badge;
+}
+
 export function formatDurationMs(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
   const h = Math.floor(totalSec / 3600);

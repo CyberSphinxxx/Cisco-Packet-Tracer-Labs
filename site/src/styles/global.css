@@ -158,7 +158,8 @@ samp {
   display: none !important;
 }
 
-.visually-hidden {
+.visually-hidden,
+.sr-only {
   position: absolute !important;
   width: 1px;
   height: 1px;
@@ -302,6 +303,78 @@ samp {
 
 .btn svg {
   flex: none;
+}
+
+.btn-danger-quiet {
+  border-color: var(--status-err-line);
+  color: var(--status-err-ink);
+  background: var(--surface);
+}
+
+.btn-danger-quiet:hover {
+  background: var(--status-err-bg);
+  border-color: var(--status-err-ink);
+}
+
+/* ---- shared metadata & semantic status badges ---------------------------------- */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--status-neutral-line);
+  border-radius: var(--radius-tag);
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.status-badge svg {
+  flex: none;
+}
+
+.status-ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok-ink);
+  border-color: var(--status-ok-line);
+}
+
+.status-err {
+  background: var(--status-err-bg);
+  color: var(--status-err-ink);
+  border-color: var(--status-err-line);
+}
+
+.status-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-ink);
+  border-color: var(--status-warn-line);
+}
+
+.status-neutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-ink);
+  border-color: var(--status-neutral-line);
+}
+
+.status-info {
+  background: var(--status-info-bg);
+  color: var(--status-info-ink);
+  border-color: var(--status-info-line);
 }
 
 /* ---- tags and chips ------------------------------------------------------------ */
@@ -690,6 +763,7 @@ a.chip:hover {
 @media (forced-colors: active) {
   .btn,
   .tag,
+  .status-badge,
   .chip,
   .card,
   .panel-card,
