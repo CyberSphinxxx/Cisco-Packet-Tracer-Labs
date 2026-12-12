@@ -6,128 +6,257 @@
 
 # NetWaypoint
 
-**Your path to networking mastery.** Website: <https://netwaypoint.com> *(formerly itnetworking)*
+**Your path to networking mastery.** Live platform: <https://netwaypoint.com> *(formerly `itnetworking`)*
 
-An open, free platform for learning computer networking through hands-on Cisco Packet Tracer labs, interactive browser tools, CCNA preparation, visual explanations, and structured learning paths — designed for Bachelor of Science in Information Technology (BSIT) students and independent networking learners.
+[![Validate Repository](https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs/actions/workflows/validate.yml/badge.svg)](https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs/actions/workflows/validate.yml)
+[![Live Site](https://img.shields.io/badge/Live_Site-netwaypoint.com-16a34a)](https://netwaypoint.com)
+[![Content: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC_BY--SA_4.0-lightgrey.svg)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
----
+An open, free platform for learning computer networking through simulator-verified Cisco Packet Tracer labs, 30 interactive browser tools, a 950-item Practice Center, animated packet visualizations, structured learning paths, and technical reference guides — built for Bachelor of Science in Information Technology (BSIT) students, CCNA candidates, and independent networking learners.
 
-## 🚀 Quick Navigation
-
-| Resource | Purpose | Direct Link |
-|---|---|---|
-| **Getting Started** | Packet Tracer UI, cabling rules, mode switching | [docs/getting-started.md](docs/getting-started.md) |
-| **Software Setup** | Official installation and NetAcad access | [docs/installation.md](docs/installation.md) |
-| **IOS Cheatsheet** | Command modes, shortcuts, and core syntax | [docs/cisco-ios-cheatsheet.md](docs/cisco-ios-cheatsheet.md) |
-| **Troubleshooting Guide** | Layered OSI diagnostic framework & common fixes | [docs/troubleshooting.md](docs/troubleshooting.md) |
-| **Master Lab Index** | Complete searchable catalog of all lab guides | [docs/lab-index.md](docs/lab-index.md) |
-| **Curriculum Coverage** | CCNA/BSIT topic mapping & release status | [docs/coverage-matrix.md](docs/coverage-matrix.md) |
-| **Migration Map** | Mapping from legacy folders to modern library | [docs/migration-map.md](docs/migration-map.md) |
-| **Provenance & Rights** | Content classification, copyright boundaries & QA | [docs/provenance-and-licensing.md](docs/provenance-and-licensing.md) |
+[Platform Overview](#platform-at-a-glance) · [Learning Paths](#curated-learning-paths) · [Lab Library](#packet-tracer-lab-library-ptl-0001ptl-0055) · [Browser Tools](#interactive-networking-tools-t01t30) · [Practice Center](#networking-practice-center) · [Network Explorer](#network-explorer) · [Docs & References](#reference-library-topic-hubs--cheat-sheets) · [Architecture & Dev](#architecture--local-development) · [Contributing](#contributing--validation)
 
 ---
 
-## 🎯 Curated Learning Paths
+## Platform at a Glance
 
-Choose a structured sequence tailored to your learning goals:
+| Pillar | What It Includes | Web Route | Repository Source |
+|---|---|---|---|
+| **Packet Tracer Labs** | **55 labs** (`PTL-0001`–`PTL-0055`), starter/completed `.pkt` files, topology PNGs, device configs, and simulator logs | [netwaypoint.com/labs/](https://netwaypoint.com/labs/) | [`labs/`](labs/) & [`verification/simulator/`](verification/simulator/) |
+| **Capstone Project** | End-to-end Small Office Multi-VLAN Network Design integrating switching, routing, services, and security | [netwaypoint.com/projects/small-office-network/](https://netwaypoint.com/projects/small-office-network/) | [`projects/small-office-network/`](projects/small-office-network/README.md) |
+| **Learning Paths** | **3 curated sequences** for zero-experience beginners, BSIT degree tracks, and CCNA study | [netwaypoint.com/learning-paths/](https://netwaypoint.com/learning-paths/) | [`learning-paths/`](learning-paths/) |
+| **Browser Tools** | **30 client-side tools** (`T01`–`T30`) for IPv4/IPv6 subnetting, Cisco IOS generation, drills, and IP planning | [netwaypoint.com/tools/](https://netwaypoint.com/tools/) | [`site/src/lib/tools/`](site/src/lib/tools/) |
+| **Practice Center** | **49 assessment sets / 950 items** across CCNA mocks, course exams, topic drills, skills, and troubleshooting | [netwaypoint.com/practice/](https://netwaypoint.com/practice/) | [`site/src/content/practice/sets/`](site/src/content/practice/sets/) |
+| **Network Explorer** | **18 guided packet conversations**, 13 component roles, and 8 logical network scenes | [netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/) | [`site/src/lib/network-explorer.ts`](site/src/lib/network-explorer.ts) |
+| **Reference Library** | **17 reference guides**, **12 topic hubs**, and **12 printable cheat sheets** | [netwaypoint.com/docs/](https://netwaypoint.com/docs/) | [`docs/`](docs/) & [`site/src/lib/seo/`](site/src/lib/seo/) |
 
-1. **[Beginner Networking Path](learning-paths/networking-beginner.md)**
-   *For newcomers with zero prior CLI experience.* Progresses step-by-step from workspace setup and cable selection to basic IOS commands, IP interface addressing, and switchport access VLANs.
-2. **[BSIT Networking Degree Track](learning-paths/bsit-networking.md)**
+**Core design commitments:**
+- **Privacy-first:** No user accounts, no tracking cookies, no publisher analytics, and no live ads. Browser preferences and Practice Center progress stay locally on your device (`localStorage`, `IndexedDB`, and optional scoped offline cache).
+- **100% client-side tools & grading:** Calculators, IOS generators, Pagefind full-text search, and Practice Center scoring run directly in your browser.
+- **Accessible by default:** Light and dark themes tested with `axe-core`, keyboard navigation, `prefers-reduced-motion` support, and full written transcripts for animated lessons.
+- **Simulator-verified honesty:** All 55 published labs carry authentic Packet Tracer verification logs; new contributions without simulator traces remain marked `not_tested`.
+
+---
+
+## Curated Learning Paths
+
+Choose a structured sequence tailored to your background and goals (listed in curriculum order):
+
+1. **[Beginner Networking Path](learning-paths/networking-beginner.md)** — [View on web](https://netwaypoint.com/learning-paths/networking-beginner/)
+   *For newcomers with zero prior CLI experience.* Progresses step-by-step from workspace setup and cable selection to basic IOS commands, IP interface addressing, subnetting, ARP, VLANs, and default gateway concepts.
+2. **[BSIT Networking Degree Track](learning-paths/bsit-networking.md)** — [View on web](https://netwaypoint.com/learning-paths/bsit-networking/)
    *Aligned with university undergraduate networking curricula.* Spans Term 1 (LAN switching, 802.1Q trunks, port security, switch hardening, EtherChannel) and Term 2 (router interfaces, Router-on-a-Stick, static routing, OSPF dynamic routing, DHCP relay, ACLs, and capstone design).
-3. **[CCNA-Aligned Topical Study Path](learning-paths/ccna-aligned.md)**
-   *Organized around foundational certification domains.* Focuses on Network Fundamentals, Network Access, IP Connectivity, IP Services, and Security Fundamentals.
+3. **[CCNA-Aligned Topical Study Path](learning-paths/ccna-aligned.md)** — [View on web](https://netwaypoint.com/learning-paths/ccna-aligned/)
+   *Organized around certification domains.* Covers Network Fundamentals, Network Access, IP Connectivity, IP Services, and Security Fundamentals.
 
 ---
 
-## 📚 Active Lab Catalog
+## Packet Tracer Lab Library (`PTL-0001`–`PTL-0055`)
 
-All **55 labs (`PTL-0001`–`PTL-0055`)** follow an **11-section standard** (Objectives, Prerequisites, Topology, Addressing Table, Tasks, Step-by-Step Walkthrough, Verification, Troubleshooting, Key Takeaways, References, and Validation Status) and include starter/completed `.pkt` binaries, topology PNGs, device configs, and Packet Tracer verification records under `verification/simulator/`.
+Every lab follows a strict **11-section standard** (*Learning Objectives, Prerequisites, Topology, Addressing Table, Lab Tasks, Configuration Walkthrough, Verification, Troubleshooting, Key Takeaways, References,* and *Files and Validation Status*) and ships with:
+- Starter and completed `.pkt` Packet Tracer binaries (`assets/starter.pkt`, `assets/completed.pkt`)
+- Topology diagram (`assets/topology.png`)
+- Clean-text Cisco IOS device configurations (`configs/*.txt`)
+- Dedicated verification checklist (`verification.md`) and authentic Packet Tracer console logs (`verification/simulator/PTL-XXXX-SIMULATOR-RESULTS.md`)
 
-See **[docs/lab-index.md](docs/lab-index.md)** for the complete catalog across all categories (`network-fundamentals`, `ip-addressing`, `switching`, `routing`, `network-services`, `network-security`, `wireless-wan`). Highlighted foundational labs:
+**Library status:** **55 of 55 labs** (`11` Beginner · `34` Intermediate · `10` Advanced) are `documentation: reviewed` and `simulator: tested_pass`.
 
-### 1. Network Fundamentals (`network-fundamentals`)
-- **[PTL-0008: Cisco IOS Navigation and Initial Device Configuration](labs/network-fundamentals/ios-navigation-and-initial-config/README.md)**
-  EXEC modes, context-sensitive help (`?`), tab-completion, hostnames, MOTD banners, SHA-256 encrypted passwords, line security, and saving to NVRAM (`reviewed`, Beginner).
+| Category | Labs | Core Topics Covered | Browse Catalog |
+|---|---:|---|---|
+| **Network Fundamentals** (`network-fundamentals`) | 4 | IOS CLI navigation & initial config, default gateways, MAC learning & ARP, CDP neighbor discovery & topology audit | [`docs/lab-index.md`](docs/lab-index.md#1-network-fundamentals-network-fundamentals) |
+| **IP Addressing** (`ip-addressing`) | 5 | Router IPv4/IPv6 interfaces, connected/local routes, IPv4 subnetting & VLSM design/fault investigation, IPv6 SLAAC & Neighbor Discovery | [`docs/lab-index.md`](docs/lab-index.md#2-ip-addressing-ip-addressing) |
+| **Switching** (`switching`) | 7 | VLAN segmentation & trunk troubleshooting, RSTP/PortFast/BPDU Guard, STP root/blocked-port investigation, LACP EtherChannel & mismatch diagnosis, campus VLAN design | [`docs/lab-index.md`](docs/lab-index.md#3-switching-switching) |
+| **Routing** (`routing`) | 14 | Dual-stack & floating static routes, Router-on-a-Stick, Layer 3 switch SVIs & routed ports, single-area OSPFv2 (DR/BDR, passive interfaces, adjacency troubleshooting), OSPFv3 for IPv6, HSRP failover, multi-site & dual-stack branch routing | [`docs/lab-index.md`](docs/lab-index.md#4-routing-routing) |
+| **Network Services** (`network-services`) | 10 | DHCPv4 server & relay troubleshooting, stateful DHCPv6, dynamic PAT & static NAT publishing, DNS/HTTP & DNS troubleshooting, NTP & Syslog monitoring, TFTP config backup/restore | [`docs/lab-index.md`](docs/lab-index.md#5-network-services-network-services) |
+| **Network Security** (`network-security`) | 13 | SSHv2 switch management, port security & violation troubleshooting, switch hardening, DTP & native VLAN security, standard/extended/named IPv4 ACLs, DHCP snooping, Dynamic ARP Inspection (DAI), guest VLAN & DMZ ACL policies, secure management networks | [`docs/lab-index.md`](docs/lab-index.md#6-network-security-network-security) |
+| **Wireless & WAN** (`wireless-wan`) | 2 | WPA2 wireless LAN fundamentals, wireless VLAN separation & guest access | [`docs/lab-index.md`](docs/lab-index.md#7-wireless-and-wan-technologies-wireless-wan) |
 
-### 2. IP Addressing (`ip-addressing`)
-- **[PTL-0002: Configuring Cisco Router Interfaces](labs/ip-addressing/router-interface-configuration/README.md)**
-  Dual-stack IPv4/IPv6 interface addressing on Cisco ISR routers, link-local addresses, and loopback verification (`reviewed`, Beginner).
-- **[PTL-0005: Verifying Directly Connected Networks](labs/ip-addressing/verify-connected-networks/README.md)**
-  Interpreting routing table codes, distinguishing connected (`C`) and local host interface (`L`) routes, and interface status codes (`reviewed`, Beginner).
+*(Note: `troubleshooting` is also reserved as a canonical schema category for future standalone troubleshooting labs.)*
 
-### 3. Switching (`switching`)
-- **[PTL-0009: VLAN Segmentation and Access Port Configuration](labs/switching/vlan-segmentation-and-access-ports/README.md)**
-  Broadcast domain containment, creating and naming VLANs, access port assignment, and MAC address table inspection (`reviewed`, Beginner).
-- **[PTL-0006: Configuring Layer 2 EtherChannel with LACP](labs/switching/etherchannel-lacp/README.md)**
-  IEEE 802.3ad Link Aggregation Control Protocol (LACP), bundling physical switch interfaces into Port-channel logical trunks (`reviewed`, Intermediate).
+For the full 55-lab table and CCNA/BSIT curriculum mapping, see **[docs/lab-index.md](docs/lab-index.md)**, **[docs/coverage-matrix.md](docs/coverage-matrix.md)**, or **[netwaypoint.com/labs/](https://netwaypoint.com/labs/)**.
 
-### 4. Routing (`routing`)
-- **[PTL-0001: Dual-Stack IPv4 and IPv6 Static Routing](labs/routing/dual-stack-static-routing/README.md)**
-  Directly connected, recursive, and next-hop static routes, default routes (`0.0.0.0/0` and `::/0`), and mandatory `ipv6 unicast-routing` (`reviewed`, Intermediate).
-- **[PTL-0010: Router-on-a-Stick Inter-VLAN Routing](labs/routing/inter-vlan-routing-router-on-a-stick/README.md)**
-  Subinterface routing on router GigabitEthernet ports, 802.1Q encapsulation (`encapsulation dot1Q`), and inter-subnet gateway routing (`reviewed`, Intermediate).
-- **[PTL-0011: Single-Area OSPFv2 Configuration and Verification](labs/routing/single-area-ospfv2/README.md)**
-  RFC 2328 OSPF Area 0, 32-bit router IDs, inverse wildcard masks, passive interfaces on LAN segments, interface costs, and neighbor adjacency states (`reviewed`, Intermediate).
+<details>
+<summary>Highlighted Foundational Entry-Point Labs (PTL-0001 through PTL-0013)</summary>
 
-### 5. Network Services (`network-services`)
-- **[PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](labs/network-services/dhcp-server-and-relay/README.md)**
-  Centralized router DHCP server, address exclusion pools, option delivery (gateway, DNS, domain), and `ip helper-address` UDP broadcast forwarding (`reviewed`, Intermediate).
+- **Network Fundamentals:** [PTL-0008: Cisco IOS Navigation and Initial Device Configuration](labs/network-fundamentals/ios-navigation-and-initial-config/README.md) (`beginner`)
+- **IP Addressing:** [PTL-0002: Configuring Cisco Router Interfaces](labs/ip-addressing/router-interface-configuration/README.md) (`beginner`) · [PTL-0005: Verifying Directly Connected Networks](labs/ip-addressing/verify-connected-networks/README.md) (`beginner`)
+- **Switching:** [PTL-0009: VLAN Segmentation and Access Port Configuration](labs/switching/vlan-segmentation-and-access-ports/README.md) (`beginner`) · [PTL-0006: Configuring Layer 2 EtherChannel with LACP](labs/switching/etherchannel-lacp/README.md) (`intermediate`)
+- **Routing:** [PTL-0001: Dual-Stack IPv4 and IPv6 Static Routing](labs/routing/dual-stack-static-routing/README.md) (`intermediate`) · [PTL-0010: Router-on-a-Stick Inter-VLAN Routing](labs/routing/inter-vlan-routing-router-on-a-stick/README.md) (`intermediate`) · [PTL-0011: Single-Area OSPFv2 Configuration and Verification](labs/routing/single-area-ospfv2/README.md) (`intermediate`)
+- **Network Services:** [PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](labs/network-services/dhcp-server-and-relay/README.md) (`intermediate`)
+- **Network Security:** [PTL-0003: Securing Switch Management with SSH](labs/network-security/secure-switch-ssh/README.md) (`intermediate`) · [PTL-0004: Implementing Switchport Port Security](labs/network-security/port-security/README.md) (`intermediate`) · [PTL-0007: Cisco Switch Security Hardening Best Practices](labs/network-security/switch-hardening/README.md) (`intermediate`) · [PTL-0013: Configuring Standard and Extended IPv4 Access Control Lists](labs/network-security/standard-and-extended-acls/README.md) (`intermediate`)
 
-### 6. Network Security (`network-security`)
-- **[PTL-0003: Securing Switch Management with SSH](labs/network-security/secure-switch-ssh/README.md)**
-  Deploying SSHv2 on Catalyst switches, 2048-bit RSA key generation, local authentication, and disabling plaintext Telnet (`reviewed`, Intermediate).
-- **[PTL-0004: Implementing Switchport Port Security](labs/network-security/port-security/README.md)**
-  Restricting MAC addresses per port, static vs sticky learning, violation modes (`protect`, `restrict`, `shutdown`), and `errdisable` recovery (`reviewed`, Intermediate).
-- **[PTL-0007: Cisco Switch Security Hardening Best Practices](labs/network-security/switch-hardening/README.md)**
-  Mitigating VLAN hopping, disabling DTP (`switchport nonegotiate`), dedicated native VLANs, unused port blackholing, STP PortFast, and BPDU Guard (`reviewed`, Intermediate).
-- **[PTL-0013: Configuring Standard and Extended IPv4 Access Control Lists](labs/network-security/standard-and-extended-acls/README.md)**
-  Numbered standard ACLs placed near the destination, extended ACLs placed near the source, TCP/UDP port filtering, ICMP filtering, and implicit deny handling (`reviewed`, Intermediate).
+</details>
+
+### Capstone Integration Project
+
+- **[Small Office Multi-VLAN Network Design](projects/small-office-network/README.md)** — [View on web](https://netwaypoint.com/projects/small-office-network/)
+  Integrates VLANs, 802.1Q trunking, Router-on-a-Stick, OSPFv2, DHCP relay, SSHv2 switch management, port security, and perimeter ACLs into a unified multi-device branch topology with starter/completed `.pkt` files and configs.
 
 ---
 
-## 🏗️ Capstone Integration Project
+## Interactive Networking Tools (`T01`–`T30`)
 
-- **[PTL Capstone: Small Office Multi-VLAN Network Design](projects/small-office-network/README.md)**
-  A complete branch office design guide integrating VLANs, 802.1Q trunking, Router-on-a-Stick, OSPF routing, DHCP relay, SSH switch management, port security, and ACL perimeter protection into a single unified topology (`reviewed`, Intermediate).
+Available at **[netwaypoint.com/tools/](https://netwaypoint.com/tools/)**, all **30 browser-based tools** run locally with zero server calls, RFC/Cisco source references, and direct links to related labs:
 
-## 📝 Networking Practice Center (`/practice/`)
-
-- **49 Assessment Sets / 950 Original Items**: Integrated into the website at [`/practice/`](https://netwaypoint.com/practice/) (`site/src/content/practice/sets/`), spanning CCNA 200-301 v1.1 & v2.0 mocks and domain assessments, ITN/SRWE/ENSA course practice, topic drills, structured skills checks, and troubleshooting scenarios graded completely in the browser.
-
----
-
-## 🔬 Quality and Simulation Verification Standard
-
-To uphold technical accuracy and academic integrity, this repository maintains strict verification rules:
-- **`documentation: reviewed`**: All syntax, commands, topology specifications, and diagnostic procedures are reviewed against official Cisco IOS documentation and IETF RFC standards.
-- **`simulator: tested_pass`**: Existing published labs (`PTL-0001`–`PTL-0055`) carry Packet Tracer verification logs under `verification/simulator/`.
-- **`simulator: not_tested`**: In headless continuous integration or command-line environments without a running Packet Tracer GUI, newly contributed labs without simulator traces must be marked `not_tested`.
-- **Zero Fabrication Guarantee**: We never fabricate Packet Tracer `.pkt` binaries, simulated outputs, or test results. Contributed binary topologies require documented execution traces using [`templates/simulator-evidence.md`](templates/simulator-evidence.md) before receiving `tested_pass` status.
+| Category | Count | Included Tools |
+|---|---:|---|
+| **IPv4 & Subnetting** | 10 | IPv4 Subnet Calculator (`/31` & `/32` aware), IPv4 Address Converter, Binary to Dotted Decimal, FLSM Calculator, VLSM Calculator, Subnet & Wildcard Mask, IP Route Summarization, IP Range to CIDR, IANA IP Address Classifier, Subnet Overlap Checker |
+| **IPv6** | 4 | IPv6 CIDR Calculator (`BigInt` 128-bit exact counts), IPv6 Address Converter (RFC 5952), IPv6 Subnet Calculator, IPv6 Modified EUI-64 Generator |
+| **Cisco Configuration** | 7 | Cisco ACL Generator, VLAN Configuration Generator, DHCP Configuration Generator, Static Route Generator, OSPF Cost Calculator, STP Root Bridge Calculator, Router-on-a-Stick Generator |
+| **Utilities** | 5 | Web Crypto CSPRNG Password Generator, MAC Address Converter, Binary/Decimal/Hex Converter (`BigInt` up to 256-bit), Bandwidth & Transfer Time Calculator, Searchable TCP/UDP Port Reference |
+| **Interactive Drills** | 3 | IPv4 Subnetting Practice, VLSM Design Practice, Binary Conversion Practice (with hints, worked solutions, and optional timer) |
+| **Addressing Planner** | 1 | Multi-subnet IP Addressing Planner with VLAN/gateway conflict detection and OWASP CSV-safe / versioned JSON export |
 
 ---
 
-## 🛡️ Intellectual Property, Provenance, and Licensing
+## Networking Practice Center
 
-- **Original Educational Content**: All tutorials in `labs/`, `projects/`, and `docs/` are 100% original, clean-room educational works authored independently.
-- **Legacy Coursework History Cleanup**: Historical third-party coursework packages (`.pka`), backup archives, and student assessment materials previously present in early repository revisions were completely quarantined, backed up to private owner archives, and permanently removed from both the active working tree and Git commit history during Phase 11.5. No proprietary third-party courseware is tracked or distributed in this repository.
-- **Dual Licensing**: Original educational lab guides and documentation are licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)**, and Python maintenance tooling and automated validators are licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
-- **Trademarks**: Cisco, Cisco IOS, Cisco Packet Tracer, and Cisco Networking Academy are trademarks of Cisco Systems, Inc. This project is an independent educational effort and is not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc.
+Available at **[netwaypoint.com/practice/](https://netwaypoint.com/practice/)**, the Practice Center ships **49 original assessment sets (950 scored items)** authored from public standards (RFCs, IANA registries, IEEE specs, Cisco documentation):
+
+| Track | Sets | Items | Focus |
+|---|---:|---:|---|
+| **CCNA 200-301** | 15 | 540 | Full-length v1.1 & v2.0 mock exams plus weighted domain assessments |
+| **Course Practice** | 6 | 150 | ITN, SRWE, and ENSA course-aligned module checks |
+| **Topic Drills** | 12 | 180 | Focused drills on subnetting, IPv6, VLANs, STP, OSPF, DHCP, NAT, ACLs, and security |
+| **Skills Assessments** | 8 | 40 | Structured scenario-based configuration and CLI verification checks |
+| **Troubleshooting** | 8 | 40 | Multi-step fault isolation cases from L1 to L7 |
+
+All grading runs in the browser. Attempt history and preferences are stored locally (`localStorage` + `IndexedDB`), support portable JSON backup export/import, and offer an optional scoped offline Service Worker under `/practice/`.
 
 ---
 
-## 🤝 Contributing & Maintenance
+## Network Explorer
 
-We welcome contributions of original lab guides, technical bug fixes, and documentation improvements!
-- Review [CONTRIBUTING.md](CONTRIBUTING.md) for lab authoring standards and validation requirements.
-- Maintainer guides live in [maintenance/README.md](maintenance/README.md); release history is summarized in [CHANGELOG.md](CHANGELOG.md).
-- Adhere to our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-- Report technical errors or security concerns via [SECURITY.md](SECURITY.md).
-- Original educational guides are licensed under **CC-BY-SA-4.0** and automation tools under the **MIT License**. See [LICENSE](LICENSE) for details.
+Available at **[netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/)**, the interactive Network Explorer provides **18 guided packet conversations**, **13 component roles**, and **8 logical network scenes** covering DNS/HTTP, HTTPS/TLS, DHCP & relay, ARP/ping, IPv6 Neighbor Discovery, Wi-Fi, guest isolation, VLAN routing, NAT/PAT, SSH, NTP, syslog, TFTP, and DMZ policy.
 
-Before opening a pull request, ensure all tests pass:
+- Inspect protocol layers and step-by-step packet trails, check understanding with inline prompts, or link directly to a lesson via `?scenario=<id>`.
+- Includes full keyboard stepping (`Space` / arrow keys), `prefers-reduced-motion` static routes, and server-rendered written transcripts that work with JavaScript disabled.
+
+---
+
+## Reference Library, Topic Hubs & Cheat Sheets
+
+All **17 canonical reference guides** under `docs/` are published directly at **[netwaypoint.com/docs/](https://netwaypoint.com/docs/)**, complemented by **12 Topic Hubs** ([netwaypoint.com/topics/](https://netwaypoint.com/topics/)) and **12 Printable Cheat Sheets** ([netwaypoint.com/references/](https://netwaypoint.com/references/)).
+
+<details>
+<summary>Complete Catalog of All 17 Canonical Guides in docs/</summary>
+
+| Group | Guide | Purpose |
+|---|---|---|
+| **Setup & Workflow** | [Getting Started](docs/getting-started.md) | Packet Tracer UI, cabling rules, simulation vs realtime mode |
+| | [Software Installation](docs/installation.md) | Official Packet Tracer download & NetAcad access |
+| | [Cisco IOS Cheatsheet](docs/cisco-ios-cheatsheet.md) | IOS command modes, shortcuts, and core syntax |
+| | [Troubleshooting Guide](docs/troubleshooting.md) | Layered OSI diagnostic workflow & common fixes |
+| **Networking Foundations** | [Networking Today](docs/networking-today.md) | Devices, topologies, SOHO vs enterprise architectures |
+| | [OSI and TCP/IP Models](docs/osi-tcpip-models.md) | Protocol stacks, layer responsibilities, and comparison |
+| | [Physical Layer Media](docs/physical-layer-media.md) | Copper UTP, fiber optics, connectors, and wireless media |
+| | [Number Systems](docs/number-systems.md) | Binary, decimal, and hexadecimal conversions |
+| | [Encapsulation & PDUs](docs/encapsulation-and-pdus.md) | Segment, packet, frame, and bit encapsulation flow |
+| | [Ethernet Frames](docs/ethernet-frames.md) | IEEE 802.3 header fields, 802.1Q tags, and FCS |
+| | [MAC & ARP Forwarding](docs/mac-arp-forwarding.md) | MAC learning, flooding, ARP request/reply, and CAM tables |
+| | [IPv4 Address Anatomy](docs/ipv4-address-anatomy.md) | Network/host bits, private ranges, and default gateway decisions |
+| | [Binary & Subnet Math](docs/binary-subnet-math.md) | Bitwise ANDing, CIDR prefixes, and subnet mask calculation |
+| **Index & Governance** | [Master Lab Index](docs/lab-index.md) | Searchable index of all 55 labs (`PTL-0001`–`PTL-0055`) |
+| | [Coverage Matrix](docs/coverage-matrix.md) | CCNA/BSIT topic mapping & release validation status |
+| | [Migration Map](docs/migration-map.md) | Legacy folder mapping to the modern canonical layout |
+| | [Provenance & Licensing](docs/provenance-and-licensing.md) | Content classification, IP boundaries, and QA policy |
+
+</details>
+
+---
+
+## Architecture & Local Development
+
+The website under [`site/`](site/README.md) is a static **Astro + TypeScript** build that ingests canonical Markdown, metadata, `.pkt` binaries, topology PNGs, and config files directly from the repository root — never duplicating lab prose or binaries into `site/`.
+
+```mermaid
+flowchart LR
+  C["Canonical Root Content (labs, projects, learning-paths, docs)"] --> B["Astro + TypeScript Build (site/)"]
+  S["Interactive Modules (tools, practice sets, explorer, hubs)"] --> B
+  B --> D["Static Output (site/dist + Pagefind + _headers)"]
+  D --> P["Cloudflare Pages (netwaypoint.com)"]
+  V["Internal Folders (verification/simulator, maintenance)"] -. "Excluded from dist/" .-> B
+```
+
+### Repository Layout
+
+```text
+├── labs/<category>/<slug>/   # 55 canonical labs (README.md, metadata.json, configs/, assets/, verification.md)
+├── projects/                 # Capstone integration project (small-office-network)
+├── learning-paths/           # 3 curated multi-lab learning sequences
+├── docs/                     # 17 public networking guides & catalog indexes
+├── verification/simulator/   # 55 Packet Tracer verification logs (linked via GitHub, excluded from dist/)
+├── site/                     # Astro + TypeScript website, 30 browser tools, Practice Center, Network Explorer
+├── tools/                    # Python static schema/link validator, repo auditor, and hygiene scanner
+├── tests/                    # Python unittest suite for validators and release hygiene
+├── templates/                # Authoring templates (lab-README.md, simulator-evidence.md)
+└── maintenance/              # Internal deployment, release, SEO, and AdSense ops docs (excluded from dist/)
+```
+
+### Run Locally
+
+**Requirements:** Node.js `>= 22.12.0` (see [`site/.nvmrc`](site/.nvmrc)) and Python `3.12+` (standard library only).
+
 ```bash
+# Install site dependencies and start the Astro dev server (http://localhost:4321)
+cd site
+npm ci
+npm run dev
+
+# Or test the full production build + Pagefind search locally
+npm run build
+npm run preview
+```
+
+For full website engineering documentation — including environment variables, design tokens, Practice Center storage contracts, Network Explorer internals, and Cloudflare Pages deployment — see **[site/README.md](site/README.md)**.
+
+---
+
+## Quality, Simulator Verification & Provenance
+
+- **`documentation: reviewed`**: Syntax, topologies, and diagnostic steps are verified against official Cisco IOS documentation and IETF/IEEE standards.
+- **`simulator: tested_pass`**: All 55 active labs (`PTL-0001`–`PTL-0055`) carry authentic Packet Tracer verification logs under [`verification/simulator/`](verification/simulator/) and distinct starter/completed `.pkt` binaries.
+- **`simulator: not_tested`**: Newly contributed labs without documented simulator execution traces must be marked `not_tested`.
+- **Zero Fabrication Guarantee**: We never fabricate `.pkt` binaries, CLI outputs, or pass claims. Simulator verification requires documented execution traces following [`templates/simulator-evidence.md`](templates/simulator-evidence.md).
+- **100% Original Content**: All labs, guides, and Practice Center items are original, clean-room educational works. Proprietary Cisco NetAcad `.pka` packages, exam dumps, and copied textbook prose are strictly prohibited. See [`docs/provenance-and-licensing.md`](docs/provenance-and-licensing.md).
+
+---
+
+## Contributing & Validation
+
+Contributions of original labs, technical fixes, Practice Center items, and documentation improvements are welcome:
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the 11-section lab standard, Practice Center schema rules, and PR checklist.
+- Follow our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and report security or copyright concerns via [SECURITY.md](SECURITY.md).
+- Review [CHANGELOG.md](CHANGELOG.md) and [maintenance/README.md](maintenance/README.md) for release history and maintainer workflows.
+
+Run all repository and website validation gates before opening a pull request:
+
+```bash
+# From repository root:
 python tools/validate_repo.py --root .
 python -m unittest discover -s tests -p "test_*.py" -v
+python tools/audit_repo.py --root .
 python tools/scan_public_release_hygiene.py --root .
+
+# From site/:
+npm run validate:practice -- --strict-target
+npm run check
+npm test
+npm run build
+npm run verify:dist
+npm run seo:audit -- --mode local
+npm run adsense:audit -- --mode off
 ```
+
+---
+
+## Licensing & Trademarks
+
+| Material | License | Notes |
+|---|---|---|
+| **Educational Content** (`labs/`, `projects/`, `learning-paths/`, `docs/`, topologies, Practice Center items) | **CC BY-SA 4.0** | Creative Commons Attribution-ShareAlike 4.0 International — see [`LICENSE`](LICENSE) |
+| **Code & Website** (`site/`, `tools/`, `tests/`, `.github/`) | **MIT License** | Applies strictly to software, build scripts, and validators — see [`LICENSE`](LICENSE) |
+| **Self-Hosted Fonts** (`Instrument Sans`, `DM Mono`) | **SIL OFL 1.1** | License texts bundled under `site/src/fonts/` |
+
+**Trademarks:** Cisco, Cisco IOS, Cisco Packet Tracer, Cisco Networking Academy, and CCNA are trademarks or registered trademarks of Cisco Systems, Inc. This project is an independent educational initiative and is not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc.
