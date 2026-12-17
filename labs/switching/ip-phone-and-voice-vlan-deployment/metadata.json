@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0065",
+  "title": "IP Phone and Voice VLAN Deployment",
+  "slug": "ip-phone-and-voice-vlan-deployment",
+  "category": "switching",
+  "summary": "Configure auxiliary Voice VLAN 20 (`switchport voice vlan 20`) on a Catalyst 3560-24PS PoE switch with Cisco 2811 CallManager Express (`telephony-service`, DHCP `option 150`, and `ephone-dn 1001`) to isolate VoIP signaling from Data VLAN 10.",
+  "difficulty": "intermediate",
+  "topics": [
+    "voice-vlan",
+    "voip",
+    "cme",
+    "option-150",
+    "switching"
+  ],
+  "learning_objectives": [
+    "Partition Voice (`VLAN 20`) from Data (`VLAN 10`) on an access switchport using `switchport voice vlan 20`",
+    "Configure separate Data and Voice DHCPv4 scopes on Cisco IOS including `option 150 ip 192.168.20.1`",
+    "Initialize CallManager Express (`telephony-service`) and confirm live SCCP registration (`show ephone`)"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2811 Integrated Services Router (1)",
+    "Cisco Catalyst 3560-24PS Switch (1)",
+    "Cisco 7960 IP Phone (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0065-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cme/configuration/xe-16/cme-xe-16-book.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

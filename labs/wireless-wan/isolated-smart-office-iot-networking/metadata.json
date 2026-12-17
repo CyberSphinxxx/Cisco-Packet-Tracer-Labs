@@ -1,0 +1,53 @@
+{
+  "id": "PTL-0067",
+  "title": "Isolated Smart Office IoT Networking",
+  "slug": "isolated-smart-office-iot-networking",
+  "category": "wireless-wan",
+  "summary": "Segment Smart Office IoT endpoints (`Smart LED`, wireless IoT gateway client, and `IoT-Ctrl` server) into VLAN 30 isolated from Corporate VLAN 10 using an inbound extended ACL (`IOT_ISOLATION`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "iot",
+    "vlan-segmentation",
+    "acls",
+    "security",
+    "smart-office"
+  ],
+  "learning_objectives": [
+    "Partition `Smart LED` and wireless `IoT-Mobile` endpoints with `IoT-Ctrl` inside dedicated VLAN 30 (`192.168.30.0/24`)",
+    "Isolate VLAN 30 from Corporate VLAN 10 (`192.168.10.0/24`) using `IOT_ISOLATION` on `R1-Gate Gi0/0.30`",
+    "Verify intra-VLAN IoT reachability and strict cross-VLAN isolation from corporate servers"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "AccessPoint-PT (1)",
+    "Server-PT (2)",
+    "PC-PT Workstation (1)",
+    "Laptop-PT Wireless (1)",
+    "Smart LED (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0067-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

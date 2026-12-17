@@ -38,6 +38,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0045: Spanning Tree Root and Blocked-Port Investigation](../labs/switching/spanning-tree-root-and-blocked-port-investigation/README.md) — Spanning tree root inversion diagnosis, deterministic bridge priority calculation, and core transit link unblocking (`reviewed`, `intermediate`).
 - [PTL-0046: LACP EtherChannel Member Mismatch Diagnosis](../labs/switching/lacp-etherchannel-member-mismatch-diagnosis/README.md) — Link aggregation member parameter mismatch diagnosis, port suspension resolution, and multi-VLAN trunk aggregation (`reviewed`, `intermediate`).
 - [PTL-0049: Campus Distribution and Access VLAN Design](../labs/switching/campus-distribution-and-access-vlan-design/README.md) — Multilayer campus distribution switching, 802.1Q trunking, SVI inter-VLAN routing, and end-to-end multi-VLAN service reachability (`reviewed`, `advanced`).
+- [PTL-0065: IP Phone and Voice VLAN Deployment](../labs/switching/ip-phone-and-voice-vlan-deployment/README.md) — Catalyst 3560 Voice VLAN 20, DHCP Option 150 TFTP pointer, and 2811 CME SCCP phone registration (`reviewed`, `intermediate`).
 
 ### 4. Routing (`routing`)
 - [PTL-0001: Dual-Stack IPv4 and IPv6 Static Routing](../labs/routing/dual-stack-static-routing/README.md) — End-to-end static routing with `ipv6 unicast-routing` across multi-router transit links (`reviewed`, `intermediate`).
@@ -69,6 +70,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0052: DHCP Helper-Address Multi-Subnet Troubleshooting](../labs/network-services/dhcp-relay-troubleshooting-across-vlans/README.md) — Multi-subnet DHCP helper-address forwarding diagnosis, subinterface helper-address misdirection remediation, and central server scope mismatch resolution (`reviewed`, `intermediate`).
 - [PTL-0059: DHCP Scope Exhaustion and Lease Recovery](../labs/network-services/dhcp-scope-exhaustion-and-lease-recovery/README.md) — DHCPv4 address exhaustion, over-excluded scope remediation, and lease binding recovery (`reviewed`, `intermediate`).
 - [PTL-0060: Email Services, DNS MX Records and SMTP/POP3](../labs/network-services/email-dns-mx-smtp-pop3-services/README.md) — DNS mail hostname resolution, SMTP domain configuration, POP3 activation, and email account provisioning (`reviewed`, `intermediate`).
+- [PTL-0064: SNMP Monitoring and Event Observation](../labs/network-services/snmp-monitoring-and-event-observation/README.md) — SNMPv2c community configuration, trap target setup, and MIB monitoring readiness (`reviewed`, `intermediate`).
 
 ### 6. Network Security (`network-security`)
 - [PTL-0003: Securing Switch Management with SSH](../labs/network-security/secure-switch-ssh/README.md) — SSHv2 configuration, RSA key generation, and Telnet disabling on Catalyst switches (`reviewed`, `intermediate`).
@@ -84,10 +86,14 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0050: Guest Network Segmentation with ACLs](../labs/network-security/guest-network-segmentation-with-acls/README.md) — Enterprise guest network perimeter isolation, named extended IPv4 ACLs, least privilege service access, and unauthorized internal subnet blocking (`reviewed`, `intermediate`).
 - [PTL-0051: DMZ Services with Edge ACL Policy](../labs/network-security/dmz-services-with-edge-acl-policy/README.md) — Three-legged perimeter DMZ architecture, edge router extended ACLs, outside inbound service filtering, and strict DMZ-to-corporate isolation (`reviewed`, `advanced`).
 - [PTL-0053: Secure Management Network Design](../labs/network-security/secure-management-network-design/README.md) — Dedicated management VLAN segmentation, cryptographic SSHv2 access, VTY access-class filtering, and data-plane boundary defense (`reviewed`, `advanced`).
+- [PTL-0062: IPv6 ACL Policy and Diagnostic Matrix](../labs/network-security/ipv6-acl-policy-and-diagnostic-matrix/README.md) — Named IPv6 access-lists, inbound `ipv6 traffic-filter` enforcement, and multi-subnet matrix validation (`reviewed`, `intermediate`).
+- [PTL-0063: Network Device AAA Authentication with RADIUS](../labs/network-security/network-device-aaa-with-radius-server/README.md) — Centralized AAA authentication with RADIUS server client registration and local fallback (`reviewed`, `advanced`).
 
 ### 7. Wireless and WAN Technologies (`wireless-wan`)
 - [PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md) — Autonomous access point deployment, WPA2-Personal (Pre-Shared Key with AES encryption), Cisco IOS DHCP services, and client association verification (`reviewed`, `beginner`).
 - [PTL-0036: Wireless VLAN Separation and Guest Access](../labs/wireless-wan/wireless-vlan-separation-and-guest-access/README.md) — Multilayer switch SVIs, corporate vs guest VLAN isolation, multi-pool DHCP, WPA2-PSK security, and Extended ACL traffic restriction (`reviewed`, `intermediate`).
+- [PTL-0066: Wireless LAN Controller and Managed AP](../labs/wireless-wan/wireless-lan-controller-and-managed-ap/README.md) — Centralized WLC-PT management connectivity, PoE LAP-PT provisioning, and DHCP Option 43 CAPWAP discovery (`reviewed`, `advanced`).
+- [PTL-0067: Isolated Smart Office IoT Networking](../labs/wireless-wan/isolated-smart-office-iot-networking/README.md) — IoT VLAN 30 segmentation, smart device onboarding, and extended ACL isolation from Corporate LAN (`reviewed`, `intermediate`).
 
 ### 8. Troubleshooting (`troubleshooting`)
 - [PTL-0056: ICMP, Extended Ping, Traceroute and TTL Fault Investigation](../labs/troubleshooting/icmp-ping-traceroute-ttl-investigation/README.md) — Extended ping source verification, traceroute hop-by-hop TTL analysis, and asymmetric return-route isolation (`reviewed`, `intermediate`).

@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0063",
+  "title": "Network Device AAA Authentication with RADIUS",
+  "slug": "network-device-aaa-with-radius-server",
+  "category": "network-security",
+  "summary": "Deploy centralized AAA login authentication (`aaa new-model`) backed by a RADIUS server (`Server-PT` AAA daemon) with a named `VTY_RADIUS group radius local` method list and local fallback over SSH.",
+  "difficulty": "advanced",
+  "topics": [
+    "aaa",
+    "radius",
+    "ssh",
+    "security",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Enable the RADIUS/ACS daemon on `RADIUS-Srv` and register `R1-Edge` (`192.168.10.1`) with shared secret `RadSecret123`",
+    "Configure `aaa new-model`, RADIUS host parameters, and named method list `VTY_RADIUS group radius local`",
+    "Bind `login authentication VTY_RADIUS` under VTY lines while retaining local administrative fallback"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0063-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/xe-16/sec-usr-aaa-xe-16-book/sec-cfg-authent.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

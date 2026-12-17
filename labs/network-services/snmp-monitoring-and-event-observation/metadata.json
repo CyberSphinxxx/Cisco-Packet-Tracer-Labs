@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0064",
+  "title": "SNMP Monitoring and Event Observation",
+  "slug": "snmp-monitoring-and-event-observation",
+  "category": "network-services",
+  "summary": "Configure SNMPv2c read-only (`RO`) and read-write (`RW`) community strings, system metadata (`location`, `contact`), and trap host targets across Cisco IOS routers and switches monitored from an NMS station.",
+  "difficulty": "intermediate",
+  "topics": [
+    "snmp",
+    "monitoring",
+    "telemetry",
+    "network-services",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `snmp-server community` access levels (`RO` vs `RW`) on `R1-GW` and `SW1-Access`",
+    "Define SNMP system contact, location strings, and SNMPv2c trap receiver targets",
+    "Verify management-plane reachability from `NMS-Srv` (`10.50.0.100`) and inspect SNMP MIB Browser queries in PT"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0064-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

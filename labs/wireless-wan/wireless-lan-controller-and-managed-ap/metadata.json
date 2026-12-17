@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0066",
+  "title": "Wireless LAN Controller and Managed AP",
+  "slug": "wireless-lan-controller-and-managed-ap",
+  "category": "wireless-wan",
+  "summary": "Deploy a centralized `WLC-PT` controller and PoE-powered Lightweight AP (`LAP-PT`) over a switched management VLAN with Cisco IOS DHCP Option 43 (`option 43 ip`) controller discovery.",
+  "difficulty": "advanced",
+  "topics": [
+    "wlc",
+    "capwap",
+    "lightweight-ap",
+    "option-43",
+    "wireless"
+  ],
+  "learning_objectives": [
+    "Configure `SW-PoE` (`3560-24PS`) access/PoE ports connecting `WLC1` (`WLC-PT`), `LAP-Floor1` (`LAP-PT`), and `Admin-PC`",
+    "Configure DHCP scope `CAPWAP_MGMT` (`192.168.100.0/24`) with `option 43 ip 192.168.100.5` so lightweight APs discover `WLC1`",
+    "Verify `LAP-Floor1` DHCP lease assignment and reachability to `WLC1` (`192.168.100.5`) from `Admin-PC`"
+  ],
+  "estimated_minutes": 45,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 3560-24PS Switch (1)",
+    "WLC-PT Controller (1)",
+    "LAP-PT Access Point (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0066-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/97066-dhcp-option-43-00.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

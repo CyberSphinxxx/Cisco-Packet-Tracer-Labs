@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0062",
+  "title": "IPv6 ACL Policy and Diagnostic Matrix",
+  "slug": "ipv6-acl-policy-and-diagnostic-matrix",
+  "category": "network-security",
+  "summary": "Configure named IPv6 Access Control Lists (`ipv6 access-list`) with `ipv6 traffic-filter`, verify permit/deny traffic matrices across VLANs, and preserve implicit/explicit Neighbor Discovery behavior.",
+  "difficulty": "intermediate",
+  "topics": [
+    "ipv6",
+    "ipv6-acl",
+    "security",
+    "filtering",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure IPv6 Router-on-a-Stick subinterfaces (`2001:DB8:10::/64` and `2001:DB8:20::/64`)",
+    "Author a named IPv6 ACL (`GUEST_V6_POLICY`) denying `2001:DB8:20::/64 -> 2001:DB8:30::/64` while allowing other IPv6 flows",
+    "Verify positive, negative, and `show ipv6 access-list` outcomes after removing/reapplying `ipv6 traffic-filter`"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (2)",
+    "Server-PT (1)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0062-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book/ip6-acls.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
