@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0094",
+  "title": "Troubleshooting Ticket 101: Workstation Intranet Outage",
+  "slug": "ticket-101-workstation-intranet-outage",
+  "category": "troubleshooting",
+  "summary": "Resolve a helpdesk intranet escalation (`Ticket 101`) where `PC-User` fails HTTP and DNS access to `intranet.netwaypoint.local` (`172.16.50.10`) due to a blackhole VLAN assignment on `SW1 Fa0/1` (`VLAN 99`) and an outbound ACL block on `R2-Core Gi0/1`.",
+  "difficulty": "intermediate",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "vlan",
+    "acl",
+    "dns",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Trace L2-to-L3 connectivity systematically from `PC-User` toward `192.168.10.1` and `172.16.50.10`",
+    "Reassign `SW1 Fa0/1` back from VLAN `99` to VLAN `10` (`USERS`)",
+    "Remove the stale `INTRANET_BLOCK` outbound ACL on `R2-Core Gi0/1` and verify `nslookup intranet.netwaypoint.local`"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Cisco 2911 Integrated Services Router (2)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0094-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2960-series-switches/212232-troubleshoot-vlan-and-trunk-issues.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

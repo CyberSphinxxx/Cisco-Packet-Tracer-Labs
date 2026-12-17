@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0095",
+  "title": "Troubleshooting Ticket 102: Floor Switch STP and Trunk Degradation",
+  "slug": "ticket-102-floor-switch-stp-trunk-degradation",
+  "category": "troubleshooting",
+  "summary": "Resolve a switched distribution/access outage (`Ticket 102`) caused by an allowed-VLAN trunk prune (`allowed vlan 20` excluding VLAN `10`), native VLAN mismatch (`99` vs `1`), and an access switch stealing STP root priority (`4096`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "trunk",
+    "stp",
+    "native-vlan",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Diagnose allowed-VLAN pruning (`switchport trunk allowed vlan 20`) dropping `VLAN 10` frames on `SW-Floor1 Fa0/1`",
+    "Resolve the native VLAN `99` vs `1` mismatch and remove rogue `spanning-tree vlan 10 priority 4096`",
+    "Restore distribution root ownership on `SW-Dist` and verify inter-floor VLAN `10 <-> 20` connectivity"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 3560-24PS Switch (1)",
+    "Cisco Catalyst 2960-24TT Switch (2)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0095-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swvlan.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

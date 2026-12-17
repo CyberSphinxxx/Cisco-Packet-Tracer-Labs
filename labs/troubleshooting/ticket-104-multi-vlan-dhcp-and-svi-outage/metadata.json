@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0097",
+  "title": "Troubleshooting Ticket 104: Multi-VLAN DHCP and SVI Outage",
+  "slug": "ticket-104-multi-vlan-dhcp-and-svi-outage",
+  "category": "troubleshooting",
+  "summary": "Repair a multi-VLAN DHCP relay and inter-VLAN routing outage (`Ticket 104`) on Catalyst 3560 distribution switch `SW-Dist` by restoring `ip routing`, enabling administratively shut `Vlan10`, and fixing an erroneous `ip helper-address 10.99.0.99` on `Vlan20`.",
+  "difficulty": "intermediate",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "dhcp-relay",
+    "svi",
+    "inter-vlan-routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Identify missing `ip routing` on `SW-Dist` preventing inter-VLAN and DHCP server transit",
+    "Re-enable `interface Vlan10` (`no shutdown`) and correct `ip helper-address 10.99.0.2` on `Vlan20`",
+    "Confirm both VLANs receive central DHCP leases from `R1-DHCP` and ping across SVIs"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 3560-24PS Switch (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Cisco 2911 Integrated Services Router (1)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0097-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-e/dhcp-15-e-book/config-dhcp-relay-agent.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

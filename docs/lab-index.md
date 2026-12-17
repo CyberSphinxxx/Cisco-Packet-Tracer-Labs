@@ -124,6 +124,10 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0057: Physical Interface, Duplex and Link Diagnostics](../labs/troubleshooting/physical-interface-duplex-link-diagnostics/README.md) — Layer 1/2 link status, administratively down uplinks, and speed/duplex interface diagnostics (`reviewed`, `beginner`).
 - [PTL-0072: EIGRP Neighbor and Metric Troubleshooting](../labs/troubleshooting/eigrp-neighbor-and-metric-troubleshooting/README.md) — Multi-fault EIGRP diagnosis covering passive transit uplinks, K-value mismatches, and AS mismatches (`reviewed`, `intermediate`).
 - [PTL-0093: IPv6 NDP, Link-Local, and RA Troubleshooting](../labs/troubleshooting/ipv6-ndp-link-local-and-ra-troubleshooting/README.md) — IPv6 unicast-routing restoration, NDP neighbor verification, and link-local static next-hop repair (`reviewed`, `intermediate`).
+- [PTL-0094: Troubleshooting Ticket 101: Workstation Intranet Outage](../labs/troubleshooting/ticket-101-workstation-intranet-outage/README.md) — Ticket 101 helpdesk troubleshooting across L2 access VLAN mismatch and core ACL deny rules (`reviewed`, `intermediate`).
+- [PTL-0095: Troubleshooting Ticket 102: Floor Switch STP and Trunk Degradation](../labs/troubleshooting/ticket-102-floor-switch-stp-trunk-degradation/README.md) — Ticket 102 trunk allowed-VLAN pruning, native VLAN mismatch, and STP root-bridge recovery (`reviewed`, `intermediate`).
+- [PTL-0096: Troubleshooting Ticket 103: Branch NAT and DNS Outage](../labs/troubleshooting/ticket-103-branch-nat-and-dns-outage/README.md) — Ticket 103 edge router NAT ACL subnet mismatch, outside tag, and default-route recovery (`reviewed`, `intermediate`).
+- [PTL-0097: Troubleshooting Ticket 104: Multi-VLAN DHCP and SVI Outage](../labs/troubleshooting/ticket-104-multi-vlan-dhcp-and-svi-outage/README.md) — Ticket 104 DHCP relay helper-address, shut SVI, and disabled MLS ip routing recovery (`reviewed`, `intermediate`).
 
 ---
 

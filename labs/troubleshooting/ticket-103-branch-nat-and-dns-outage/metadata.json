@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0096",
+  "title": "Troubleshooting Ticket 103: Branch NAT and DNS Outage",
+  "slug": "ticket-103-branch-nat-and-dns-outage",
+  "category": "troubleshooting",
+  "summary": "Resolve a branch office internet/DNS outage (`Ticket 103`) caused by three simultaneous edge misconfigurations on `R1-Branch`: an unreachable static default next hop (`203.0.113.99`), omitted `ip nat outside`, and NAT ACL `10` matching the wrong subnet (`192.168.50.0/24`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "nat",
+    "dns",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Correct the static default route next hop (`203.0.113.1`) on `R1-Branch`",
+    "Re-apply `ip nat outside` on `Gi0/1` and update `access-list 10` to permit `192.168.40.0 0.0.0.255`",
+    "Verify PAT translation entries and `nslookup portal.netwaypoint.com` resolution"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0096-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
