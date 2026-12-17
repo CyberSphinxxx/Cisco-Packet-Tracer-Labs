@@ -404,4 +404,197 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     relatedPracticeSlugs: ['skills-dual-stack', 'topic-ipv6-addressing', 'ccna-v2-0-domain-3'],
     topicClusterSlug: 'ipv6-routing',
   },
+  'ios-config-sanitizer-diff': {
+    slug: 'ios-config-sanitizer-diff',
+    seoTitle: 'Cisco IOS Config Secret Sanitizer & Diff Tool | NetWaypoint',
+    metaDescription:
+      'Sanitize Cisco IOS secrets, pre-shared keys, and SNMP communities locally before sharing configs, and generate clean running-vs-target line diffs.',
+    whenToUse:
+      'Use before pasting switch or router configurations into bug tickets, AI assistants, or lab documentation so credentials stay protected.',
+    howToSteps: [
+      'Paste your running configuration into the input box (optionally toggle public IP masking).',
+      'Optionally paste a proposed target configuration to compute an exact line-by-line diff.',
+      'Copy or download the redacted output once all secrets are replaced cleanly.',
+    ],
+    workedExample: {
+      scenario: 'Sanitize a switch config containing enable secret, username secret, password 7, and SNMP community lines.',
+      inputs: [
+        { label: 'Running Config Lines', value: 'enable secret 9 ..., snmp-server community SecretRO RO' },
+      ],
+      steps: [
+        'Redact secret/password hashes, VTY line passwords, and SNMP communities offline in the browser.',
+        'Compare sanitized running lines against hardened target lines expecting login local and transport input ssh.',
+      ],
+      expectedOutputs: [
+        { label: 'Sanitized Result', value: '4 credential tokens masked with +add/-del diff summary' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'All parsing runs client-side in browser memory; nothing is transmitted externally.',
+      'Custom banner text or free-form interface descriptions are preserved verbatim—review manually before public posting.',
+    ],
+    relatedPracticeSlugs: ['ccna-v2-0-domain-5', 'ccna-v2-0-mock-1'],
+    topicClusterSlug: 'ai-netops',
+  },
+  'switch-hardening-ssh-generator': {
+    slug: 'switch-hardening-ssh-generator',
+    seoTitle: 'Cisco Switch Hardening & SSHv2 Baseline Generator | NetWaypoint',
+    metaDescription:
+      'Generate hardened Cisco Catalyst switch baseline templates with SSHv2, RSA 2048 keys, VTY restrictions, Port Security, BPDU Guard, and unused port shutdown.',
+    whenToUse:
+      'Use when deploying a new Layer 2 campus switch and locking down management VTY lines, access ports, and unused interfaces simultaneously.',
+    howToSteps: [
+      'Enter hostname, IP domain name, admin username placeholder, and dedicated Management SVI IP/gateway.',
+      'Select RSA 2048/4096 bits, access port range, and optional Port Security + BPDU Guard toggles.',
+      'Replace secret placeholders with lab credentials after copying the generated script.',
+    ],
+    workedExample: {
+      scenario: 'Harden SW-ACCESS-1 with VLAN 99 management (192.168.99.10/24), SSHv2, and Port Security on Fa0/1-12.',
+      inputs: [
+        { label: 'Management SVI', value: 'Vlan99 · 192.168.99.10/24 · GW 192.168.99.1' },
+        { label: 'Port Hardening', value: 'Fa0/1-12 Port Security + BPDU Guard; Fa0/13-24 shutdown' },
+      ],
+      steps: [
+        'Emit ip domain-name, crypto key generate rsa modulus 2048, ip ssh version 2, and transport input ssh.',
+        'Lock access ports to VLAN 10 with sticky Port Security (max 2) and park unused ports in VLAN 999.',
+      ],
+      expectedOutputs: [
+        { label: 'Hardened IOS Script', value: 'Complete Catalyst baseline + 5 show verification commands' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'Requires a K9 crypto IOS image in Packet Tracer or real hardware to support crypto key generate rsa and ip ssh version 2.',
+      'Dedicated management VLAN gateways must reside in the same subnet as the switch SVI.',
+    ],
+    relatedPracticeSlugs: ['skills-device-ssh', 'skills-acl-l2', 'ccna-v1-1-domain-5'],
+    topicClusterSlug: 'network-security',
+  },
+  'wildcard-acl-practice': {
+    slug: 'wildcard-acl-practice',
+    seoTitle: 'Interactive Wildcard Mask & ACL Practice Drill | NetWaypoint',
+    metaDescription:
+      'Practice converting IPv4 subnet masks and CIDR prefixes into Cisco IOS ACL and OSPF wildcard masks with hints, explanations, and instant local scoring.',
+    whenToUse:
+      'Use to build speed on subnet-to-wildcard mental math for OSPF network statements and Cisco IPv4 ACL rules.',
+    howToSteps: [
+      'Pick Easy (/24–/30), Medium (/16–/29), or Hard CIDR difficulty.',
+      'Compute the inverted wildcard mask (255.255.255.255 minus subnet mask) and base network when asked.',
+      'Check your answer for instant step-by-step explanations and score tracking.',
+    ],
+    workedExample: {
+      scenario: 'Find the Cisco IOS base network and wildcard pair covering 172.16.45.77/27.',
+      inputs: [
+        { label: 'Target Host / CIDR', value: '172.16.45.77/27 (mask 255.255.255.224)' },
+      ],
+      steps: [
+        'Round down to block size 32 in the 4th octet: base network 172.16.45.64.',
+        'Subtract 255.255.255.224 from 255.255.255.255 to obtain wildcard 0.0.0.31.',
+      ],
+      expectedOutputs: [
+        { label: 'ACL Match Pair', value: '172.16.45.64 0.0.0.31' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'Wildcard bit 0 means "must match"; bit 1 means "ignore".',
+      'Always anchor Cisco ACL/OSPF statements on a valid network boundary rather than an arbitrary host IP.',
+    ],
+    relatedPracticeSlugs: ['topic-acl-security', 'skills-acl-l2', 'topic-ospf'],
+    topicClusterSlug: 'access-control-lists',
+  },
+  'ipv6-addressing-practice': {
+    slug: 'ipv6-addressing-practice',
+    seoTitle: 'Interactive IPv6 Compression, Expansion & EUI-64 Drill | NetWaypoint',
+    metaDescription:
+      'Drill RFC 5952 IPv6 zero compression, full 128-bit expansion, Modified EUI-64 interface IDs, and scope classification directly inside your browser.',
+    whenToUse:
+      'Use while preparing for CCNA, CCST, and Network+ IPv6 representation and SLAAC EUI-64 exam questions.',
+    howToSteps: [
+      'Read the prompt (compress, expand, compute EUI-64 from MAC + /64, or classify IPv6 scope).',
+      'Enter your result in canonical notation and click Check for semantic verification.',
+      'Use hints if you need a quick refresher on U/L bit inversion (XOR 0x02) or RFC 5952 "::" rules.',
+    ],
+    workedExample: {
+      scenario: 'Derive the EUI-64 Global Unicast IPv6 address for 2001:db8:10::/64 and MAC 00:1a:2b:3c:4d:5e.',
+      inputs: [
+        { label: 'Prefix & MAC', value: '2001:db8:10::/64 · 00:1a:2b:3c:4d:5e' },
+      ],
+      steps: [
+        'Insert ff:fe in the middle -> 001a:2bff:fe3c:4d5e.',
+        'Invert 7th bit (0x00 XOR 0x02 = 0x02) -> 021a:2bff:fe3c:4d5e.',
+      ],
+      expectedOutputs: [
+        { label: 'Full EUI-64 Address', value: '2001:db8:10::21a:2bff:fe3c:4d5e' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'RFC 5952 prohibits using "::" to compress a single all-zero 16-bit hextet.',
+      'If multiple equal-length zero runs exist, "::" compresses the leftmost run.',
+    ],
+    relatedPracticeSlugs: ['topic-ipv6-addressing', 'skills-dual-stack', 'ccna-v2-0-domain-3'],
+    topicClusterSlug: 'ipv6-routing',
+  },
+  'route-lookup-practice': {
+    slug: 'route-lookup-practice',
+    seoTitle: 'Route Lookup & Administrative Distance Practice Quiz | NetWaypoint',
+    metaDescription:
+      'Practice Cisco IOS Longest Prefix Match (LPM) and Administrative Distance route selection against multi-protocol routing tables in your browser.',
+    whenToUse:
+      'Use to master CCNA route-table lookup questions where default, summary, floating static, and OSPF prefixes compete.',
+    howToSteps: [
+      'Inspect the target destination IPv4 address and candidate RIB rows.',
+      'Eliminate non-matching prefixes, identify the longest matching subnet bit mask, and break ties via AD.',
+      'Select the winning route button to inspect immediate explanation feedback.',
+    ],
+    workedExample: {
+      scenario: 'Select the winning route for 10.20.10.25 across 0.0.0.0/0, 10.20.10.0/24 (S AD 5 & O AD 110), and 10.20.10.0/27 (O AD 110).',
+      inputs: [
+        { label: 'Destination IP', value: '10.20.10.25' },
+      ],
+      steps: [
+        'Confirm 10.20.10.25 falls inside 10.20.10.0/27 (.0 through .31).',
+        '/27 beats /24 by prefix specificity even though OSPF has higher AD (110) than floating static (5).',
+      ],
+      expectedOutputs: [
+        { label: 'Winning Route', value: 'O 10.20.10.0/27 [110/12]' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'Prefix specificity (Longest Prefix Match) ALWAYS outweighs Administrative Distance and metric.',
+      'Administrative Distance (Static 1, EIGRP 90, OSPF 110) only breaks ties between identical prefix lengths.',
+    ],
+    relatedPracticeSlugs: ['topic-static-routing', 'topic-ospf', 'troubleshoot-route'],
+    topicClusterSlug: 'routing',
+  },
+  'ios-cli-command-practice': {
+    slug: 'ios-cli-command-practice',
+    seoTitle: 'Cisco IOS CLI & Show Command Recall Practice | NetWaypoint',
+    metaDescription:
+      'Test your Cisco IOS configuration and show verification command recall across switching, OSPF routing, security, IPv6, and services domains locally.',
+    whenToUse:
+      'Use for active recall before hands-on Packet Tracer labs, CCST, or CCNA exams so exact IOS syntax sticks cleanly.',
+    howToSteps: [
+      'Filter by domain (All, Switching, Routing, Security, Services, or IPv6).',
+      'Type the complete IOS configuration or show command and click Check command.',
+      'Use Reveal command if stuck and review why critical keywords (like add or trust) matter.',
+    ],
+    workedExample: {
+      scenario: 'Practice the safe command to append VLAN 30 to an existing Catalyst 802.1Q trunk.',
+      inputs: [
+        { label: 'Prompt Domain', value: 'Switching' },
+      ],
+      steps: [
+        'Recall switchport trunk allowed vlan add 30 rather than omitting "add".',
+        'Verify with show interfaces trunk after making trunk edits.',
+      ],
+      expectedOutputs: [
+        { label: 'Expected Command', value: 'switchport trunk allowed vlan add 30' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'Practice checks look for canonical full IOS commands rather than single-letter abbreviations to reinforce clean study habits.',
+      'Verify exact IOS version capabilities in Packet Tracer or show ? context help during lab builds.',
+    ],
+    relatedPracticeSlugs: ['itn-practice-1', 'srwe-practice-1', 'ccna-v2-0-mock-1'],
+    topicClusterSlug: 'troubleshooting',
+  },
 };

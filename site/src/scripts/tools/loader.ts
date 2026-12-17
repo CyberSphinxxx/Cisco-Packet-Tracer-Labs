@@ -34,6 +34,12 @@ const SLUG_OVERRIDES: Record<string, () => Promise<ToolMounter>> = {
   'json-yaml-rest-inspector': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
   'syslog-ntp-snmp-generator': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
   'ipv6-acl-generator': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
+  'ios-config-sanitizer-diff': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
+  'switch-hardening-ssh-generator': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
+  'wildcard-acl-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
+  'ipv6-addressing-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
+  'route-lookup-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
+  'ios-cli-command-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
 };
 
 let mountSeq = 0;

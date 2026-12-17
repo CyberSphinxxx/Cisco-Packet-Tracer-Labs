@@ -53,7 +53,11 @@ export const DENIED_ROUTE_KINDS = new Set<RouteKind>([
 ]);
 
 /** Tools excluded from advertising (credential tools and security configuration generators pending owner review). */
-export const DENIED_TOOL_SLUGS = new Set<string>(['password-generator', 'cisco-acl-generator']);
+export const DENIED_TOOL_SLUGS = new Set<string>([
+  'password-generator',
+  'cisco-acl-generator',
+  'switch-hardening-ssh-generator',
+]);
 
 /** Docs excluded from advertising (meta, provenance, installation, and index pages). */
 export const DENIED_DOC_SLUGS = new Set<string>([
