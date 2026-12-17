@@ -534,6 +534,310 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       { label: 'Cisco IOS Troubleshooting Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
     ],
   },
+  {
+    slug: 'nat-pat-configuration-cheat-sheet',
+    topicSlug: 'nat-pat',
+    title: 'NAT and PAT configuration cheat sheet',
+    seoTitle: 'NAT & PAT Cheat Sheet — Terminology, Overload Syntax & Order of Operations | NetWaypoint',
+    description:
+      'Printable Cisco IOS NAT and PAT overload cheat sheet covering Inside/Outside Local/Global terminology, static NAT, port forwarding, CGNAT, and verification commands.',
+    summary: 'Inside/Outside NAT definitions, Dynamic PAT overload templates, and Cisco IOS order of operations.',
+    audience: 'Students and engineers configuring edge PAT, static NAT servers, and troubleshooting translations.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'Always assign both `ip nat inside` (LAN) and `ip nat outside` (WAN) on interfaces before testing translations.',
+      'Forgetting `overload` converts Dynamic PAT into 1:1 Dynamic NAT, stalling after the single WAN IP is leased.',
+      'CGNAT (RFC 6598) uses `100.64.0.0/10` between subscriber gateways and ISP core NAT.',
+    ],
+    tables: [
+      {
+        caption: 'Cisco NAT Address Terminology Matrix',
+        headers: ['Term', 'Address Location', 'Packet Perspective'],
+        rows: [
+          ['Inside Local', 'Internal host private IP', 'Viewed from inside LAN (RFC 1918)'],
+          ['Inside Global', 'Public IP representing internal host', 'Viewed from outside Internet'],
+          ['Outside Local', 'Remote server IP as seen inside', 'Viewed from inside LAN (normally equals Outside Global)'],
+          ['Outside Global', 'Remote server real public IP', 'Viewed from outside Internet'],
+        ],
+      },
+    ],
+    commandBlocks: [
+      {
+        title: 'Dynamic PAT Overload & Static NAT Templates',
+        commands: [
+          'ip access-list standard NAT_INSIDE',
+          ' permit 192.168.10.0 0.0.0.255',
+          'ip nat inside source list NAT_INSIDE interface GigabitEthernet0/1 overload',
+          'ip nat inside source static 192.168.50.10 203.0.113.10',
+          'show ip nat translations',
+          'show ip nat statistics',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 3022 — Traditional NAT', href: 'https://www.rfc-editor.org/info/rfc3022/' },
+      { label: 'RFC 6598 — CGNAT Shared Space', href: 'https://www.rfc-editor.org/info/rfc6598/' },
+    ],
+  },
+  {
+    slug: 'wireless-80211-channel-security-cheat-sheet',
+    topicSlug: 'wireless',
+    title: 'Wireless 802.11 and security cheat sheet',
+    seoTitle: 'Wi-Fi 802.11 Cheat Sheet — Channels 1/6/11, CAPWAP & WPA2/WPA3 | NetWaypoint',
+    description:
+      'Printable IEEE 802.11 wireless cheat sheet comparing 2.4/5/6 GHz channels, RSSI/SNR targets, CAPWAP UDP 5246/5247 ports, and WPA2 vs WPA3 security.',
+    summary: 'Non-overlapping RF channels, RSSI/SNR benchmarks, CAPWAP control/data ports, and WPA2 vs WPA3.',
+    audience: 'Learners building autonomous or WLC Wi-Fi topologies and preparing for CCNA wireless topics.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'Use only channels `1`, `6`, and `11` at `20 MHz` width in `2.4 GHz` deployments.',
+      'CAPWAP uses `UDP 5246` (DTLS Control) and `UDP 5247` (Data) between Lightweight APs and the WLC.',
+      'WPA3 replaces static WPA2-PSK four-way hashes with SAE (Dragonfly) to stop offline dictionary cracking.',
+    ],
+    tables: [
+      {
+        caption: '802.11 Wi-Fi Standards & Security Comparison',
+        headers: ['Property', '2.4 GHz (802.11b/g/n/ax)', '5 GHz (802.11a/n/ac/ax)'],
+        rows: [
+          ['Clean 20 MHz Channels', '3 (`1`, `6`, `11`)', 'Up to 25 (UNII-1/2/2e/3, some DFS)'],
+          ['Range vs Speed', 'Longer penetration, lower capacity', 'Shorter range, high multi-channel capacity'],
+          ['Media Access', 'CSMA/CA (Half-duplex)', 'CSMA/CA (Half-duplex)'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'IEEE 802.11 Standards', href: 'https://standards.ieee.org/' },
+      { label: 'RFC 5415 — CAPWAP Specification', href: 'https://www.rfc-editor.org/info/rfc5415/' },
+    ],
+  },
+  {
+    slug: 'hsrp-vrrp-reference',
+    topicSlug: 'fhrp-redundancy',
+    title: 'HSRP and VRRP redundancy reference',
+    seoTitle: 'HSRP & VRRP Reference Sheet — Virtual MACs, Priorities & IOS Commands | NetWaypoint',
+    description:
+      'Printable First Hop Redundancy Protocol (FHRP) reference comparing HSRPv1, HSRPv2, VRRP, virtual MAC formats, preemption, and object tracking.',
+    summary: 'HSRPv1/v2 vs VRRP default priorities, virtual MAC prefixes, preemption, and interface tracking.',
+    audience: 'Students configuring redundant default gateways in enterprise campus topologies.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'Default HSRP/VRRP priority is `100` (highest wins; tie broken by highest active interface IP).',
+      'Always configure `standby <grp> preempt` on the primary router so it reclaims Active status after recovery.',
+      'HSRPv1 uses `0000.0c07.acXX` (group 0–255); HSRPv2 uses `0000.0c9f.fXXX` (group 0–4095); VRRP uses `0000.5e00.01XX`.',
+    ],
+    tables: [
+      {
+        caption: 'HSRP vs VRRP Quick Comparison',
+        headers: ['Feature', 'HSRPv2 (Cisco)', 'VRRPv2 / VRRPv3 (RFC 5798)'],
+        rows: [
+          ['Role Names', 'Active / Standby', 'Master / Backup'],
+          ['Virtual MAC Prefix', '0000.0c9f.fXXX (IPv4)', '0000.5e00.01XX (IPv4)'],
+          ['Multicast Address', '224.0.0.102 (`FF02::66` IPv6)', '224.0.0.18 (`FF02::12` IPv6)'],
+          ['Preemption Default', 'Disabled (must enable manually)', 'Enabled by default'],
+        ],
+      },
+    ],
+    commandBlocks: [
+      {
+        title: 'HSRPv2 Primary Gateway Snippet',
+        commands: [
+          'interface GigabitEthernet0/0',
+          ' standby version 2',
+          ' standby 10 ip 192.168.10.1',
+          ' standby 10 priority 150',
+          ' standby 10 preempt',
+          'show standby brief',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 2281 — HSRP', href: 'https://www.rfc-editor.org/info/rfc2281/' },
+      { label: 'RFC 5798 — VRRPv3', href: 'https://www.rfc-editor.org/info/rfc5798/' },
+    ],
+  },
+  {
+    slug: 'gre-ipsec-vpn-reference',
+    topicSlug: 'wan-vpn',
+    title: 'GRE and IPsec VPN reference',
+    seoTitle: 'GRE & IPsec VPN Reference Sheet — Overhead, ESP vs AH & IKE Phases | NetWaypoint',
+    description:
+      'Printable site-to-site VPN reference comparing plain GRE, IPsec ESP vs AH, IKE Phase 1/2, NAT-T UDP 4500, and GRE MTU/MSS calculations.',
+    summary: 'GRE vs IPsec protocols, header overhead math, IKE Phase 1/2 checks, and recursive routing avoidance.',
+    audience: 'Learners building site-to-site WAN tunnels and studying CCNA v2.0 Security & VPNs.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'GRE (`Protocol 47`) carries multicast dynamic routing (OSPF/EIGRP) cleanly but provides zero encryption.',
+      'IPsec ESP (`Protocol 50`) provides both encryption and integrity (`UDP 4500` when traversing NAT).',
+      'Standard IPv4 GRE leaves `1476` bytes MTU (`1500 - 24`) and requires adjusting TCP MSS (`1436` for GRE; `~1360` with IPsec).',
+    ],
+    tables: [
+      {
+        caption: 'Tunnel Protocols & Port Reference',
+        headers: ['Protocol / Phase', 'Port / IP Protocol', 'Primary Function'],
+        rows: [
+          ['GRE', 'IP Protocol 47', 'Encapsulates unicast/multicast L3 packets (no encryption)'],
+          ['IKE Phase 1 / NAT-T', 'UDP 500 / UDP 4500', 'ISAKMP SA setup & NAT-Traversal ESP wrapping'],
+          ['IPsec ESP', 'IP Protocol 50', 'Encryption + Integrity + Anti-Replay'],
+          ['IPsec AH', 'IP Protocol 51', 'Integrity/Auth only (breaks behind NAT)'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 2784 — GRE', href: 'https://www.rfc-editor.org/info/rfc2784/' },
+      { label: 'RFC 4301 — IPsec Architecture', href: 'https://www.rfc-editor.org/info/rfc4301/' },
+    ],
+  },
+  {
+    slug: 'snmp-syslog-ntp-aaa-cheat-sheet',
+    topicSlug: 'network-management',
+    title: 'SNMP, Syslog, NTP, and AAA cheat sheet',
+    seoTitle: 'SNMPv3, Syslog 0–7, NTP & AAA Reference Sheet | NetWaypoint',
+    description:
+      'Printable Cisco IOS management cheat sheet listing RFC 5424 Syslog severities (0–7), NTP stratum rules, SNMPv3 levels, and RADIUS/TACACS+ port comparison.',
+    summary: 'Syslog severity table 0–7, NTP stratum hierarchy, SNMPv3 authPriv, and RADIUS vs TACACS+.',
+    audience: 'NOC engineers, sysadmins, and CCNA v2.0 candidates verifying centralized monitoring.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      '`logging trap warnings` (`4`) drops `5` (link up/down) and `6` (OSPF changes); prefer level `6` (`informational`).',
+      'TACACS+ uses `TCP 49` (encrypts entire payload, separates A/A/A); RADIUS uses `UDP 1812/1813` (combines auth/authz).',
+      'Always prefer SNMPv3 `authPriv` (hashed auth + AES encryption) over plaintext SNMPv2c community strings.',
+    ],
+    tables: [
+      {
+        caption: 'RFC 5424 Syslog Severity Levels',
+        headers: ['Level', 'Name', 'Operational Meaning'],
+        rows: [
+          ['0', 'emergencies', 'System unusable'],
+          ['1', 'alerts', 'Immediate action required'],
+          ['2', 'critical', 'Critical hardware/software condition'],
+          ['3', 'errors', 'Error condition'],
+          ['4', 'warnings', 'Warning threshold'],
+          ['5', 'notifications', 'Normal but significant (interface up/down)'],
+          ['6', 'informational', 'Informational operational events'],
+          ['7', 'debugging', 'Detailed debug output (avoid keeping active in prod)'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 5424 — The Syslog Protocol', href: 'https://www.rfc-editor.org/info/rfc5424/' },
+      { label: 'RFC 3414 — SNMPv3 USM', href: 'https://www.rfc-editor.org/info/rfc3414/' },
+    ],
+  },
+  {
+    slug: 'ipv6-routing-services-reference',
+    topicSlug: 'ipv6-routing',
+    title: 'IPv6 routing and services reference',
+    seoTitle: 'IPv6 Routing & Services Cheat Sheet — OSPFv3, DHCPv6 Flags & Static Syntax | NetWaypoint',
+    description:
+      'Printable IPv6 routing reference covering OSPFv3 interface activation, static link-local next-hop syntax, SLAAC vs stateless/stateful DHCPv6 RA flags.',
+    summary: 'OSPFv3 CLI syntax, link-local static routes, and SLAAC vs DHCPv6 M/O flag combinations.',
+    audience: 'Learners building routed IPv6 backbones and debugging dual-stack networks.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'Always verify `ipv6 unicast-routing` first before configuring OSPFv3, SLAAC RAs, or static IPv6 forwarding.',
+      'SLAAC vs DHCPv6 follows Router Advertisement flags: `M=0 O=0` (SLAAC), `M=0 O=1` (Stateless DHCPv6), `M=1` (Stateful DHCPv6).',
+      'Packet Tracer IOS uses `show ipv6 route` (OSPFv3 routes show code `O`, Intra-area default `OI`, Static `S`).',
+    ],
+    tables: [
+      {
+        caption: 'IPv6 Host Autoconfiguration RA Flag Matrix',
+        headers: ['M Flag (Managed)', 'O Flag (Other)', 'Mode', 'Address & DNS Source'],
+        rows: [
+          ['0', '0', 'Pure SLAAC', 'RA prefix /64 + host IID (RDNSS if configured)'],
+          ['0', '1', 'Stateless DHCPv6', 'SLAAC for address; DHCPv6 server for DNS/domain options'],
+          ['1', '1', 'Stateful DHCPv6', 'DHCPv6 server leases both address and DNS options'],
+        ],
+      },
+    ],
+    commandBlocks: [
+      {
+        title: 'OSPFv3 Area 0 Interface Setup',
+        commands: [
+          'ipv6 unicast-routing',
+          'ipv6 router ospf 1',
+          ' router-id 1.1.1.1',
+          'interface GigabitEthernet0/0',
+          ' ipv6 ospf 1 area 0',
+          'show ipv6 ospf neighbor',
+          'show ipv6 route',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 5340 — OSPFv3', href: 'https://www.rfc-editor.org/info/rfc5340/' },
+      { label: 'RFC 4861 — IPv6 Neighbor Discovery', href: 'https://www.rfc-editor.org/info/rfc4861/' },
+    ],
+  },
+  {
+    slug: 'network-automation-json-yaml-rest-cheat-sheet',
+    topicSlug: 'network-automation',
+    title: 'Network automation: JSON, YAML, and REST cheat sheet',
+    seoTitle: 'Network Automation Cheat Sheet — JSON, YAML, REST CRUD & Ansible | NetWaypoint',
+    description:
+      'Printable automation quick reference comparing JSON vs YAML rules, HTTP CRUD REST methods and status codes, SDN planes, and Ansible vs Terraform.',
+    summary: 'JSON vs YAML syntax traps, REST HTTP CRUD table, SDN plane split, and Ansible/Terraform comparison.',
+    audience: 'Candidates preparing for CCNA automation objectives and modern programmable NetOps.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'JSON enforces double quotes (`"key"`) and forbids trailing commas; YAML uses spaces (never tabs) and dashes (`-`) for lists.',
+      'REST CRUD: `POST`=Create, `GET`=Read, `PUT`/`PATCH`=Update, `DELETE`=Delete.',
+      'Ansible is agentless over SSH/NETCONF using YAML playbooks; idempotent modules leave compliant devices unchanged.',
+    ],
+    tables: [
+      {
+        caption: 'HTTP REST CRUD Mapping Reference',
+        headers: ['CRUD Action', 'HTTP Method', 'Typical Success Code', 'Idempotent?'],
+        rows: [
+          ['Create', 'POST', '201 Created', 'No'],
+          ['Read', 'GET', '200 OK', 'Yes'],
+          ['Replace / Partial Update', 'PUT / PATCH', '200 OK / 204 No Content', 'Yes (PUT)'],
+          ['Delete', 'DELETE', '200 OK / 204 No Content', 'Yes'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 8259 — JSON', href: 'https://www.rfc-editor.org/info/rfc8259/' },
+      { label: 'RFC 8040 — RESTCONF', href: 'https://www.rfc-editor.org/info/rfc8040/' },
+    ],
+  },
+  {
+    slug: 'ai-network-operations-governance-checklist',
+    topicSlug: 'ai-netops',
+    title: 'AI network operations governance checklist',
+    seoTitle: 'AI in NetOps Governance Checklist — CCNA v2.0 Domain 5 Safety | NetWaypoint',
+    description:
+      'Printable CCNA 200-301 v2.0 Domain 5 safety checklist covering RAG telemetry grounding, secret redaction before prompting, blast-radius audits, and lab staging.',
+    summary: 'Practical human-in-the-loop safety, secret sanitization, and RAG verification checklist for AI NetOps.',
+    audience: 'Network engineers and CCNA 200-301 v2.0 candidates evaluating AI-assisted troubleshooting.',
+    lastReviewed: '2026-12-17',
+    keyTakeaways: [
+      'Sanitize passwords, SNMP community strings, RADIUS secrets, and PSKs before sending configs to external AI systems.',
+      'Check every AI-proposed IOS command for missing safety keywords (e.g., `add` on trunk allowed lists or management VTY locks).',
+      'Separate read-only investigation from approved production change execution via staging tests and rollback backups.',
+    ],
+    tables: [
+      {
+        caption: 'AI NetOps Pre-Change Safety Gate',
+        headers: ['Gate Step', 'Question to Confirm', 'Failure Consequence Prevented'],
+        rows: [
+          ['1. Sanitize Prompt', 'Were all secrets, hashes, and keys redacted?', 'Credential exposure outside policy'],
+          ['2. Verify Platform', 'Do commands match exact IOS/IOS-XE model syntax?', 'Rejected or silently altered syntax'],
+          ['3. Audit Blast Radius', 'Could any line wipe active VLANs or lock SSH VTYs?', 'Widespread campus management outage'],
+          ['4. Stage & Backup', 'Was startup-config backed up and tested in lab first?', 'Unrecoverable production downtime'],
+        ],
+      },
+    ],
+    checklist: [
+      'Keep agentic AI tools scoped to read-only GET/show access by default.',
+      'Verify NTP synchronization across logs before feeding telemetry to correlation pipelines.',
+      'Inspect generated wildcard masks (`0` vs `1` bits) and ACL rule top-down ordering by hand.',
+      'Save pre-change rollback configurations (`copy running-config startup-config` / TFTP backup) prior to cutover.',
+    ],
+    sources: [
+      { label: 'CCNA 200-301 v2.0 Exam Topics (Domain 5)', href: 'https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf' },
+      { label: 'NIST AI RMF', href: 'https://www.nist.gov/itl/ai-risk-management-framework' },
+    ],
+  },
 ];
 
 export function referenceBySlug(slug: string): ReferenceSheet | undefined {

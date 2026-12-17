@@ -89,7 +89,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['ipv6-cidr-calculator', 'ipv6-address-converter', 'ipv6-subnet-calculator', 'ipv6-eui-64-generator'],
     practiceSlugs: ['topic-ipv6-addressing', 'skills-dual-stack', 'ccna-v1-1-domain-1'],
     labIds: ['PTL-0026', 'PTL-0001', 'PTL-0027', 'PTL-0033', 'PTL-0034', 'PTL-0054'],
-    docSlugs: ['cisco-ios-cheatsheet'],
+    docSlugs: ['ipv6-address-types', 'cisco-ios-cheatsheet'],
     sources: [
       { label: 'RFC 4291 — IPv6 Addressing Architecture', href: 'https://www.rfc-editor.org/info/rfc4291/' },
       { label: 'RFC 5952 — IPv6 Address Text Representation', href: 'https://www.rfc-editor.org/info/rfc5952/' },
@@ -123,7 +123,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['vlan-configuration-generator', 'router-on-a-stick-generator', 'ip-addressing-planner'],
     practiceSlugs: ['topic-vlan-trunk', 'skills-vlan-trunk', 'skills-inter-vlan', 'troubleshoot-vlan'],
     labIds: ['PTL-0009', 'PTL-0010', 'PTL-0018', 'PTL-0019', 'PTL-0044'],
-    docSlugs: ['cisco-ios-cheatsheet', 'ethernet-frames'],
+    docSlugs: ['vlan-and-8021q-trunking', 'cisco-ios-cheatsheet', 'ethernet-frames'],
     sources: [
       { label: 'IEEE 802.1Q — Bridges and Bridged Networks', href: 'https://standards.ieee.org/' },
     ],
@@ -156,7 +156,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['stp-root-bridge-calculator', 'mac-address-converter', 'vlan-configuration-generator'],
     practiceSlugs: ['topic-stp-etherchannel', 'troubleshoot-stp-lacp', 'srwe-practice-1'],
     labIds: ['PTL-0016', 'PTL-0006', 'PTL-0017', 'PTL-0045', 'PTL-0046', 'PTL-0049'],
-    docSlugs: ['mac-arp-forwarding', 'ethernet-frames'],
+    docSlugs: ['spanning-tree-protocol-guide', 'mac-arp-forwarding', 'ethernet-frames'],
     sources: [
       { label: 'IEEE 802.1Q / 802.1AX Standards', href: 'https://standards.ieee.org/' },
     ],
@@ -189,7 +189,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['static-route-generator', 'ip-route-summarization', 'ipv4-subnet-calculator'],
     practiceSlugs: ['topic-static-routing', 'skills-static-routing', 'troubleshoot-route'],
     labIds: ['PTL-0001', 'PTL-0014', 'PTL-0027', 'PTL-0028', 'PTL-0032', 'PTL-0048'],
-    docSlugs: ['cisco-ios-cheatsheet'],
+    docSlugs: ['routing-fundamentals-and-lpm', 'cisco-ios-cheatsheet'],
     sources: [
       { label: 'RFC 1812 — Requirements for IP Version 4 Routers', href: 'https://www.rfc-editor.org/info/rfc1812/' },
     ],
@@ -222,7 +222,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['ospf-cost-calculator', 'subnet-wildcard-mask-calculator', 'static-route-generator'],
     practiceSlugs: ['topic-ospf', 'skills-ospf', 'troubleshoot-ospf'],
     labIds: ['PTL-0011', 'PTL-0029', 'PTL-0030', 'PTL-0031', 'PTL-0034'],
-    docSlugs: ['cisco-ios-cheatsheet'],
+    docSlugs: ['ospf-deep-dive', 'cisco-ios-cheatsheet'],
     sources: [
       { label: 'RFC 2328 — OSPF Version 2', href: 'https://www.rfc-editor.org/info/rfc2328/' },
       { label: 'RFC 5340 — OSPF for IPv6', href: 'https://www.rfc-editor.org/info/rfc5340/' },
@@ -322,7 +322,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['password-generator', 'cisco-acl-generator', 'mac-address-converter'],
     practiceSlugs: ['skills-device-ssh', 'skills-acl-l2', 'ccna-v1-1-domain-5'],
     labIds: ['PTL-0003', 'PTL-0004', 'PTL-0007', 'PTL-0038', 'PTL-0039', 'PTL-0040', 'PTL-0053'],
-    docSlugs: ['cisco-ios-cheatsheet'],
+    docSlugs: ['security-fundamentals', 'cisco-ios-cheatsheet'],
     sources: [
       { label: 'CCNA Security Fundamentals Objectives', href: 'https://learningnetwork.cisco.com/s/ccna-exam-topics' },
     ],
@@ -355,7 +355,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['number-base-converter', 'binary-to-dotted-decimal', 'mac-address-converter', 'bandwidth-transfer-calculator'],
     practiceSlugs: ['topic-binary-hex', 'itn-practice-1', 'itn-practice-2', 'ccna-v1-1-domain-1'],
     labIds: ['PTL-0008', 'PTL-0016', 'PTL-0014', 'PTL-0024'],
-    docSlugs: ['osi-tcpip-models', 'encapsulation-and-pdus', 'mac-arp-forwarding', 'number-systems'],
+    docSlugs: ['networking-today', 'osi-tcpip-models', 'encapsulation-and-pdus', 'physical-layer-media', 'mac-arp-forwarding', 'number-systems', 'tcp-handshake'],
     sources: [
       { label: 'RFC 826 — Address Resolution Protocol (ARP)', href: 'https://www.rfc-editor.org/info/rfc826/' },
       { label: 'RFC 1122 — Requirements for Internet Hosts', href: 'https://www.rfc-editor.org/info/rfc1122/' },
@@ -389,7 +389,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['tcp-udp-port-reference', 'dhcp-configuration-generator', 'bandwidth-transfer-calculator'],
     practiceSlugs: ['topic-nat-pat', 'topic-dhcp-dns', 'troubleshoot-dns-nat', 'ccna-v1-1-domain-4'],
     labIds: ['PTL-0020', 'PTL-0021', 'PTL-0022', 'PTL-0023', 'PTL-0025', 'PTL-0032', 'PTL-0037', 'PTL-0043'],
-    docSlugs: ['cisco-ios-cheatsheet'],
+    docSlugs: ['udp-port-numbers', 'application-protocols', 'qos-and-network-performance', 'cisco-ios-cheatsheet'],
     sources: [
       { label: 'IANA Service Name & Port Number Registry', href: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
       { label: 'RFC 3022 — Traditional IP Network Address Translator (NAT)', href: 'https://www.rfc-editor.org/info/rfc3022/' },
@@ -425,9 +425,281 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['ipv4-subnet-calculator', 'subnet-overlap-checker', 'ip-address-classifier'],
     practiceSlugs: ['troubleshoot-gateway', 'troubleshoot-vlan', 'troubleshoot-route', 'troubleshoot-ospf'],
     labIds: ['PTL-0014', 'PTL-0031', 'PTL-0041', 'PTL-0043', 'PTL-0044', 'PTL-0047', 'PTL-0055'],
-    docSlugs: ['troubleshooting', 'cisco-ios-cheatsheet'],
+    docSlugs: ['troubleshooting', 'network-troubleshooting-method', 'icmp-diagnostics', 'wireshark-packet-analysis-guide', 'cisco-ios-cheatsheet'],
     sources: [
       { label: 'Cisco IOS Troubleshooting Overview', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+    ],
+  },
+  {
+    slug: 'nat-pat',
+    title: 'NAT and PAT',
+    seoTitle: 'NAT & PAT Hub — Static NAT, PAT Overload, CGNAT & Packet Tracer Labs | NetWaypoint',
+    description:
+      'Master IPv4 Network Address Translation (NAT), Port Address Translation (PAT overload), inside/outside roles, static NAT publishing, and troubleshooting labs.',
+    summary: 'Translate RFC 1918 private addresses cleanly with Static NAT, Dynamic PAT overload, and CGNAT concepts.',
+    definition:
+      'Network Address Translation (NAT, RFC 3022) rewrites private IPv4 source or destination addresses across inside/outside router boundaries, while PAT (NAT Overload) multiplexes many inside hosts onto a single public WAN IP via unique TCP/UDP ports.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Study Inside/Outside Local/Global terminology and Cisco IOS NAT order of operations in the NAT & PAT Guide.' },
+      { stage: 'Calculate', detail: 'Verify inside private ranges and ACL wildcards using the Subnet & Wildcard Mask and IP Address Classifier tools.' },
+      { stage: 'Practice', detail: 'Drill address translation scenarios in the NAT & PAT topic quiz and DNS/NAT troubleshooting case.' },
+      { stage: 'Lab', detail: 'Configure PAT overload, inside server publishing, and fault fixes in PTL-0020, PTL-0021, and PTL-0043.' },
+    ],
+    workedConcept: {
+      title: 'Fixing missing NAT translations in PAT overload',
+      scenario: 'Internal 192.168.10.0/24 clients cannot reach external web servers even though an edge PAT rule is configured.',
+      steps: [
+        'Verify `ip nat inside` is configured on the LAN/subinterface and `ip nat outside` is configured on the WAN interface.',
+        'Confirm the translation ACL permits `192.168.10.0 0.0.0.255` and the edge router holds a valid default route out the WAN interface.',
+      ],
+      outcome: 'Active `tcp` and `icmp` entries populate inside `show ip nat translations` with translated Inside Global addresses.',
+    },
+    referenceSlug: 'nat-pat-configuration-cheat-sheet',
+    toolSlugs: ['subnet-wildcard-mask-calculator', 'ip-address-classifier', 'ipv4-subnet-calculator'],
+    practiceSlugs: ['topic-nat-pat', 'skills-dhcp-nat', 'troubleshoot-dns-nat'],
+    labIds: ['PTL-0020', 'PTL-0021', 'PTL-0043'],
+    docSlugs: ['nat-pat-and-cgnat-guide', 'ipv4-address-anatomy'],
+    sources: [
+      { label: 'RFC 3022 — Traditional IP Network Address Translator (NAT)', href: 'https://www.rfc-editor.org/info/rfc3022/' },
+      { label: 'RFC 6598 — IANA CGNAT Shared Space', href: 'https://www.rfc-editor.org/info/rfc6598/' },
+    ],
+  },
+  {
+    slug: 'wireless',
+    title: 'Wireless and RF networking',
+    seoTitle: 'Wireless & 802.11 Wi-Fi Hub — RF Channels, WPA2/WPA3, WLC & Labs | NetWaypoint',
+    description:
+      'Learn 2.4/5/6 GHz Wi-Fi frequency bands, non-overlapping 1/6/11 channel plans, CAPWAP controllers, guest VLAN isolation, and WPA2/WPA3 security.',
+    summary: 'Design non-overlapping RF cells, separate corporate and guest wireless VLANs, and secure WLANs cleanly.',
+    definition:
+      'Enterprise wireless LANs (IEEE 802.11) carry Ethernet traffic over shared half-duplex radio spectrum using CSMA/CA contention, non-overlapping channels, WPA2/WPA3 encryption, and autonomous or CAPWAP controller management.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Study 2.4/5/6 GHz channels, RSSI/SNR, CAPWAP, and WPA2/WPA3 in the Wireless RF & 802.11 Guide.' },
+      { stage: 'Calculate', detail: 'Plan non-overlapping VLANs and DHCP scopes with the IP Addressing Planner and DHCP Config Generator.' },
+      { stage: 'Practice', detail: 'Complete the Automation & Wireless Fundamentals drill and CCNA v2.0 Domain 1 & 2 assessments.' },
+      { stage: 'Lab', detail: 'Configure WPA2-PSK APs and multi-VLAN guest ACL isolation in PTL-0035 and PTL-0036.' },
+    ],
+    workedConcept: {
+      title: 'Preventing guest Wi-Fi clients from pivoting onto internal corporate servers',
+      scenario: 'A shared branch AP broadcasts Staff (VLAN 10) and Guest (VLAN 20) SSIDs.',
+      steps: [
+        'Map each SSID to its dedicated VLAN over an 802.1Q trunk to the multilayer switch or router.',
+        'Apply an inbound Extended ACL on the Guest VLAN gateway blocking RFC 1918 internal subnets before permitting internet egress.',
+      ],
+      outcome: 'Guest clients obtain DHCP leases and reach external web resources without accessing internal LANs.',
+    },
+    referenceSlug: 'wireless-80211-channel-security-cheat-sheet',
+    toolSlugs: ['dhcp-configuration-generator', 'vlan-configuration-generator', 'ip-addressing-planner'],
+    practiceSlugs: ['topic-automation-wireless', 'srwe-practice-2', 'ccna-v2-0-domain-1'],
+    labIds: ['PTL-0035', 'PTL-0036'],
+    docSlugs: ['wireless-rf-and-80211-guide', 'physical-layer-media'],
+    sources: [
+      { label: 'IEEE 802.11 Wireless LAN Standards', href: 'https://standards.ieee.org/' },
+      { label: 'RFC 5415 — CAPWAP Protocol Specification', href: 'https://www.rfc-editor.org/info/rfc5415/' },
+    ],
+  },
+  {
+    slug: 'fhrp-redundancy',
+    title: 'First-hop redundancy (HSRP/VRRP)',
+    seoTitle: 'FHRP Redundancy Hub — HSRP, VRRP, Virtual MACs & Failover Labs | NetWaypoint',
+    description:
+      'Eliminate single-router gateway outages using HSRP and VRRP virtual IPs, priority preemption, interface tracking, and Packet Tracer failover labs.',
+    summary: 'Eliminate single-point gateway failures with shared HSRP/VRRP virtual IPs, priorities, and deterministic failover.',
+    definition:
+      'First Hop Redundancy Protocols (FHRPs) such as Cisco HSRP and standards-based VRRP present a shared virtual IP and virtual MAC address to LAN hosts so a standby router transparently takes over forwarding if the active gateway fails.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review Active/Standby priorities, preemption, and virtual MAC addressing in the HSRP & VRRP Reference.' },
+      { stage: 'Calculate', detail: 'Plan dual-router interface addressing and backup route AD behavior with the Static Route Generator.' },
+      { stage: 'Practice', detail: 'Test FHRP gateway failover questions in CCNA Domain 3 and SRWE Practice 2.' },
+      { stage: 'Lab', detail: 'Simulate live Active-to-Standby failover and recovery in PTL-0032 and PTL-0028.' },
+    ],
+    workedConcept: {
+      title: 'Why preemption is needed to return traffic to a recovered primary gateway',
+      scenario: 'R1 (priority 150) reloads and R2 (priority 100) takes the Active HSRP role for VLAN 10.',
+      steps: [
+        'Without `standby 10 preempt`, R1 remains Standby even after booting back up cleanly.',
+        'Enabling `standby 10 preempt` restores R1 to Active automatically once its LAN/WAN path recovers.',
+      ],
+      outcome: 'Traffic stays pinned to the preferred primary router cleanly without changing client default gateways.',
+    },
+    referenceSlug: 'hsrp-vrrp-reference',
+    toolSlugs: ['static-route-generator', 'ipv4-subnet-calculator', 'ip-addressing-planner'],
+    practiceSlugs: ['srwe-practice-2', 'ccna-v1-1-domain-3', 'ccna-v2-0-domain-3'],
+    labIds: ['PTL-0032', 'PTL-0028', 'PTL-0019'],
+    docSlugs: ['routing-fundamentals-and-lpm', 'cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'RFC 2281 — Cisco Hot Standby Router Protocol (HSRP)', href: 'https://www.rfc-editor.org/info/rfc2281/' },
+      { label: 'RFC 5798 — Virtual Router Redundancy Protocol (VRRPv3)', href: 'https://www.rfc-editor.org/info/rfc5798/' },
+    ],
+  },
+  {
+    slug: 'wan-vpn',
+    title: 'WAN and VPN tunneling (GRE/IPsec)',
+    seoTitle: 'WAN & VPN Hub — GRE Tunnels, IPsec IKEv1/IKEv2, MTU & Security Labs | NetWaypoint',
+    description:
+      'Design site-to-site GRE and IPsec VPN tunnels, compare AH vs ESP, calculate inner tunnel MTU/MSS, and connect multi-site enterprise branches safely.',
+    summary: 'Interconnect remote branches over untrusted WANs with GRE overlays, IPsec ESP encryption, and clean MTU math.',
+    definition:
+      'Site-to-site VPN and overlay architectures encapsulate internal enterprise packets across public WAN backbones using GRE (supporting multicast dynamic routing) and cryptographic IPsec ESP security associations.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Study GRE vs IPsec vs GRE-over-IPsec and Phase 1/2 IKE in the VPN, GRE & IPsec Architecture Guide.' },
+      { stage: 'Calculate', detail: 'Compute WAN point-to-point prefixes and transfer rates using the VLSM and Bandwidth calculators.' },
+      { stage: 'Practice', detail: 'Assess WAN and VPN readiness in ENSA Practice 1 and CCNA v2.0 Domain 4.' },
+      { stage: 'Lab', detail: 'Reinforce multi-site branch routing and perimeter DMZ isolation in PTL-0048, PTL-0054, and PTL-0051.' },
+    ],
+    workedConcept: {
+      title: 'Preventing GRE recursive routing loops (%TUN-5-RECURDOWN)',
+      scenario: 'OSPF running inside `Tunnel0` advertises the WAN exit subnet where the GRE tunnel destination IP resides.',
+      steps: [
+        'Remove the outer WAN link IP from the OSPF `network` statement carried over `Tunnel0`.',
+        'Keep a distinct underlay static/ISP route solely for the GRE tunnel source/destination endpoints.',
+      ],
+      outcome: 'The GRE tunnel remains stably `up/up` while dynamic OSPF routes branch LANs over the overlay.',
+    },
+    referenceSlug: 'gre-ipsec-vpn-reference',
+    toolSlugs: ['static-route-generator', 'vlsm-calculator', 'bandwidth-transfer-calculator'],
+    practiceSlugs: ['ensa-practice-1', 'ccna-v2-0-domain-4', 'ccna-v1-1-domain-5'],
+    labIds: ['PTL-0048', 'PTL-0054', 'PTL-0051'],
+    docSlugs: ['vpn-gre-and-ipsec-architecture', 'cloud-networking-fundamentals'],
+    sources: [
+      { label: 'RFC 2784 — Generic Routing Encapsulation (GRE)', href: 'https://www.rfc-editor.org/info/rfc2784/' },
+      { label: 'RFC 4301 — Security Architecture for IP (IPsec)', href: 'https://www.rfc-editor.org/info/rfc4301/' },
+    ],
+  },
+  {
+    slug: 'network-management',
+    title: 'Network monitoring and management',
+    seoTitle: 'Network Management Hub — NTP, Syslog Severities, SNMPv3, CDP & TFTP | NetWaypoint',
+    description:
+      'Centralize operational visibility with NTP clock sync, RFC 5424 Syslog severity traps, SNMPv3 authPriv, CDP neighbor discovery, and TFTP backups.',
+    summary: 'Operate switches and routers reliably using NTP timestamps, Syslog traps, SNMPv3 monitoring, and config backups.',
+    definition:
+      'Network management protocols separate monitoring and change control from user traffic, ensuring synchronized event logs (NTP + Syslog), structured telemetry (SNMPv3), neighbor inventories (CDP/LLDP), and recoverable configuration backups (TFTP/SCP).',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Master Syslog 0–7 severity numbers, NTP strata, and SNMPv3 security levels in the Network Management Guide.' },
+      { stage: 'Calculate', detail: 'Check standard UDP management ports (123, 161/162, 514, 69) in the TCP/UDP Port Reference.' },
+      { stage: 'Practice', detail: 'Verify monitoring and management scenarios in ENSA Practice 2 and CCNA v2.0 Domain 5.' },
+      { stage: 'Lab', detail: 'Configure NTP/Syslog, TFTP disaster recovery, CDP audits, and management VLANs in PTL-0023, PTL-0024, PTL-0025, and PTL-0053.' },
+    ],
+    workedConcept: {
+      title: 'Capturing interface UP/DOWN transitions (`%LINEPROTO-5-UPDOWN`) cleanly',
+      scenario: 'A switch configured with `logging trap warnings` (`4`) is missing interface up/down alerts on the Syslog server.',
+      steps: [
+        'Recognize `%LINEPROTO-5-UPDOWN` carries severity level `5` (`notifications`).',
+        'Raise logging threshold to `logging trap informational` (`6`) and enable `service timestamps log datetime msec`.',
+      ],
+      outcome: 'The Syslog collector receives timestamped link state events aligned to synchronized NTP time.',
+    },
+    referenceSlug: 'snmp-syslog-ntp-aaa-cheat-sheet',
+    toolSlugs: ['tcp-udp-port-reference', 'bandwidth-transfer-calculator', 'password-generator'],
+    practiceSlugs: ['ensa-practice-2', 'ccna-v2-0-domain-5', 'ccna-v1-1-domain-4'],
+    labIds: ['PTL-0023', 'PTL-0024', 'PTL-0025', 'PTL-0053'],
+    docSlugs: ['network-management-snmp-syslog-ntp', 'cisco-ios-cheatsheet'],
+    sources: [
+      { label: 'RFC 5424 — The Syslog Protocol', href: 'https://www.rfc-editor.org/info/rfc5424/' },
+      { label: 'RFC 5905 — Network Time Protocol v4', href: 'https://www.rfc-editor.org/info/rfc5905/' },
+    ],
+  },
+  {
+    slug: 'ipv6-routing',
+    title: 'IPv6 routing and services',
+    seoTitle: 'IPv6 Routing & Services Hub — Static Routes, OSPFv3, DHCPv6 & SLAAC | NetWaypoint',
+    description:
+      'Build end-to-end routed IPv6 and dual-stack networks covering link-local next hops, OSPFv3 Area 0, stateful DHCPv6, and neighbor troubleshooting.',
+    summary: 'Route 128-bit prefixes across enterprise WANs using link-local next hops, OSPFv3, SLAAC, and DHCPv6.',
+    definition:
+      'IPv6 Layer 3 routing replaces IPv4 broadcast adjacencies with multicast link-local communications (`ff02::5` for OSPFv3, `fe80::` next-hops) and pairs SLAAC or stateful DHCPv6 for automated endpoint configuration.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Review GUA, Link-Local, M/O flags, and OSPFv3 principles in the IPv6 Types & OSPFv3 guides.' },
+      { stage: 'Calculate', detail: 'Normalize prefixes and generate IPv6 static routes with the IPv6 CIDR and Static Route tools.' },
+      { stage: 'Practice', detail: 'Complete the Dual-Stack skills assessment and CCNA v2.0 Domain 3 routing exam.' },
+      { stage: 'Lab', detail: 'Deploy OSPFv3, stateful DHCPv6, dual-stack branches, and static IPv6 debugging in PTL-0027, PTL-0033, PTL-0034, and PTL-0054.' },
+    ],
+    workedConcept: {
+      title: 'Why an IPv6 link-local static route requires an exit interface',
+      scenario: 'Configuring `ipv6 route 2001:db8:20::/64 fe80::2` fails or is rejected by Cisco IOS.',
+      steps: [
+        'Every active router interface shares the same `fe80::/10` link-local scope prefix.',
+        'Specify both exit interface and neighbor link-local IP: `ipv6 route 2001:db8:20::/64 Gi0/1 fe80::2`.',
+      ],
+      outcome: 'The router resolves Neighbor Discovery on `Gi0/1` immediately and installs the static route.',
+    },
+    referenceSlug: 'ipv6-routing-services-reference',
+    toolSlugs: ['static-route-generator', 'ipv6-cidr-calculator', 'ipv6-subnet-calculator'],
+    practiceSlugs: ['skills-dual-stack', 'topic-ipv6-addressing', 'ccna-v2-0-domain-3'],
+    labIds: ['PTL-0027', 'PTL-0033', 'PTL-0034', 'PTL-0054'],
+    docSlugs: ['ipv6-address-types', 'ospf-deep-dive'],
+    sources: [
+      { label: 'RFC 5340 — OSPF for IPv6 (OSPFv3)', href: 'https://www.rfc-editor.org/info/rfc5340/' },
+      { label: 'RFC 8415 — Dynamic Host Configuration Protocol for IPv6 (DHCPv6)', href: 'https://www.rfc-editor.org/info/rfc8415/' },
+    ],
+  },
+  {
+    slug: 'network-automation',
+    title: 'Network automation and programmability',
+    seoTitle: 'Network Automation Hub — JSON, YAML, REST APIs, SDN & Ansible | NetWaypoint',
+    description:
+      'Learn controller-based SDN planes, JSON and YAML data serialization, HTTP CRUD REST APIs, idempotent Ansible playbooks, and CCNA automation concepts.',
+    summary: 'Master SDN architectures, JSON/YAML payloads, REST CRUD verbs, and idempotent automation workflows.',
+    definition:
+      'Network automation replaces manual switch-by-switch CLI changes with structured data models (JSON, YAML), programmable RESTCONF/NETCONF/REST APIs, and agentless configuration tools like Ansible and Terraform.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Read Network Automation, REST APIs & Ansible alongside the CCNA v1.1 vs v2.0 Transition Guide.' },
+      { stage: 'Calculate', detail: 'Practice clean structured IP planning and CSV/JSON exports in the IP Addressing Planner.' },
+      { stage: 'Practice', detail: 'Test JSON, YAML, REST CRUD, and Ansible questions in Topic Automation & CCNA v1.1 Domain 6.' },
+      { stage: 'Lab', detail: 'Pair automation readiness with consistent TFTP config baselines and SSHv2 management in PTL-0025 and PTL-0053.' },
+    ],
+    workedConcept: {
+      title: 'Separating SDN Control, Data, and Management Planes',
+      scenario: 'An enterprise moves from standalone campus switches to a controller-managed fabric.',
+      steps: [
+        'Northbound HTTPS/REST APIs accept high-level business policy intents from scripts or portals.',
+        'The SDN controller translates policy over Southbound APIs (NETCONF/RESTCONF) without altering hardware Data Plane ASIC forwarding.',
+      ],
+      outcome: 'Operators gain centralized visibility and repeatable configuration compliance across hundreds of switches.',
+    },
+    referenceSlug: 'network-automation-json-yaml-rest-cheat-sheet',
+    toolSlugs: ['ip-addressing-planner', 'number-base-converter'],
+    practiceSlugs: ['topic-automation-wireless', 'ccna-v1-1-domain-6', 'ensa-practice-2'],
+    labIds: ['PTL-0025', 'PTL-0053'],
+    docSlugs: ['network-automation-apis-and-ansible', 'ccna-v1-1-vs-v2-0-transition-guide'],
+    sources: [
+      { label: 'RFC 8259 — JSON Data Interchange Format', href: 'https://www.rfc-editor.org/info/rfc8259/' },
+      { label: 'RFC 8040 — RESTCONF Protocol', href: 'https://www.rfc-editor.org/info/rfc8040/' },
+    ],
+  },
+  {
+    slug: 'ai-netops',
+    title: 'AI in network operations',
+    seoTitle: 'AI in Network Operations Hub — CCNA v2.0 Domain 5, RAG & Safety | NetWaypoint',
+    description:
+      'Prepare for CCNA 200-301 v2.0 Domain 5 covering agentic AI workflows, telemetry grounding (RAG), secret sanitization, and human-in-the-loop change validation.',
+    summary: 'Apply AI assistants safely to telemetry triage, config drafting, and CCNA v2.0 Domain 5 governance.',
+    definition:
+      'AI-assisted NetOps combines predictive telemetry anomaly detection with LLM/agentic summarization grounded via RAG—subject strictly to secret redaction, data classification rules, and human verification before any network change.',
+    learningSequence: [
+      { stage: 'Learn', detail: 'Study Predictive vs Generative vs Agentic AI and prompt hygiene in the AI in Network Operations Guide.' },
+      { stage: 'Calculate', detail: 'Verify AI-proposed OSPF, wildcard, or VLSM math independently using NetWaypoint browser calculators.' },
+      { stage: 'Practice', detail: 'Pass the dedicated CCNA 200-301 v2.0 Domain 5 (AI & NetOps Management) assessment set.' },
+      { stage: 'Lab', detail: 'Validate proposed config changes safely in offline Packet Tracer topologies like PTL-0055 before live rollouts.' },
+    ],
+    workedConcept: {
+      title: 'Why human validation prevents high-blast-radius AI CLI mistakes',
+      scenario: 'An AI assistant generates `switchport trunk allowed vlan 50` to add VLAN 50 to an uplink.',
+      steps: [
+        'Inspect the command during human review and notice the missing `add` keyword.',
+        'Stage the corrected `switchport trunk allowed vlan add 50` command inside Packet Tracer first to confirm existing VLANs stay intact.',
+      ],
+      outcome: 'Human-in-the-loop review and offline lab validation stop an accidental multi-VLAN outage cleanly.',
+    },
+    referenceSlug: 'ai-network-operations-governance-checklist',
+    toolSlugs: ['ipv4-subnet-calculator', 'ospf-cost-calculator', 'vlan-configuration-generator'],
+    practiceSlugs: ['ccna-v2-0-domain-5', 'ccna-v2-0-mock-1', 'ccna-v2-0-mock-2'],
+    labIds: ['PTL-0023', 'PTL-0053', 'PTL-0055'],
+    docSlugs: ['ai-in-network-operations', 'network-management-snmp-syslog-ntp', 'ccna-v1-1-vs-v2-0-transition-guide'],
+    sources: [
+      { label: 'Cisco CCNA 200-301 v2.0 Exam Topics', href: 'https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf' },
+      { label: 'NIST AI Risk Management Framework', href: 'https://www.nist.gov/itl/ai-risk-management-framework' },
     ],
   },
 ];

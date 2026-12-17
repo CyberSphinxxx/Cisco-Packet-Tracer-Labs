@@ -72,9 +72,25 @@ describe('canonical ingestion (real repository)', () => {
     expect(lab.objectives).toEqual(JSON.parse(fs.readFileSync(path.join(REAL_ROOT, 'labs/network-fundamentals/ios-navigation-and-initial-config/metadata.json'), 'utf8')).learning_objectives);
   });
 
-  it('discovers the capstone, three learning paths and all docs', () => {
+  it('discovers the capstone, learning paths and all docs', () => {
     expect(repo.projects.map((p) => p.route)).toEqual(['/projects/small-office-network/']);
-    expect(repo.paths.map((p) => p.slug)).toEqual(['networking-beginner', 'bsit-networking', 'ccna-aligned']);
+    expect(repo.paths.map((p) => p.slug)).toEqual([
+      'networking-beginner',
+      'bsit-networking',
+      'ccna-aligned',
+      'ccna-200-301-v2',
+      'ccst-networking-100-150',
+      'ethernet-switching-mastery',
+      'ios-cli-mastery',
+      'ipv6-from-zero',
+      'it-support-networking',
+      'network-security-hardening',
+      'network-troubleshooting',
+      'networking-from-zero',
+      'routing-mastery',
+      'subnetting-bootcamp',
+      'ustp-it222-networking-1',
+    ]);
     expect(repo.docs.map((d) => d.slug).sort()).toEqual(
       fs.readdirSync(path.join(REAL_ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).sort(),
     );

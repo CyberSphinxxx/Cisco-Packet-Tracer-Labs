@@ -97,7 +97,7 @@ const cards = [
   {
     outPath: path.join(ogDir, 'topics.png'),
     kicker: 'CURATED CLUSTERS',
-    title: '12 Core Networking Topic Hubs',
+    title: '20 Core Networking Topic Hubs',
     chip: 'Learn → Calculate → Practice → Lab',
     note: 'Unified study tracks connecting concepts, calculators, assessments, and Packet Tracer labs.',
     accent: '#1554a1',
@@ -106,7 +106,7 @@ const cards = [
   {
     outPath: path.join(ogDir, 'references.png'),
     kicker: 'PRINTABLE CHEAT SHEETS',
-    title: '12 Original Networking Reference Sheets',
+    title: '20 Original Networking Reference Sheets',
     chip: 'CIDR · IPv6 · VLAN · OSPF · ACL · Ports',
     note: 'Printer-friendly standards tables, IOS verification commands, and checklists.',
     accent: '#1554a1',

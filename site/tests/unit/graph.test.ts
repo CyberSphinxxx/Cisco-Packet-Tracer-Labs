@@ -16,16 +16,16 @@ import { IMPLEMENTED_TOOLS } from '../../src/lib/tools/registry';
 import { getPracticeRepository } from '../../src/lib/practice/loader';
 
 describe('SEO resource graph & topic/reference coverage', () => {
-  it('validates 12 topic hubs and 12 reference sheets with zero broken references', () => {
+  it('validates 20 topic hubs and 20 reference sheets with zero broken references', () => {
     const res = validateSeoGraph();
-    expect(res.topics).toBe(12);
-    expect(res.references).toBe(12);
+    expect(res.topics).toBe(20);
+    expect(res.references).toBe(20);
     expect(res.edgeCount).toBeGreaterThan(50);
 
     const topicSlugs = new Set(TOPIC_HUBS.map((t) => t.slug));
     const refSlugs = new Set(REFERENCE_SHEETS.map((r) => r.slug));
-    expect(topicSlugs.size).toBe(12);
-    expect(refSlugs.size).toBe(12);
+    expect(topicSlugs.size).toBe(20);
+    expect(refSlugs.size).toBe(20);
   });
 
   it('provides non-empty deduplicated cross-type links for every tool, practice set, lab, guide, topic, and reference', () => {
