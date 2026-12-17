@@ -56,7 +56,7 @@ const cards = [
   {
     outPath: path.join(ogDir, 'tools.png'),
     kicker: 'BROWSER SUITE',
-    title: '36 Interactive Networking Tools & Calculators',
+    title: '42 Interactive Networking Tools & Calculators',
     chip: 'IPv4 · IPv6 · Cisco IOS · Drills',
     note: 'Subnetting, VLSM, route summarization, ACL/VLAN/DHCP templates, and local Web Crypto utilities.',
     accent: '#1554a1',

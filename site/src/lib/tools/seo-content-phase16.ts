@@ -207,4 +207,201 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     relatedPracticeSlugs: ['srwe-practice-2', 'ccna-v1-1-domain-3', 'ccna-v2-0-domain-3'],
     topicClusterSlug: 'fhrp-redundancy',
   },
+  'mtu-mss-overhead-calculator': {
+    slug: 'mtu-mss-overhead-calculator',
+    seoTitle: 'MTU, TCP MSS & Tunnel Overhead Calculator — GRE & IPsec | NetWaypoint',
+    metaDescription:
+      'Calculate exact GRE, IPsec ESP, 802.1Q, and VXLAN tunnel header overhead, effective IP MTU, and safe TCP MSS clamping values for Cisco WAN interfaces.',
+    whenToUse:
+      'Use when deploying GRE, IPsec, VXLAN, or PPPoE links so fragmented packets and PMTUD blackholes do not stall TCP applications.',
+    howToSteps: [
+      'Enter the underlying physical link MTU (typically 1500 bytes for Ethernet).',
+      'Select encapsulation layers such as 802.1Q, PPPoE, GRE, IPsec AES-GCM/CBC, or VXLAN.',
+      'Apply the generated ip mtu and ip tcp adjust-mss commands to the Cisco Tunnel interface.',
+    ],
+    workedExample: {
+      scenario: 'Determine effective IP MTU and TCP MSS for GRE over IPsec AES-128-CBC (HMAC-SHA256) on a 1500-byte Ethernet WAN link.',
+      inputs: [
+        { label: 'Physical MTU', value: '1500 bytes' },
+        { label: 'Encapsulation', value: 'GRE (24 B) + IPsec ESP AES-CBC/SHA256 (~56 B)' },
+      ],
+      steps: [
+        'Subtract GRE + IPsec worst-case overhead (80 bytes) from the 1500-byte underlay MTU.',
+        'Subtract 40 bytes (20 B IPv4 + 20 B TCP header) to derive safe TCP MSS clamping.',
+      ],
+      expectedOutputs: [
+        { label: 'Effective IP MTU / TCP MSS', value: '1420 bytes / 1380 bytes' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'IPsec ESP padding depends on payload length modulo block size (16 bytes for AES-CBC, 4 bytes for AES-GCM).',
+      'Always clamp MSS ~40 bytes (IPv4) below effective tunnel IP MTU to avoid Path MTU Discovery silent drops.',
+    ],
+    relatedPracticeSlugs: ['ensa-practice-1', 'ccna-v2-0-domain-4', 'ccna-v1-1-domain-5'],
+    topicClusterSlug: 'wan-vpn',
+  },
+  'packet-header-explorer': {
+    slug: 'packet-header-explorer',
+    seoTitle: 'Interactive Packet Header Explorer — Ethernet, IPv4, IPv6, TCP & UDP | NetWaypoint',
+    metaDescription:
+      'Inspect Ethernet II, 802.1Q, IPv4, IPv6, TCP, UDP, and ICMP protocol header bit layouts, RFC byte offsets, field sizes, and encapsulation roles interactively.',
+    whenToUse:
+      'Use while studying OSI encapsulation, Wireshark captures, or CCNA header field offset and flag bit questions.',
+    howToSteps: [
+      'Choose Ethernet II, 802.1Q Tag, IPv4, IPv6, TCP, UDP, or ICMPv4 from the protocol selector.',
+      'Click any header field in the bit-aligned diagram to inspect its exact bit width, offset, and RFC purpose.',
+      'Compare fixed-length IPv6 (40-byte) vs variable IPv4/TCP header overhead directly.',
+    ],
+    workedExample: {
+      scenario: 'Compare the minimum IPv4 + TCP header sizes before application data begins.',
+      inputs: [
+        { label: 'Layers Inspected', value: 'IPv4 (IHL = 5) + TCP (Data Offset = 5)' },
+      ],
+      steps: [
+        'Inspect IPv4 minimum size (5 x 32-bit words = 20 bytes) with TTL, Protocol, and Checksum fields.',
+        'Inspect TCP minimum size (5 x 32-bit words = 20 bytes) including SYN/ACK/FIN/RST control bits.',
+      ],
+      expectedOutputs: [
+        { label: 'Combined L3+L4 Header', value: '40 bytes fixed before payload' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'IPv4 IHL and TCP Data Offset count 32-bit (4-byte) words, so value 5 equals 20 bytes.',
+      'IPv6 removes header checksums and fragmentation fields from routers, shifting extension parsing to endpoints.',
+    ],
+    relatedPracticeSlugs: ['itn-practice-1', 'topic-binary-hex', 'ccna-v1-1-domain-1'],
+    topicClusterSlug: 'network-fundamentals',
+  },
+  'wifi-channel-planner': {
+    slug: 'wifi-channel-planner',
+    seoTitle: '802.11 Wi-Fi Channel Planner — 2.4 & 5 GHz Reuse Matrix | NetWaypoint',
+    metaDescription:
+      'Design non-overlapping 2.4 GHz (1/6/11) and 5 GHz UNII channels with 20/40/80 MHz bonding checks, EIRP limits, and co-channel interference flags.',
+    whenToUse:
+      'Use when assigning Wi-Fi channels across multi-AP offices or verifying why 40 MHz bonding on 2.4 GHz causes adjacent-channel interference.',
+    howToSteps: [
+      'Select the 2.4 GHz or 5 GHz frequency band and regulatory domain (FCC or ETSI).',
+      'Pick channel width (20, 40, or 80 MHz) and assign channels to nearby APs.',
+      'Review overlap and DFS warnings before applying radio settings on your WLC or APs.',
+    ],
+    workedExample: {
+      scenario: 'Evaluate a 3-AP floor plan on 2.4 GHz FCC using 20 MHz channels 1, 6, and 11 vs channel 3.',
+      inputs: [
+        { label: 'Band / Width', value: '2.4 GHz (FCC) · 20 MHz' },
+        { label: 'AP Channels', value: '1, 6, 11' },
+      ],
+      steps: [
+        'Verify 25 MHz center-frequency separation between channels 1 (2412 MHz), 6 (2437 MHz), and 11 (2462 MHz).',
+        'Flag channel 3 as partially overlapping both channels 1 and 6, worsening contention.',
+      ],
+      expectedOutputs: [
+        { label: 'Plan Verdict', value: 'Zero adjacent overlap with channels 1, 6, and 11' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      '40 MHz bonding on 2.4 GHz consumes nearly two-thirds of the entire band and breaks 3-channel reuse.',
+      '5 GHz UNII-2 and UNII-2e channels (52–144) require Dynamic Frequency Selection (DFS) radar detection.',
+    ],
+    relatedPracticeSlugs: ['topic-automation-wireless', 'srwe-practice-2', 'ccna-v2-0-domain-1'],
+    topicClusterSlug: 'wireless',
+  },
+  'json-yaml-rest-inspector': {
+    slug: 'json-yaml-rest-inspector',
+    seoTitle: 'JSON / YAML Inspector & RESTCONF Payload Checker | NetWaypoint',
+    metaDescription:
+      'Inspect, validate, and convert network automation JSON and YAML payloads cleanly while generating RESTCONF and curl request skeletons for CCNA Automation.',
+    whenToUse:
+      'Use when verifying RESTCONF payloads, converting Ansible YAML variables to JSON, or practicing structured data syntax.',
+    howToSteps: [
+      'Paste a JSON object or clean key-value/list YAML payload into the editor.',
+      'Inspect parsed hierarchy types, syntax validation feedback, and formatted JSON output.',
+      'Generate a matching RESTCONF HTTPS curl command template for Cisco IOS-XE.',
+    ],
+    workedExample: {
+      scenario: 'Validate an IETF interface VLAN payload and format its RESTCONF PATCH request.',
+      inputs: [
+        { label: 'Mode', value: 'JSON/YAML Validation + RESTCONF Skeleton' },
+        { label: 'Target URI', value: '/restconf/data/ietf-interfaces:interfaces/interface=Loopback10' },
+      ],
+      steps: [
+        'Parse key-value fields cleanly into normalized JSON arrays and objects.',
+        'Bind Accept and Content-Type headers to application/yang-data+json.',
+      ],
+      expectedOutputs: [
+        { label: 'Validation / Request', value: 'Valid YANG JSON + HTTPS PATCH command' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'JSON strictly prohibits trailing commas, single quotes, and comments.',
+      'YAML relies on exact two-space indentation consistency; tabs cause parser errors.',
+    ],
+    relatedPracticeSlugs: ['topic-automation-wireless', 'ccna-v1-1-domain-6', 'ensa-practice-2'],
+    topicClusterSlug: 'network-automation',
+  },
+  'syslog-ntp-snmp-generator': {
+    slug: 'syslog-ntp-snmp-generator',
+    seoTitle: 'Syslog, NTP & SNMPv3 Config Generator — Cisco IOS | NetWaypoint',
+    metaDescription:
+      'Generate RFC 5424 Syslog severity logging traps, NTP server and authentication associations, and SNMPv3 authPriv configurations for Cisco IOS switches.',
+    whenToUse:
+      'Use when standardizing switch management telemetry, NTP time sync, Syslog severity levels, and encrypted SNMPv3 polling.',
+    howToSteps: [
+      'Set your NTP server IP, timezone offset, and optional NTP MD5 authentication key.',
+      'Choose Syslog collector IP and minimum severity level (0–7) with millisecond timestamps.',
+      'Enter SNMPv3 group, auth/priv protocols (SHA/AES-128), and source interface.',
+    ],
+    workedExample: {
+      scenario: 'Generate baseline telemetry config with NTP 10.10.0.5, Syslog Informational (6), and SNMPv3 authPriv.',
+      inputs: [
+        { label: 'NTP & Syslog', value: '10.10.0.5 · Trap Level 6 (informational)' },
+        { label: 'SNMPv3 Security', value: 'authPriv · SHA + AES-128' },
+      ],
+      steps: [
+        'Emit service timestamps log datetime msec and logging trap informational.',
+        'Create snmp-server group NETOPS v3 priv with read/write view and snmp-server user credentials.',
+      ],
+      expectedOutputs: [
+        { label: 'IOS Config Lines', value: '12+ validated telemetry CLI statements' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'Severity level 5 (notifications) or 6 (informational) is needed to capture %LINEPROTO-5-UPDOWN traps.',
+      'Never use SNMPv1/v2c clear-text community strings in production when SNMPv3 authPriv is supported.',
+    ],
+    relatedPracticeSlugs: ['ensa-practice-2', 'ccna-v2-0-domain-5', 'ccna-v1-1-domain-4'],
+    topicClusterSlug: 'network-management',
+  },
+  'ipv6-acl-generator': {
+    slug: 'ipv6-acl-generator',
+    seoTitle: 'Cisco IOS IPv6 ACL Generator & NDP Safety Checker | NetWaypoint',
+    metaDescription:
+      'Build syntax-checked Cisco IOS IPv6 traffic-filter access lists with exact protocol, source/destination prefix, port, and ICMPv6 NDP safety guidance.',
+    whenToUse:
+      'Use when creating ipv6 access-list rules for IOS interfaces without accidentally breaking Neighbor Discovery Protocol (NDP).',
+    howToSteps: [
+      'Enter the ACL name, target interface, and traffic direction (in or out).',
+      'Add ordered permit or deny rules specifying protocol (tcp, udp, icmp, ipv6), prefixes, and ports.',
+      'Review automatic implicit-rule notices including Neighbor Solicitation/Advertisement visibility.',
+    ],
+    workedExample: {
+      scenario: 'Permit HTTPS from 2001:db8:10::/64 to 2001:db8:50::10/128 while allowing NDP and denying other traffic.',
+      inputs: [
+        { label: 'ACL Name & Interface', value: 'EDGE_V6_IN · Gi0/0 in' },
+        { label: 'Rule 1', value: 'permit tcp 2001:db8:10::/64 host 2001:db8:50::10 eq 443' },
+      ],
+      steps: [
+        'Validate IPv6 prefixes and emit Cisco IOS ipv6 access-list syntax without wildcard masks.',
+        'Include IOS implicit permits (nd-na / nd-ns) note alongside explicit deny ipv6 any any log.',
+      ],
+      expectedOutputs: [
+        { label: 'CLI Output', value: 'ipv6 access-list EDGE_V6_IN + ipv6 traffic-filter Gi0/0 in' },
+      ],
+    },
+    assumptionsAndEdgeCases: [
+      'Cisco IOS IPv6 ACLs automatically include implicit permit icmp any any nd-na and nd-ns before the final implicit deny ipv6 any any.',
+      'Apply IPv6 ACLs with ipv6 traffic-filter <NAME> <in|out>, not ip access-group.',
+    ],
+    relatedPracticeSlugs: ['skills-dual-stack', 'topic-ipv6-addressing', 'ccna-v2-0-domain-3'],
+    topicClusterSlug: 'ipv6-routing',
+  },
 };

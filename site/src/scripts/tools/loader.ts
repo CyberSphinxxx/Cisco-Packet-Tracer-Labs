@@ -28,6 +28,12 @@ const SLUG_OVERRIDES: Record<string, () => Promise<ToolMounter>> = {
   'routing-table-lpm-simulator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
   'etherchannel-mismatch-checker': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
   'hsrp-vrrp-generator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
+  'mtu-mss-overhead-calculator': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
+  'packet-header-explorer': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
+  'wifi-channel-planner': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
+  'json-yaml-rest-inspector': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
+  'syslog-ntp-snmp-generator': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
+  'ipv6-acl-generator': async () => (await import('./protocol-ui-tools')).mountProtocolTool,
 };
 
 let mountSeq = 0;
