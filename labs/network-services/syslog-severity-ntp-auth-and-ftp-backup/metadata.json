@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0085",
+  "title": "Syslog Severity, Authenticated NTP, and FTP Backup",
+  "slug": "syslog-severity-ntp-auth-and-ftp-backup",
+  "category": "network-services",
+  "summary": "Harden operations telemetry with MD5-authenticated NTP (`ntp authenticate`), severity-filtered Syslog logging (`notifications`), and credentialed IOS FTP config backup parameters toward `Ops-Srv`.",
+  "difficulty": "intermediate",
+  "topics": [
+    "syslog",
+    "ntp",
+    "ftp",
+    "monitoring",
+    "network-services",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Synchronize `R1-Core` time via MD5-authenticated NTP (`ntp authentication-key 1 md5 ...`, `ntp trusted-key 1`)",
+    "Filter and ship severity 0\u20135 events (`logging trap notifications`) to `Ops-Srv` (`10.50.0.10`)",
+    "Configure non-interactive IOS FTP credentials (`ip ftp username/password`) matching `Ops-Srv`"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0085-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bsm/configuration/15-mt/bsm-15-mt-book/bsm-time-calendar-set.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

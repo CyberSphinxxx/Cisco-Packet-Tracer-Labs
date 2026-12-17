@@ -82,6 +82,9 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0059: DHCP Scope Exhaustion and Lease Recovery](../labs/network-services/dhcp-scope-exhaustion-and-lease-recovery/README.md) — DHCPv4 address exhaustion, over-excluded scope remediation, and lease binding recovery (`reviewed`, `intermediate`).
 - [PTL-0060: Email Services, DNS MX Records and SMTP/POP3](../labs/network-services/email-dns-mx-smtp-pop3-services/README.md) — DNS mail hostname resolution, SMTP domain configuration, POP3 activation, and email account provisioning (`reviewed`, `intermediate`).
 - [PTL-0064: SNMP Monitoring and Event Observation](../labs/network-services/snmp-monitoring-and-event-observation/README.md) — SNMPv2c community configuration, trap target setup, and MIB monitoring readiness (`reviewed`, `intermediate`).
+- [PTL-0083: Dynamic NAT Pool Versus Overload (PAT)](../labs/network-services/dynamic-nat-address-pool-versus-pat/README.md) — Dynamic NAT pool exhaustion vs PAT overload translation across multi-host LAN egress (`reviewed`, `intermediate`).
+- [PTL-0084: Static PAT (Port Forwarding) for Internal Services](../labs/network-services/static-pat-port-forwarding-internal-services/README.md) — Static PAT TCP port forwarding exposing multiple internal HTTP servers via one public WAN IP (`reviewed`, `intermediate`).
+- [PTL-0085: Syslog Severity, Authenticated NTP, and FTP Backup](../labs/network-services/syslog-severity-ntp-auth-and-ftp-backup/README.md) — MD5-authenticated NTP clock sync, Syslog severity trapping, and FTP backup readiness (`reviewed`, `intermediate`).
 
 ### 6. Network Security (`network-security`)
 - [PTL-0003: Securing Switch Management with SSH](../labs/network-security/secure-switch-ssh/README.md) — SSHv2 configuration, RSA key generation, and Telnet disabling on Catalyst switches (`reviewed`, `intermediate`).
@@ -101,6 +104,8 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0063: Network Device AAA Authentication with RADIUS](../labs/network-security/network-device-aaa-with-radius-server/README.md) — Centralized AAA authentication with RADIUS server client registration and local fallback (`reviewed`, `advanced`).
 - [PTL-0076: Site-to-Site IPsec VPN with IKEv1](../labs/network-security/site-to-site-ipsec-vpn-with-ikev1/README.md) — IKEv1 ISAKMP Phase 1, IPsec ESP Phase 2 crypto map encryption, and PSK troubleshooting (`reviewed`, `advanced`).
 - [PTL-0081: STP Root Guard and Loop Guard Defense](../labs/network-security/stp-root-guard-and-loop-guard-defense/README.md) — STP Root Guard (ROOT_Inc enforcement against rogue priority 0) and PortFast/BPDU Guard hardening (`reviewed`, `advanced`).
+- [PTL-0086: Cisco ASA 5505 Perimeter Firewall and 3-Zone DMZ](../labs/network-security/cisco-asa-perimeter-firewall-and-dmz/README.md) — ASA 5505 3-zone inside/dmz/outside security-level design, object NAT, and inbound ACLs (`reviewed`, `advanced`).
+- [PTL-0087: Zone-Based Policy Firewall (ZBF) Fundamentals](../labs/network-security/zone-based-policy-firewall-fundamentals/README.md) — IOS ZBF class-map/policy-map stateful inspection (`INSIDE -> OUTSIDE` permit, reverse drop) (`reviewed`, `advanced`).
 
 ### 7. Wireless and WAN Technologies (`wireless-wan`)
 - [PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md) — Autonomous access point deployment, WPA2-Personal (Pre-Shared Key with AES encryption), Cisco IOS DHCP services, and client association verification (`reviewed`, `beginner`).

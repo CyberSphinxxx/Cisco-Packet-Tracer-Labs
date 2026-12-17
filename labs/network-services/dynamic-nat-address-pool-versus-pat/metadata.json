@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0083",
+  "title": "Dynamic NAT Pool Versus Overload (PAT)",
+  "slug": "dynamic-nat-address-pool-versus-pat",
+  "category": "network-services",
+  "summary": "Compare 1:1 dynamic NAT address pools against many-to-one PAT overload using a single public pool address (`203.0.113.10`) shared simultaneously by multiple LAN hosts reaching `Web-Ext` (`198.51.100.50`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "nat",
+    "pat",
+    "overload",
+    "network-services",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Define `ip nat pool PUBPOOL` and bind `access-list 10` with the `overload` keyword",
+    "Verify simultaneous multi-host translations sharing `203.0.113.10` in `show ip nat translations`",
+    "Diagnose missing `ip nat outside` and missing NAT translation bindings blocking ISP return routing"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0083-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book/iadnat-addr-consv.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

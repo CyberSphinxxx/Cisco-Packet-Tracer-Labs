@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0084",
+  "title": "Static PAT (Port Forwarding) for Internal Services",
+  "slug": "static-pat-port-forwarding-internal-services",
+  "category": "network-services",
+  "summary": "Publish two separate internal HTTP servers (`172.16.10.10` and `172.16.10.20`) behind a single public WAN interface IP (`203.0.113.2`) using TCP Static PAT port forwarding (`80` and `8080`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "pat",
+    "port-forwarding",
+    "static-nat",
+    "network-services",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `ip nat inside source static tcp` bindings mapping TCP `:80` and `:8080` to distinct internal hosts",
+    "Verify persistent static protocol/port entries in `show ip nat translations`",
+    "Diagnose missing port-forwarding rules blocking inbound TCP service exposure"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Server-PT (2)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0084-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book/iadnat-addr-consv.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

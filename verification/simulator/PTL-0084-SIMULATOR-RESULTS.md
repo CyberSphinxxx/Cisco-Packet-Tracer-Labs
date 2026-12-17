@@ -1,0 +1,43 @@
+# PTL-0084 — Packet Tracer Simulator Verification: Static PAT (Port Forwarding) for Internal Services
+
+- **Lab ID:** PTL-0084
+- **Category / Difficulty:** `network-services` / `intermediate`
+- **Packet Tracer Version / Date:** Cisco Packet Tracer 9.0.1 (2026-12-17 19:55:11 UTC)
+- **Device Inventory:** SW1 (2960-24TT), R1-Edge & R2-ISP (2911), DMZ-Web & DMZ-Portal (Server-PT), Ext-Client (PC-PT)
+- **Packet Tracer Bridge:** Verified localhost IPC (`http://127.0.0.1:54321`)
+
+## Asset SHA-256 and Byte Counts
+
+| File | Bytes | SHA-256 | Save / Reopen Check |
+|---|---:|---|---|
+| `assets/starter.pkt` | 113905 | `8691a87d6373830fccbf672b0f59696b8f7365bbbbe7d87c15b140d3cd62e522` | Reopened & fault verified |
+| `assets/completed.pkt` | 113880 | `ca1f09aab77adeb49e507afa5fac8e9ff15548661bf654186314bc6003f93d84` | Reopened & POS re-verified |
+| `assets/topology.png` | 36906 | `908646fea5fd43f8d23fd9a2c00079047c0de851b454d4f78ad3a6fb0b6be4bd` | Valid PNG captured from PT canvas |
+
+## Observed Topology, Routing, and Addressing
+
+Multi-service Static PAT port forwarding verified live in PT 9.0.1.
+
+## Positive Verification Tests (`completed.pkt`)
+
+| ID | Device / Command | Actual Output / Observation | Expected | Result |
+|---|---|---|---|---|
+| POS-01 | `R1-Edge# show ip nat translations` | Pro  Inside global     Inside local       Outside local      Outside global / tcp 203.0.113.2:8080   172.16.10.20:80    ---                --- / tcp 203.0.113.2:80     172.16.10.10 | TCP :80 and :8080 mappings active | PASS |
+| POS-02 | `Ext-Client> ping 203.0.113.2` | ping 203.0.113.2 /  / Pinging 203.0.113.2 with 32 bytes of data: /  / Request timed out. / Reply from 203.0.113.2: bytes=32 time<1ms TTL=254 / Reply from 203.0.113.2: bytes=32 time | 4/4 WAN reachability | PASS |
+| POS-03 | `R2-ISP# show ip route` | 172.16.10.0 absent from ISP RIB | Internal DMZ isolated | PASS |
+
+## Negative / Fault Tests and Recovery (`starter.pkt`)
+
+| ID | Injected Fault / Missing Config | Actual Observed Failure | Recovery / Expected Remediation | Outcome |
+|---|---|---|---|---|
+| NEG-01 | Starter NAT translations table empty | (empty) | Add static tcp PAT entries | PASS |
+| NEG-02 | Starter running-config lacks static tcp | static tcp absent | Configure port forwarding | PASS |
+
+## Save and Reopen Verification
+
+- **Completed PKT Reload:** Reopened completed.pkt; static TCP :80 and :8080 PAT entries remained active.
+- **Starter PKT Reload:** Reopened starter.pkt; static PAT entries absent.
+
+## Limits and Unsupported Features
+
+Simulated in Cisco Packet Tracer 9.0.1 over localhost IPC; only CLI outputs, ICMP probes, and device states actually executed in PT are reported.

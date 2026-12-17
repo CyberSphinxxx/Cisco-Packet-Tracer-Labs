@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0086",
+  "title": "Cisco ASA 5505 Perimeter Firewall and 3-Zone DMZ",
+  "slug": "cisco-asa-perimeter-firewall-and-dmz",
+  "category": "network-security",
+  "summary": "Deploy a 3-zone Cisco ASA 5505 perimeter firewall (`inside` level 100, `dmz` level 50 with `no forward interface Vlan1`, `outside` level 0), inside-to-outside dynamic PAT, DMZ static NAT (`203.0.113.10`), ICMP inspection, and inbound `OUT_TO_DMZ` access-group rules.",
+  "difficulty": "advanced",
+  "topics": [
+    "asa",
+    "firewall",
+    "dmz",
+    "nat",
+    "security",
+    "cisco-asa"
+  ],
+  "learning_objectives": [
+    "Segment ASA 5505 switchports into `Vlan1` (`inside` 100), `Vlan2` (`outside` 0), and `Vlan3` (`dmz` 50) under Base license limits",
+    "Configure `object network` dynamic PAT for `INSIDE_NET` and static DMZ NAT (`172.16.10.10 -> 203.0.113.10`)",
+    "Permit inbound outside-to-DMZ traffic explicitly via `access-list OUT_TO_DMZ` and stateful `inspect icmp`"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco ASA 5505 Security Appliance (1)",
+    "Cisco 2911 Integrated Services Router (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0086-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/security/asa/asa84/configuration/guide/asa_84_cli_config.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

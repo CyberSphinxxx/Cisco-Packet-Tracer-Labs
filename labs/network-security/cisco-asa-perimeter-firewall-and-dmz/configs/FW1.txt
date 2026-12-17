@@ -1,0 +1,74 @@
+ASA Version 8.4(2)
+!
+hostname FW1
+names
+!
+interface Ethernet0/0
+ switchport access vlan 2
+!
+interface Ethernet0/1
+!
+interface Ethernet0/2
+ switchport access vlan 3
+!
+interface Ethernet0/3
+!
+interface Ethernet0/4
+!
+interface Ethernet0/5
+!
+interface Ethernet0/6
+!
+interface Ethernet0/7
+!
+interface Vlan1
+ nameif inside
+ security-level 100
+ ip address 192.168.10.1 255.255.255.0
+!
+interface Vlan2
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.252
+!
+interface Vlan3
+ no forward interface Vlan1
+ nameif dmz
+ security-level 50
+ ip address 172.16.10.1 255.255.255.0
+!
+object network DMZ_WEB
+ host 172.16.10.10
+ nat (dmz,outside) static 203.0.113.10
+object network INSIDE_NET
+ subnet 192.168.10.0 255.255.255.0
+ nat (inside,outside) dynamic interface
+!
+route outside 0.0.0.0 0.0.0.0 203.0.113.1 1
+!
+access-list OUT_TO_DMZ extended permit icmp any host 172.16.10.10
+access-list OUT_TO_DMZ extended permit tcp any host 172.16.10.10 eq www
+!
+!
+access-group OUT_TO_DMZ in interface outside
+!
+!
+class-map inspection_default
+ match default-inspection-traffic
+!
+policy-map global_policy
+ class inspection_default
+  inspect icmp 
+!
+service-policy global_policy global
+!
+telnet timeout 5
+ssh timeout 5
+!
+dhcpd auto_config outside
+!
+!
+!
+!
+!
+!

@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0087",
+  "title": "Zone-Based Policy Firewall (ZBF) Fundamentals",
+  "slug": "zone-based-policy-firewall-fundamentals",
+  "category": "network-security",
+  "summary": "Build a stateful Cisco IOS Zone-Based Policy Firewall (`ZBF`) on a `securityk9`-licensed 2911 router using Class-Based Inspection (`class-map`, `policy-map type inspect`, and `zone-pair security ZP-IN-OUT`) allowing stateful `INSIDE -> OUTSIDE` egress while blocking unsolicited `OUTSIDE -> INSIDE` probes.",
+  "difficulty": "advanced",
+  "topics": [
+    "zbf",
+    "firewall",
+    "security",
+    "securityk9",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Define `INSIDE` and `OUTSIDE` security zones and bind them with `zone-member security`",
+    "Build `class-map type inspect match-any` and `policy-map type inspect` with stateful `inspect` action",
+    "Verify stateful `INSIDE -> OUTSIDE` ICMP inspection alongside default drop of unsolicited `OUTSIDE -> INSIDE` traffic"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0087-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/15-mt/sec-data-zbf-15-mt-book.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
