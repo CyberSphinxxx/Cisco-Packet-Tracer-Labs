@@ -39,6 +39,9 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0046: LACP EtherChannel Member Mismatch Diagnosis](../labs/switching/lacp-etherchannel-member-mismatch-diagnosis/README.md) — Link aggregation member parameter mismatch diagnosis, port suspension resolution, and multi-VLAN trunk aggregation (`reviewed`, `intermediate`).
 - [PTL-0049: Campus Distribution and Access VLAN Design](../labs/switching/campus-distribution-and-access-vlan-design/README.md) — Multilayer campus distribution switching, 802.1Q trunking, SVI inter-VLAN routing, and end-to-end multi-VLAN service reachability (`reviewed`, `advanced`).
 - [PTL-0065: IP Phone and Voice VLAN Deployment](../labs/switching/ip-phone-and-voice-vlan-deployment/README.md) — Catalyst 3560 Voice VLAN 20, DHCP Option 150 TFTP pointer, and 2811 CME SCCP phone registration (`reviewed`, `intermediate`).
+- [PTL-0078: Layer 3 Routed EtherChannel on Multilayer Switches](../labs/switching/layer-3-routed-etherchannel-multilayer-switch/README.md) — Catalyst 3560 routed Port-channel1 (Po1 RU) LACP bundling and OSPF over L3 EtherChannel (`reviewed`, `intermediate`).
+- [PTL-0079: PVST+ Per-VLAN Root Bridge Load Balancing](../labs/switching/pvst-per-vlan-root-bridge-load-balancing/README.md) — PVST+ dual-root bridge engineering (VLAN 10 -> Dist1, VLAN 20 -> Dist2) across redundant trunks (`reviewed`, `intermediate`).
+- [PTL-0080: VTP Modes and Revision Number Recovery](../labs/switching/vtp-modes-and-revision-number-recovery/README.md) — VTP Server/Transparent/Client VLAN synchronization, revision reset discipline, and domain troubleshooting (`reviewed`, `intermediate`).
 
 ### 4. Routing (`routing`)
 - [PTL-0001: Dual-Stack IPv4 and IPv6 Static Routing](../labs/routing/dual-stack-static-routing/README.md) — End-to-end static routing with `ipv6 unicast-routing` across multi-router transit links (`reviewed`, `intermediate`).
@@ -63,6 +66,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0073: Route Redistribution Between Static, OSPF, and EIGRP](../labs/routing/route-redistribution-static-ospf-eigrp/README.md) — Two-way redistribution between OSPF, EIGRP, and static routes with ASBR seed metrics (`reviewed`, `advanced`).
 - [PTL-0075: OSPFv2 Dynamic Routing Over GRE Tunnel](../labs/routing/ospfv2-dynamic-routing-over-gre-tunnel/README.md) — OSPFv2 Area 0 neighbor formation over GRE Tunnel0 with MTU and recursive-loop prevention (`reviewed`, `advanced`).
 - [PTL-0077: Single-Homed eBGP Peering and Prefix Advertisement](../labs/routing/single-homed-ebgp-peering-and-prefix-advertisement/README.md) — Single-homed eBGP peering (AS 65001 <-> AS 65100), prefix injection, and AS mismatch debugging (`reviewed`, `advanced`).
+- [PTL-0082: HSRP Multi-Group Load Balancing and Tracking](../labs/routing/hsrp-multi-group-load-balancing-and-tracking/README.md) — HSRPv2 dual-group active/standby load balancing across VLANs 10 and 20 with WAN tracking (`reviewed`, `intermediate`).
 
 ### 5. Network Services (`network-services`)
 - [PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](../labs/network-services/dhcp-server-and-relay/README.md) — Cisco IOS dynamic address allocation, pool exclusions, and IP helper-address relaying (`reviewed`, `intermediate`).
@@ -96,6 +100,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0062: IPv6 ACL Policy and Diagnostic Matrix](../labs/network-security/ipv6-acl-policy-and-diagnostic-matrix/README.md) — Named IPv6 access-lists, inbound `ipv6 traffic-filter` enforcement, and multi-subnet matrix validation (`reviewed`, `intermediate`).
 - [PTL-0063: Network Device AAA Authentication with RADIUS](../labs/network-security/network-device-aaa-with-radius-server/README.md) — Centralized AAA authentication with RADIUS server client registration and local fallback (`reviewed`, `advanced`).
 - [PTL-0076: Site-to-Site IPsec VPN with IKEv1](../labs/network-security/site-to-site-ipsec-vpn-with-ikev1/README.md) — IKEv1 ISAKMP Phase 1, IPsec ESP Phase 2 crypto map encryption, and PSK troubleshooting (`reviewed`, `advanced`).
+- [PTL-0081: STP Root Guard and Loop Guard Defense](../labs/network-security/stp-root-guard-and-loop-guard-defense/README.md) — STP Root Guard (ROOT_Inc enforcement against rogue priority 0) and PortFast/BPDU Guard hardening (`reviewed`, `advanced`).
 
 ### 7. Wireless and WAN Technologies (`wireless-wan`)
 - [PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md) — Autonomous access point deployment, WPA2-Personal (Pre-Shared Key with AES encryption), Cisco IOS DHCP services, and client association verification (`reviewed`, `beginner`).

@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0078",
+  "title": "Layer 3 Routed EtherChannel on Multilayer Switches",
+  "slug": "layer-3-routed-etherchannel-multilayer-switch",
+  "category": "switching",
+  "summary": "Bundle parallel Catalyst 3560-24PS uplinks (`Fa0/1`\u2013`Fa0/2`) into an LACP Layer 3 `Port-channel1` (`Po1(RU)`) using `no switchport` and `ip routing`, then advertise user VLANs via OSPFv2.",
+  "difficulty": "intermediate",
+  "topics": [
+    "etherchannel",
+    "lacp",
+    "multilayer-switch",
+    "ospf",
+    "switching",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Convert member interfaces and `Port-channel1` to routed ports (`no switchport`) before assigning `10.0.12.0/30`",
+    "Verify LACP bundle operational state `Po1(RU)` with active `(P)` members via `show etherchannel summary`",
+    "Establish OSPFv2 adjacency across `Port-channel1` between `SW1-MLS` and `SW2-MLS`"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 3560-24PS Switch (2)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0078-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/software/release/12-2_55_se/configuration/guide/3560_scg/swethchl.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

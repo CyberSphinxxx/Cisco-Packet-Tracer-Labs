@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0080",
+  "title": "VTP Modes and Revision Number Recovery",
+  "slug": "vtp-modes-and-revision-number-recovery",
+  "category": "switching",
+  "summary": "Configure VLAN Trunking Protocol (VTP v2) Server, Transparent, and Client switches, relay VTP advertisements transparently through `SW-Trans`, and remediate domain mismatches safely without risking stale revision overwrites.",
+  "difficulty": "intermediate",
+  "topics": [
+    "vtp",
+    "vlan",
+    "trunk",
+    "switching",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `SW-Server` (Server), `SW-Trans` (Transparent), and `SW-Client` (Client) in VTP v2 domain `NETWAY`",
+    "Verify `SW-Trans` relays VTP advertisements across trunks while retaining an independent local VLAN database",
+    "Reset VTP configuration revision counters via `vtp mode transparent` before joining an active VTP domain"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 2960-24TT Switch (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0080-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swvtp.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

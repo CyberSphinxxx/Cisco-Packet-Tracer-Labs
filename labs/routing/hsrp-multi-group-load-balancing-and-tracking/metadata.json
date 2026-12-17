@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0082",
+  "title": "HSRP Multi-Group Load Balancing and Tracking",
+  "slug": "hsrp-multi-group-load-balancing-and-tracking",
+  "category": "routing",
+  "summary": "Deploy multi-group HSRPv2 across dual edge routers (`R1-GW` Active for VLAN 10, `R2-GW` Active for VLAN 20) with `preempt` and uplink `track` decrement so traffic load-balances cleanly across both WAN links.",
+  "difficulty": "intermediate",
+  "topics": [
+    "hsrp",
+    "fhrp",
+    "load-balancing",
+    "redundancy",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `standby version 2` Group 10 (`192.168.10.1`) Active on `R1-GW` and Group 20 (`192.168.20.1`) Active on `R2-GW`",
+    "Bind `standby <group> preempt` and `standby <group> track Gi0/1 30` for automatic WAN-failure failover",
+    "Restore HSRP virtual IPs and verify dual-VLAN reachability to `PC-Server` (`172.16.50.10`)"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "PC-PT Workstation (3)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0082-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0079",
+  "title": "PVST+ Per-VLAN Root Bridge Load Balancing",
+  "slug": "pvst-per-vlan-root-bridge-load-balancing",
+  "category": "switching",
+  "summary": "Split Spanning Tree root bridge responsibilities across two distribution switches using `spanning-tree vlan <id> root primary` and `root secondary`, balancing VLAN 10 and VLAN 20 traffic across redundant trunks.",
+  "difficulty": "intermediate",
+  "topics": [
+    "pvst",
+    "stp",
+    "root-bridge",
+    "switching",
+    "load-balancing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Elect `SW-Dist1` as PVST+ Root for VLAN 10 and `SW-Dist2` as Root for VLAN 20",
+    "Verify deterministic forwarding/blocking uplink states per VLAN on `SW-Acc1`",
+    "Reclaim root bridge ownership when an access switch carries an aggressive priority (`4096`)"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 2960-24TT Switch (3)",
+    "PC-PT Workstation (4)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0079-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstp.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

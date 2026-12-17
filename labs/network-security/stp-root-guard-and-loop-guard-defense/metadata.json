@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0081",
+  "title": "STP Root Guard and Loop Guard Defense",
+  "slug": "stp-root-guard-and-loop-guard-defense",
+  "category": "network-security",
+  "summary": "Protect core Spanning Tree topology stability against rogue priority-0 root bridge injection using `spanning-tree guard root` (`ROOT_Inc` state) alongside edge `PortFast` + `BPDU Guard`, while contrasting IOS Loop Guard behavior.",
+  "difficulty": "advanced",
+  "topics": [
+    "stp",
+    "root-guard",
+    "bpdu-guard",
+    "layer2-security",
+    "switching",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `spanning-tree guard root` on `SW-Core Fa0/1` facing untrusted downstream switches",
+    "Observe `SW-Core Fa0/1` enter `ROOT_Inc` / `BKN*` blocking when `SW-Rogue` injects priority `0` BPDUs",
+    "Harden user access ports with `spanning-tree portfast` and `spanning-tree bpduguard enable`"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 2960-24TT Switch (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0081-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstpopt.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
