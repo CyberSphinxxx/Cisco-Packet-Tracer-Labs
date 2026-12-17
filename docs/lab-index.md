@@ -21,6 +21,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0014: Default Gateway Operation and Troubleshooting](../labs/network-fundamentals/default-gateway-troubleshooting/README.md) — Intra-subnet vs. inter-subnet delivery, host routing decisions, and systematic gateway troubleshooting (`reviewed`, `beginner`).
 - [PTL-0016: MAC Address Learning and ARP Operation](../labs/network-fundamentals/mac-learning-and-arp/README.md) — Dynamic switch CAM table learning, ARP cache resolution, unknown unicast flooding, and table aging (`reviewed`, `beginner`).
 - [PTL-0024: CDP Neighbor Discovery and Topology Audit](../labs/network-fundamentals/cdp-neighbor-discovery-and-topology-audit/README.md) — Layer 2 discovery protocol mechanics, neighbor mapping, TLV inspection, and edge port hardening (`reviewed`, `beginner`).
+- [PTL-0058: LLDP Neighbor Discovery versus CDP](../labs/network-fundamentals/lldp-neighbor-discovery-versus-cdp/README.md) — IEEE 802.1AB LLDP configuration, TLV neighbor inspection, and CDP migration comparison (`reviewed`, `beginner`).
 
 ### 2. IP Addressing (`ip-addressing`)
 - [PTL-0002: Configuring Cisco Router Interfaces](../labs/ip-addressing/router-interface-configuration/README.md) — Dual-stack IPv4/IPv6 interface setup on Cisco ISR routers (`reviewed`, `beginner`).
@@ -53,6 +54,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0034: Single-Area OSPFv3 for IPv6](../labs/routing/single-area-ospfv3-for-ipv6/README.md) — Single-area OSPFv3 for IPv6 configuration, 32-bit Router IDs, point-to-point transit networks, passive interfaces, and multi-hop route propagation (`reviewed`, `advanced`).
 - [PTL-0054: Dual-Stack IPv4 and IPv6 Branch Network](../labs/routing/dual-stack-ipv4-and-ipv6-branch-network/README.md) — Dual-stack enterprise branch routing architecture, IPv4 and IPv6 static routes across hub-and-spoke transit links, loopback service reachability, and next-hop fault isolation (`reviewed`, `advanced`).
 - [PTL-0055: Integrated Branch Network Troubleshooting Challenge](../labs/routing/integrated-branch-network-troubleshooting-challenge/README.md) — Diagnose and resolve multi-domain branch office faults spanning 802.1Q trunk allowed-VLAN pruning, DHCP relay, static return routing, and perimeter access control lists (`reviewed`, `advanced`).
+- [PTL-0061: Multi-Area OSPFv2 Route Propagation and ABR](../labs/routing/multi-area-ospfv2-route-propagation-and-abr/README.md) — Multi-area OSPFv2 backbone design, Area Border Router `O IA` Type-3 LSA propagation, and Area mismatch diagnosis (`reviewed`, `intermediate`).
 
 ### 5. Network Services (`network-services`)
 - [PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](../labs/network-services/dhcp-server-and-relay/README.md) — Cisco IOS dynamic address allocation, pool exclusions, and IP helper-address relaying (`reviewed`, `intermediate`).
@@ -65,6 +67,8 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0037: DNS Resolution Failure Troubleshooting](../labs/network-services/dns-resolution-failure-troubleshooting/README.md) — Diagnosis and remediation of client resolver misconfigurations, disabled DNS services, and missing A/CNAME records across routed subnets (`reviewed`, `beginner`).
 - [PTL-0043: NAT and PAT Troubleshooting Challenge](../labs/network-services/nat-and-pat-troubleshooting-challenge/README.md) — Diagnosis and remediation of NAT inside/outside interface errors, translation ACL mismatches, and dynamic PAT overload verification (`reviewed`, `intermediate`).
 - [PTL-0052: DHCP Helper-Address Multi-Subnet Troubleshooting](../labs/network-services/dhcp-relay-troubleshooting-across-vlans/README.md) — Multi-subnet DHCP helper-address forwarding diagnosis, subinterface helper-address misdirection remediation, and central server scope mismatch resolution (`reviewed`, `intermediate`).
+- [PTL-0059: DHCP Scope Exhaustion and Lease Recovery](../labs/network-services/dhcp-scope-exhaustion-and-lease-recovery/README.md) — DHCPv4 address exhaustion, over-excluded scope remediation, and lease binding recovery (`reviewed`, `intermediate`).
+- [PTL-0060: Email Services, DNS MX Records and SMTP/POP3](../labs/network-services/email-dns-mx-smtp-pop3-services/README.md) — DNS mail hostname resolution, SMTP domain configuration, POP3 activation, and email account provisioning (`reviewed`, `intermediate`).
 
 ### 6. Network Security (`network-security`)
 - [PTL-0003: Securing Switch Management with SSH](../labs/network-security/secure-switch-ssh/README.md) — SSHv2 configuration, RSA key generation, and Telnet disabling on Catalyst switches (`reviewed`, `intermediate`).
@@ -84,6 +88,10 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 ### 7. Wireless and WAN Technologies (`wireless-wan`)
 - [PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md) — Autonomous access point deployment, WPA2-Personal (Pre-Shared Key with AES encryption), Cisco IOS DHCP services, and client association verification (`reviewed`, `beginner`).
 - [PTL-0036: Wireless VLAN Separation and Guest Access](../labs/wireless-wan/wireless-vlan-separation-and-guest-access/README.md) — Multilayer switch SVIs, corporate vs guest VLAN isolation, multi-pool DHCP, WPA2-PSK security, and Extended ACL traffic restriction (`reviewed`, `intermediate`).
+
+### 8. Troubleshooting (`troubleshooting`)
+- [PTL-0056: ICMP, Extended Ping, Traceroute and TTL Fault Investigation](../labs/troubleshooting/icmp-ping-traceroute-ttl-investigation/README.md) — Extended ping source verification, traceroute hop-by-hop TTL analysis, and asymmetric return-route isolation (`reviewed`, `intermediate`).
+- [PTL-0057: Physical Interface, Duplex and Link Diagnostics](../labs/troubleshooting/physical-interface-duplex-link-diagnostics/README.md) — Layer 1/2 link status, administratively down uplinks, and speed/duplex interface diagnostics (`reviewed`, `beginner`).
 
 ---
 

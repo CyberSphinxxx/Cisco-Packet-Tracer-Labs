@@ -1,0 +1,52 @@
+{
+  "id": "PTL-0060",
+  "title": "Email Services, DNS MX Records and SMTP/POP3",
+  "slug": "email-dns-mx-smtp-pop3-services",
+  "category": "network-services",
+  "summary": "Deploy enterprise email infrastructure combining DNS host/domain records, SMTP domain service, POP3 retrieval, and client mailbox accounts across routed user and server VLANs.",
+  "difficulty": "intermediate",
+  "topics": [
+    "email",
+    "smtp",
+    "pop3",
+    "dns",
+    "mx",
+    "network-services"
+  ],
+  "learning_objectives": [
+    "Configure `mail.corp.local` and `corp.local` DNS A-records on an internal Server-PT appliance",
+    "Activate SMTP (`corp.local`) and POP3 services and provision user accounts (`alice`, `bob`)",
+    "Verify cross-subnet DNS resolution (`nslookup mail.corp.local`) and server reachability from client workstations"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (2)",
+    "Server-PT (1)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0060-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.ietf.org/rfc/rfc5321.txt",
+    "https://www.ietf.org/rfc/rfc1939.txt"
+  ],
+  "last_reviewed": "2026-12-18"
+}

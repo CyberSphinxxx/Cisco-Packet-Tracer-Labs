@@ -1,0 +1,52 @@
+{
+  "id": "PTL-0056",
+  "title": "ICMP, Extended Ping, Traceroute and TTL Fault Investigation",
+  "slug": "icmp-ping-traceroute-ttl-investigation",
+  "category": "troubleshooting",
+  "summary": "Use ICMP echo, router extended ping with explicit source interface, and multi-hop tracert TTL expiry probes to localize an asymmetric return-route blackhole across a 3-router transit chain.",
+  "difficulty": "intermediate",
+  "topics": [
+    "icmp",
+    "ping",
+    "traceroute",
+    "ttl",
+    "troubleshooting",
+    "static-routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Trace hop-by-hop Layer 3 forwarding paths using PC tracert and Cisco IOS ICMP Time Exceeded responses",
+    "Distinguish forward-path reachability from asymmetric return-route blackholes using extended ping",
+    "Inspect R1, R2, and R3 routing tables at the exact hop where traceroute stalls",
+    "Restore missing return static routes and confirm end-to-end bidirectional reachability"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0056-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.ietf.org/rfc/rfc792.txt",
+    "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13730-ext-ping-trace.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0059",
+  "title": "DHCP Scope Exhaustion and Lease Recovery",
+  "slug": "dhcp-scope-exhaustion-and-lease-recovery",
+  "category": "network-services",
+  "summary": "Investigate an exhausted Cisco IOS DHCPv4 pool caused by over-broad `ip dhcp excluded-address` reservations, clear stale bindings, restore usable lease capacity, and verify multi-host recovery.",
+  "difficulty": "intermediate",
+  "topics": [
+    "dhcp",
+    "dhcp-pool",
+    "troubleshooting",
+    "apipa",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Diagnose client APIPA/0.0.0.0 failures caused by an over-broad `ip dhcp excluded-address` range",
+    "Audit active leases and exclusions with `show ip dhcp binding` and `show running-config | section dhcp`",
+    "Correct the exclusion range cleanly, clear stale bindings, and verify all 3 workstations obtain valid leases"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "PC-PT Workstation (3)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0059-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book/config-dhcp-server.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

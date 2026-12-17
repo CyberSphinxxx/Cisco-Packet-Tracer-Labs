@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0058",
+  "title": "LLDP Neighbor Discovery versus CDP",
+  "slug": "lldp-neighbor-discovery-versus-cdp",
+  "category": "network-fundamentals",
+  "summary": "Enable vendor-neutral IEEE 802.1AB Link Layer Discovery Protocol (`lldp run`), disable proprietary CDP (`no cdp run`), and map connected router/switch topologies with `show lldp neighbors detail`.",
+  "difficulty": "beginner",
+  "topics": [
+    "lldp",
+    "cdp",
+    "neighbor-discovery",
+    "layer2",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Contrast Cisco proprietary CDP (default enabled) with IEEE 802.1AB LLDP (default disabled on IOS)",
+    "Globally enable LLDP and disable CDP across a multi-device router/switch triangle",
+    "Inspect Chassis ID, Port ID, System Name, and System Capabilities using `show lldp neighbors detail`"
+  ],
+  "estimated_minutes": 20,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0058-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cether/configuration/xe-16/ce-xe-16-book/ce-lldp.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

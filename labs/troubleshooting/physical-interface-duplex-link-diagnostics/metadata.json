@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0057",
+  "title": "Physical Interface, Duplex and Link Diagnostics",
+  "slug": "physical-interface-duplex-link-diagnostics",
+  "category": "troubleshooting",
+  "summary": "Diagnose Layer 1/Layer 2 interface faults including speed/duplex downgrades (`Half-duplex, 10Mb/s`) and administratively down router uplinks using `show interfaces` and `show interfaces status`.",
+  "difficulty": "beginner",
+  "topics": [
+    "physical-layer",
+    "duplex",
+    "speed",
+    "interfaces",
+    "troubleshooting",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Interpret Layer 1 physical vs Layer 2 line protocol status states (`up/up`, `administratively down/down`)",
+    "Identify hardcoded `speed 10` / `duplex half` degradation with `show interfaces` and `show interfaces status`",
+    "Re-enable administratively shutdown interfaces and standardize FastEthernet ports to 100Mb/s Full-duplex"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (2)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0057-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/17053-46.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
