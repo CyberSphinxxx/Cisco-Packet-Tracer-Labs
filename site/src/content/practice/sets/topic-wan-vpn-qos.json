@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "topic-wan-vpn-qos",
+  "slug": "topic-wan-vpn-qos",
+  "title": "WAN, GRE/IPsec VPNs, and QoS",
+  "description": "Fifteen original questions on GRE tunnels, IPsec ESP/AH, IKE phases, PMTUD/MSS clamping, DiffServ DSCP, and QoS queues.",
+  "track": "topic",
+  "kind": "drill",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored WAN, VPN, and QoS drill aligned with RFC 2784, RFC 4301, and Cisco QoS frameworks.",
+  "sources": {
+    "bp-v2-0": {
+      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    },
+    "rfc2784": {
+      "title": "RFC 2784 Generic Routing Encapsulation (GRE)",
+      "url": "https://www.rfc-editor.org/info/rfc2784"
+    },
+    "rfc4301": {
+      "title": "RFC 4301 Security Architecture for IP",
+      "url": "https://www.rfc-editor.org/info/rfc4301"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0048",
+    "PTL-0054"
+  ],
+  "relatedToolSlugs": [
+    "mtu-mss-overhead-calculator"
+  ],
+  "items": [
+    {
+      "id": "twvq-01",
+      "type": "single",
+      "prompt": "When encapsulating a branch office IPv4 packet inside `GRE over IPsec ESP` on a 1500-byte Ethernet link, what tunnel interface problem causes HTTPS downloads to stall halfway after TCP handshake?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Unadjusted MSS (1460B) exceeds tunnel effective MTU (~1420B), causing silent drops if ICMP Fragmentation Needed is filtered.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excessive outer header overhead drops effective path MTU below 1500 bytes while DF=1 PMTUD ICMP replies get blocked"
+        },
+        {
+          "id": "b",
+          "text": "GRE strips all TCP source port headers"
+        },
+        {
+          "id": "c",
+          "text": "IPsec removes MAC addresses from local switches"
+        },
+        {
+          "id": "d",
+          "text": "HTTPS rejects private IP addresses inside tunnels"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "mtu-mss-overhead-calculator"
+      ]
+    },
+    {
+      "id": "twvq-02",
+      "type": "single",
+      "prompt": "What interface commands resolve GRE-over-IPsec TCP Path MTU Discovery stalls on Cisco IOS `interface Tunnel0`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Lowering `ip mtu` and clamping TCP SYN MSS safely prevents mid-path tunnel fragmentation.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ip mtu 1400` paired with `ip tcp adjust-mss 1360`"
+        },
+        {
+          "id": "b",
+          "text": "`shutdown` followed by `spanning-tree portfast`"
+        },
+        {
+          "id": "c",
+          "text": "`ip nat outside` without ACL"
+        },
+        {
+          "id": "d",
+          "text": "`standby 10 preempt`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "mtu-mss-overhead-calculator"
+      ]
+    },
+    {
+      "id": "twvq-03",
+      "type": "single",
+      "prompt": "Why does a raw GRE (`Protocol 47`) tunnel alone fail confidential security audits over public ISP fiber without IPsec pairing?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "GRE encapsulates diverse protocols (like OSPF multicast `224.0.0.5`) without cryptographic encryption or integrity.",
+      "options": [
+        {
+          "id": "a",
+          "text": "GRE adds tunneling headers and multicast support for OSPF, yet transmits inner payload in plaintext"
+        },
+        {
+          "id": "b",
+          "text": "GRE only transmits ARP frames"
+        },
+        {
+          "id": "c",
+          "text": "GRE blocks ICMP echo completely"
+        },
+        {
+          "id": "d",
+          "text": "GRE uses hardcoded static encryption keys"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-04",
+      "type": "multi",
+      "prompt": "Which TWO IPsec protocols provide cryptographic packet authentication, data integrity, and/or confidentiality? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "AH ensures integrity/authentication across outer headers; ESP delivers encryption plus authentication.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "ESP (IP Protocol 50)"
+        },
+        {
+          "id": "b",
+          "text": "AH (IP Protocol 51)"
+        },
+        {
+          "id": "c",
+          "text": "GRE (IP Protocol 47)"
+        },
+        {
+          "id": "d",
+          "text": "UDP 69 TFTP"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "twvq-05",
+      "type": "single",
+      "prompt": "In IKE site-to-site VPN setup, what differentiates `IKE Phase 1` (ISAKMP) from `IKE Phase 2` (IPsec SA)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Phase 1 secures control-plane negotiation so Phase 2 can cleanly establish IPsec Transform Set data SAs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phase 1 negotiates mutual peer authentication and an encrypted control channel; Phase 2 builds bulk data encryption SAs"
+        },
+        {
+          "id": "b",
+          "text": "Phase 1 encrypts user HTTP frames only"
+        },
+        {
+          "id": "c",
+          "text": "Phase 2 manages Ethernet VLAN trunks"
+        },
+        {
+          "id": "d",
+          "text": "Phase 1 uses Telnet port 23"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-06",
+      "type": "single",
+      "prompt": "When running OSPF inside a GRE `Tunnel0`, an engineer accidentally includes the public WAN underlay subnet (`network 203.0.113.0 0.0.0.3 area 0`). What persistent error log knocks the tunnel down continuously?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Advertising the tunnel destination underlay via the tunnel itself creates recursive routing, causing IOS to reset Tunnel0.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`%TUN-5-RECURDOWN: Tunnel0 temporarily disabled due to recursive routing`"
+        },
+        {
+          "id": "b",
+          "text": "`%SPANTREE-2-BLOCK_BPDUGUARD`"
+        },
+        {
+          "id": "c",
+          "text": "`%PM-4-ERR_DISABLE`"
+        },
+        {
+          "id": "d",
+          "text": "`%DHCP_SNOOPING-4-UNTRUSTED`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-07",
+      "type": "single",
+      "prompt": "Under Differentiated Services (DiffServ) QoS, which 6-bit DSCP value marks latency-sensitive VoIP RTP voice packets for Priority Queueing (`EF`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "RFC 3246 specifies Expedited Forwarding (EF / DSCP 46) for low-latency/low-jitter voice media.",
+      "options": [
+        {
+          "id": "a",
+          "text": "CS0 (Best Effort / DSCP 0)"
+        },
+        {
+          "id": "b",
+          "text": "EF (Expedited Forwarding / DSCP 46)"
+        },
+        {
+          "id": "c",
+          "text": "AF11 (DSCP 10)"
+        },
+        {
+          "id": "d",
+          "text": "CS6 (DSCP 48 only)"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "twvq-08",
+      "type": "ordering",
+      "prompt": "Order the QoS packet handling pipeline cleanly from packet arrival at ingress to queue scheduling at egress.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Classify -> Mark -> Police/Shape -> Queue & Schedule outbound.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "Marking (set CoS 802.1p or IP DSCP bits)"
+        },
+        {
+          "id": "s4",
+          "text": "Queuing and Scheduling (LLQ priority vs CBWFQ bandwidth guarantees)"
+        },
+        {
+          "id": "s3",
+          "text": "Policing or Shaping (enforce committed rate ceiling)"
+        },
+        {
+          "id": "s1",
+          "text": "Classification (match ACL, DSCP, or NBAR protocol)"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "twvq-09",
+      "type": "matching",
+      "prompt": "Match each WAN or QoS mechanism to its operational behavior.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Shapers delay/smooth, policers drop/remark, LLQ prioritizes voice, and WRED avoids TCP slow-start waves.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Traffic Shaping"
+        },
+        {
+          "id": "l2",
+          "text": "Traffic Policing"
+        },
+        {
+          "id": "l3",
+          "text": "LLQ (Priority Queue)"
+        },
+        {
+          "id": "l4",
+          "text": "Tail Drop vs WRED"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Drops or re-marks packets immediately above CIR threshold"
+        },
+        {
+          "id": "r2",
+          "text": "Guarantees strict low-latency transmission for voice"
+        },
+        {
+          "id": "r3",
+          "text": "Random early drops prevent global TCP synchronization"
+        },
+        {
+          "id": "r4",
+          "text": "Buffers excess bursts to smooth outbound rate cleanly"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "twvq-10",
+      "type": "single",
+      "prompt": "Why are WAN QoS boundaries frequently placed on outbound WAN router links (`GigabitEthernet0/1`) rather than fast gigabit campus switch cores?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Congestion management activates strictly when outbound queues fill at speed-mismatch choke points.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Congestion bottlenecks happen where high-speed 1G/10G LAN traffic squeezes into slower WAN circuits"
+        },
+        {
+          "id": "b",
+          "text": "Switches cannot read IP addresses"
+        },
+        {
+          "id": "c",
+          "text": "WAN interfaces have unlimited bandwidth"
+        },
+        {
+          "id": "d",
+          "text": "LANs only carry UDP"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-11",
+      "type": "single",
+      "prompt": "When an enterprise branch connects dual-ISP circuits (`ISP-A` primary fiber + `ISP-B` LTE backup), which routing strategy supports automatic active WAN failover alongside SLA probing?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "IP SLA detects upstream ISP brownouts beyond the local Ethernet port so IOS drops to the backup route.",
+      "options": [
+        {
+          "id": "a",
+          "text": "IP SLA reachability tracking attached to a primary default static route (`track 1`) + higher-AD floating backup"
+        },
+        {
+          "id": "b",
+          "text": "Disabling IP routing globally"
+        },
+        {
+          "id": "c",
+          "text": "Setting identical AD 1 static routes without checking gateway liveliness"
+        },
+        {
+          "id": "d",
+          "text": "Configuring passive-interface default everywhere"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-12",
+      "type": "single",
+      "prompt": "What key role does a `VPN Concentrator` or edge DMVPN hub play for remote teleworkers using AnyConnect SSL/TLS VPN clients?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Remote-access VPN termination grants encrypted remote connectivity after MFA/certificate checks.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authenticates users (RADIUS/MFA) and terminates encrypted TLS/DTLS user tunnels onto the internal enterprise zone"
+        },
+        {
+          "id": "b",
+          "text": "Replaces all campus access switches"
+        },
+        {
+          "id": "c",
+          "text": "Provides Cat 6 PoE wattage"
+        },
+        {
+          "id": "d",
+          "text": "Converts private MACs to public IPs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-13",
+      "type": "single",
+      "prompt": "How does `MPLS Layer 3 VPN` differ fundamentally from building dozens of static point-to-point GRE tunnels directly across the open Internet?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "SP MPLS offers private SLA-backed any-to-any routing, whereas Internet overlays need IPsec encryption.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Provider core routes private MPLS labels privately with QoS SLAs rather than best-effort public internet transit"
+        },
+        {
+          "id": "b",
+          "text": "MPLS runs only over Bluetooth"
+        },
+        {
+          "id": "c",
+          "text": "MPLS eliminates subnet masks completely"
+        },
+        {
+          "id": "d",
+          "text": "GRE uses hardware MPLS switching chips without IP headers"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "twvq-14",
+      "type": "input",
+      "prompt": "What decimal IP protocol number inside the IPv4 header identifies Encapsulating Security Payload (IPsec ESP)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "IPsec ESP uses IP Protocol 50 (AH uses 51, GRE uses 47).",
+      "answer": {
+        "format": "integer",
+        "value": "50"
+      }
+    },
+    {
+      "id": "twvq-15",
+      "type": "single",
+      "prompt": "In QoS trust boundaries, why should access switchports connected to untrusted PCs avoid blindly trusting DSCP `EF (46)` markings generated by users?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Access switches reset/remark untrusted workstation DSCP to 0 while trusting authenticated IP phones.",
+      "options": [
+        {
+          "id": "a",
+          "text": "End users could tag bulk downloads as priority EF voice and starve legitimate VoIP calls"
+        },
+        {
+          "id": "b",
+          "text": "Switches drop all DSCP 46 packets automatically"
+        },
+        {
+          "id": "c",
+          "text": "Trusting DSCP breaks DHCP leases"
+        },
+        {
+          "id": "d",
+          "text": "VoIP phones use TCP only"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

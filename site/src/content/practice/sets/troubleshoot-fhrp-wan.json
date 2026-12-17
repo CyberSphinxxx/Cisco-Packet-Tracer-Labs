@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "troubleshoot-fhrp-wan",
+  "slug": "troubleshoot-fhrp-wan",
+  "title": "HSRP failover and GRE/WAN fault",
+  "description": "Five-part incident case diagnosing HSRP preemption/decrement failures, GRE recursive routing loops, and tunnel MSS blackholes.",
+  "track": "troubleshooting",
+  "kind": "case",
+  "blueprint": null,
+  "difficulty": "advanced",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored enterprise gateway and WAN tunnel troubleshooting case.",
+  "sources": {
+    "bp-v2-0": {
+      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    },
+    "rfc2784": {
+      "title": "RFC 2784 Generic Routing Encapsulation (GRE)",
+      "url": "https://www.rfc-editor.org/info/rfc2784"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0032",
+    "PTL-0048",
+    "PTL-0054"
+  ],
+  "relatedToolSlugs": [
+    "hsrp-vrrp-generator",
+    "mtu-mss-overhead-calculator"
+  ],
+  "items": [
+    {
+      "id": "tfw-01",
+      "type": "single",
+      "prompt": "Incident Part 1: Users report temporary gateway blackouts after R1 recovered from a reload (`Gi0/0` up). Inspect `show standby` on R1 and R2. Why did R1 fail to reclaim the Active gateway role despite having priority `150` vs R2 `100`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Without `standby 10 preempt`, a higher-priority router remains Standby after reloading while the lower-priority Active router holds control.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preemption is disabled on R1 (`Preemption disabled`)"
+        },
+        {
+          "id": "b",
+          "text": "R2 uses HSRPv1 while R1 runs HSRPv2 (no\u2014output shows HSRPv2 on both)"
+        },
+        {
+          "id": "c",
+          "text": "Virtual IP mismatch between switches"
+        },
+        {
+          "id": "d",
+          "text": "STP blocked the router CPU"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "exhibit": {
+        "kind": "code",
+        "title": "R1 show standby output",
+        "text": "GigabitEthernet0/0 - Group 10 (version 2)\n  State is Standby\n  Virtual IP address is 192.168.10.1\n  Preemption disabled\n  Active router is 192.168.10.3, priority 100\n  Priority 150 (configured 150)"
+      },
+      "relatedLabIds": [
+        "PTL-0032"
+      ]
+    },
+    {
+      "id": "tfw-02",
+      "type": "single",
+      "prompt": "Incident Part 2: An operator enables `standby 10 preempt` on R1, yet when R1's WAN uplink `Gi0/1` later goes down, workstations keep dropping internet packets through R1. Check R1 tracking config\u2014what decrement mistake kept R1 stuck as Active?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "For failover to happen, the decremented priority (`150 - dec`) must drop strictly below standby priority (`100`). Setting decrement `60` gives `90 < 100`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`decrement 20` lowers 150 -> 130, which is still higher than R2's priority 100"
+        },
+        {
+          "id": "b",
+          "text": "`standby 10 track` requires shutdown mode"
+        },
+        {
+          "id": "c",
+          "text": "R2 needs lower priority 50"
+        },
+        {
+          "id": "d",
+          "text": "VIP needs changing to .2"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "exhibit": {
+        "kind": "code",
+        "title": "R1 Gi0/0 Config",
+        "text": "standby 10 ip 192.168.10.1\nstandby 10 priority 150\nstandby 10 preempt\nstandby 10 track 1 decrement 20"
+      },
+      "relatedToolSlugs": [
+        "hsrp-vrrp-generator"
+      ]
+    },
+    {
+      "id": "tfw-03",
+      "type": "single",
+      "prompt": "Incident Part 3: Across the branch WAN, Tunnel0 flaps up and down every few seconds with `%TUN-5-RECURDOWN`. Inspect R1 running OSPF and GRE configs. What triggers this recursive routing loop?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "The tunnel endpoint underlay route (`203.0.113.2`) was learned over `Tunnel0` via OSPF, forcing recursive encapsulation until Tunnel0 resets.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`network 203.0.113.0 0.0.0.3 area 0` advertises the GRE tunnel destination WAN IP back through `Tunnel0` itself"
+        },
+        {
+          "id": "b",
+          "text": "Tunnel0 MTU is set to 1400 bytes"
+        },
+        {
+          "id": "c",
+          "text": "GRE keepalives run too slowly"
+        },
+        {
+          "id": "d",
+          "text": "OSPF Router ID uses Loopback0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "exhibit": {
+        "kind": "code",
+        "title": "R1 GRE & OSPF Snippet",
+        "text": "interface Tunnel0\n ip address 172.16.99.1 255.255.255.252\n tunnel source 203.0.113.1\n tunnel destination 203.0.113.2\n!\nrouter ospf 1\n network 172.16.99.0 0.0.0.3 area 0\n network 203.0.113.0 0.0.0.3 area 0"
+      }
+    },
+    {
+      "id": "tfw-04",
+      "type": "single",
+      "prompt": "Incident Part 4: After fixing recursive routing, ping works cleanly across `Tunnel0`, yet large web portal forms hang forever over `Tunnel0`. What packet-level inspection explains the symptom?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Small 64-byte pings stay under 1476 bytes while 1500B DF=1 TCP segments require `ip mtu 1400` and `ip tcp adjust-mss 1360`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ICMP tiny echoes fit cleanly, while full 1500B DF=1 TCP segments exceed effective GRE MTU (~1476B) and silently drop"
+        },
+        {
+          "id": "b",
+          "text": "DNS fails over GRE links"
+        },
+        {
+          "id": "c",
+          "text": "HSRP virtual MAC blocks port 443"
+        },
+        {
+          "id": "d",
+          "text": "Switch trunks reject GRE frames"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "mtu-mss-overhead-calculator"
+      ]
+    },
+    {
+      "id": "tfw-05",
+      "type": "single",
+      "prompt": "Incident Part 5: Confirm the exact two CLI steps that permanently eliminate both the GRE recursive flap and the TCP large-payload stall on R1.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "bp-v2-0"
+      ],
+      "explanation": "Keeping underlay transport isolated from overlay OSPF and setting explicit MTU/MSS restores both stability and TCP throughput.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove `203.0.113.0` from OSPF so underlay uses static ISP routing, and clamp `ip mtu 1400` + `ip tcp adjust-mss 1360` on Tunnel0"
+        },
+        {
+          "id": "b",
+          "text": "Disable OSPF globally and lower Ethernet MTU to 576"
+        },
+        {
+          "id": "c",
+          "text": "Turn off HSRP preemption"
+        },
+        {
+          "id": "d",
+          "text": "Delete Tunnel0 default gateway"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "skills-ospf-fhrp",
+  "slug": "skills-ospf-fhrp",
+  "title": "OSPF and HSRP redundancy",
+  "description": "Five structured multi-part configuration tasks combining HSRPv2 priority, uplink tracking, virtual MACs, and OSPFv2 Area 0 tuning.",
+  "track": "skills",
+  "kind": "skills",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored structured FHRP + OSPF configuration lab pairing.",
+  "sources": {
+    "rfc2328": {
+      "title": "RFC 2328 OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328"
+    },
+    "cisco-ios": {
+      "title": "Cisco IOS XE Configuration Guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0011",
+    "PTL-0030",
+    "PTL-0032"
+  ],
+  "relatedToolSlugs": [
+    "ospf-configuration-generator",
+    "hsrp-vrrp-generator"
+  ],
+  "items": [
+    {
+      "id": "sk-of-01",
+      "type": "structured",
+      "scenarioId": "sk-of",
+      "prompt": "Task 1: Configure R1 interface Gi0/0 (`192.168.10.2/24`) for HSRPv2 Group 10 with virtual gateway IP `192.168.10.1`, priority `150`, and preemption enabled.",
+      "points": 4,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ios"
+      ],
+      "relatedLabIds": [
+        "PTL-0032"
+      ],
+      "relatedToolSlugs": [
+        "hsrp-vrrp-generator"
+      ],
+      "exhibit": {
+        "kind": "topology",
+        "title": "Dual-Gateway Campus HSRP + OSPF",
+        "alt": "LAN 192.168.10.0/24 connects to R1 (.2) and R2 (.3) with virtual IP 192.168.10.1; both uplink into Core R3 via Area 0.",
+        "nodes": [
+          {
+            "id": "lan",
+            "label": "LAN .10.0/24",
+            "kind": "pc"
+          },
+          {
+            "id": "r1",
+            "label": "R1 (.2)",
+            "kind": "router"
+          },
+          {
+            "id": "r2",
+            "label": "R2 (.3)",
+            "kind": "router"
+          },
+          {
+            "id": "r3",
+            "label": "Core R3",
+            "kind": "router"
+          }
+        ],
+        "links": [
+          {
+            "from": "lan",
+            "to": "r1",
+            "label": "Gi0/0"
+          },
+          {
+            "from": "lan",
+            "to": "r2",
+            "label": "Gi0/0"
+          },
+          {
+            "from": "r1",
+            "to": "r3",
+            "label": "Gi0/1 10.0.13.0/30"
+          },
+          {
+            "from": "r2",
+            "to": "r3",
+            "label": "Gi0/1 10.0.23.0/30"
+          }
+        ]
+      },
+      "explanation": "Enable `standby version 2`, assign VIP `standby 10 ip 192.168.10.1`, raise priority to 150, and allow reclaim via `standby 10 preempt`.",
+      "fields": [
+        {
+          "id": "ver",
+          "label": "Command to select HSRPv2 on Gi0/0",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "vip",
+          "label": "Command to set group 10 virtual IP",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "pri",
+          "label": "Command to set group 10 priority 150",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "pre",
+          "label": "Command to allow preemption on group 10",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "ver": "standby version 2",
+          "vip": "standby 10 ip 192.168.10.1",
+          "pri": "standby 10 priority 150",
+          "pre": "standby 10 preempt"
+        }
+      }
+    },
+    {
+      "id": "sk-of-02",
+      "type": "structured",
+      "scenarioId": "sk-of",
+      "prompt": "Task 2: Under R1 OSPF process 1, configure Router ID `1.1.1.1`, advertise `192.168.10.0/24` and `10.0.13.0/30` in Area 0, and suppress Hello packets on LAN `Gi0/0`.",
+      "points": 4,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc2328"
+      ],
+      "relatedLabIds": [
+        "PTL-0011",
+        "PTL-0030"
+      ],
+      "relatedToolSlugs": [
+        "ospf-configuration-generator"
+      ],
+      "explanation": "Match `/24` (`0.0.0.255`) and `/30` (`0.0.0.3`) accurately and set `passive-interface GigabitEthernet0/0`.",
+      "fields": [
+        {
+          "id": "rid",
+          "label": "Set Router ID 1.1.1.1",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "netlan",
+          "label": "Advertise LAN 192.168.10.0/24 in area 0",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "netwan",
+          "label": "Advertise WAN 10.0.13.0/30 in area 0",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "pas",
+          "label": "Suppress Hellos on Gi0/0",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "rid": "router-id 1.1.1.1",
+          "netlan": "network 192.168.10.0 0.0.0.255 area 0",
+          "netwan": "network 10.0.13.0 0.0.0.3 area 0",
+          "pas": "passive-interface GigabitEthernet0/0"
+        },
+        "alternatives": {
+          "pas": [
+            "passive-interface Gi0/0",
+            "passive-interface gi0/0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-of-03",
+      "type": "structured",
+      "scenarioId": "sk-of",
+      "prompt": "Task 3: Configure R1 interface tracking so if uplink `Gi0/1` (`track 1` already tracking line-protocol) fails, HSRP group 10 priority drops by `60` (`150 -> 90 < R2 100`).",
+      "points": 2,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ios"
+      ],
+      "explanation": "Bind `standby 10 track 1 decrement 60` on `Gi0/0`, and verify Active/Standby roles via `show standby brief`.",
+      "fields": [
+        {
+          "id": "trk",
+          "label": "HSRP track command on Gi0/0",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "ver",
+          "label": "Concise HSRP status show command",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "trk": "standby 10 track 1 decrement 60",
+          "ver": "show standby brief"
+        },
+        "alternatives": {
+          "trk": [
+            "standby 10 track GigabitEthernet0/1 60",
+            "standby 10 track Gi0/1 60"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sk-of-04",
+      "type": "structured",
+      "scenarioId": "sk-of",
+      "prompt": "Task 4: Tune OSPF reference bandwidth to 10 Gbps across Core R3 and verify OSPF neighbor adjacencies cleanly.",
+      "points": 2,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc2328"
+      ],
+      "explanation": "Setting `auto-cost reference-bandwidth 10000` distinguishes 10G (cost 1), 1G (10), and 100M (100) links cleanly.",
+      "fields": [
+        {
+          "id": "bw",
+          "label": "Command inside router ospf 1 for 10 Gbps reference",
+          "format": "cli-exact",
+          "points": 1
+        },
+        {
+          "id": "nei",
+          "label": "Command to view FULL neighbor table",
+          "format": "cli-exact",
+          "points": 1
+        }
+      ],
+      "answer": {
+        "values": {
+          "bw": "auto-cost reference-bandwidth 10000",
+          "nei": "show ip ospf neighbor"
+        }
+      }
+    },
+    {
+      "id": "sk-of-05",
+      "type": "structured",
+      "scenarioId": "sk-of",
+      "prompt": "Task 5: Compute the HSRPv2 deterministic virtual MAC address for Group 10 and identify which router stays Active when R1 drops from 150 to 90 while R2 has 100.",
+      "points": 2,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ios"
+      ],
+      "relatedToolSlugs": [
+        "hsrp-vrrp-generator"
+      ],
+      "explanation": "HSRPv2 group 10 (`0x00a`) builds `0000.0c9f.f00a`; R2 priority 100 preempts R1 priority 90 to become Active.",
+      "fields": [
+        {
+          "id": "vmac",
+          "label": "HSRPv2 virtual MAC (xxxx.xxxx.xxxx)",
+          "format": "text-exact",
+          "points": 1
+        },
+        {
+          "id": "active",
+          "label": "New Active gateway (R1 or R2)",
+          "format": "choice",
+          "points": 1,
+          "options": [
+            {
+              "id": "r1",
+              "text": "R1"
+            },
+            {
+              "id": "r2",
+              "text": "R2"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "values": {
+          "vmac": "0000.0c9f.f00a",
+          "active": "r2"
+        },
+        "alternatives": {
+          "vmac": [
+            "0000:0c9f:f00a",
+            "00:00:0c:9f:f0:0a"
+          ]
+        }
+      }
+    }
+  ]
+}

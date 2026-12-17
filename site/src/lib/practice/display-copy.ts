@@ -71,6 +71,12 @@ export const SET_DISPLAY_SUMMARY: Record<string, string> = {
   'ccst-networking-domain-4': 'Switches, routers, NAT/PAT, VLAN trunks, DHCP/DNS, and cloud connectivity basics.',
   'ccst-networking-domain-5': 'Support tickets, Packet Tracer/WireShark triage, SSH/HTTPS basics, and endpoint security.',
   'ccst-networking-mock-1': 'Full 50-item CCST Networking (100-150) mock across all five entry-level exam domains.',
+  'ccna-v2-0-mock-3': 'Third full 80-item CCNA 200-301 v2.0 exam covering switching, routing, security, and AI NetOps.',
+  'ccna-v2-0-mock-4': 'Fourth independent 80-item CCNA v2.0 practice mock featuring dual-stack, wireless, and automation.',
+  'topic-wireless-rf': '2.4/5/6 GHz channels, RSSI/SNR, CAPWAP tunnels, autonomous/WLC AP modes, and WPA3 security.',
+  'topic-wan-vpn-qos': 'GRE vs IPsec transport/tunnel modes, IKE Phase 1/2, PMTUD/MSS clamping, and DSCP QoS queueing.',
+  'skills-ospf-fhrp': 'Configure multi-router OSPFv2 areas/weights paired with HSRPv2 active/standby gateway tracking.',
+  'troubleshoot-fhrp-wan': 'Isolate stalled HSRP preemption, asymmetric FHRP tracking, and GRE recursive routing flaps.',
 };
 
 export function getSetDisplaySummary(set: Pick<CatalogEntry, 'slug' | 'description'>): string {
@@ -95,7 +101,7 @@ export function groupCatalogSets(sets: CatalogEntry[]): PracticeCatalogGroup[] {
     {
       id: 'ccna-v2-0',
       title: 'CCNA 200-301 v2.0',
-      subtitle: 'Upcoming exam blueprint effective 2027-02-03 — two 80-item mocks and five domain tests.',
+      subtitle: 'Upcoming exam blueprint effective 2027-02-03 — four 80-item mocks and five domain tests.',
       sets: sets.filter((s) => s.track === 'ccna' && s.blueprint === 'ccna-v2.0'),
     },
     {

@@ -193,6 +193,8 @@ export const TARGET_SETS: TargetSetSpec[] = [
   { slug: 'ccna-v1-1-domain-6', title: 'CCNA 200-301 v1.1: Automation and programmability', track: 'ccna', kind: 'domain', targetItems: 20, estimatedMinutes: 30, blueprint: 'ccna-v1.1', primaryDomain: '6' },
   { slug: 'ccna-v2-0-mock-1', title: 'CCNA 200-301 v2.0 mock exam 1', track: 'ccna', kind: 'mock', targetItems: 80, estimatedMinutes: 120, blueprint: 'ccna-v2.0', domainCounts: { '1': 20, '2': 20, '3': 16, '4': 16, '5': 8 } },
   { slug: 'ccna-v2-0-mock-2', title: 'CCNA 200-301 v2.0 mock exam 2', track: 'ccna', kind: 'mock', targetItems: 80, estimatedMinutes: 120, blueprint: 'ccna-v2.0', domainCounts: { '1': 20, '2': 20, '3': 16, '4': 16, '5': 8 } },
+  { slug: 'ccna-v2-0-mock-3', title: 'CCNA 200-301 v2.0 mock exam 3', track: 'ccna', kind: 'mock', targetItems: 80, estimatedMinutes: 120, blueprint: 'ccna-v2.0', domainCounts: { '1': 20, '2': 20, '3': 16, '4': 16, '5': 8 } },
+  { slug: 'ccna-v2-0-mock-4', title: 'CCNA 200-301 v2.0 mock exam 4', track: 'ccna', kind: 'mock', targetItems: 80, estimatedMinutes: 120, blueprint: 'ccna-v2.0', domainCounts: { '1': 20, '2': 20, '3': 16, '4': 16, '5': 8 } },
   { slug: 'ccna-v2-0-domain-1', title: 'CCNA 200-301 v2.0: Network infrastructure and connectivity', track: 'ccna', kind: 'domain', targetItems: 20, estimatedMinutes: 30, blueprint: 'ccna-v2.0', primaryDomain: '1' },
   { slug: 'ccna-v2-0-domain-2', title: 'CCNA 200-301 v2.0: Switching and network access', track: 'ccna', kind: 'domain', targetItems: 20, estimatedMinutes: 30, blueprint: 'ccna-v2.0', primaryDomain: '2' },
   { slug: 'ccna-v2-0-domain-3', title: 'CCNA 200-301 v2.0: IP routing', track: 'ccna', kind: 'domain', targetItems: 20, estimatedMinutes: 30, blueprint: 'ccna-v2.0', primaryDomain: '3' },
@@ -238,7 +240,11 @@ export const TARGET_SETS: TargetSetSpec[] = [
   { slug: 'ccst-networking-domain-4', title: 'CCST Networking: Infrastructure', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
   { slug: 'ccst-networking-domain-5', title: 'CCST Networking: Diagnosing problems and security', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
   { slug: 'ccst-networking-mock-1', title: 'CCST Networking (100-150) mock exam 1', track: 'ccst', kind: 'mock', targetItems: 50, estimatedMinutes: 60 },
+  { slug: 'topic-wireless-rf', title: 'Wireless RF, channels, and CAPWAP', track: 'topic', kind: 'drill', targetItems: 15, estimatedMinutes: 20 },
+  { slug: 'topic-wan-vpn-qos', title: 'WAN, GRE/IPsec VPNs, and QoS', track: 'topic', kind: 'drill', targetItems: 15, estimatedMinutes: 20 },
+  { slug: 'skills-ospf-fhrp', title: 'OSPF and HSRP redundancy', track: 'skills', kind: 'skills', targetItems: 5, estimatedMinutes: 30 },
+  { slug: 'troubleshoot-fhrp-wan', title: 'HSRP failover and GRE/WAN fault', track: 'troubleshooting', kind: 'case', targetItems: 5, estimatedMinutes: 25 },
 ];
 
-export const TARGET_SET_COUNT = 55;
-export const TARGET_ITEM_COUNT = 1100;
+export const TARGET_SET_COUNT = 61;
+export const TARGET_ITEM_COUNT = 1300;
