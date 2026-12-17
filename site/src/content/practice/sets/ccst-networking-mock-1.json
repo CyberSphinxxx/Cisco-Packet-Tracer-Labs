@@ -1,0 +1,1703 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccst-networking-mock-1",
+  "slug": "ccst-networking-mock-1",
+  "title": "CCST Networking (100-150) mock exam 1",
+  "description": "Full-length 50-item CCST Networking (100-150) mock examination covering standards, addressing, media, switching/routing infrastructure, and security.",
+  "track": "ccst",
+  "kind": "mock",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 60,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
+  "sources": {
+    "cisco-ccst": {
+      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    },
+    "rfc1122": {
+      "title": "RFC 1122 Requirements for Internet Hosts",
+      "url": "https://www.rfc-editor.org/info/rfc1122"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0008",
+    "PTL-0014",
+    "PTL-0015",
+    "PTL-0020",
+    "PTL-0038"
+  ],
+  "relatedToolSlugs": [
+    "ipv4-subnet-calculator",
+    "tcp-udp-port-reference",
+    "routing-table-lpm-simulator"
+  ],
+  "items": [
+    {
+      "id": "ccstm1-01",
+      "type": "single",
+      "prompt": "A small branch deploys one switch, one firewall/router, and two ceiling access points. Which device maintains a MAC address forwarding table per VLAN?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Layer 2 switches track learned source MAC addresses per VLAN.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Router"
+        },
+        {
+          "id": "b",
+          "text": "Layer 2 Switch"
+        },
+        {
+          "id": "c",
+          "text": "Patch panel"
+        },
+        {
+          "id": "d",
+          "text": "CSU/DSU"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-02",
+      "type": "single",
+      "prompt": "Which TCP/IP application transfers files encrypted inside an SSH tunnel rather than clear text?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "SFTP (SSH File Transfer Protocol) encrypts both control credentials and payload over TCP 22.",
+      "options": [
+        {
+          "id": "a",
+          "text": "FTP"
+        },
+        {
+          "id": "b",
+          "text": "TFTP"
+        },
+        {
+          "id": "c",
+          "text": "SFTP"
+        },
+        {
+          "id": "d",
+          "text": "HTTP"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccstm1-03",
+      "type": "single",
+      "prompt": "What header value prevents an IPv4 packet caught inside a temporary routing loop from circling forever?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Every router decrements TTL by 1 and drops the packet with ICMP Time Exceeded once TTL reaches 0.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Window Size"
+        },
+        {
+          "id": "b",
+          "text": "Time to Live (TTL)"
+        },
+        {
+          "id": "c",
+          "text": "Source Port"
+        },
+        {
+          "id": "d",
+          "text": "Header Checksum"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-04",
+      "type": "input",
+      "prompt": "Enter the standard TCP destination port used by HTTPS encrypted web traffic.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "HTTPS defaults to TCP port 443.",
+      "answer": {
+        "format": "integer",
+        "value": "443"
+      }
+    },
+    {
+      "id": "ccstm1-05",
+      "type": "single",
+      "prompt": "In Ethernet framing, which destination MAC value tells every host in the VLAN to inspect the incoming ARP request?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "All-ones `ff:ff:ff:ff:ff:ff` is the Ethernet Layer 2 broadcast MAC address.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`00:00:00:00:00:00`"
+        },
+        {
+          "id": "b",
+          "text": "`ff:ff:ff:ff:ff:ff`"
+        },
+        {
+          "id": "c",
+          "text": "`01:00:5e:00:00:05`"
+        },
+        {
+          "id": "d",
+          "text": "`fe:80:00:00:00:01`"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-06",
+      "type": "single",
+      "prompt": "Which cloud service model supplies virtual networks, storage volumes, and raw Linux/Windows VMs while customers manage the guest OS and patches?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Infrastructure as a Service (IaaS) abstracts physical hardware while leaving OS/runtime management to the tenant.",
+      "options": [
+        {
+          "id": "a",
+          "text": "SaaS"
+        },
+        {
+          "id": "b",
+          "text": "PaaS"
+        },
+        {
+          "id": "c",
+          "text": "IaaS"
+        },
+        {
+          "id": "d",
+          "text": "NAC"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccstm1-07",
+      "type": "matching",
+      "prompt": "Match each protocol to whether it uses TCP, UDP, or operates directly without a Layer 4 TCP/UDP port.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "ICMP runs on IP directly, SMTP uses TCP, NTP uses UDP, and ARP sits beneath IP at Layer 2.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "ICMP Ping"
+        },
+        {
+          "id": "l2",
+          "text": "SMTP Mail Delivery"
+        },
+        {
+          "id": "l3",
+          "text": "NTP Clock Sync"
+        },
+        {
+          "id": "l4",
+          "text": "ARP Resolution"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "TCP (Port 25 / 587)"
+        },
+        {
+          "id": "r2",
+          "text": "UDP (Port 123)"
+        },
+        {
+          "id": "r3",
+          "text": "Layer 2 / Ethernet Type 0x0806"
+        },
+        {
+          "id": "r4",
+          "text": "No TCP or UDP port (IP Protocol 1)"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccstm1-08",
+      "type": "single",
+      "prompt": "What differentiates `2.4 GHz` Wi-Fi Channel 11 from Channel 6 in terms of overlap?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Channels 1, 6, and 11 provide clean non-overlapping 20 MHz allocations in North America.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non-overlapping 20 MHz channels spaced 25 MHz apart"
+        },
+        {
+          "id": "b",
+          "text": "They share 80% of the same frequencies"
+        },
+        {
+          "id": "c",
+          "text": "Channel 11 is 5 GHz only"
+        },
+        {
+          "id": "d",
+          "text": "Channel 6 is illegal indoors"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-09",
+      "type": "single",
+      "prompt": "A technician calculates `192.168.12.64/26`. What is the very first usable host IP inside this block?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`.64` is the network ID, `.65` is the first host, `.126` is the last host, `.127` is broadcast.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`192.168.12.64`"
+        },
+        {
+          "id": "b",
+          "text": "`192.168.12.65`"
+        },
+        {
+          "id": "c",
+          "text": "`192.168.12.126`"
+        },
+        {
+          "id": "d",
+          "text": "`192.168.12.127`"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ]
+    },
+    {
+      "id": "ccstm1-10",
+      "type": "input",
+      "prompt": "Enter the highest usable IPv4 host address inside subnet `10.0.5.0/28`.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Block size 16 makes `10.0.5.15` broadcast and `10.0.5.14` the last usable host.",
+      "answer": {
+        "format": "ipv4",
+        "value": "10.0.5.14"
+      }
+    },
+    {
+      "id": "ccstm1-11",
+      "type": "single",
+      "prompt": "Why do enterprise engineers deploy `/30` (`255.255.255.252`) subnets on dedicated router-to-router serial or point-to-point links?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Each `/30` offers 2^2 - 2 = 2 host addresses, fitting a two-router link tightly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Provides exactly 2 usable host IPs without wasting larger blocks"
+        },
+        {
+          "id": "b",
+          "text": "Allows 254 routers on one link"
+        },
+        {
+          "id": "c",
+          "text": "Disables OSPF hellos"
+        },
+        {
+          "id": "d",
+          "text": "Provides 64 hosts"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-12",
+      "type": "single",
+      "prompt": "Which binary string represents the decimal octet `240` inside mask `255.255.255.240`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "128 + 64 + 32 + 16 = 240 (`11110000`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "`11100000`"
+        },
+        {
+          "id": "b",
+          "text": "`11110000`"
+        },
+        {
+          "id": "c",
+          "text": "`11111000`"
+        },
+        {
+          "id": "d",
+          "text": "`11000000`"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedToolSlugs": [
+        "binary-to-dotted-decimal"
+      ]
+    },
+    {
+      "id": "ccstm1-13",
+      "type": "single",
+      "prompt": "Identify the IPv6 address type assigned automatically on every IPv6-capable interface starting with `fe80::`.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Every active IPv6 interface builds a `fe80::/10` link-local address for local Neighbor Discovery and next hops.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unique Local Unicast"
+        },
+        {
+          "id": "b",
+          "text": "Global Unicast"
+        },
+        {
+          "id": "c",
+          "text": "Link-Local Unicast"
+        },
+        {
+          "id": "d",
+          "text": "Anycast"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccstm1-14",
+      "type": "input",
+      "prompt": "Expand the abbreviated IPv6 address `2001:db8:5::1` into full 8-hextet, zero-padded notation.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Restore the 4 omitted zero groups and pad every hextet to 4 hexadecimal digits.",
+      "answer": {
+        "format": "ipv6",
+        "value": "2001:0db8:0005:0000:0000:0000:0000:0001"
+      }
+    },
+    {
+      "id": "ccstm1-15",
+      "type": "single",
+      "prompt": "What happens to a dual-stack Windows laptop when IPv6 DNS/web connectivity works on campus but IPv4 fails?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Dual-stack hosts maintain separate IPv4 and IPv6 routing, neighbor/ARP, and address tables.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both stacks run independently; IPv6 routes cleanly even if IPv4 DHCP/gateway breaks"
+        },
+        {
+          "id": "b",
+          "text": "The laptop permanently deletes its MAC address"
+        },
+        {
+          "id": "c",
+          "text": "IPv6 automatically wraps inside ARP frames"
+        },
+        {
+          "id": "d",
+          "text": "The NIC shuts down Ethernet power"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-16",
+      "type": "single",
+      "prompt": "Which public DNS record type resolves an IPv4 IP back to its canonical domain name (`in-addr.arpa`)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "PTR (Pointer) records enable reverse IP-to-hostname lookups.",
+      "options": [
+        {
+          "id": "a",
+          "text": "CNAME"
+        },
+        {
+          "id": "b",
+          "text": "PTR"
+        },
+        {
+          "id": "c",
+          "text": "TXT"
+        },
+        {
+          "id": "d",
+          "text": "SRV"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-17",
+      "type": "single",
+      "prompt": "A workstation has `192.168.50.33/27` (`255.255.255.224`). Can it communicate at Layer 2 directly with `192.168.50.60/27` without crossing a router?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "In `/27` (block size 32), `.33` and `.60` both sit inside `192.168.50.32/27`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, both reside in `192.168.50.32/27` (`.33`\u2013`.62`)"
+        },
+        {
+          "id": "b",
+          "text": "No, `.60` lies in the next subnet"
+        },
+        {
+          "id": "c",
+          "text": "Only if STP is turned off"
+        },
+        {
+          "id": "d",
+          "text": "Only over a WAN link"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-18",
+      "type": "single",
+      "prompt": "How many bits make up an entire IPv6 address versus an IPv4 address?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "IPv6 expands addressing from 32 bits (IPv4) to 128 bits.",
+      "options": [
+        {
+          "id": "a",
+          "text": "64 bits vs 32 bits"
+        },
+        {
+          "id": "b",
+          "text": "128 bits vs 32 bits"
+        },
+        {
+          "id": "c",
+          "text": "48 bits vs 32 bits"
+        },
+        {
+          "id": "d",
+          "text": "256 bits vs 64 bits"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-19",
+      "type": "multi",
+      "prompt": "Which TWO characteristics describe Cat 6A twisted-pair Ethernet cabling? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Cat 6A is rated for 500 MHz bandwidth supporting 10 Gbps at full 100-meter runs.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Supports 10GBASE-T up to 100 meters"
+        },
+        {
+          "id": "b",
+          "text": "Uses tighter pair twists/internal spline to suppress alien crosstalk"
+        },
+        {
+          "id": "c",
+          "text": "Immune to bends smaller than 1 kilometer"
+        },
+        {
+          "id": "d",
+          "text": "Requires glass LC fusion splices"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "ccstm1-20",
+      "type": "single",
+      "prompt": "When a fiber SFP transceiver says `1000BASE-LX`, what light wavelength and primary cable does it pair with?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`1000BASE-LX` uses 1310nm long-wavelength optics across single-mode fiber up to 5 km+.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Short-wave 850nm MMF"
+        },
+        {
+          "id": "b",
+          "text": "Long-wave 1310nm laser optimized for SMF"
+        },
+        {
+          "id": "c",
+          "text": "Copper UTP 100m"
+        },
+        {
+          "id": "d",
+          "text": "Infrared 2.4 GHz"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-21",
+      "type": "single",
+      "prompt": "What tool allows a technician to locate which unlabeled wall jack terminates onto a dead switch closet patch port?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "A tone generator injects an audible signal onto the pair so the probe traces the matching patch cable.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Crimper"
+        },
+        {
+          "id": "b",
+          "text": "Tone generator and inductive probe"
+        },
+        {
+          "id": "c",
+          "text": "TDR optical splicer"
+        },
+        {
+          "id": "d",
+          "text": "Serial console DB9"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-22",
+      "type": "single",
+      "prompt": "A desktop boots inside an engineering lab with no Ethernet link LED lit on the wall jack or NIC. Which OSI layer should be checked first?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Missing physical link LEDs indicate a Layer 1 issue (unplugged cord, damaged pin, disabled/dead switchport).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer 7 Application"
+        },
+        {
+          "id": "b",
+          "text": "Layer 4 Transport"
+        },
+        {
+          "id": "c",
+          "text": "Layer 3 Network"
+        },
+        {
+          "id": "d",
+          "text": "Layer 1 Physical"
+        }
+      ],
+      "answer": {
+        "optionId": "d"
+      }
+    },
+    {
+      "id": "ccstm1-23",
+      "type": "single",
+      "prompt": "Which command on macOS/Linux queries a specific DNS resolver (`198.51.100.53`) for MX or A records cleanly?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`dig` (or `nslookup`) specifies target DNS servers cleanly for query diagnostics.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`dig @198.51.100.53 example.com`"
+        },
+        {
+          "id": "b",
+          "text": "`arp -a`"
+        },
+        {
+          "id": "c",
+          "text": "`show ip route`"
+        },
+        {
+          "id": "d",
+          "text": "`traceroute -T`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-24",
+      "type": "single",
+      "prompt": "Which type of Ethernet patch cord swaps pins 1/2 with 3/6 at opposite RJ-45 plugs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Crossover cables wire T568A on one plug and T568B on the other to connect TX-to-RX on legacy PHYs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Straight-through cable"
+        },
+        {
+          "id": "b",
+          "text": "Crossover cable"
+        },
+        {
+          "id": "c",
+          "text": "Rollover console cable"
+        },
+        {
+          "id": "d",
+          "text": "Loopback plug"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-25",
+      "type": "single",
+      "prompt": "Why are rollover serial console cables plugged into Cisco router CONSOLE ports instead of Ethernet LAN ports?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Console serial ports allow initial device provisioning regardless of LAN state.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gives direct out-of-band CLI management access even before IPs or VLANs are configured"
+        },
+        {
+          "id": "b",
+          "text": "Provides PoE power to laptops"
+        },
+        {
+          "id": "c",
+          "text": "Accelerates BGP convergence"
+        },
+        {
+          "id": "d",
+          "text": "Broadcasts DHCP leases"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-26",
+      "type": "single",
+      "prompt": "What is a major risk of connecting an unauthorized personal Wi-Fi router backwards into a corporate wall jack via its LAN ports?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Consumer routers run active DHCP servers on their LAN ports, disrupting local client addressing.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Introduces a rogue DHCP server that hands wrong gateways/DNS to coworkers"
+        },
+        {
+          "id": "b",
+          "text": "Encrypts all corporate fiber trunks"
+        },
+        {
+          "id": "c",
+          "text": "Fixes VLAN native mismatches automatically"
+        },
+        {
+          "id": "d",
+          "text": "Extends Cat 5e distance to 300 meters"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-27",
+      "type": "single",
+      "prompt": "What Catalyst switch feature automatically filters traffic by VLAN ID inside Ethernet headers?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "VLANs segment broadcast domains logically across shared physical switch hardware.",
+      "options": [
+        {
+          "id": "a",
+          "text": "MAC filtering"
+        },
+        {
+          "id": "b",
+          "text": "VLAN segmentation (IEEE 802.1Q)"
+        },
+        {
+          "id": "c",
+          "text": "NAT Overload"
+        },
+        {
+          "id": "d",
+          "text": "ARP proxy"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-28",
+      "type": "single",
+      "prompt": "If an access switchport is assigned to VLAN 20 while its connected printer expects VLAN 10, how does that affect local traffic?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Mismatched access VLANs place hosts into the wrong broadcast domain and IP subnet.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The printer sits in VLAN 20 broadcast domain and misses VLAN 10 broadcasts/DHCP pools"
+        },
+        {
+          "id": "b",
+          "text": "Both VLANs merge into VLAN 1"
+        },
+        {
+          "id": "c",
+          "text": "STP disables the whole switch"
+        },
+        {
+          "id": "d",
+          "text": "The printer switches to IPv6"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0009"
+      ]
+    },
+    {
+      "id": "ccstm1-29",
+      "type": "single",
+      "prompt": "What distinguishes a Router-on-a-Stick gateway interface from a dedicated Layer 2 switch access link?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Subinterfaces enable one physical router trunk link to route across multiple VLAN gateways.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Subinterfaces (`Gi0/0.10`, `Gi0/0.20`) tag multiple VLANs over a single 802.1Q trunk cable"
+        },
+        {
+          "id": "b",
+          "text": "Only coaxial links support subinterfaces"
+        },
+        {
+          "id": "c",
+          "text": "Routers strip IP headers completely"
+        },
+        {
+          "id": "d",
+          "text": "Access links tag every VLAN"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0015"
+      ]
+    },
+    {
+      "id": "ccstm1-30",
+      "type": "single",
+      "prompt": "Examine the partial routing table. Where will packets bound for `172.16.80.14` exit next?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`0.0.0.0/0` acts as gateway of last resort when no specific prefix matches `172.16.80.14`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Via `10.0.0.2` (`Gi0/0`)"
+        },
+        {
+          "id": "b",
+          "text": "Via `198.51.100.1` (`Gi0/1`)"
+        },
+        {
+          "id": "c",
+          "text": "Dropped with no route"
+        },
+        {
+          "id": "d",
+          "text": "Loopback0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "exhibit": {
+        "kind": "code",
+        "title": "Branch Router RIB",
+        "text": "C    192.168.10.0/24 is directly connected, Gi0/2\nO    198.51.100.0/24 [110/20] via 198.51.100.1, Gi0/1\nS*   0.0.0.0/0 [1/0] via 10.0.0.2, Gi0/0"
+      }
+    },
+    {
+      "id": "ccstm1-31",
+      "type": "single",
+      "prompt": "Why do switches build dynamic MAC tables with an aging timer (default 300 seconds)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "300-second CAM aging frees table memory and adapts when hosts relocate.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Removes stale entries when laptops unplug or move to another port"
+        },
+        {
+          "id": "b",
+          "text": "Resets IP addresses every 5 minutes"
+        },
+        {
+          "id": "c",
+          "text": "Forces hourly router reboots"
+        },
+        {
+          "id": "d",
+          "text": "Purges static ACLs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-32",
+      "type": "single",
+      "prompt": "What happens when two neighboring switches configure mismatched Native VLAN IDs (VLAN 1 vs VLAN 99) across a trunk?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Untagged frames enter the wrong VLAN on the remote switch, causing security leaks and STP loops.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Untagged traffic leaks across VLANs and CDP logs Native VLAN mismatch warnings"
+        },
+        {
+          "id": "b",
+          "text": "EtherChannel doubles its bandwidth"
+        },
+        {
+          "id": "c",
+          "text": "IPv6 routing takes over"
+        },
+        {
+          "id": "d",
+          "text": "DHCP Snooping stops"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0050"
+      ]
+    },
+    {
+      "id": "ccstm1-33",
+      "type": "single",
+      "prompt": "Which wireless security mode uses an enterprise RADIUS server (`802.1X`) so every employee signs in with individual credentials rather than one shared passphrase?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Enterprise mode authenticates unique per-user sessions via RADIUS (`802.1X/EAP`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "WEP"
+        },
+        {
+          "id": "b",
+          "text": "WPA2/WPA3-Personal (PSK)"
+        },
+        {
+          "id": "c",
+          "text": "WPA2/WPA3-Enterprise"
+        },
+        {
+          "id": "d",
+          "text": "Open Captive Portal"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccstm1-34",
+      "type": "single",
+      "prompt": "Which type of firewall filters traffic solely by checking static IP, protocol, and port per individual packet without tracking return session state?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Standard/extended ACLs evaluate each packet independently without dynamic state tables.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stateful inspection firewall"
+        },
+        {
+          "id": "b",
+          "text": "Stateless packet-filtering ACL"
+        },
+        {
+          "id": "c",
+          "text": "Next-gen application proxy"
+        },
+        {
+          "id": "d",
+          "text": "IDS sensor only"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-35",
+      "type": "single",
+      "prompt": "When helping a remote employee who cannot sign into a corporate VPN, which test proves their local home ISP internet path actually reaches external IP hosts?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Testing reachability to a public numeric IP isolates home ISP connectivity from VPN/DNS issues.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ping 1.1.1.1` or `ping 8.8.8.8`"
+        },
+        {
+          "id": "b",
+          "text": "`show vlan brief`"
+        },
+        {
+          "id": "c",
+          "text": "`ipconfig /release`"
+        },
+        {
+          "id": "d",
+          "text": "`arp -a`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-36",
+      "type": "ordering",
+      "prompt": "Order the frames/packets as a workstation sends its first HTTP request to an off-subnet web server (assuming ARP for gateway is already cached).",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "DNS resolves IP -> Workstation frames to gateway MAC -> Router swaps L2 headers per hop -> Server responds.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "Browser sends TCP SYN framed to gateway MAC"
+        },
+        {
+          "id": "s4",
+          "text": "Web server accepts TCP handshake and responds with HTTP data"
+        },
+        {
+          "id": "s3",
+          "text": "Router removes L2 header, routes packet via RIB, builds next-hop L2 frame"
+        },
+        {
+          "id": "s1",
+          "text": "Workstation resolves server IP via DNS"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "ccstm1-37",
+      "type": "matching",
+      "prompt": "Match each security attack vector to its matching Layer 2 or user defense.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Matching defenses stops phishing, rogue DHCP, ARP spoofing, and DTP hopping cleanly.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Phishing stolen login password"
+        },
+        {
+          "id": "l2",
+          "text": "Rogue DHCP server on wall jack"
+        },
+        {
+          "id": "l3",
+          "text": "Forged ARP cache poisoning"
+        },
+        {
+          "id": "l4",
+          "text": "Switch trunk VLAN hopping"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "DHCP Snooping untrusted port drop"
+        },
+        {
+          "id": "r2",
+          "text": "Dynamic ARP Inspection (DAI)"
+        },
+        {
+          "id": "r3",
+          "text": "Explicit access ports + non-default Native VLAN"
+        },
+        {
+          "id": "r4",
+          "text": "Multi-Factor Authentication (MFA)"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccstm1-38",
+      "type": "multi",
+      "prompt": "Which TWO items appear inside `show cdp neighbors detail` when auditing directly attached Cisco neighbors? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "CDP advertises local link neighbor device ID, IP, platform model, and local/remote port IDs.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Neighbor management IPv4 address"
+        },
+        {
+          "id": "b",
+          "text": "Neighbor platform model and IOS capabilities"
+        },
+        {
+          "id": "c",
+          "text": "Full client browser cookies"
+        },
+        {
+          "id": "d",
+          "text": "Remote WAN BGP AS numbers across the Internet"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      },
+      "relatedLabIds": [
+        "PTL-0024"
+      ]
+    },
+    {
+      "id": "ccstm1-39",
+      "type": "single",
+      "prompt": "On a switch CLI, which privilege level mode prompt (`Switch#` vs `Switch>`) allows running `show running-config` and saving flash configs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Privileged EXEC (`#`) grants inspection and save commands (`write memory` / `copy run start`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "User EXEC (`Switch>`)"
+        },
+        {
+          "id": "b",
+          "text": "Privileged EXEC (`Switch#`)"
+        },
+        {
+          "id": "c",
+          "text": "ROMMON (`rommon 1>`)"
+        },
+        {
+          "id": "d",
+          "text": "Interface config (`Switch(config-if)#`)"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-40",
+      "type": "single",
+      "prompt": "What command safely exits global configuration back to Privileged EXEC mode in one step from any deep sub-mode (`config-if`, `config-router`)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`end` or `Ctrl+Z` jumps directly back to Privileged EXEC (`#`), whereas `exit` climbs one level.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`exit`"
+        },
+        {
+          "id": "b",
+          "text": "`end` (or `Ctrl+Z`)"
+        },
+        {
+          "id": "c",
+          "text": "`reload`"
+        },
+        {
+          "id": "d",
+          "text": "`no shutdown`"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-41",
+      "type": "single",
+      "prompt": "Why should technicians disable unused Ethernet wall jacks (`shutdown` + parking VLAN) in public lobbies?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Shutting down unused access ports blocks physical plug-in threats.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prevents strangers from plugging laptops or rogue APs directly into production VLANs"
+        },
+        {
+          "id": "b",
+          "text": "Saves switch power cords completely"
+        },
+        {
+          "id": "c",
+          "text": "Allows Telnet logins"
+        },
+        {
+          "id": "d",
+          "text": "Improves optical fiber distance"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-42",
+      "type": "single",
+      "prompt": "What happens when an engineer assigns two different workstations the exact same static IPv4 address on one VLAN?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Competing ARP replies bounce traffic unpredictably between the two conflicting MACs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ARP conflicts cause intermittent packet drops and duplicate IP warnings on both PCs"
+        },
+        {
+          "id": "b",
+          "text": "Switch automatically doubles bandwidth to both hosts"
+        },
+        {
+          "id": "c",
+          "text": "OSPF balances packets 50/50"
+        },
+        {
+          "id": "d",
+          "text": "Both hosts receive extra DNS names"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-43",
+      "type": "single",
+      "prompt": "A user reports extreme slowness copying large backups to a branch NAS (`packet loss 18%`, `input errors rising` on `Gi0/1`). Which tool isolates a kinked patch cable fastest?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Rising CRC/input errors on an interface combined with physical cable testing isolates bad copper cables.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cable tester / TDR diagnostic + inspecting `show interfaces Gi0/1` CRC/input errors"
+        },
+        {
+          "id": "b",
+          "text": "Changing OSPF reference bandwidth"
+        },
+        {
+          "id": "c",
+          "text": "Editing DNS MX records"
+        },
+        {
+          "id": "d",
+          "text": "Clearing browser cache"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-44",
+      "type": "single",
+      "prompt": "Why does DNS caching (TTL) cause an updated website A record to take minutes or hours before all remote branch users see the new IP?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Recursive resolvers honor record TTLs before re-querying authoritative servers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resolvers and clients reuse cached old records until the DNS TTL countdown reaches zero"
+        },
+        {
+          "id": "b",
+          "text": "Ethernet hubs store DNS indefinitely"
+        },
+        {
+          "id": "c",
+          "text": "SSH blocks DNS refreshes"
+        },
+        {
+          "id": "d",
+          "text": "TCP requires 24-hour timeouts"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-45",
+      "type": "single",
+      "prompt": "Which backup mechanism ensures a broken Cisco IOS configuration can be copied back rapidly after a switch replacement?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Off-box configuration backups speed up hardware replacement.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storing tested text configs on a secure internal backup server/repo (`TFTP/SCP` in isolated lab)"
+        },
+        {
+          "id": "b",
+          "text": "Keeping configs strictly in RAM running-config only"
+        },
+        {
+          "id": "c",
+          "text": "Deleting `startup-config` weekly"
+        },
+        {
+          "id": "d",
+          "text": "Leaving default passwords everywhere"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-46",
+      "type": "single",
+      "prompt": "In a helpdesk escalation ticket, which note provides the cleanest reproduction baseline for Level 2 engineers?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Objective tests, affected scope, and timestamps avoid repeating basic checks.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exact source/dest IPs, symptom timestamps, `ipconfig`/`ping`/`tracert` outputs, and scope (1 user vs whole VLAN)"
+        },
+        {
+          "id": "b",
+          "text": "Only writing `Internet slow since morning`"
+        },
+        {
+          "id": "c",
+          "text": "Deleting router logs before escalating"
+        },
+        {
+          "id": "d",
+          "text": "Rebooting core switches without logging in"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-47",
+      "type": "single",
+      "prompt": "Which administrative protocol sends encrypted command-line keystrokes across untrusted networks instead of plaintext?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "SSHv2 encrypts interactive terminal management end-to-end.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Telnet"
+        },
+        {
+          "id": "b",
+          "text": "SSHv2"
+        },
+        {
+          "id": "c",
+          "text": "HTTP"
+        },
+        {
+          "id": "d",
+          "text": "SNMPv1"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-48",
+      "type": "single",
+      "prompt": "What does an ICMP `Destination Host Unreachable` reply from `192.168.1.1` indicate when pinging `192.168.1.99`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Routers return Destination Host Unreachable when ARP fails locally or Destination Net Unreachable if no RIB match exists.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No host answered ARP on that subnet, or the router has no route to reach that host"
+        },
+        {
+          "id": "b",
+          "text": "TCP port 443 is encrypted"
+        },
+        {
+          "id": "c",
+          "text": "DNS name is cached locally"
+        },
+        {
+          "id": "d",
+          "text": "Switch trunking succeeded"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccstm1-49",
+      "type": "single",
+      "prompt": "When adding an Access Control List onto a router interface, what implicit rule sits invisibly at the very bottom of every Cisco ACL?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Every Cisco IPv4 ACL ends with an implicit `deny any`, dropping unmatched packets unless explicitly permitted.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`permit ip any any`"
+        },
+        {
+          "id": "b",
+          "text": "`deny ip any any`"
+        },
+        {
+          "id": "c",
+          "text": "`permit icmp any any`"
+        },
+        {
+          "id": "d",
+          "text": "`deny tcp any any eq 80`"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccstm1-50",
+      "type": "single",
+      "prompt": "Which action ensures a Cisco router retains newly configured static routes and SSH keys after a building power loss?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Running changes stay in volatile RAM until committed to NVRAM `startup-config`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saving `copy running-config startup-config` (or `write memory`)"
+        },
+        {
+          "id": "b",
+          "text": "Pressing `Ctrl+C` in User EXEC"
+        },
+        {
+          "id": "c",
+          "text": "Configuring `no ip domain-lookup` only"
+        },
+        {
+          "id": "d",
+          "text": "Running `show ip route`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

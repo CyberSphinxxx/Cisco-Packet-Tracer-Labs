@@ -100,6 +100,18 @@ export const TRACK_META: Record<QuizTrack, { label: string; shortLabel: string; 
     description: 'Separately versioned v1.1 and v2.0 full mock exams and domain assessments.',
     route: '/practice/ccna/',
   },
+  ccst: {
+    label: 'CCST Networking (100-150)',
+    shortLabel: 'CCST',
+    description: 'Entry-level five-domain certification drills and 50-item mock exam aligned to Cisco CCST 100-150.',
+    route: '/practice/ccst/',
+  },
+  'network-plus': {
+    label: 'CompTIA Network+ (N10-009)',
+    shortLabel: 'Network+',
+    description: 'Vendor-neutral five-domain assessments and 60-item mock exam aligned to N10-009 objectives.',
+    route: '/practice/network-plus/',
+  },
   course: {
     label: 'Course tracks',
     shortLabel: 'Courses',
@@ -220,7 +232,13 @@ export const TARGET_SETS: TargetSetSpec[] = [
   { slug: 'troubleshoot-dhcp', title: 'DHCP relay or exhaustion', track: 'troubleshooting', kind: 'case', targetItems: 5, estimatedMinutes: 25 },
   { slug: 'troubleshoot-dns-nat', title: 'DNS or NAT failure', track: 'troubleshooting', kind: 'case', targetItems: 5, estimatedMinutes: 25 },
   { slug: 'troubleshoot-acl-port', title: 'ACL or port security fault', track: 'troubleshooting', kind: 'case', targetItems: 5, estimatedMinutes: 25 },
+  { slug: 'ccst-networking-domain-1', title: 'CCST Networking: Standards and concepts', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
+  { slug: 'ccst-networking-domain-2', title: 'CCST Networking: Addressing and subnet formats', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
+  { slug: 'ccst-networking-domain-3', title: 'CCST Networking: Endpoints and media types', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
+  { slug: 'ccst-networking-domain-4', title: 'CCST Networking: Infrastructure', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
+  { slug: 'ccst-networking-domain-5', title: 'CCST Networking: Diagnosing problems and security', track: 'ccst', kind: 'domain', targetItems: 20, estimatedMinutes: 25 },
+  { slug: 'ccst-networking-mock-1', title: 'CCST Networking (100-150) mock exam 1', track: 'ccst', kind: 'mock', targetItems: 50, estimatedMinutes: 60 },
 ];
 
-export const TARGET_SET_COUNT = 49;
-export const TARGET_ITEM_COUNT = 950;
+export const TARGET_SET_COUNT = 55;
+export const TARGET_ITEM_COUNT = 1100;

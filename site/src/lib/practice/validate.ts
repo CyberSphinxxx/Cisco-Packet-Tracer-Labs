@@ -196,7 +196,7 @@ export function validateSet(raw: unknown, opts: ValidateSetOptions = {}): Valida
   checkText(set.description, 'description', issues);
   checkText(set.provenance, 'provenance', issues);
 
-  if (!['ccna', 'course', 'topic', 'skills', 'troubleshooting'].includes(set.track)) {
+  if (!['ccna', 'ccst', 'network-plus', 'course', 'topic', 'skills', 'troubleshooting'].includes(set.track)) {
     issues.push({ level: 'error', path: 'track', message: `Invalid track "${String(set.track)}".` });
   }
   if (!['mock', 'domain', 'course', 'drill', 'skills', 'case'].includes(set.kind)) {

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const ccstSets = practice.catalog.sets.filter((s) => s.track === 'ccst');
+const domainSets = ccstSets.filter((s) => s.kind === 'domain');
+const mockSets = ccstSets.filter((s) => s.kind === 'mock');
+const totalItems = ccstSets.reduce((n, s) => n + s.itemCount, 0);
+const desc = `Free Cisco CCST Networking (100-150) practice assessments (${ccstSets.length} sets, ${totalItems} items) covering standards, addressing, endpoints/media, infrastructure, and diagnostics.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'CCST Networking (100-150) Practice',
+    description: desc,
+    pathname: url('/practice/ccst/'),
+    site: policy.site,
+    items: ccstSets.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="CCST Networking (100-150) practice"
+  seoTitle="Free CCST Networking (100-150) Practice Exams | NetWaypoint"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-ccst.png')}
+  imageAlt="CCST Networking 100-150 practice assessment preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'CCST 100-150' },
+      ]}
+    />
+    <PracticeSubnav active="ccst" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">CCST Networking · 100-150</span>
+        <h1>CCST Networking practice track</h1>
+        <p class="prac-lead">
+          Five 20-item domain assessments plus a full 50-item mock exam designed for entry-level Cisco Certified Support Technician (100-150) candidates. Graded locally in your browser.
+        </p>
+      </div>
+    </header>
+
+    {mockSets.length > 0 && (
+      <section style="margin-bottom:var(--sp-6);" aria-labelledby="ccst-mocks">
+        <h2 id="ccst-mocks" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Full mock exam</h2>
+        <div class="prac-sets-grid">
+          {mockSets.map((s) => <SetCard set={s} />)}
+        </div>
+      </section>
+    )}
+
+    {domainSets.length > 0 && (
+      <section style="margin-bottom:var(--sp-6);" aria-labelledby="ccst-domains">
+        <h2 id="ccst-domains" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Domain assessments</h2>
+        <div class="prac-sets-grid">
+          {domainSets.map((s) => <SetCard set={s} />)}
+        </div>
+      </section>
+    )}
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>

@@ -34,10 +34,10 @@ describe('Practice & Guide display copy helpers', () => {
     expect(formatBlueprintLabel(null)).toBeNull();
   });
 
-  it('groups all 49 published sets across the 6 catalog groups without duplicates or omissions', () => {
+  it('groups all published sets across the catalog groups without duplicates or omissions', () => {
     const entries = repo.catalog.sets;
     const groups = groupCatalogSets(entries);
-    expect(groups).toHaveLength(6);
+    expect(groups).toHaveLength(7);
 
     const groupedSlugs = groups.flatMap((g) => g.sets.map((s) => s.slug));
     expect(groupedSlugs).toHaveLength(entries.length);

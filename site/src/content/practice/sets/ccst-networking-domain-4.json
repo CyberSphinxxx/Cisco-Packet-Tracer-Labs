@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccst-networking-domain-4",
+  "slug": "ccst-networking-domain-4",
+  "title": "CCST Networking: Infrastructure",
+  "description": "Twenty original questions covering switches, VLANs, 802.1Q trunks, STP, LACP, LPM routing, DHCP DORA, FHRP, and cloud connectivity.",
+  "track": "ccst",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
+  "sources": {
+    "cisco-ccst": {
+      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    },
+    "rfc1122": {
+      "title": "RFC 1122 Requirements for Internet Hosts",
+      "url": "https://www.rfc-editor.org/info/rfc1122"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0006",
+    "PTL-0009",
+    "PTL-0015",
+    "PTL-0032"
+  ],
+  "relatedToolSlugs": [
+    "routing-table-lpm-simulator",
+    "vlan-configuration-generator",
+    "dhcp-configuration-generator"
+  ],
+  "items": [
+    {
+      "id": "ccst4-01",
+      "type": "single",
+      "prompt": "How does a Layer 2 Ethernet switch treat an incoming broadcast frame whose destination MAC is `ff:ff:ff:ff:ff:ff`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Broadcasts flood to every port within the originating VLAN except the receiving port.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drops it cleanly at ingress"
+        },
+        {
+          "id": "b",
+          "text": "Floods it out all other active ports belonging to the same VLAN"
+        },
+        {
+          "id": "c",
+          "text": "Forwards it strictly to the router default gateway only"
+        },
+        {
+          "id": "d",
+          "text": "Sends it out every port across every VLAN indiscriminately"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst4-02",
+      "type": "single",
+      "prompt": "A switch divides twenty-four ports into VLAN 10 (Sales) and VLAN 20 (Engineering). What device function is required so hosts in VLAN 10 can reach hosts in VLAN 20?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "VLANs isolate Layer 2 broadcast domains; inter-VLAN communication requires Layer 3 routing.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer 2 hub bridging"
+        },
+        {
+          "id": "b",
+          "text": "Layer 3 routing (Router-on-a-Stick or Layer 3 switch SVI)"
+        },
+        {
+          "id": "c",
+          "text": "Replacing straight-through cables with crossover cables"
+        },
+        {
+          "id": "d",
+          "text": "Disabling STP"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedLabIds": [
+        "PTL-0015"
+      ]
+    },
+    {
+      "id": "ccst4-03",
+      "type": "single",
+      "prompt": "What standard inserts a 4-byte VLAN identifier into Ethernet frames crossing an inter-switch trunk uplink?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "IEEE 802.1Q trunking inserts a 4-byte tag carrying the 12-bit VLAN ID.",
+      "options": [
+        {
+          "id": "a",
+          "text": "IEEE 802.3af"
+        },
+        {
+          "id": "b",
+          "text": "IEEE 802.1Q"
+        },
+        {
+          "id": "c",
+          "text": "IEEE 802.11ax"
+        },
+        {
+          "id": "d",
+          "text": "RFC 1918"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst4-04",
+      "type": "single",
+      "prompt": "Inspect the switch output shown. Why is interface `Fa0/1` transmitting untagged frames on VLAN 99 while carrying VLANs 10 and 20?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Frames matching the Native VLAN traverse an 802.1Q trunk untagged unless native tagging is enabled.",
+      "options": [
+        {
+          "id": "a",
+          "text": "VLAN 99 is configured as the Native VLAN on that trunk"
+        },
+        {
+          "id": "b",
+          "text": "VLAN 99 is locked in err-disabled"
+        },
+        {
+          "id": "c",
+          "text": "DTP switched Fa0/1 to static access mode"
+        },
+        {
+          "id": "d",
+          "text": "DHCP Snooping cleared VLAN 99"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "exhibit": {
+        "kind": "code",
+        "title": "SW-1 Trunk Status",
+        "text": "Port        Mode             Encapsulation  Status        Native vlan\nFa0/1       on               802.1q         trunking      99\n\nPort        Vlans allowed on trunk\nFa0/1       10,20,99"
+      }
+    },
+    {
+      "id": "ccst4-05",
+      "type": "single",
+      "prompt": "In a redundant two-switch campus triangle, why does Spanning Tree Protocol intentionally block one redundant trunk uplink?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Without STP blocking redundant loops, Ethernet broadcasts multiply endlessly because frames have no TTL.",
+      "options": [
+        {
+          "id": "a",
+          "text": "To prevent endless Layer 2 broadcast storms and CAM table thrashing"
+        },
+        {
+          "id": "b",
+          "text": "To double switch CPU utilization"
+        },
+        {
+          "id": "c",
+          "text": "To drop all DHCP requests"
+        },
+        {
+          "id": "d",
+          "text": "To split one VLAN into multiple IP subnets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst4-06",
+      "type": "multi",
+      "prompt": "Which TWO benefits come from bundling two switch uplinks into one LACP EtherChannel (`Port-Channel1`)? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "EtherChannel combines throughput and stays loop-free under STP as one logical interface.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Higher aggregate link bandwidth across parallel cables"
+        },
+        {
+          "id": "b",
+          "text": "STP sees one logical port instead of blocking the second cable"
+        },
+        {
+          "id": "c",
+          "text": "Converts Layer 2 switches into BGP border routers"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates IP addressing on workstations"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      },
+      "relatedLabIds": [
+        "PTL-0006"
+      ]
+    },
+    {
+      "id": "ccst4-07",
+      "type": "single",
+      "prompt": "A router consults its routing table holding `10.1.0.0/16`, `10.1.2.0/24`, and `0.0.0.0/0`. For a packet targeting `10.1.2.55`, which route wins?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Routers always pick the Longest Prefix Match (`/24` beats `/16` and `/0`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "`10.1.0.0/16`"
+        },
+        {
+          "id": "b",
+          "text": "`10.1.2.0/24`"
+        },
+        {
+          "id": "c",
+          "text": "`0.0.0.0/0`"
+        },
+        {
+          "id": "d",
+          "text": "None; router floods out all interfaces"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedToolSlugs": [
+        "routing-table-lpm-simulator"
+      ]
+    },
+    {
+      "id": "ccst4-08",
+      "type": "matching",
+      "prompt": "Match each infrastructure role to the service it provides on an office network.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Relays bridge broadcast domains for DHCP, DNS maps names, gateways route off-subnet, and NTP aligns clocks.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "DHCP Relay (`ip helper-address`)"
+        },
+        {
+          "id": "l2",
+          "text": "DNS Authoritative Zone"
+        },
+        {
+          "id": "l3",
+          "text": "Default Gateway Router"
+        },
+        {
+          "id": "l4",
+          "text": "NTP Stratum Reference"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Holds domain A/AAAA/MX records for internal/external lookup"
+        },
+        {
+          "id": "r2",
+          "text": "Forwards packets leaving the local IP subnet"
+        },
+        {
+          "id": "r3",
+          "text": "Synchronizes accurate wall-clock time for switch logs"
+        },
+        {
+          "id": "r4",
+          "text": "Forwards client UDP 67 broadcasts as unicast to remote subnet DHCP server"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccst4-09",
+      "type": "single",
+      "prompt": "When deploying a centralized Enterprise WLAN using Cisco lightweight access points and a Wireless LAN Controller (WLC), what tunnels AP traffic cleanly to the controller?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "CAPWAP encapsulates control and optional data planes between lightweight APs and the WLC.",
+      "options": [
+        {
+          "id": "a",
+          "text": "CAPWAP tunnels"
+        },
+        {
+          "id": "b",
+          "text": "PPTP dial-up"
+        },
+        {
+          "id": "c",
+          "text": "CDP announcements"
+        },
+        {
+          "id": "d",
+          "text": "ARP probes"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst4-10",
+      "type": "single",
+      "prompt": "Which default gateway redundancy protocol presents one shared virtual IP and MAC address across two campus gateways so hosts recover transparently during an outage?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "FHRPs (HSRP/VRRP) keep a virtual gateway IP active on a standby router during primary failure.",
+      "options": [
+        {
+          "id": "a",
+          "text": "HSRP or VRRP"
+        },
+        {
+          "id": "b",
+          "text": "LACP"
+        },
+        {
+          "id": "c",
+          "text": "RSTP"
+        },
+        {
+          "id": "d",
+          "text": "SNMP"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0032"
+      ]
+    },
+    {
+      "id": "ccst4-11",
+      "type": "input",
+      "prompt": "On a Cisco Catalyst switch, what is the default Native VLAN ID out of the box if untouched?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Cisco switches default Native and access VLANs to VLAN 1 (recommended to change on trunks for security).",
+      "answer": {
+        "format": "integer",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ccst4-12",
+      "type": "single",
+      "prompt": "Why do administrators place a dedicated router or SVI default gateway on a subnet rather than relying on hosts to run dynamic routing protocols?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Hosts forward all remote traffic cleanly to their single configured default gateway.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Endpoints only need one simple default gateway IP instead of full WAN routing tables"
+        },
+        {
+          "id": "b",
+          "text": "PCs cannot calculate IP subnet masks"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic routing requires copper coaxial cables"
+        },
+        {
+          "id": "d",
+          "text": "Routers block all LAN ARP traffic"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst4-13",
+      "type": "single",
+      "prompt": "In Cisco IOS, what routing table code prefix marks a directly attached active interface subnet inside `show ip route`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`C` designates Connected routes (paired with `/32` `L` Local host interface routes).",
+      "options": [
+        {
+          "id": "a",
+          "text": "`O`"
+        },
+        {
+          "id": "b",
+          "text": "`S`"
+        },
+        {
+          "id": "c",
+          "text": "`C`"
+        },
+        {
+          "id": "d",
+          "text": "`D`"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccst4-14",
+      "type": "single",
+      "prompt": "What happens on a SOHO wireless router when internal PCs (`192.168.1.0/24`) browse HTTPS servers while NAT Overload (PAT) is disabled on the WAN?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Public Internet routers do not maintain routes back to private RFC 1918 LAN prefixes without NAT/PAT.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ISP core routers drop private `192.168.1.x` return traffic because RFC 1918 is unroutable on the Internet"
+        },
+        {
+          "id": "b",
+          "text": "HTTPS speeds increase by 400%"
+        },
+        {
+          "id": "c",
+          "text": "The SOHO switch converts HTTP to TFTP"
+        },
+        {
+          "id": "d",
+          "text": "Private IPs convert to IPv6 automatically"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst4-15",
+      "type": "single",
+      "prompt": "Which switch port mode should face end-user desktops and printers so they cannot negotiate unintended 802.1Q trunks?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Explicit `switchport mode access` locks edge ports to one VLAN and prevents DTP trunk attacks.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static access (`switchport mode access`)"
+        },
+        {
+          "id": "b",
+          "text": "Dynamic desirable"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic auto"
+        },
+        {
+          "id": "d",
+          "text": "Passive trunk"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst4-16",
+      "type": "ordering",
+      "prompt": "Order the four-message DHCPv4 DORA sequence between a booting laptop and a DHCP server.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "DHCP executes Discover (client broadcast) -> Offer (server proposal) -> Request -> ACK.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "DHCP Offer"
+        },
+        {
+          "id": "s4",
+          "text": "DHCP Acknowledge (ACK)"
+        },
+        {
+          "id": "s3",
+          "text": "DHCP Request"
+        },
+        {
+          "id": "s1",
+          "text": "DHCP Discover"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "ccst4-17",
+      "type": "single",
+      "prompt": "Why does a switch mark an access port running `spanning-tree portfast` directly into Forwarding on link-up?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "PortFast transitions edge ports straight to Forwarding while BPDU Guard protects against accidental switches.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Workstations do not send BPDUs, so skipping 30s Listening/Learning prevents DHCP startup timeouts"
+        },
+        {
+          "id": "b",
+          "text": "PortFast disables VLAN tags permanently"
+        },
+        {
+          "id": "c",
+          "text": "PortFast converts copper to optical"
+        },
+        {
+          "id": "d",
+          "text": "PortFast overrides ACL rules"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0018"
+      ]
+    },
+    {
+      "id": "ccst4-18",
+      "type": "single",
+      "prompt": "An organization deploys two cloud Virtual Private Clouds (VPCs) plus an on-premises branch connected via encrypted IPsec tunnels. Which architecture model is this?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Interconnecting on-premises infrastructure securely with cloud workloads creates a hybrid cloud architecture.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pure single-subnet LAN"
+        },
+        {
+          "id": "b",
+          "text": "Hybrid Cloud networking"
+        },
+        {
+          "id": "c",
+          "text": "Standalone PAN"
+        },
+        {
+          "id": "d",
+          "text": "Token Ring campus"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst4-19",
+      "type": "single",
+      "prompt": "When configuring Cisco IOS management access via SSH, why must an administrator generate RSA keys and set `ip domain-name` first?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Cisco IOS computes keypair identity from `<hostname>.<domain-name>` before enabling SSHv2.",
+      "options": [
+        {
+          "id": "a",
+          "text": "IOS requires a hostname and domain name to name and generate the asymmetric RSA host keypair"
+        },
+        {
+          "id": "b",
+          "text": "RSA keys store VLAN numbers"
+        },
+        {
+          "id": "c",
+          "text": "Domain names assign DHCP leases"
+        },
+        {
+          "id": "d",
+          "text": "SSH uses Telnet port 23 without RSA"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0004"
+      ]
+    },
+    {
+      "id": "ccst4-20",
+      "type": "single",
+      "prompt": "What command verifies whether a Cisco router interface has reached active Layer 1 (`up`) and Layer 2 (`up`) status alongside its IP address?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`show ip interface brief` gives the fastest single-table health summary of Status, Protocol, and IP.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`show ip interface brief`"
+        },
+        {
+          "id": "b",
+          "text": "`show version`"
+        },
+        {
+          "id": "c",
+          "text": "`show vlan brief`"
+        },
+        {
+          "id": "d",
+          "text": "`show flash:`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

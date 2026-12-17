@@ -79,6 +79,7 @@ describe('generated social preview cards (P18)', () => {
       'og/references.png',
       'og/practice.png',
       'og/practice-ccna.png',
+      'og/practice-ccst.png',
       'og/practice-courses.png',
       'og/practice-topics.png',
       'og/practice-skills.png',

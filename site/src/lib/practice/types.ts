@@ -1,5 +1,5 @@
 export type QuizBlueprintId = 'ccna-v1.1' | 'ccna-v2.0';
-export type QuizTrack = 'ccna' | 'course' | 'topic' | 'skills' | 'troubleshooting';
+export type QuizTrack = 'ccna' | 'ccst' | 'network-plus' | 'course' | 'topic' | 'skills' | 'troubleshooting';
 export type QuizKind = 'mock' | 'domain' | 'course' | 'drill' | 'skills' | 'case';
 export type QuizStatus = 'draft' | 'published';
 export type QuizDifficulty = 'beginner' | 'intermediate' | 'advanced';

@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccst-networking-domain-3",
+  "slug": "ccst-networking-domain-3",
+  "title": "CCST Networking: Endpoints and media types",
+  "description": "Twenty original questions on copper/fiber cabling, RJ-45/LC/Coax connectors, PoE, 2.4/5 GHz Wi-Fi channels, and OS endpoint commands.",
+  "track": "ccst",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
+  "sources": {
+    "cisco-ccst": {
+      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    },
+    "rfc1122": {
+      "title": "RFC 1122 Requirements for Internet Hosts",
+      "url": "https://www.rfc-editor.org/info/rfc1122"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0008",
+    "PTL-0035"
+  ],
+  "relatedToolSlugs": [
+    "wifi-channel-planner"
+  ],
+  "items": [
+    {
+      "id": "ccst3-01",
+      "type": "single",
+      "prompt": "A technician runs copper horizontal cabling inside a drop ceiling between an IDF closet and wall outlets 75 meters away. Which cable category meets 1000BASE-T Gigabit Ethernet cleanly within 100 meters?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Cat 5e/Cat 6 UTP supports Gigabit 1000BASE-T across the full 100-meter horizontal channel limit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Category 3 UTP"
+        },
+        {
+          "id": "b",
+          "text": "Category 5e or Category 6 UTP"
+        },
+        {
+          "id": "c",
+          "text": "RG-6 Coaxial"
+        },
+        {
+          "id": "d",
+          "text": "Single-mode fiber without transceivers"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst3-02",
+      "type": "single",
+      "prompt": "Two building MDF closets sit 900 meters apart across a campus courtyard. Which fiber type reliably spans that distance with minimal modal dispersion?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Single-mode fiber carries laser light cleanly over multi-kilometer distances beyond copper's 100m cap.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cat 6A UTP"
+        },
+        {
+          "id": "b",
+          "text": "Single-mode optical fiber (SMF)"
+        },
+        {
+          "id": "c",
+          "text": "Unshielded Cat 5e"
+        },
+        {
+          "id": "d",
+          "text": "USB 3.0 copper"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst3-03",
+      "type": "single",
+      "prompt": "What benefit does Power over Ethernet (PoE / 802.3af/at) provide when deploying ceiling-mounted wireless access points?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "PoE powers APs, IP phones, and cameras over the data cable, avoiding separate electrical drops.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Doubles maximum Ethernet cable length to 500 meters"
+        },
+        {
+          "id": "b",
+          "text": "Delivers both data and DC electrical power over one Cat 5e/6 cable"
+        },
+        {
+          "id": "c",
+          "text": "Replaces wireless encryption keys automatically"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates switch VLAN tagging"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst3-04",
+      "type": "matching",
+      "prompt": "Match each physical connector type to its network medium.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "RJ-45 terminates UTP Ethernet, LC connects fiber SFPs, F-type terminates coax, and RJ-11 carries voice lines.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "RJ-45 8P8C"
+        },
+        {
+          "id": "l2",
+          "text": "LC Duplex"
+        },
+        {
+          "id": "l3",
+          "text": "BNC / F-type"
+        },
+        {
+          "id": "l4",
+          "text": "RJ-11"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Small-form-factor optical fiber"
+        },
+        {
+          "id": "r2",
+          "text": "Coaxial RF / DOCSIS cabling"
+        },
+        {
+          "id": "r3",
+          "text": "Analog voice / legacy DSL"
+        },
+        {
+          "id": "r4",
+          "text": "Twisted-pair copper Ethernet"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccst3-05",
+      "type": "multi",
+      "prompt": "Which TWO command-line utilities confirm end-to-end ICMP reachability and show every Layer 3 hop on a Windows workstation? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`ping` sends ICMP Echo Requests and `tracert` probes intermediate hops via TTL expiration.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`ping`"
+        },
+        {
+          "id": "b",
+          "text": "`tracert`"
+        },
+        {
+          "id": "c",
+          "text": "`arp -d`"
+        },
+        {
+          "id": "d",
+          "text": "`nbtstat`"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "ccst3-06",
+      "type": "single",
+      "prompt": "While terminating a straight-through Cat 6 patch cable at both RJ-45 ends using T568B, what guarantees pins match consistently without pair splits?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Matching T568B at both ends builds a standard straight-through Ethernet patch cord.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Applying T568B pinout identically at both plugs"
+        },
+        {
+          "id": "b",
+          "text": "Using T568A on one end and T568B on the opposite end"
+        },
+        {
+          "id": "c",
+          "text": "Untwisting 10 centimeters of each pair before crimping"
+        },
+        {
+          "id": "d",
+          "text": "Omitting wires 4 and 5"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-07",
+      "type": "single",
+      "prompt": "A laptop connects cleanly to corporate Wi-Fi at 5 GHz but drops frames whenever placed near concrete walls compared to 2.4 GHz. Why?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Higher radio frequencies deliver higher throughput/less crowding but shorter obstacle penetration.",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 GHz higher frequencies attenuate faster through dense physical obstacles"
+        },
+        {
+          "id": "b",
+          "text": "5 GHz only uses half-duplex hubs"
+        },
+        {
+          "id": "c",
+          "text": "2.4 GHz runs exclusively over fiber optics"
+        },
+        {
+          "id": "d",
+          "text": "5 GHz disables DNS resolution"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-08",
+      "type": "single",
+      "prompt": "What do the two separate colors on Cat 6 STP vs UTP shielding protect against in elevator shafts?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Shielded twisted pair (STP/FTP) drains induced EMI near high-voltage motors or fluorescent fixtures.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Electromagnetic interference (EMI) and crosstalk noise"
+        },
+        {
+          "id": "b",
+          "text": "Excessive optical modal dispersion"
+        },
+        {
+          "id": "c",
+          "text": "Duplicate IPv4 DHCP leases"
+        },
+        {
+          "id": "d",
+          "text": "OSPF Router ID collisions"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-09",
+      "type": "single",
+      "prompt": "On a Windows endpoint, which command prints active IPv4 address, subnet mask, default gateway, DNS servers, and DHCP lease timestamps?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`ipconfig /all` outputs full adapter addressing, MAC address, DNS, and DHCP lease details.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /all`"
+        },
+        {
+          "id": "b",
+          "text": "`netstat -i`"
+        },
+        {
+          "id": "c",
+          "text": "`route -f`"
+        },
+        {
+          "id": "d",
+          "text": "`hostname`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-10",
+      "type": "single",
+      "prompt": "What physical phenomenon limits horizontal copper UTP Ethernet links strictly to 100 meters (90m solid + 10m patch)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Signal attenuation and pair crosstalk reduce reliable symbol decoding past 100 meters.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Signal attenuation and timing delays degrade SNR beyond 100m"
+        },
+        {
+          "id": "b",
+          "text": "Switch CAM tables overflow past 100m"
+        },
+        {
+          "id": "c",
+          "text": "TCP window size drops to 0 bytes"
+        },
+        {
+          "id": "d",
+          "text": "Subnet masks shrink to /32"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-11",
+      "type": "single",
+      "prompt": "Which non-overlapping 20 MHz Wi-Fi channels should a technician assign to three adjacent 2.4 GHz access points in North America?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Channels 1, 6, and 11 provide 25 MHz center spacing so adjacent cells do not overlap.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1, 2, 3"
+        },
+        {
+          "id": "b",
+          "text": "1, 6, 11"
+        },
+        {
+          "id": "c",
+          "text": "3, 8, 13"
+        },
+        {
+          "id": "d",
+          "text": "6, 7, 8"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedToolSlugs": [
+        "wifi-channel-planner"
+      ]
+    },
+    {
+      "id": "ccst3-12",
+      "type": "single",
+      "prompt": "Why are Plenum-rated (CMP) Ethernet jackets required inside air-handling ceiling spaces instead of Riser (CMR) PVC jackets?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Building fire codes require low-smoke fire-retardant CMP cabling in plenum air spaces.",
+      "options": [
+        {
+          "id": "a",
+          "text": "CMP insulation resists flame spread and avoids emitting toxic smoke in ventilation ducts"
+        },
+        {
+          "id": "b",
+          "text": "CMP doubles transmission frequency to 5 GHz"
+        },
+        {
+          "id": "c",
+          "text": "CMP jackets automatically ground shielded racks"
+        },
+        {
+          "id": "d",
+          "text": "CMR cables cannot carry Gigabit signals"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-13",
+      "type": "single",
+      "prompt": "What happens when a desktop NIC is forced statically to `100 Mbps Full Duplex` while the switchport stays `Auto`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "When auto-negotiation fails on one fixed side, the auto side falls back to Half Duplex, causing duplex mismatch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A duplex mismatch causes late collisions/FCS errors and slow throughput"
+        },
+        {
+          "id": "b",
+          "text": "Both ends upgrade to 10 Gbps automatically"
+        },
+        {
+          "id": "c",
+          "text": "Auto-MDIX converts the link to fiber"
+        },
+        {
+          "id": "d",
+          "text": "The link stops forwarding ARP requests entirely"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-14",
+      "type": "single",
+      "prompt": "A Linux technician wants to check all local IP addresses, interfaces, and link states cleanly. Which modern command succeeds `ifconfig`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`ip addr show` (part of iproute2) lists interface state, MAC, and IPv4/IPv6 addresses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ip addr show`"
+        },
+        {
+          "id": "b",
+          "text": "`ping localhost`"
+        },
+        {
+          "id": "c",
+          "text": "`chmod 755`"
+        },
+        {
+          "id": "d",
+          "text": "`uname -r`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-15",
+      "type": "ordering",
+      "prompt": "Order the logical steps a desktop takes to connect on an Ethernet wall jack and load an intranet web page.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "L1 link comes up first, then DHCP configures L3, ARP resolves L2 gateway MAC, and DNS/HTTP completes transfer.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "OS broadcasts DHCP Discover to lease IP, mask, gateway, DNS"
+        },
+        {
+          "id": "s4",
+          "text": "DNS resolves server name and TCP/HTTP retrieves page"
+        },
+        {
+          "id": "s3",
+          "text": "Client ARPs for gateway MAC address"
+        },
+        {
+          "id": "s1",
+          "text": "Link pulses establish Layer 1 carrier with switch"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "ccst3-16",
+      "type": "single",
+      "prompt": "What is a key difference between Multi-Mode Fiber (MMF) and Single-Mode Fiber (SMF) patch cords?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Color convention (orange/aqua MMF, yellow SMF) matches larger-core multi-mode vs tiny-core long-distance SMF.",
+      "options": [
+        {
+          "id": "a",
+          "text": "MMF uses larger cores (50/62.5 um) for short-range LED/VCSEL optics; SMF uses 9 um cores for long laser links"
+        },
+        {
+          "id": "b",
+          "text": "MMF uses copper twists inside PVC"
+        },
+        {
+          "id": "c",
+          "text": "SMF cannot carry 10 Gbps speeds"
+        },
+        {
+          "id": "d",
+          "text": "MMF uses only yellow jackets while SMF uses aqua"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-17",
+      "type": "single",
+      "prompt": "Why does twisting copper wire pairs inside Ethernet cables improve signal integrity?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Twisted geometry creates balanced differential signaling that rejects external electromagnetic noise.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancels electromagnetic crosstalk between adjacent pairs and external EMI"
+        },
+        {
+          "id": "b",
+          "text": "Increases DC battery voltage to the switch"
+        },
+        {
+          "id": "c",
+          "text": "Encrypts packets natively at Layer 1"
+        },
+        {
+          "id": "d",
+          "text": "Allows fiber transceivers to plug into RJ-45 jacks"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-18",
+      "type": "input",
+      "prompt": "Enter the IEEE standard designation commonly paired with Wi-Fi 6 high-efficiency wireless LANs (e.g., 802.11xx -> enter just `ax`, `ac`, or `n`? Wait\u2014enter full `802.11ax` or `ax` -> let's ask for the letter suffix: `n`, `ac`, or `ax`). Which two-letter suffix follows `802.11` for Wi-Fi 6?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "IEEE 802.11ax corresponds to Wi-Fi 6 across 2.4/5 GHz (and 6E with 6 GHz).",
+      "answer": {
+        "format": "text-exact",
+        "value": "ax",
+        "alternatives": [
+          "802.11ax",
+          "AX"
+        ]
+      }
+    },
+    {
+      "id": "ccst3-19",
+      "type": "single",
+      "prompt": "When plugging a laptop straight into a modern Catalyst 2960 switchport, why does a crossover cable usually fail to be necessary anymore?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Auto-MDIX electronically swaps TX/RX pairs when two like devices connect over modern Gigabit/FastEthernet PHYs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Auto-MDIX detects transmit/receive pin alignment automatically"
+        },
+        {
+          "id": "b",
+          "text": "VLAN tagging handles pin swaps at Layer 2"
+        },
+        {
+          "id": "c",
+          "text": "The laptop NIC turns off TX pairs"
+        },
+        {
+          "id": "d",
+          "text": "Switchports only use fiber"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst3-20",
+      "type": "single",
+      "prompt": "A remote user connects a smart thermostat over Wi-Fi while traveling with Bluetooth headphones. Which frequency band is shared by both classic Bluetooth and 802.11b/g/n?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Both 2.4 GHz Wi-Fi and Bluetooth operate in the crowded 2.4 GHz ISM band.",
+      "options": [
+        {
+          "id": "a",
+          "text": "900 MHz"
+        },
+        {
+          "id": "b",
+          "text": "2.4 GHz"
+        },
+        {
+          "id": "c",
+          "text": "5 GHz"
+        },
+        {
+          "id": "d",
+          "text": "60 GHz"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    }
+  ]
+}

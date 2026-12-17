@@ -65,6 +65,12 @@ export const SET_DISPLAY_SUMMARY: Record<string, string> = {
   'troubleshoot-dhcp': 'Diagnose DHCP relay misdirection, pool exhaustion, exclusions, and untrusted uplinks.',
   'troubleshoot-dns-nat': 'Isolate broken DNS records, missing client DNS settings, and NAT ACL/interface faults.',
   'troubleshoot-acl-port': 'Resolve ACL direction/wildcard errors, implicit deny traps, and port-security shutdowns.',
+  'ccst-networking-domain-1': 'TCP/IP and OSI models, protocols, ports, packets vs frames, and LAN topologies.',
+  'ccst-networking-domain-2': 'Public/private IPv4 addressing, subnet masks, IPv6 SLAAC/types, and basic subnet math.',
+  'ccst-networking-domain-3': 'Copper/fiber cabling, Wi-Fi endpoints, OS network settings, ping, and traceroute.',
+  'ccst-networking-domain-4': 'Switches, routers, NAT/PAT, VLAN trunks, DHCP/DNS, and cloud connectivity basics.',
+  'ccst-networking-domain-5': 'Support tickets, Packet Tracer/WireShark triage, SSH/HTTPS basics, and endpoint security.',
+  'ccst-networking-mock-1': 'Full 50-item CCST Networking (100-150) mock across all five entry-level exam domains.',
 };
 
 export function getSetDisplaySummary(set: Pick<CatalogEntry, 'slug' | 'description'>): string {
@@ -91,6 +97,12 @@ export function groupCatalogSets(sets: CatalogEntry[]): PracticeCatalogGroup[] {
       title: 'CCNA 200-301 v2.0',
       subtitle: 'Upcoming exam blueprint effective 2027-02-03 — two 80-item mocks and five domain tests.',
       sets: sets.filter((s) => s.track === 'ccna' && s.blueprint === 'ccna-v2.0'),
+    },
+    {
+      id: 'ccst',
+      title: 'CCST Networking (100-150)',
+      subtitle: 'Entry-level five-domain certification drills and a 50-item mock exam.',
+      sets: sets.filter((s) => s.track === 'ccst'),
     },
     {
       id: 'course',

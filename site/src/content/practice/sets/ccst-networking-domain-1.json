@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccst-networking-domain-1",
+  "slug": "ccst-networking-domain-1",
+  "title": "CCST Networking: Standards and concepts",
+  "description": "Twenty original questions covering TCP/IP & OSI models, ports, UDP vs TCP, PDUs, bandwidth, and topologies for CCST 100-150.",
+  "track": "ccst",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
+  "sources": {
+    "cisco-ccst": {
+      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    },
+    "rfc1122": {
+      "title": "RFC 1122 Requirements for Internet Hosts",
+      "url": "https://www.rfc-editor.org/info/rfc1122"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0008",
+    "PTL-0016",
+    "PTL-0022"
+  ],
+  "relatedToolSlugs": [
+    "tcp-udp-port-reference",
+    "bandwidth-transfer-calculator",
+    "packet-header-explorer"
+  ],
+  "items": [
+    {
+      "id": "ccst1-01",
+      "type": "single",
+      "prompt": "A junior technician observes an Ethernet switch forwarding traffic solely using burned-in hardware addresses. Which OSI layer describes this switching behavior?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Layer 2 switches learn source MAC addresses and forward Ethernet frames within a broadcast domain.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer 1 Physical"
+        },
+        {
+          "id": "b",
+          "text": "Layer 2 Data Link"
+        },
+        {
+          "id": "c",
+          "text": "Layer 3 Network"
+        },
+        {
+          "id": "d",
+          "text": "Layer 4 Transport"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedLabIds": [
+        "PTL-0016"
+      ]
+    },
+    {
+      "id": "ccst1-02",
+      "type": "single",
+      "prompt": "In a branch office topology, all workstations plug directly into a central rack-mounted Layer 2 switch. Which physical topology does this layout form?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Connecting every endpoint directly to a central switch hub is a physical star topology.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Full mesh"
+        },
+        {
+          "id": "b",
+          "text": "Ring"
+        },
+        {
+          "id": "c",
+          "text": "Star"
+        },
+        {
+          "id": "d",
+          "text": "Dual bus"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccst1-03",
+      "type": "single",
+      "prompt": "Which transport behavior best characterizes UDP when carrying real-time voice audio frames across an office LAN?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "UDP is connectionless and avoids retransmission delay, fitting real-time voice and video.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Guarantees ordered delivery via three-way handshakes"
+        },
+        {
+          "id": "b",
+          "text": "Forwards datagrams with low overhead and no connection state"
+        },
+        {
+          "id": "c",
+          "text": "Pauses voice transmission whenever one datagram is lost"
+        },
+        {
+          "id": "d",
+          "text": "Assigns sequence numbers to retransmit every silent gap"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst1-04",
+      "type": "single",
+      "prompt": "During cloud SaaS deployment planning, a helpdesk lead checks which architectural plane isolates customer billing apps hosted outside the corporate LAN.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Public cloud resources sit across WAN links outside local enterprise LANs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Campus PAN"
+        },
+        {
+          "id": "b",
+          "text": "SOHO Personal Area"
+        },
+        {
+          "id": "c",
+          "text": "Public Cloud WAN"
+        },
+        {
+          "id": "d",
+          "text": "Loopback Management Plane"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccst1-05",
+      "type": "single",
+      "prompt": "When a workstation formats a web request for transit over Ethernet wire, what is the correct encapsulation Unit at the Transport Layer?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "TCP/UDP Transport header encapsulation forms a segment (or datagram), later placed in a Network packet.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bit stream"
+        },
+        {
+          "id": "b",
+          "text": "Segment"
+        },
+        {
+          "id": "c",
+          "text": "Frame"
+        },
+        {
+          "id": "d",
+          "text": "Packet"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst1-06",
+      "type": "ordering",
+      "prompt": "Order the Protocol Data Unit names as outgoing application data moves downward from Layer 4 down to Layer 1.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Data encapsulates from Segment (L4) -> Packet (L3) -> Frame (L2) -> Bits (L1).",
+      "options": [
+        {
+          "id": "s2",
+          "text": "Packet"
+        },
+        {
+          "id": "s4",
+          "text": "Bits"
+        },
+        {
+          "id": "s3",
+          "text": "Frame"
+        },
+        {
+          "id": "s1",
+          "text": "Segment"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "ccst1-07",
+      "type": "matching",
+      "prompt": "Match each TCP/IP application protocol to its primary well-known destination port.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "SSH uses TCP 22, DNS queries default to UDP 53, HTTPS runs over TCP 443, and DHCP servers listen on UDP 67.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "SSH"
+        },
+        {
+          "id": "l2",
+          "text": "DNS lookup"
+        },
+        {
+          "id": "l3",
+          "text": "HTTPS"
+        },
+        {
+          "id": "l4",
+          "text": "DHCP Server"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "UDP 53"
+        },
+        {
+          "id": "r2",
+          "text": "TCP 443"
+        },
+        {
+          "id": "r3",
+          "text": "UDP 67"
+        },
+        {
+          "id": "r4",
+          "text": "TCP 22"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccst1-08",
+      "type": "single",
+      "prompt": "Which bandwidth metric expresses a gigabit uplinks transfer ceiling equal to 1,000,000,000 bits transmitted per second?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "1 Gbps (Gigabit per second) represents 10^9 bits per second.",
+      "options": [
+        {
+          "id": "a",
+          "text": "100 Mbps"
+        },
+        {
+          "id": "b",
+          "text": "1 Gbps"
+        },
+        {
+          "id": "c",
+          "text": "10 Gbps"
+        },
+        {
+          "id": "d",
+          "text": "1 MB/s"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst1-09",
+      "type": "single",
+      "prompt": "A technician uploads a 50 Megabyte ISO patch over an ideal 100 Mbps link. Roughly how many seconds does serialization take without overhead?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "50 MB equals 400 Megabits; 400 Mb / 100 Mbps = 4 seconds.",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.5 seconds"
+        },
+        {
+          "id": "b",
+          "text": "4 seconds"
+        },
+        {
+          "id": "c",
+          "text": "40 seconds"
+        },
+        {
+          "id": "d",
+          "text": "50 seconds"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedToolSlugs": [
+        "bandwidth-transfer-calculator"
+      ]
+    },
+    {
+      "id": "ccst1-10",
+      "type": "multi",
+      "prompt": "Which TWO characteristics differentiate TCP connections from UDP communications? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "TCP establishes stateful sessions using SYN handshakes and recovers dropped segments cleanly.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "TCP runs a SYN/SYN-ACK/ACK handshake"
+        },
+        {
+          "id": "b",
+          "text": "TCP disables flow control completely"
+        },
+        {
+          "id": "c",
+          "text": "TCP retransmits unacknowledged lost segments"
+        },
+        {
+          "id": "d",
+          "text": "TCP omits port numbers from its header"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "ccst1-11",
+      "type": "single",
+      "prompt": "Which network coverage category connects smartwatches, wireless earbuds, and smartphones within roughly 10 meters of a user?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Personal Area Networks (PANs), such as Bluetooth links, connect personal peripherals within short reach.",
+      "options": [
+        {
+          "id": "a",
+          "text": "LAN"
+        },
+        {
+          "id": "b",
+          "text": "WAN"
+        },
+        {
+          "id": "c",
+          "text": "PAN"
+        },
+        {
+          "id": "d",
+          "text": "MAN"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccst1-12",
+      "type": "single",
+      "prompt": "Why do IEEE 802.3 Ethernet frames include an Ethernet Frame Check Sequence (FCS) trailer field at the end?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "The 4-byte FCS runs CRC verification so damaged Ethernet frames are silently dropped.",
+      "options": [
+        {
+          "id": "a",
+          "text": "To store the destination IPv4 gateway"
+        },
+        {
+          "id": "b",
+          "text": "To allow the receiving NIC to detect transmission bit corruption"
+        },
+        {
+          "id": "c",
+          "text": "To increment packet Hop Limit counters"
+        },
+        {
+          "id": "d",
+          "text": "To compress application HTML payloads"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst1-13",
+      "type": "single",
+      "prompt": "Which organization assigns global TCP/UDP port numbers and public IP address blocks regionally via RIRs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "IANA coordinates top-level protocol numbers, ports, and global IP address allocations.",
+      "options": [
+        {
+          "id": "a",
+          "text": "IEEE"
+        },
+        {
+          "id": "b",
+          "text": "IANA"
+        },
+        {
+          "id": "c",
+          "text": "TIA/EIA"
+        },
+        {
+          "id": "d",
+          "text": "ISO"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst1-14",
+      "type": "single",
+      "prompt": "What happens when two unswitched legacy Ethernet hubs create a shared half-duplex collision domain with twenty busy PCs?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Shared half-duplex collision domains suffer repeated contention and CSMA/CD backoffs under load.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Collisions increase and effective throughput drops sharply"
+        },
+        {
+          "id": "b",
+          "text": "Every PC negotiates dedicated full-duplex 10 Gbps links"
+        },
+        {
+          "id": "c",
+          "text": "Switches automatically assign unique VLAN tags"
+        },
+        {
+          "id": "d",
+          "text": "Frames bypass CSMA/CD completely"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst1-15",
+      "type": "input",
+      "prompt": "Enter the decimal TCP port number used by plaintext Telnet remote management sessions.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Telnet listens on TCP port 23 (superseded by encrypted SSH on TCP 22).",
+      "answer": {
+        "format": "integer",
+        "value": "23"
+      },
+      "relatedToolSlugs": [
+        "tcp-udp-port-reference"
+      ]
+    },
+    {
+      "id": "ccst1-16",
+      "type": "input",
+      "prompt": "What is the decimal value of the binary octet `11000000` found at the start of `192.168.x.x` addresses?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Bit weights 128 + 64 = 192.",
+      "answer": {
+        "format": "integer",
+        "value": "192"
+      },
+      "relatedToolSlugs": [
+        "number-base-converter"
+      ]
+    },
+    {
+      "id": "ccst1-17",
+      "type": "single",
+      "prompt": "In client-server file sharing versus peer-to-peer downloads, what distinguishes dedicated enterprise file servers?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Dedicated file servers centralize authentication, storage backups, and permission control.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated servers accept centralized backup schedules and user access ACLs"
+        },
+        {
+          "id": "b",
+          "text": "Client-server apps require zero IP addressing"
+        },
+        {
+          "id": "c",
+          "text": "Peer-to-peer always runs faster than local gigabit NAS appliances"
+        },
+        {
+          "id": "d",
+          "text": "Dedicated servers broadcast every file continuously to all hosts"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst1-18",
+      "type": "matching",
+      "prompt": "Match each encapsulation header field to the OSI layer responsible for processing it.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "MAC belongs to L2, TTL/Hop Limit to L3, Window Size/SYN to L4, and physical line coding to L1.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Destination MAC address"
+        },
+        {
+          "id": "l2",
+          "text": "TTL / Hop Limit"
+        },
+        {
+          "id": "l3",
+          "text": "Window Size & SYN Flag"
+        },
+        {
+          "id": "l4",
+          "text": "Manchester / 8B10B Voltage Encoding"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Network (Layer 3)"
+        },
+        {
+          "id": "r2",
+          "text": "Transport (Layer 4)"
+        },
+        {
+          "id": "r3",
+          "text": "Physical (Layer 1)"
+        },
+        {
+          "id": "r4",
+          "text": "Data Link (Layer 2)"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccst1-19",
+      "type": "single",
+      "prompt": "When an endpoint opens HTTPS in a browser, why does DNS normally run first before TCP SYN packets reach port 443?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "DNS resolves hostnames into IP addresses so IP packets can address the target server.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browsers need the remote servers IP address resolved from its hostname"
+        },
+        {
+          "id": "b",
+          "text": "DNS encrypts every HTTPS web form automatically"
+        },
+        {
+          "id": "c",
+          "text": "HTTPS only runs on top of UDP port 53"
+        },
+        {
+          "id": "d",
+          "text": "DNS assigns the client's local Ethernet MAC address"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst1-20",
+      "type": "single",
+      "prompt": "Which metric specifically measures variation in packet arrival delay that disrupts live VoIP calls?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Jitter is variation in packet inter-arrival latency; excessive jitter degrades voice quality.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Throughput"
+        },
+        {
+          "id": "b",
+          "text": "Jitter"
+        },
+        {
+          "id": "c",
+          "text": "MTU"
+        },
+        {
+          "id": "d",
+          "text": "Subnet prefix length"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "ccst-networking-domain-2",
+  "slug": "ccst-networking-domain-2",
+  "title": "CCST Networking: Addressing and subnet formats",
+  "description": "Twenty original questions on RFC 1918 private addressing, APIPA, subnet masks, IPv6 compression/SLAAC, and NAT/PAT for CCST 100-150.",
+  "track": "ccst",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
+  "sources": {
+    "cisco-ccst": {
+      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    },
+    "rfc1122": {
+      "title": "RFC 1122 Requirements for Internet Hosts",
+      "url": "https://www.rfc-editor.org/info/rfc1122"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0002",
+    "PTL-0020",
+    "PTL-0026"
+  ],
+  "relatedToolSlugs": [
+    "ipv4-subnet-calculator",
+    "ip-address-classifier",
+    "ipv6-cidr-calculator"
+  ],
+  "items": [
+    {
+      "id": "ccst2-01",
+      "type": "single",
+      "prompt": "A support engineer inspects `172.24.15.80` on an internal warehouse scanner. How is this IPv4 address classified?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`172.16.0.0/12` (`172.16.0.0` through `172.31.255.255`) is private space defined in RFC 1918.",
+      "options": [
+        {
+          "id": "a",
+          "text": "RFC 1918 Private IPv4"
+        },
+        {
+          "id": "b",
+          "text": "APIPA Link-Local IPv4"
+        },
+        {
+          "id": "c",
+          "text": "Loopback Test IPv4"
+        },
+        {
+          "id": "d",
+          "text": "Public Internet Routable"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "ip-address-classifier"
+      ]
+    },
+    {
+      "id": "ccst2-02",
+      "type": "single",
+      "prompt": "Why would an office desktop show an autoconfigured `169.254.44.19` address after booting up?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`169.254.0.0/16` is APIPA link-local fallback when DHCPv4 discovery fails.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The workstation failed to receive a DHCP lease and fell back to APIPA"
+        },
+        {
+          "id": "b",
+          "text": "A router assigned an RFC 1918 static address automatically"
+        },
+        {
+          "id": "c",
+          "text": "The NIC negotiated an IPv6 link-local gateway"
+        },
+        {
+          "id": "d",
+          "text": "OSPF converged a backup WAN route"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst2-03",
+      "type": "input",
+      "prompt": "How many usable host addresses exist inside an IPv4 `/26` subnet?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "With 6 host bits (32 - 26 = 6), usable hosts = 2^6 - 2 = 62.",
+      "answer": {
+        "format": "integer",
+        "value": "62"
+      },
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ]
+    },
+    {
+      "id": "ccst2-04",
+      "type": "input",
+      "prompt": "What is the dotted-decimal subnet mask equivalent to CIDR prefix `/27`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Three host-octet high bits on (`128+64+32`) equal `224` in the fourth octet.",
+      "answer": {
+        "format": "ipv4",
+        "value": "255.255.255.224"
+      },
+      "relatedToolSlugs": [
+        "subnet-wildcard-mask-calculator"
+      ]
+    },
+    {
+      "id": "ccst2-05",
+      "type": "input",
+      "prompt": "Determine the network address containing workstation IP `192.168.40.137/25`.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Block size for `/25` is `128`, so `.137` belongs to subnet `192.168.40.128`.",
+      "answer": {
+        "format": "ipv4",
+        "value": "192.168.40.128"
+      },
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ]
+    },
+    {
+      "id": "ccst2-06",
+      "type": "input",
+      "prompt": "Determine the IPv4 broadcast address for subnet `10.12.8.0/24`.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "All 8 host bits equal 1 produces `10.12.8.255`.",
+      "answer": {
+        "format": "ipv4",
+        "value": "10.12.8.255"
+      }
+    },
+    {
+      "id": "ccst2-07",
+      "type": "single",
+      "prompt": "Which address lets a technician test whether the workstation local TCP/IP stack initializes even without an Ethernet cable plugged in?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`127.0.0.0/8` (`127.0.0.1`) is the host loopback address testing the internal IP stack.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`127.0.0.1`"
+        },
+        {
+          "id": "b",
+          "text": "`192.168.1.1`"
+        },
+        {
+          "id": "c",
+          "text": "`224.0.0.1`"
+        },
+        {
+          "id": "d",
+          "text": "`169.254.1.1`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst2-08",
+      "type": "single",
+      "prompt": "What distinguishes IPv6 Link-Local addresses (`fe80::/10`) from Global Unicast addresses (`2000::/3`)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Routers never forward `fe80::/10` packets beyond the attached link.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Link-local addresses are valid only on one local segment and are never routed off-link"
+        },
+        {
+          "id": "b",
+          "text": "Link-local addresses require paid ARIN/RIPE registration"
+        },
+        {
+          "id": "c",
+          "text": "Global Unicast addresses have no prefix length"
+        },
+        {
+          "id": "d",
+          "text": "Link-local addresses replace Ethernet MAC headers"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst2-09",
+      "type": "input",
+      "prompt": "Compress `2001:0db8:0000:0000:0000:0000:0010:0005` into canonical short IPv6 format.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Drop leading zeros in every hextet and replace the continuous zero run with `::`.",
+      "answer": {
+        "format": "ipv6",
+        "value": "2001:db8::10:5"
+      },
+      "relatedToolSlugs": [
+        "ipv6-cidr-calculator"
+      ]
+    },
+    {
+      "id": "ccst2-10",
+      "type": "multi",
+      "prompt": "Which TWO IPv4 addresses belong to private non-routable RFC 1918 ranges? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`10.0.0.0/8` and `192.168.0.0/16` are RFC 1918 private blocks; `172.32.x.x` is public.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`10.99.200.4`"
+        },
+        {
+          "id": "b",
+          "text": "`172.32.10.1`"
+        },
+        {
+          "id": "c",
+          "text": "`192.168.250.10`"
+        },
+        {
+          "id": "d",
+          "text": "`198.51.100.12`"
+        },
+        {
+          "id": "e",
+          "text": "`169.254.10.10`"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "ccst2-11",
+      "type": "single",
+      "prompt": "A small caf\u00e9 Wi-Fi gateway translates fifteen internal laptops behind a single public ISP address using distinct TCP/UDP source ports. What is this mechanism?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "PAT multiplexes many internal private IPs onto one public IP using unique layer-4 port numbers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static 1:1 NAT"
+        },
+        {
+          "id": "b",
+          "text": "Port Address Translation (PAT / NAT Overload)"
+        },
+        {
+          "id": "c",
+          "text": "SLAAC"
+        },
+        {
+          "id": "d",
+          "text": "DNS Round-Robin"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      },
+      "relatedLabIds": [
+        "PTL-0020"
+      ]
+    },
+    {
+      "id": "ccst2-12",
+      "type": "matching",
+      "prompt": "Match each IPv6 prefix range to its architectural address category.",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "RFC 3849 reserves `2001:db8::/32` for documentation; `fe80::/10` is link-local, `fd00::/8` is unique local, and `ff02::/16` is link multicast.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "`2001:db8::/32`"
+        },
+        {
+          "id": "l2",
+          "text": "`fe80::/10`"
+        },
+        {
+          "id": "l3",
+          "text": "`fd00::/8`"
+        },
+        {
+          "id": "l4",
+          "text": "`ff02::1`"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Link-Local Unicast"
+        },
+        {
+          "id": "r2",
+          "text": "Unique Local Unicast"
+        },
+        {
+          "id": "r3",
+          "text": "All-nodes Link Multicast"
+        },
+        {
+          "id": "r4",
+          "text": "Documentation reserve"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ccst2-13",
+      "type": "single",
+      "prompt": "Why does a workstation compare `(Destination_IP & Mask)` against `(Own_IP & Mask)` before transmitting an IPv4 packet?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Matching network bits means local Layer 2 delivery; mismatch routes the frame to the default gateway MAC.",
+      "options": [
+        {
+          "id": "a",
+          "text": "To decide whether to ARP directly for the target or send the frame to the default gateway"
+        },
+        {
+          "id": "b",
+          "text": "To negotiate port speed with the access switch"
+        },
+        {
+          "id": "c",
+          "text": "To encrypt HTTP payloads"
+        },
+        {
+          "id": "d",
+          "text": "To assign its own hostname"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "ccst2-14",
+      "type": "single",
+      "prompt": "What hexadecimal prefix character pair starts every IPv6 Multicast address?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Per RFC 4291, `ff00::/8` defines all IPv6 multicast addresses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`FE`"
+        },
+        {
+          "id": "b",
+          "text": "`FD`"
+        },
+        {
+          "id": "c",
+          "text": "`FF`"
+        },
+        {
+          "id": "d",
+          "text": "`20`"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "ccst2-15",
+      "type": "input",
+      "prompt": "Convert dotted subnet mask `255.255.254.0` to its integer CIDR prefix length (numbers only).",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`255.255.254.0` has 8 + 8 + 7 = 23 network bits (`/23`).",
+      "answer": {
+        "format": "integer",
+        "value": "23"
+      }
+    },
+    {
+      "id": "ccst2-16",
+      "type": "single",
+      "prompt": "A branch printer requires `192.168.5.0/29` instead of `/24`. How many usable host IPs can connect inside `/29`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "3 host bits yield 2^3 - 2 = 6 usable host addresses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "14"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst2-17",
+      "type": "ordering",
+      "prompt": "Order these subnet masks from smallest usable host pool (1st) to largest usable host pool (4th).",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Fewer network bits leave more host bits: 2 < 14 < 62 < 254 hosts.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "`255.255.255.240` (`/28`)"
+        },
+        {
+          "id": "s4",
+          "text": "`255.255.255.0` (`/24`)"
+        },
+        {
+          "id": "s3",
+          "text": "`255.255.255.192` (`/26`)"
+        },
+        {
+          "id": "s1",
+          "text": "`255.255.255.252` (`/30`)"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "ccst2-18",
+      "type": "single",
+      "prompt": "Under IPv6 SLAAC, how does a host typically obtain the network `/64` prefix automatically without a stateful DHCPv6 server?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "Routers send ICMPv6 Type 134 Router Advertisements containing the on-link prefix and gateway link-local IP.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Listening to ICMPv6 Router Advertisement messages"
+        },
+        {
+          "id": "b",
+          "text": "Sending DHCPv4 Broadcast Discover"
+        },
+        {
+          "id": "c",
+          "text": "Querying DNS PTR records"
+        },
+        {
+          "id": "d",
+          "text": "Listening to OSPF Hello packets"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0026"
+      ]
+    },
+    {
+      "id": "ccst2-19",
+      "type": "single",
+      "prompt": "When an office configures DNS hostname resolution, which record type translates `intranet.corp` directly into an IPv6 address?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "A records hold 32-bit IPv4 addresses; AAAA (quad-A) records hold 128-bit IPv6 addresses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A record"
+        },
+        {
+          "id": "b",
+          "text": "AAAA record"
+        },
+        {
+          "id": "c",
+          "text": "PTR record"
+        },
+        {
+          "id": "d",
+          "text": "MX record"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "ccst2-20",
+      "type": "single",
+      "prompt": "What is the decimal value of the hexadecimal MAC byte `1F`?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "cisco-ccst"
+      ],
+      "explanation": "`(1 * 16) + 15 = 31`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "31"
+        },
+        {
+          "id": "c",
+          "text": "33"
+        },
+        {
+          "id": "d",
+          "text": "47"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    }
+  ]
+}

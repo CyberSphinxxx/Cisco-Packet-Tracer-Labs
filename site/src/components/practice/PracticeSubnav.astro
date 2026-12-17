@@ -2,13 +2,14 @@
 import { url } from '../../lib/site';
 
 interface Props {
-  active: 'hub' | 'ccna' | 'courses' | 'topics' | 'skills' | 'troubleshooting' | 'progress';
+  active: 'hub' | 'ccna' | 'ccst' | 'courses' | 'topics' | 'skills' | 'troubleshooting' | 'progress';
 }
 const { active } = Astro.props;
 
 const links: { id: Props['active']; label: string; href: string }[] = [
   { id: 'hub', label: 'Overview', href: url('/practice/') },
   { id: 'ccna', label: 'CCNA 200-301', href: url('/practice/ccna/') },
+  { id: 'ccst', label: 'CCST 100-150', href: url('/practice/ccst/') },
   { id: 'courses', label: 'Course tracks', href: url('/practice/courses/') },
   { id: 'topics', label: 'Topic drills', href: url('/practice/topics/') },
   { id: 'skills', label: 'Skills', href: url('/practice/skills/') },
