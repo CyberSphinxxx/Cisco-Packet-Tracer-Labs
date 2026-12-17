@@ -85,6 +85,15 @@ const tocExtra = [
   </header>
 
   <Fragment slot="before">
+    <div class="study-bar no-print" data-lab-progress-bar={lab.id} data-pagefind-ignore>
+      <div class="study-bar-group" role="group" aria-label="Local lab progress">
+        <span class="study-bar-label">Progress: <strong data-lab-status-text>Not started</strong></span>
+        <button type="button" class="btn tool-btn-sm study-btn" data-lab-status="not_started" aria-pressed="true">Not started</button>
+        <button type="button" class="btn tool-btn-sm study-btn" data-lab-status="in_progress" aria-pressed="false">In progress</button>
+        <button type="button" class="btn tool-btn-sm study-btn" data-lab-status="completed" aria-pressed="false">Completed</button>
+      </div>
+      <button type="button" class="btn tool-btn-sm" data-print-worksheet>Print worksheet</button>
+    </div>
     <DownloadPanel starter={lab.starter} completed={lab.completed} ptVersion={lab.packetTracerVersion} installUrl={install?.route} label={lab.title} />
     {inPaths.length > 0 && (
       <p class="in-paths" data-pagefind-ignore>
@@ -94,6 +103,25 @@ const tocExtra = [
   </Fragment>
 
   <Fragment slot="after">
+    {lab.objectives.length > 0 && (
+      <section class="study-checklist no-print" data-lab-checklist={lab.id} aria-labelledby="study-checklist-title" data-pagefind-ignore>
+        <div class="study-checklist-head">
+          <h2 id="study-checklist-title">Local verification checklist</h2>
+          <span class="tag" data-lab-check-count>0 / {lab.objectives.length} verified</span>
+        </div>
+        <p class="study-checklist-note">Saved locally in your browser (<code>ptl-labs:progress:v1</code>). Nothing is sent off-device.</p>
+        <ul class="study-check-list">
+          {lab.objectives.map((obj, idx) => (
+            <li>
+              <label class="study-check-label">
+                <input type="checkbox" data-lab-check-item={`obj-${idx}`} />
+                <span>{obj}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <ConfigFiles configs={lab.configs} />
     {lab.verification && (
       <section class="verification-link prose" aria-labelledby="site-verification">
@@ -126,6 +154,10 @@ const tocExtra = [
     />
   </Fragment>
 </ArticleLayout>
+
+<script>
+  import '../../../../scripts/lab-progress.ts';
+</script>
 
 <style>
   .lab-header { margin-top: var(--sp-5); max-width: 64rem; }

@@ -774,15 +774,130 @@ a.chip:hover {
   }
 }
 
+/* ---- Study UX: local lab progress, verification checklist & print polish ------- */
+.study-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  max-width: var(--measure);
+}
+.study-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.study-bar-label {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  margin-right: var(--sp-1);
+}
+.study-btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.study-checklist {
+  max-width: var(--measure);
+  margin: var(--sp-5) 0;
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.study-checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.study-checklist-head h2 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+.study-checklist-note {
+  margin: var(--sp-2) 0 var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.study-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}
+.study-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  cursor: pointer;
+}
+.study-check-label input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+.path-progress-wrap {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--bg);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+}
+.path-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  margin-bottom: var(--sp-2);
+}
+.path-progress-track {
+  height: 0.45rem;
+  background: var(--line-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.path-progress-fill {
+  height: 100%;
+  background: var(--accent, var(--tag-green));
+  transition: width 0.2s ease;
+}
+.step-progress-pill {
+  margin-right: var(--sp-2);
+}
+
 @media print {
   .site-header,
   .site-footer,
   .toc,
   .copy-code,
-  .no-print {
+  .no-print,
+  .ad-slot,
+  .downloads,
+  .crumbs,
+  .prev-next,
+  .related,
+  .related-resources {
     display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
   }
   .prose pre {
     white-space: pre-wrap;
+    border-color: #cbd5e1;
   }
 }

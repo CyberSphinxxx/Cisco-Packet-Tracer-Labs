@@ -66,6 +66,17 @@ const jsonLd = [
       <h2 id="glance-title">Curriculum outline</h2>
       <span class="glance-total">{path.steps.length} steps</span>
     </div>
+    {labSteps.length > 0 && (
+      <div class="path-progress-wrap no-print" data-path-progress data-path-lab-ids={labSteps.map((l) => l.id).join(',')}>
+        <div class="path-progress-meta">
+          <span>Local study progress</span>
+          <strong data-path-progress-label>0 / {labSteps.length} labs completed (0%)</strong>
+        </div>
+        <div class="path-progress-track" aria-hidden="true">
+          <div class="path-progress-fill" data-path-progress-fill style="width: 0%"></div>
+        </div>
+      </div>
+    )}
     {groups.map((g) => {
       const firstOrder = g.steps[0].order;
       const lastOrder = g.steps[g.steps.length - 1].order;
@@ -89,6 +100,7 @@ const jsonLd = [
                   <a class="step-link" href={s.url}>{s.label}</a>
                   {lab && (
                     <span class="step-meta">
+                      <span class="status-badge step-progress-pill" data-step-lab-id={lab.id} hidden></span>
                       {difficultyLabel(lab.difficulty)}{lab.minutes != null && ` · ${lab.minutes} min`}
                     </span>
                   )}
@@ -101,6 +113,9 @@ const jsonLd = [
     })}
   </section>
 </ArticleLayout>
+<script>
+  import '../../scripts/lab-progress.ts';
+</script>
 <style>
   .path-header { margin-top: var(--sp-4); }
   .path-header h1 { margin-top: var(--sp-3); max-width: 24ch; }
