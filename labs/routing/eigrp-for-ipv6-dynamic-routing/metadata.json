@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0071",
+  "title": "EIGRP for IPv6 Dynamic Routing",
+  "slug": "eigrp-for-ipv6-dynamic-routing",
+  "category": "routing",
+  "summary": "Enable EIGRP for IPv6 (`ipv6 router eigrp 100`), configure explicit 32-bit router IDs, activate interfaces with `ipv6 eigrp 100`, and diagnose the classic EIGRPv6 `shutdown` process pitfall.",
+  "difficulty": "intermediate",
+  "topics": [
+    "eigrp",
+    "eigrpv6",
+    "ipv6",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `ipv6 unicast-routing`, link-local addresses, and `ipv6 eigrp 100` interface activation",
+    "Verify `show ipv6 eigrp neighbors` exchanges link-local peers (`FE80::1`, `FE80::3`)",
+    "Resolve EIGRPv6 adjacency failure caused by default process `shutdown` state"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0071-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book/ire-eigrp-for-ipv6.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

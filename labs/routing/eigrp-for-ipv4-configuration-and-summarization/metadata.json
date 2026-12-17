@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0070",
+  "title": "EIGRP for IPv4 Configuration and Summarization",
+  "slug": "eigrp-for-ipv4-configuration-and-summarization",
+  "category": "routing",
+  "summary": "Deploy EIGRP AS 100 with `no auto-summary`, passive LAN interfaces, and manual interface route summarization (`ip summary-address eigrp 100 172.16.0.0 255.255.252.0`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "eigrp",
+    "summarization",
+    "routing",
+    "dual",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure multi-router EIGRP AS 100 with `no auto-summary` and router IDs",
+    "Inspect DUAL neighbor adjacencies and topology entries (`show ip eigrp neighbors`)",
+    "Aggregate `172.16.0.0/24`..`172.16.3.0/24` into `172.16.0.0/22` using `ip summary-address eigrp 100`"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0070-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book/ire-classic-eigrp.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

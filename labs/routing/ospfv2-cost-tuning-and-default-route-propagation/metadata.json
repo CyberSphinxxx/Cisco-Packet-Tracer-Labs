@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0068",
+  "title": "OSPFv2 Cost Tuning and Default Route Propagation",
+  "slug": "ospfv2-cost-tuning-and-default-route-propagation",
+  "category": "routing",
+  "summary": "Control OSPFv2 path selection over a redundant router triangle using `auto-cost reference-bandwidth 1000` and per-interface `ip ospf cost`, while advertising an external `O*E2` default route via `default-information originate`.",
+  "difficulty": "intermediate",
+  "topics": [
+    "ospf",
+    "ospf-cost",
+    "default-route",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Standardize OSPF reference bandwidth (`auto-cost reference-bandwidth 1000`) for Gigabit interfaces",
+    "Steer traffic deterministically across `R1 -> R2 -> R3` over the direct `R1-R3` backup link via `ip ospf cost`",
+    "Inject and verify `O*E2 0.0.0.0/0` propagation using `default-information originate`"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0068-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

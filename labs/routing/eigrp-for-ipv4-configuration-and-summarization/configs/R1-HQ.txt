@@ -1,0 +1,103 @@
+Current configuration : 1109 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1-HQ
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524218I-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 172.16.0.1 255.255.255.0
+!
+interface Loopback1
+ ip address 172.16.1.1 255.255.255.0
+!
+interface Loopback2
+ ip address 172.16.2.1 255.255.255.0
+!
+interface Loopback3
+ ip address 172.16.3.1 255.255.255.0
+!
+interface GigabitEthernet0/0
+ ip address 10.1.12.1 255.255.255.252
+ ip summary-address eigrp 100 172.16.0.0 255.255.252.0 5
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router eigrp 100
+ eigrp router-id 1.1.1.1
+ network 172.16.0.0
+ network 10.1.12.0 0.0.0.3
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0069",
+  "title": "OSPFv2 Multi-Area Summarization and Authentication",
+  "slug": "ospfv2-multi-area-summarization-and-authentication",
+  "category": "routing",
+  "summary": "Configure Area Border Router inter-area route summarization (`area 1 range 10.1.0.0 255.255.255.0`) alongside OSPF Area 0 MD5 cryptographic neighbor authentication (`area 0 authentication message-digest`).",
+  "difficulty": "advanced",
+  "topics": [
+    "ospf",
+    "summarization",
+    "authentication",
+    "md5",
+    "abr",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Summarize four contiguous `/26` Area 1 subnets into a single `10.1.0.0/24` Type-3 LSA at `R2-ABR`",
+    "Secure Area 0 adjacencies with `area 0 authentication message-digest` and matching MD5 keys",
+    "Isolate and resolve an OSPF MD5 key mismatch blocking backbone adjacency formation"
+  ],
+  "estimated_minutes": 45,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0069-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-auth.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

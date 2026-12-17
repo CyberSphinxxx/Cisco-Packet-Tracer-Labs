@@ -56,6 +56,10 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0054: Dual-Stack IPv4 and IPv6 Branch Network](../labs/routing/dual-stack-ipv4-and-ipv6-branch-network/README.md) — Dual-stack enterprise branch routing architecture, IPv4 and IPv6 static routes across hub-and-spoke transit links, loopback service reachability, and next-hop fault isolation (`reviewed`, `advanced`).
 - [PTL-0055: Integrated Branch Network Troubleshooting Challenge](../labs/routing/integrated-branch-network-troubleshooting-challenge/README.md) — Diagnose and resolve multi-domain branch office faults spanning 802.1Q trunk allowed-VLAN pruning, DHCP relay, static return routing, and perimeter access control lists (`reviewed`, `advanced`).
 - [PTL-0061: Multi-Area OSPFv2 Route Propagation and ABR](../labs/routing/multi-area-ospfv2-route-propagation-and-abr/README.md) — Multi-area OSPFv2 backbone design, Area Border Router `O IA` Type-3 LSA propagation, and Area mismatch diagnosis (`reviewed`, `intermediate`).
+- [PTL-0068: OSPFv2 Cost Tuning and Default Route Propagation](../labs/routing/ospfv2-cost-tuning-and-default-route-propagation/README.md) — OSPFv2 interface cost path engineering, reference bandwidth scaling, and `O*E2` default route injection (`reviewed`, `intermediate`).
+- [PTL-0069: OSPFv2 Multi-Area Summarization and Authentication](../labs/routing/ospfv2-multi-area-summarization-and-authentication/README.md) — ABR `area range` Type-3 LSA summarization, OSPF Area 0 MD5 authentication, and key mismatch debugging (`reviewed`, `advanced`).
+- [PTL-0070: EIGRP for IPv4 Configuration and Summarization](../labs/routing/eigrp-for-ipv4-configuration-and-summarization/README.md) — EIGRP AS 100 DUAL convergence, `no auto-summary`, and manual interface summary routes (`reviewed`, `intermediate`).
+- [PTL-0071: EIGRP for IPv6 Dynamic Routing](../labs/routing/eigrp-for-ipv6-dynamic-routing/README.md) — EIGRPv6 interface activation, link-local next-hop adjacencies, and process `no shutdown` recovery (`reviewed`, `intermediate`).
 
 ### 5. Network Services (`network-services`)
 - [PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](../labs/network-services/dhcp-server-and-relay/README.md) — Cisco IOS dynamic address allocation, pool exclusions, and IP helper-address relaying (`reviewed`, `intermediate`).
@@ -98,6 +102,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 ### 8. Troubleshooting (`troubleshooting`)
 - [PTL-0056: ICMP, Extended Ping, Traceroute and TTL Fault Investigation](../labs/troubleshooting/icmp-ping-traceroute-ttl-investigation/README.md) — Extended ping source verification, traceroute hop-by-hop TTL analysis, and asymmetric return-route isolation (`reviewed`, `intermediate`).
 - [PTL-0057: Physical Interface, Duplex and Link Diagnostics](../labs/troubleshooting/physical-interface-duplex-link-diagnostics/README.md) — Layer 1/2 link status, administratively down uplinks, and speed/duplex interface diagnostics (`reviewed`, `beginner`).
+- [PTL-0072: EIGRP Neighbor and Metric Troubleshooting](../labs/troubleshooting/eigrp-neighbor-and-metric-troubleshooting/README.md) — Multi-fault EIGRP diagnosis covering passive transit uplinks, K-value mismatches, and AS mismatches (`reviewed`, `intermediate`).
 
 ---
 

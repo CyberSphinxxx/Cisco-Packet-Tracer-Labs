@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0072",
+  "title": "EIGRP Neighbor and Metric Troubleshooting",
+  "slug": "eigrp-neighbor-and-metric-troubleshooting",
+  "category": "troubleshooting",
+  "summary": "Isolate and repair three classic EIGRP neighbor blockers across a 3-router chain: `passive-interface` on a transit uplink (`R1`), K-value weight mismatch (`R2`), and AS number mismatch (`R3`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "eigrp",
+    "troubleshooting",
+    "k-values",
+    "passive-interface",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Identify `passive-interface` suppression blocking Hello exchanges across `R1-R2`",
+    "Resolve EIGRP K-value (`metric weights`) mismatches on `R2` (`0 1 0 1 0 0` default)",
+    "Align `R3` into EIGRP AS 50 and verify end-to-end PC connectivity"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0072-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/16406-eigrp-toc.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
