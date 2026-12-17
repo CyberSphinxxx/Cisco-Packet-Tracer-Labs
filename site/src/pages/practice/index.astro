@@ -19,7 +19,7 @@ const totalSets = practice.catalog.setCount;
 const totalItems = practice.catalog.itemCount;
 const catalogGroups = groupCatalogSets(sets);
 
-const tracks = (['ccna', 'ccst', 'course', 'topic', 'skills', 'troubleshooting'] as const).map((id) => {
+const tracks = (['ccna', 'ccst', 'network-plus', 'course', 'topic', 'skills', 'troubleshooting'] as const).map((id) => {
   const meta = TRACK_META[id];
   const matching = sets.filter((s) => s.track === id);
   return {
@@ -118,6 +118,7 @@ const jsonLd = [
               <option value="all">All tracks</option>
               <option value="ccna">CCNA 200-301</option>
               <option value="ccst">CCST Networking (100-150)</option>
+              <option value="network-plus">CompTIA Network+ (N10-009)</option>
               <option value="course">Course tracks</option>
               <option value="topic">Topic drills</option>
               <option value="skills">Skills assessments</option>

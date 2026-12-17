@@ -244,7 +244,13 @@ export const TARGET_SETS: TargetSetSpec[] = [
   { slug: 'topic-wan-vpn-qos', title: 'WAN, GRE/IPsec VPNs, and QoS', track: 'topic', kind: 'drill', targetItems: 15, estimatedMinutes: 20 },
   { slug: 'skills-ospf-fhrp', title: 'OSPF and HSRP redundancy', track: 'skills', kind: 'skills', targetItems: 5, estimatedMinutes: 30 },
   { slug: 'troubleshoot-fhrp-wan', title: 'HSRP failover and GRE/WAN fault', track: 'troubleshooting', kind: 'case', targetItems: 5, estimatedMinutes: 25 },
+  { slug: 'network-plus-domain-1', title: 'Network+ N10-009: Networking concepts', track: 'network-plus', kind: 'domain', targetItems: 24, estimatedMinutes: 30 },
+  { slug: 'network-plus-domain-2', title: 'Network+ N10-009: Network implementation', track: 'network-plus', kind: 'domain', targetItems: 24, estimatedMinutes: 30 },
+  { slug: 'network-plus-domain-3', title: 'Network+ N10-009: Network operations', track: 'network-plus', kind: 'domain', targetItems: 24, estimatedMinutes: 30 },
+  { slug: 'network-plus-domain-4', title: 'Network+ N10-009: Network security', track: 'network-plus', kind: 'domain', targetItems: 24, estimatedMinutes: 30 },
+  { slug: 'network-plus-domain-5', title: 'Network+ N10-009: Network troubleshooting', track: 'network-plus', kind: 'domain', targetItems: 24, estimatedMinutes: 30 },
+  { slug: 'network-plus-mock-1', title: 'CompTIA Network+ (N10-009) mock exam 1', track: 'network-plus', kind: 'mock', targetItems: 60, estimatedMinutes: 90 },
 ];
 
-export const TARGET_SET_COUNT = 61;
-export const TARGET_ITEM_COUNT = 1300;
+export const TARGET_SET_COUNT = 67;
+export const TARGET_ITEM_COUNT = 1480;

@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "network-plus-domain-1",
+  "slug": "network-plus-domain-1",
+  "title": "Network+ N10-009: Networking concepts",
+  "description": "Twenty-four vendor-neutral questions covering OSI layers, cloud/SD-WAN overlays, VXLAN, optical media, CGNAT, ports, and subnet math.",
+  "track": "network-plus",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "beginner",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored vendor-neutral CompTIA Network+ (N10-009) study set aligned with public standards.",
+  "sources": {
+    "iana-ports": {
+      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IPv6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    "ieee8021": {
+      "title": "IEEE 802.1 Bridging and Virtual LAN Standards",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "nist-zt": {
+      "title": "NIST SP 800-207 Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0002",
+    "PTL-0016",
+    "PTL-0022"
+  ],
+  "relatedToolSlugs": [
+    "tcp-udp-port-reference",
+    "ipv4-subnet-calculator",
+    "mtu-mss-overhead-calculator"
+  ],
+  "items": [
+    {
+      "id": "np1-01",
+      "type": "single",
+      "prompt": "When an application server sits behind a reverse-proxy TLS terminator on TCP port 443, at which OSI layer does the load balancer inspect HTTP cookies or URL path `/api/v2` to select backend clusters?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Inspecting HTTP headers, cookies, or URI strings occurs at Layer 7 Application.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer 2 Data Link"
+        },
+        {
+          "id": "b",
+          "text": "Layer 3 Network"
+        },
+        {
+          "id": "c",
+          "text": "Layer 4 Transport"
+        },
+        {
+          "id": "d",
+          "text": "Layer 7 Application"
+        }
+      ],
+      "answer": {
+        "optionId": "d"
+      }
+    },
+    {
+      "id": "np1-02",
+      "type": "single",
+      "prompt": "In SD-WAN cloud edge deployments, how does an `Overlay` tunnel fabric behave relative to dual broadband + MPLS `Underlay` links?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Physical ISP paths form the underlay; virtual tunnels and path policies form the overlay.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Underlay circuits deliver IP transport between WAN sites while encrypted SD-WAN overlays steer app policies dynamically across them"
+        },
+        {
+          "id": "b",
+          "text": "Overlay links replace fiber cabling completely"
+        },
+        {
+          "id": "c",
+          "text": "Underlay links require IEEE 802.11"
+        },
+        {
+          "id": "d",
+          "text": "Overlays disable encryption automatically"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-03",
+      "type": "single",
+      "prompt": "An enterprise enables `VXLAN` across data center racks. Why does VXLAN wrap Layer 2 Ethernet frames inside outer UDP IP packets (`Port 4789`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "VXLAN tunnels L2 across L3 fabrics and breaks the 12-bit 4,094 VLAN limit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Extends Layer 2 broadcast segments cleanly across a routed Layer 3 spine-leaf underlay with a 24-bit VNI (`16M+` segments vs VLAN `4094`)"
+        },
+        {
+          "id": "b",
+          "text": "Replaces fiber uplinks with Cat 3 UTP"
+        },
+        {
+          "id": "c",
+          "text": "Forces half-duplex CSMA/CD everywhere"
+        },
+        {
+          "id": "d",
+          "text": "Removes UDP ports from transport"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "mtu-mss-overhead-calculator"
+      ]
+    },
+    {
+      "id": "np1-04",
+      "type": "single",
+      "prompt": "Which enterprise cloud interconnection gives a private predictable fiber handoff directly between an on-premises colocation rack and AWS/Azure (`Direct Connect` / `ExpressRoute`) rather than traversing best-effort Internet routing?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Dedicated direct cloud interconnects bypass unpredictable Internet transit hops with private SLAs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Public SaaS web gateway"
+        },
+        {
+          "id": "b",
+          "text": "Dedicated cloud interconnect circuit"
+        },
+        {
+          "id": "c",
+          "text": "Consumer DSL modem"
+        },
+        {
+          "id": "d",
+          "text": "Captive Wi-Fi portal"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "np1-05",
+      "type": "matching",
+      "prompt": "Match each modern Network+ infrastructure service port to its exact protocol role.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Knowing standard management and directory ports enables precise firewall rule reviews.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "RDP Remote Desktop"
+        },
+        {
+          "id": "l2",
+          "text": "LDAPS Secure LDAP Directory"
+        },
+        {
+          "id": "l3",
+          "text": "SMB File & Print Sharing"
+        },
+        {
+          "id": "l4",
+          "text": "Syslog Encrypted TLS (`RFC 5425`)"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "TCP 636"
+        },
+        {
+          "id": "r2",
+          "text": "TCP 445"
+        },
+        {
+          "id": "r3",
+          "text": "TCP 6514"
+        },
+        {
+          "id": "r4",
+          "text": "TCP/UDP 3389"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      },
+      "relatedToolSlugs": [
+        "tcp-udp-port-reference"
+      ]
+    },
+    {
+      "id": "np1-06",
+      "type": "input",
+      "prompt": "What standard TCP port does secure `SFTP` (`SSH File Transfer Protocol`) run over cleanly?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "SFTP operates directly inside SSH over TCP port 22 (unlike FTPS TCP 990).",
+      "answer": {
+        "format": "integer",
+        "value": "22"
+      }
+    },
+    {
+      "id": "np1-07",
+      "type": "single",
+      "prompt": "Why does a hybrid-cloud startup deploy `CDN Edge Caching` across global PoPs in front of its origin S3 bucket?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Content Delivery Networks cache static assets near consumers worldwide.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Serves static images/video from servers geographically close to end users, cutting RTT latency and origin egress bandwidth"
+        },
+        {
+          "id": "b",
+          "text": "Encrypts internal office switch VLANs"
+        },
+        {
+          "id": "c",
+          "text": "Replaces BGP AS numbers globally"
+        },
+        {
+          "id": "d",
+          "text": "Doubles RJ-45 copper reach past 200m"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-08",
+      "type": "single",
+      "prompt": "What `RFC 6598` IPv4 block (`100.64.0.0/10`) do ISPs use on broadband subscriber routers for Carrier-Grade NAT (`CGNAT`) without colliding with subscriber home `192.168.0.0/16` LANs?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "RFC 6598 prevents double-NAT address space collisions between ISP subscriber edges and home RFC 1918 LANs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shared CGNAT Address Space (`100.64.0.0`\u2013`100.127.255.255`)"
+        },
+        {
+          "id": "b",
+          "text": "APIPA Link-Local (`169.254.0.0/16`)"
+        },
+        {
+          "id": "c",
+          "text": "Multicast (`224.0.0.0/4`)"
+        },
+        {
+          "id": "d",
+          "text": "Documentation (`203.0.113.0/24`)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-09",
+      "type": "single",
+      "prompt": "Which Ethernet cable category (`ANSI/TIA-568`) certifies `500 MHz` bandwidth required to push full `10GBASE-T` over a 100-meter horizontal run?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Cat 6A shields against alien crosstalk cleanly to carry 10GBASE-T the entire 100m span.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Category 5e"
+        },
+        {
+          "id": "b",
+          "text": "Category 6 (max 55m at 10G)"
+        },
+        {
+          "id": "c",
+          "text": "Category 6A"
+        },
+        {
+          "id": "d",
+          "text": "Category 3"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "np1-10",
+      "type": "multi",
+      "prompt": "Which TWO optical transceiver characteristics should be matched cleanly on BOTH ends of a single-mode fiber trunk? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Both optical ends must share compatible wavelength, single/multi-mode fiber core, and link rate.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Same laser wavelength (e.g. `1310 nm` LR to `1310 nm` LR, NOT `850 nm` SR to `1310 nm`)"
+        },
+        {
+          "id": "b",
+          "text": "Compatible data speed/modulation (e.g. `10G` SFP+ on both ends)"
+        },
+        {
+          "id": "c",
+          "text": "Identical switch vendor sticker brand always"
+        },
+        {
+          "id": "d",
+          "text": "T568B copper pin wiring order"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "np1-11",
+      "type": "single",
+      "prompt": "In optical fiber cabling, why do data centers install `APC` (`green angled polish`) connectors on high-power passive PON fiber links rather than `UPC` (`blue flat polish`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Never mate green APC with blue UPC connectors\u2014angled mismatch leaves an air gap and damages polish.",
+      "options": [
+        {
+          "id": "a",
+          "text": "8-degree angled end-faces reflect back-scattered laser light into cladding rather than straight down the transmitter core, lowering return loss"
+        },
+        {
+          "id": "b",
+          "text": "Green plastic boosts copper PoE voltage"
+        },
+        {
+          "id": "c",
+          "text": "APC mates safely into copper RJ-45 switches"
+        },
+        {
+          "id": "d",
+          "text": "UPC carries 100G speeds while APC caps at 10M"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-12",
+      "type": "single",
+      "prompt": "When provisioning an office point-to-point trunk spanning 450 meters between buildings, why fails a `Cat 6` copper cable run regardless of how tightly RJ-45 boots are crimped?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Runs beyond 100m require single-mode or multi-mode optical fiber links.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Copper horizontal Ethernet limits total length to 100 meters due to attenuation, crosstalk, and propagation delay limits"
+        },
+        {
+          "id": "b",
+          "text": "Ethernet MAC headers break past 200m"
+        },
+        {
+          "id": "c",
+          "text": "Switch VLAN IDs cap at 100m"
+        },
+        {
+          "id": "d",
+          "text": "Cat 6 supports fiber connectors"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-13",
+      "type": "input",
+      "prompt": "Calculate the usable IPv4 addresses available inside subnet `192.168.128.0/23` (integer).",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "9 host bits: `2^9 - 2 = 512 - 2 = 510` usable addresses.",
+      "answer": {
+        "format": "integer",
+        "value": "510"
+      },
+      "relatedToolSlugs": [
+        "ipv4-subnet-calculator"
+      ]
+    },
+    {
+      "id": "np1-14",
+      "type": "single",
+      "prompt": "What role does `DHCP Option 150` or `Option 66` serve inside enterprise campus VoIP and branch zero-touch provisioning deployments?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "VoIP phones and ZTP switches read Option 66/150 to fetch XML dial plans and initial firmware/configs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Supplies candidate TFTP/provisioning configuration server IP/URI dynamically inside DHCP Offer/ACK messages"
+        },
+        {
+          "id": "b",
+          "text": "Sets default router gateway IP (`Option 3`)"
+        },
+        {
+          "id": "c",
+          "text": "Carries internal DNS servers (`Option 6`)"
+        },
+        {
+          "id": "d",
+          "text": "Configures subnet mask (`Option 1`)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-15",
+      "type": "single",
+      "prompt": "In `SaaS` vs `PaaS` vs `IaaS`, which shared-responsibility tier covers ONLY application data and user access roles while the cloud vendor manages runtime, OS, hypervisor, and networking?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "SaaS consumers configure tenants and user permissions while providers manage the entire stack below.",
+      "options": [
+        {
+          "id": "a",
+          "text": "IaaS"
+        },
+        {
+          "id": "b",
+          "text": "PaaS"
+        },
+        {
+          "id": "c",
+          "text": "SaaS (Software as a Service)"
+        },
+        {
+          "id": "d",
+          "text": "On-premises bare-metal rack"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "np1-16",
+      "type": "single",
+      "prompt": "What `IEEE` standard covers `Precision Time Protocol (PTP / IEEE 1588)` vs classic `NTP` when financial trading or telemetry capture demands sub-microsecond clock sync?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "PTP hardware-stamps Ethernet sync packets for sub-microsecond industrial/financial precision.",
+      "options": [
+        {
+          "id": "a",
+          "text": "NTP reaches millisecond precision; PTP (`IEEE 1588`) achieves sub-microsecond sync using hardware timestamps"
+        },
+        {
+          "id": "b",
+          "text": "NTP uses 10 Gbps optical lasers only"
+        },
+        {
+          "id": "c",
+          "text": "PTP replaces TCP ports with MAC broadcasts"
+        },
+        {
+          "id": "d",
+          "text": "Both max out at +/- 10 second accuracy"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-17",
+      "type": "single",
+      "prompt": "Why does a `GRE` packet encapsulated across an IPv4 ISP network show `Protocol = 47` inside the outer IP header?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "GRE relies directly on IP Protocol 47 (`ESP=50`, `AH=51`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "IANA Protocol 47 identifies GRE encapsulation carrying inner IPv4, IPv6, or multicast frames cleanly"
+        },
+        {
+          "id": "b",
+          "text": "Protocol 47 marks TCP encrypted data"
+        },
+        {
+          "id": "c",
+          "text": "Protocol 47 is UDP DNS"
+        },
+        {
+          "id": "d",
+          "text": "Protocol 47 represents ICMP Echo"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-18",
+      "type": "single",
+      "prompt": "Compare `Link Aggregation (LACP)` against `Redundant Standby Uplinks (STP Blocking)`: how does traffic capacity behave across a two-cable `1G` uplink?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "LACP uses all bundled active paths concurrently across hashed flows.",
+      "options": [
+        {
+          "id": "a",
+          "text": "LACP aggregates up to 2 Gbps composite flow throughput cleanly; STP leaves one cable blocking idle at 1 Gbps max"
+        },
+        {
+          "id": "b",
+          "text": "STP transmits 2 Gbps concurrently across both cables"
+        },
+        {
+          "id": "c",
+          "text": "LACP disconnects one fiber automatically"
+        },
+        {
+          "id": "d",
+          "text": "Both cap throughput at 500 Mbps"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-19",
+      "type": "ordering",
+      "prompt": "Order the DNS recursive lookup chain from an office browser asking for `shop.example.org` with empty caches until the authoritative IP returns.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Stub -> Recursive -> Root -> TLD -> Authoritative nameserver returns the answer.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "Recursive resolver queries DNS Root server (`.`)"
+        },
+        {
+          "id": "s4",
+          "text": "Recursive resolver queries authoritative `example.org` nameserver for `A` record"
+        },
+        {
+          "id": "s3",
+          "text": "Recursive resolver queries `.org` TLD server"
+        },
+        {
+          "id": "s1",
+          "text": "Stub resolver queries configured recursive DNS resolver"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "np1-20",
+      "type": "single",
+      "prompt": "What `MTU` value defines an Ethernet Jumbo Frame widely deployed inside iSCSI storage SANs to boost payload efficiency and lower CPU interrupt rates?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Jumbo frames carry ~9000-byte payloads across uniform Gigabit/10G switch fabrics configured end-to-end.",
+      "options": [
+        {
+          "id": "a",
+          "text": "576 bytes"
+        },
+        {
+          "id": "b",
+          "text": "1500 bytes"
+        },
+        {
+          "id": "c",
+          "text": "9000 bytes (commonly supported range 9000\u20139216B)"
+        },
+        {
+          "id": "d",
+          "text": "128 bytes"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "np1-21",
+      "type": "single",
+      "prompt": "Under `BGP` external Internet routing (`eBGP` AS-path vector), what distinguishes an Autonomous System (`AS`) number (`ASN`) cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "ASNs enable BGP speakers to exchange reachability prefixes and avoid AS-path routing loops globally.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A unique numeric identifier (`16-bit` or `32-bit`) grouping networks under a single unified administrative routing policy across providers"
+        },
+        {
+          "id": "b",
+          "text": "An 8-bit VLAN identifier"
+        },
+        {
+          "id": "c",
+          "text": "An IPv4 host mask"
+        },
+        {
+          "id": "d",
+          "text": "A switch MAC address"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-22",
+      "type": "single",
+      "prompt": "What happens when a server application switches from unicast streaming to `IPv4 Multicast (224.0.0.0/4)` across an IGMP-aware campus LAN hosting 200 live training displays?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Multicast paired with switch IGMP snooping replicates streams strictly toward listening receivers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Router sends ONE stream per shared link toward subscribed switch ports (`IGMP Snooping`), saving 199x upstream bandwidth"
+        },
+        {
+          "id": "b",
+          "text": "Unicast floods 200 identical copies over every switch port"
+        },
+        {
+          "id": "c",
+          "text": "Multicast uses broadcast MAC `ff:ff:ff:ff:ff:ff`"
+        },
+        {
+          "id": "d",
+          "text": "Multicast disables VLANs permanently"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-23",
+      "type": "single",
+      "prompt": "Why do enterprise engineers pair `T568A` on one end of an RJ-45 patch cord ONLY intentionally for legacy non-Auto-MDIX device-to-device crossovers?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Picking one uniform pinout (commonly T568B) keeps patch panels and wall plates consistent.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standard straight-through patch cords match T568B-to-T568B consistently across TIA/EIA structured cabling racks"
+        },
+        {
+          "id": "b",
+          "text": "T568A forbids Gigabit speed"
+        },
+        {
+          "id": "c",
+          "text": "T568B eliminates PoE wattage"
+        },
+        {
+          "id": "d",
+          "text": "Mismatched ends double fiber reach"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np1-24",
+      "type": "single",
+      "prompt": "In `NAT64 / DNS64` migration bridges, why do pure IPv6-only mobile clients still manage to load legacy IPv4-only web servers?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "DNS64/NAT64 lets greenfield IPv6-only subnets talk cleanly to legacy IPv4 endpoints.",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS64 synthesizes special `AAAA` prefixes targeting a NAT64 gateway that translates IPv6 client packets onto IPv4 servers cleanly"
+        },
+        {
+          "id": "b",
+          "text": "IPv6 devices physically install secondary coax cards"
+        },
+        {
+          "id": "c",
+          "text": "IPv4 routers automatically rewrite every packet into ARP"
+        },
+        {
+          "id": "d",
+          "text": "Browsers connect strictly via Bluetooth"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

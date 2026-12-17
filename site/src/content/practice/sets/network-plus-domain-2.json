@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "network-plus-domain-2",
+  "slug": "network-plus-domain-2",
+  "title": "Network+ N10-009: Network implementation",
+  "description": "Twenty-four vendor-neutral questions covering directional RF antennas, MLAG/vPC, Voice VLANs, PoE budgets, dynamic routing, DHCP relays, and 802.1X.",
+  "track": "network-plus",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored vendor-neutral CompTIA Network+ (N10-009) study set aligned with public standards.",
+  "sources": {
+    "iana-ports": {
+      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IPv6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    "ieee8021": {
+      "title": "IEEE 802.1 Bridging and Virtual LAN Standards",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "nist-zt": {
+      "title": "NIST SP 800-207 Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0006",
+    "PTL-0012",
+    "PTL-0015",
+    "PTL-0035"
+  ],
+  "relatedToolSlugs": [
+    "wifi-channel-planner",
+    "routing-table-lpm-simulator"
+  ],
+  "items": [
+    {
+      "id": "np2-01",
+      "type": "single",
+      "prompt": "When mounting two directional `Yagi` or `Patch` Wi-Fi antennas to bridge two warehouse buildings 250 meters apart, why outperform directional antennas omnidirectional rubber-duck antennas cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "High-gain focused radiation lobes extend point-to-point distance cleanly and suppress lateral interference.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Directional antennas concentrate RF energy into a narrow high-gain beam toward the peer site instead of wasting energy 360 degrees sideways"
+        },
+        {
+          "id": "b",
+          "text": "Omnidirectional antennas only emit 60 GHz"
+        },
+        {
+          "id": "c",
+          "text": "Yagi antennas bypass FCC/ETSI limits entirely"
+        },
+        {
+          "id": "d",
+          "text": "Directional antennas remove cable attenuation"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-02",
+      "type": "single",
+      "prompt": "A campus deploys `2.4 GHz` access points indoors in Europe (`ETSI`). Which channel set gives clean non-overlapping `20 MHz` channels?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Universal channels `1, 6, 11` remain completely safe across US and international client drivers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`1, 6, 11` (or `1, 5, 9, 13` where 20 MHz OFDM spacing permits; `1, 6, 11` remains universal baseline across US/EU clients)"
+        },
+        {
+          "id": "b",
+          "text": "`2, 3, 4`"
+        },
+        {
+          "id": "c",
+          "text": "`1, 2, 3`"
+        },
+        {
+          "id": "d",
+          "text": "`7, 8, 9`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "wifi-channel-planner"
+      ]
+    },
+    {
+      "id": "np2-03",
+      "type": "single",
+      "prompt": "In switching redundancy, what separates `MLAG / vPC` (Multi-Chassis Link Aggregation) from classic standalone LACP on a single switch?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "MLAG/vPC achieves chassis-level active-active redundancy without blocking half the uplinks in STP.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lets downstream servers and access switches bond one LACP Port-Channel cleanly across TWO separate physical core switches, removing STP blocking and single-chassis SPOFs"
+        },
+        {
+          "id": "b",
+          "text": "Doubles STP priority to 65535"
+        },
+        {
+          "id": "c",
+          "text": "Forces static half-duplex speed"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates VLAN tags globally"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-04",
+      "type": "multi",
+      "prompt": "Which TWO benefits come from deploying `Voice VLAN` segmentation separately from Desktop `Data VLAN` ports across corporate cubicles? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Isolating Voice VLANs strengthens security boundaries and simplifies dedicated QoS queueing.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Enables strict QoS DSCP priority (`EF`) exclusively for RTP voice traffic without boosting workstation downloads"
+        },
+        {
+          "id": "b",
+          "text": "Separates IP phone management/SIP traffic from untrusted PC malware broadcast scans"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates Ethernet cables cleanly"
+        },
+        {
+          "id": "d",
+          "text": "Forces both phones and PCs onto `169.254.x.x`"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "np2-05",
+      "type": "single",
+      "prompt": "When connecting a core firewall HA pair (`Active / Standby`) to core switches via 802.1Q trunks, why should `VLAN 1` be avoided as Native VLAN while leaving strictly needed VLANs inside `allowed vlan` lists?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Pruned allowed VLAN lists + dedicated unused Native VLAN (`999`) harden Layer 2/Layer 3 boundaries.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prevents double-tagging/untagged VLAN hopping attacks and stops unneeded broadcast floods from crossing sensitive firewall interfaces"
+        },
+        {
+          "id": "b",
+          "text": "Disables ARP globally"
+        },
+        {
+          "id": "c",
+          "text": "Allows Telnet logins"
+        },
+        {
+          "id": "d",
+          "text": "Turns firewalls into bridges"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-06",
+      "type": "single",
+      "prompt": "Look at a router's static routes: `S 10.20.0.0/16 via 172.16.1.2` (`AD 1`), `S 10.20.4.0/24 via 172.16.2.2` (`AD 1`), and `S* 0.0.0.0/0 via 198.51.100.1` (`AD 1`). If primary WAN `172.16.2.2` is unreachable cleanly ONLY when tracked, which prefix catches `10.20.4.50` immediately after `/24` drops?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Once the `/24` drops from the RIB, Longest Prefix Match selects the `/16` summary route before falling back to `/0`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`S 10.20.0.0/16 via 172.16.1.2`"
+        },
+        {
+          "id": "b",
+          "text": "`S* 0.0.0.0/0`"
+        },
+        {
+          "id": "c",
+          "text": "Packet floods out Switch ports"
+        },
+        {
+          "id": "d",
+          "text": "Local Loopback0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-07",
+      "type": "single",
+      "prompt": "During dynamic routing selection across an enterprise hub-and-spoke WAN spanning Cisco, Juniper, and Arista routers, why choose `OSPFv2/OSPFv3` over legacy `RIPv2`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "RIP's 15-hop diameter limit and sluggish hold-down convergence make OSPF standard across multi-vendor cores.",
+      "options": [
+        {
+          "id": "a",
+          "text": "OSPF uses rapid Dijkstra link-state flooding with bandwidth-aware costs (`>= /32` VLSM, unlimited hops), whereas RIPv2 caps at 15 hops with slow periodic 30s hop-count updates"
+        },
+        {
+          "id": "b",
+          "text": "RIPv2 cannot route IPv4 subnets"
+        },
+        {
+          "id": "c",
+          "text": "OSPF is strictly single-vendor Cisco"
+        },
+        {
+          "id": "d",
+          "text": "RIPv2 converges in 5 milliseconds"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-08",
+      "type": "single",
+      "prompt": "On a switch closet supporting 32 `Class 4 (25.5W)` Wi-Fi APs simultaneously over PoE+, what minimum chassis PoE power budget (`watts`) should an engineer verify before ordering hardware?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Always budget full peak per-port PSE reserve (`30W x port count`) plus headroom for PSU efficiency.",
+      "options": [
+        {
+          "id": "a",
+          "text": "At least `32 x 30W = 960W` (safe switch supply rating ~`1000W+` above chassis baseline draw)"
+        },
+        {
+          "id": "b",
+          "text": "150W total supply"
+        },
+        {
+          "id": "c",
+          "text": "370W standard PoE switch"
+        },
+        {
+          "id": "d",
+          "text": "60W USB-C adapter"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-09",
+      "type": "matching",
+      "prompt": "Match each Network+ routing or forwarding table protocol concept to its description.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Separating trust (`AD`) from intra-protocol metric cleanly prevents common routing confusion.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Administrative Distance (AD)"
+        },
+        {
+          "id": "l2",
+          "text": "Metric"
+        },
+        {
+          "id": "l3",
+          "text": "Default Gateway / `0.0.0.0/0`"
+        },
+        {
+          "id": "l4",
+          "text": "Floating Static Route"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Cost / Hop / Bandwidth comparison inside one single protocol"
+        },
+        {
+          "id": "r2",
+          "text": "Catch-all route forwarding traffic lacking specific prefix matches"
+        },
+        {
+          "id": "r3",
+          "text": "Static entry configured with elevated AD to act strictly as standby backup"
+        },
+        {
+          "id": "r4",
+          "text": "Trust rank between competing routing sources (`Static=1 < OSPF=110`)"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "np2-10",
+      "type": "single",
+      "prompt": "What physical rack/cabling practice prevents sharp optical fiber attenuation losses inside packed IDF closets?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Excessive bend pinches (`microbends`/`macrobends`) leak light out of fiber cladding causing CRC errors.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Respect minimum bend radius via horizontal/vertical cable managers and protective Velcro wraps rather than over-tight zip ties"
+        },
+        {
+          "id": "b",
+          "text": "Stapling fiber tight around 90-degree steel post corners"
+        },
+        {
+          "id": "c",
+          "text": "Bending single-mode glass tight into 1cm loops"
+        },
+        {
+          "id": "d",
+          "text": "Removing dust caps indefinitely on unused ports"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-11",
+      "type": "single",
+      "prompt": "When configuring `Dynamic Host Configuration Protocol (DHCP)` across three client VLANs hosted on one switch and one centralized DHCP VM on VLAN 50, what device role enables `VLAN 10/20/30` leases cleanly without running 3 extra DHCP servers?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Layer 3 gateways relay client UDP 67 broadcasts as unicast toward the central DHCP pool server.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enabling DHCP Relay (`ip helper-address` / relay agent) on each client VLAN gateway/SVI"
+        },
+        {
+          "id": "b",
+          "text": "Turning off STP across switches"
+        },
+        {
+          "id": "c",
+          "text": "Enabling NAT overload on every access switch"
+        },
+        {
+          "id": "d",
+          "text": "Broadcasting DHCP across core OSPF"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0012"
+      ]
+    },
+    {
+      "id": "np2-12",
+      "type": "single",
+      "prompt": "Why do administrators reserve static DHCP IP bindings (by client MAC address) for network printers, access controllers, and building cameras?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "DHCP reservations guarantee unchanging IPs without walking up to 40 devices individually during DNS migrations.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Combines consistent predictable IP addressing alongside centralized DNS/gateway option updates from one DHCP dashboard"
+        },
+        {
+          "id": "b",
+          "text": "Disables MAC address tables on switches"
+        },
+        {
+          "id": "c",
+          "text": "Prevents printers from printing over TCP 9100"
+        },
+        {
+          "id": "d",
+          "text": "Encrypts all DHCP traffic using AES-256"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-13",
+      "type": "single",
+      "prompt": "What occurs if an engineer wires a `480m` dark-fiber run using `850 nm Multimode (1000BASE-SX)` SFPs over single-mode glass?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Never mix MMF transceivers (`SX`) onto SMF fiber strands (`LX`); match optic type to fiber core size cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Severe optical modal mismatch and power attenuation cause the link to fail (`up/down` or massive CRC loss)"
+        },
+        {
+          "id": "b",
+          "text": "Speed auto-upgrades to 40GBASE-SR4"
+        },
+        {
+          "id": "c",
+          "text": "Both devices calibrate seamlessly to 1310 nm"
+        },
+        {
+          "id": "d",
+          "text": "Coax adapters bridge automatically"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-14",
+      "type": "input",
+      "prompt": "What IEEE standard defines Power over Ethernet `PoE+` up to 30W PSE output (`802.3at` or `802.3af` \u2014 enter exact `802.3xx` tag)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "`802.3at` is PoE+ (30W PSE / 25.5W PD); `802.3af` is original 15.4W PoE; `802.3bt` is PoE++ (60-90W).",
+      "answer": {
+        "format": "text-exact",
+        "value": "802.3at",
+        "alternatives": [
+          "802.3AT"
+        ]
+      }
+    },
+    {
+      "id": "np2-15",
+      "type": "single",
+      "prompt": "In campus wireless deployment, how does setting `Band Steering` (or higher 5 GHz TX relative ratios / 2.4 GHz data-rate pruning) relieve congested `2.4 GHz` hallways?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Steering dual-band endpoints out of 2.4 GHz boosts aggregate capacity and airtime fairness.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nudges dual-band laptops onto wider cleaner 5 GHz / 6 GHz channels while leaving low-band 2.4 GHz available for older IoT sensors"
+        },
+        {
+          "id": "b",
+          "text": "Turns off 5 GHz radios entirely"
+        },
+        {
+          "id": "c",
+          "text": "Increases co-channel 2.4 GHz power to 100%"
+        },
+        {
+          "id": "d",
+          "text": "Forces clients onto Channel 3"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-16",
+      "type": "single",
+      "prompt": "What distinguishes `First Hop Redundancy Protocol (VRRP / HSRP)` Active/Standby gateway elections from routing protocol `ECMP`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Endpoints typically only know ONE default gateway IP, making FHRP vital at the access subnet boundary.",
+      "options": [
+        {
+          "id": "a",
+          "text": "FHRP protects the single configured host default-gateway IP/MAC at Layer 2/Layer 3 edge; ECMP load-balances across multiple equal upstream Layer 3 router hops"
+        },
+        {
+          "id": "b",
+          "text": "ECMP assigns client DHCP leases"
+        },
+        {
+          "id": "c",
+          "text": "FHRP replaces OSPF across ISP backbones"
+        },
+        {
+          "id": "d",
+          "text": "VRRP disables virtual MACs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-17",
+      "type": "single",
+      "prompt": "Why should `Spanning Tree Loop Guard` (`loopguard`) or `UDLD` be considered alongside `PortFast` on enterprise fiber trunks vs edge wall jacks?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Pair edge protections (`PortFast + BPDU Guard`) strictly on hosts and trunk protections (`Root/Loop Guard + UDLD`) on uplinks.",
+      "options": [
+        {
+          "id": "a",
+          "text": "UDLD/Loop Guard guards inter-switch uplinks against unidirectional fiber link loops, while PortFast+BPDU Guard protects user-facing access ports"
+        },
+        {
+          "id": "b",
+          "text": "PortFast belongs strictly between core switches"
+        },
+        {
+          "id": "c",
+          "text": "BPDU Guard enables loops cleanly"
+        },
+        {
+          "id": "d",
+          "text": "UDLD doubles OSPF bandwidth"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-18",
+      "type": "single",
+      "prompt": "An engineer provisions a router connecting two offices (`Office-A 192.168.1.0/24` and `Office-B 192.168.2.0/24`) over a private `10.0.0.0/30` transit WAN. Notice `Office-A` uses `192.168.1.0/24`, which overlaps a partner's existing `192.168.1.0/24` subnet across an extranet VPN! How can both connect cleanly without re-IPing 300 hosts?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Overlapping RFC 1918 partner acquisitions are resolved at the VPN edge using 1:1 subnet NAT mappings.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Configure bidirectional NAT (Twice NAT / Source + Destination translation) on the VPN edge router mapping non-overlapping transit prefixes cleanly"
+        },
+        {
+          "id": "b",
+          "text": "Disable IP addresses everywhere"
+        },
+        {
+          "id": "c",
+          "text": "Increase Wi-Fi channel width"
+        },
+        {
+          "id": "d",
+          "text": "Enable spanning-tree PortFast"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-19",
+      "type": "single",
+      "prompt": "When configuring `802.1X` wired port authentication across corporate desks, what device role (`Authenticator`) sits physically between the workstation (`Supplicant`) and RADIUS backend (`Authentication Server`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "802.1X separates Supplicant (endpoint) -> Authenticator (switch/WLC EAPoL relay) -> Authentication Server (RADIUS).",
+      "options": [
+        {
+          "id": "a",
+          "text": "The access Ethernet switch (or Wireless AP/WLC)"
+        },
+        {
+          "id": "b",
+          "text": "The end-user Windows PC"
+        },
+        {
+          "id": "c",
+          "text": "The public DNS resolver"
+        },
+        {
+          "id": "d",
+          "text": "The external ISP router"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-20",
+      "type": "ordering",
+      "prompt": "Order the physical installation steps when commissioning a new branch MDF rack cleanly from mounting through live production handover.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Physical mounting + labeling -> verified configuration/failover tests -> clean documentation handover.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "Install structured Cat 6A / single-mode fiber uplinks with neat cable management and labels"
+        },
+        {
+          "id": "s4",
+          "text": "Document port maps, IP tables, and save startup backups into CMDB/repository"
+        },
+        {
+          "id": "s3",
+          "text": "Apply baseline hardened configs, verify PoE budgets, trunks, routing, and failover tests"
+        },
+        {
+          "id": "s1",
+          "text": "Mount UPS, patch panels, switches, and routers into rack rails cleanly"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "np2-21",
+      "type": "single",
+      "prompt": "Why does a multi-AP campus lower `minimum supported basic data rates` (e.g. disabling slow legacy `1, 2, 5.5, 11 Mbps` CCK 802.11b rates)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Disabling legacy 802.11b data rates shrinks beacon overhead and improves multi-AP roaming stickiness.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forces slow distant clients to roam cleanly toward a closer AP instead of broadcasting sluggish beacons and frames that consume huge shared RF airtime"
+        },
+        {
+          "id": "b",
+          "text": "Increases 2.4 GHz wall penetration"
+        },
+        {
+          "id": "c",
+          "text": "Doubles switch PoE wattage"
+        },
+        {
+          "id": "d",
+          "text": "Turns WPA3 into WEP"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-22",
+      "type": "single",
+      "prompt": "What key benefit explains installing `Split-Tunnel VPN` vs `Full-Tunnel VPN` carefully depending on security posture?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Choose full-tunnel when strict egress inspection/DLP outweighs HQ WAN load.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split-tunnel routes corporate traffic to VPN and sends streaming/SaaS straight out local ISP; Full-tunnel forces 100% of traffic through HQ firewalls for deep DLP inspection"
+        },
+        {
+          "id": "b",
+          "text": "Full-tunnel requires zero bandwidth at HQ"
+        },
+        {
+          "id": "c",
+          "text": "Split-tunnel blocks internal printers always"
+        },
+        {
+          "id": "d",
+          "text": "Both eliminate TLS certificates"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-23",
+      "type": "single",
+      "prompt": "When wiring `RJ-45` keystone wall plates behind desks (`TIA/EIA-568`), why keep untwisted exposed pairs at the punch-down under `0.5 inches (13 mm)`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Excessive untwisting causes Near-End Crosstalk (NEXT) failures at Gigabit/10G frequencies.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preserves balanced twist cancellation tightly up to the jack contacts to pass NEXT crosstalk and return-loss Fluke tests"
+        },
+        {
+          "id": "b",
+          "text": "Reduces switch chassis temperature"
+        },
+        {
+          "id": "c",
+          "text": "Enables Layer 3 routing inside the jack"
+        },
+        {
+          "id": "d",
+          "text": "Allows single-mode fiber fusion"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np2-24",
+      "type": "single",
+      "prompt": "Which wireless `2.4 GHz` / `5 GHz` antenna topology serves an entire open-plan spherical ceiling coverage area directly below an indoor hallway AP?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Omnidirectional antennas radiate evenly across a broad 360-degree horizontal coverage disk.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Omnidirectional ceiling-mount antenna"
+        },
+        {
+          "id": "b",
+          "text": "High-gain narrow dish"
+        },
+        {
+          "id": "c",
+          "text": "Parabolic grid bridge"
+        },
+        {
+          "id": "d",
+          "text": "Coaxial terminator cap"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

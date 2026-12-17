@@ -77,6 +77,12 @@ export const SET_DISPLAY_SUMMARY: Record<string, string> = {
   'topic-wan-vpn-qos': 'GRE vs IPsec transport/tunnel modes, IKE Phase 1/2, PMTUD/MSS clamping, and DSCP QoS queueing.',
   'skills-ospf-fhrp': 'Configure multi-router OSPFv2 areas/weights paired with HSRPv2 active/standby gateway tracking.',
   'troubleshoot-fhrp-wan': 'Isolate stalled HSRP preemption, asymmetric FHRP tracking, and GRE recursive routing flaps.',
+  'network-plus-domain-1': 'OSI model, cloud topologies, modern ports, tunneling, and Ethernet/optical standards.',
+  'network-plus-domain-2': 'Switching, routing, wireless RF/antenna patterns, PoE, and enterprise LAN implementation.',
+  'network-plus-domain-3': 'Observability, SLAs, change control, disaster recovery, backups, and life-cycle docs.',
+  'network-plus-domain-4': 'CIA triad, Zero Trust, IAM/MFA, Wi-Fi/port hardening, and common network attack mitigation.',
+  'network-plus-domain-5': 'Systematic triage, cable/RF testing tools, show/CLI counters, and Layer 1–7 fault resolution.',
+  'network-plus-mock-1': 'Full 60-item vendor-neutral CompTIA Network+ (N10-009) mock covering all five exam domains.',
 };
 
 export function getSetDisplaySummary(set: Pick<CatalogEntry, 'slug' | 'description'>): string {
@@ -109,6 +115,12 @@ export function groupCatalogSets(sets: CatalogEntry[]): PracticeCatalogGroup[] {
       title: 'CCST Networking (100-150)',
       subtitle: 'Entry-level five-domain certification drills and a 50-item mock exam.',
       sets: sets.filter((s) => s.track === 'ccst'),
+    },
+    {
+      id: 'network-plus',
+      title: 'CompTIA Network+ (N10-009)',
+      subtitle: 'Vendor-neutral five-domain assessments and a 60-item mock exam.',
+      sets: sets.filter((s) => s.track === 'network-plus'),
     },
     {
       id: 'course',

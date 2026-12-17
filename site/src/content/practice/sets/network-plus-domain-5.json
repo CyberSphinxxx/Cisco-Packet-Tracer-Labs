@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "network-plus-domain-5",
+  "slug": "network-plus-domain-5",
+  "title": "Network+ N10-009: Network troubleshooting",
+  "description": "Twenty-four vendor-neutral questions covering bottom-up triage, TDR/optical meters, duplex mismatches, MTU df-bit checks, asymmetric routes, and Wireshark/SPAN analysis.",
+  "track": "network-plus",
+  "kind": "domain",
+  "blueprint": null,
+  "difficulty": "advanced",
+  "estimatedMinutes": 30,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored vendor-neutral CompTIA Network+ (N10-009) study set aligned with public standards.",
+  "sources": {
+    "iana-ports": {
+      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IPv6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    "ieee8021": {
+      "title": "IEEE 802.1 Bridging and Virtual LAN Standards",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "nist-zt": {
+      "title": "NIST SP 800-207 Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0038",
+    "PTL-0040",
+    "PTL-0044",
+    "PTL-0048",
+    "PTL-0049"
+  ],
+  "relatedToolSlugs": [
+    "mtu-mss-overhead-calculator",
+    "acl-packet-evaluator"
+  ],
+  "items": [
+    {
+      "id": "np5-01",
+      "type": "single",
+      "prompt": "A user reports a new office printer displays `169.254.18.92/16` and cannot print (`ping 10.10.20.1` fails). Inspect the port output below: `Fa0/8 is up, line protocol is up \u00b7 VLAN 20 \u00b7 DHCP Snooping: untrusted`. Meanwhile PCs in VLAN 20 on `SW-1` get DHCP fine, while `SW-2 Fa0/8` users fail (`Gi0/1` uplink trunk on `SW-2` omits `ip dhcp snooping trust`). Root cause?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Every intermediate inter-switch port upstream toward the DHCP server/relay MUST trust DHCP server replies (`ip dhcp snooping trust`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uplink trunk `Gi0/1` on `SW-2` is untrusted under DHCP Snooping, dropping valid DHCP Offer packets returning toward `Fa0/8`"
+        },
+        {
+          "id": "b",
+          "text": "Printer needs static APIPA route"
+        },
+        {
+          "id": "c",
+          "text": "Cat 6 cord exceeded 100 meters"
+        },
+        {
+          "id": "d",
+          "text": "VLAN 20 needs OSPF priority 0"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "exhibit": {
+        "kind": "text",
+        "title": "SW-2 Port Summary",
+        "text": "SW-2 Fa0/8 -> Printer (VLAN 20, untrusted)\nSW-2 Gi0/1 -> Trunk to SW-1/Router (ip dhcp snooping trust MISSING)\nPrinter IP -> 169.254.18.92 / 255.255.0.0"
+      },
+      "relatedLabIds": [
+        "PTL-0038"
+      ]
+    },
+    {
+      "id": "np5-02",
+      "type": "single",
+      "prompt": "Workstation `PC-A` (`192.168.10.15/24`) fails `ping web.corp.local`, yet `ping 10.50.0.80` (`web.corp.local` raw IP) answers in `2 ms`. Which CLI command next confirms whether `dns1.corp.local` (`10.50.0.53`) answers queries properly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Direct IP ping proves routing works; querying the target DNS server explicitly separates server outage from client resolver settings.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`nslookup web.corp.local 10.50.0.53` (or `dig @10.50.0.53 web.corp.local`)"
+        },
+        {
+          "id": "b",
+          "text": "`arp -d *`"
+        },
+        {
+          "id": "c",
+          "text": "`show spanning-tree`"
+        },
+        {
+          "id": "d",
+          "text": "`traceroute 127.0.0.1`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0044"
+      ]
+    },
+    {
+      "id": "np5-03",
+      "type": "single",
+      "prompt": "During peak morning logins, users on `Switch-Floor-2` complain of frequent `3-5 second packet freezes` alongside `slow SMB transfers`. Inspect `show interfaces Gi0/24` (`input errors 8,420`, `CRC 8,415`, `late collisions 0`, `full-duplex, 1000Mb/s`). What Layer 1/hardware issue causes rising `CRC` without late collisions on full-duplex gigabit optics?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Rising CRC errors cleanly on full-duplex links point directly to dirty/degraded optical transceivers, damaged copper cords, or failing ports.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Damaged/dirty fiber LC patch cord, failing SFP transceiver optic, or kinked Cat 6 cable introducing physical bit errors"
+        },
+        {
+          "id": "b",
+          "text": "OSPF Hello timer mismatch"
+        },
+        {
+          "id": "c",
+          "text": "Duplicate DHCP static reservation"
+        },
+        {
+          "id": "d",
+          "text": "Subnet mask mismatch"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-04",
+      "type": "single",
+      "prompt": "Examine `show interfaces Gi0/1`: `100Mb/s, Half-duplex, collisions 19,204, late collisions 3,120`, while the attached Linux database server logs `100Mbps Full-duplex (forced)`. What caused the `late collisions` and terrible throughput?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Never hardcode Full Duplex on only one end of a link; leave both ends on `auto` or hardcode identically.",
+      "options": [
+        {
+          "id": "a",
+          "text": "One-sided static speed/duplex disabling auto-negotiation on the server forced the switch into Half-Duplex (`duplex mismatch`)"
+        },
+        {
+          "id": "b",
+          "text": "Server needs a second IPv6 address"
+        },
+        {
+          "id": "c",
+          "text": "VLAN tag is missing on switchport"
+        },
+        {
+          "id": "d",
+          "text": "DNS cache expired"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-05",
+      "type": "multi",
+      "prompt": "When diagnosing why two branch routers `R-East` and `R-West` over a Metro-E switch fail to exchange `OSPF` routes (`stuck EXSTART`), which TWO commands check MTU parity and neighbor timers cleanly? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Checking OSPF interface parameters and testing `df-bit` MTU pings isolates `EXSTART` stalls rapidly.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`show ip ospf interface [if]` (displays configured Hello/Dead timers, network type, Area, Router ID)"
+        },
+        {
+          "id": "b",
+          "text": "`show interfaces [if]` + `ping [peer] size 1500 df-bit` (tests real data-plane MTU parity end-to-end)"
+        },
+        {
+          "id": "c",
+          "text": "`show mac address-table count`"
+        },
+        {
+          "id": "d",
+          "text": "`ipconfig /flushdns`"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "np5-06",
+      "type": "single",
+      "prompt": "A helpdesk technician checks a dead wall jack with a `Link Light OFF`. Using a handheld wiremap `Cable Tester`, the display shows `1-1, 2-2, 3-6, 6-3` (`crossover` / split pair?) wait: `1-2, 2-1` and `3-OPEN, 6-6`. What physical wiring fault broke Ethernet connectivity?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "`OPEN` on pin 1, 2, 3, or 6 breaks 100BASE-TX/1000BASE-T TX/RX pairs cleanly, preventing physical link-up.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open circuit (broken conductor on Pin 3) inside the patch cord or wall jack punch-down"
+        },
+        {
+          "id": "b",
+          "text": "Short circuit between all 8 pins"
+        },
+        {
+          "id": "c",
+          "text": "Proper T568B straight-through termination"
+        },
+        {
+          "id": "d",
+          "text": "High optical SNR"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-07",
+      "type": "matching",
+      "prompt": "Match each diagnostic CLI/hardware tool to the symptom it confirms fastest.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Selecting the right physical vs OS vs capture tool avoids blind guesswork.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Time-Domain Reflectometer (`TDR`)"
+        },
+        {
+          "id": "l2",
+          "text": "Optical Power Meter (`dBm`)"
+        },
+        {
+          "id": "l3",
+          "text": "`netstat -ano` / `ss -tulnp`"
+        },
+        {
+          "id": "l4",
+          "text": "`tcpdump` / Wireshark filter `tcp.analysis.retransmission`"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Measures received fiber laser light strength against transceiver RX sensitivity"
+        },
+        {
+          "id": "r2",
+          "text": "Lists active local listening TCP/UDP sockets and owning OS processes"
+        },
+        {
+          "id": "r3",
+          "text": "Spots silent drops, duplex loss, or asymmetric return paths in PCAP captures"
+        },
+        {
+          "id": "r4",
+          "text": "Measures exact meter distance to an open/short break along a copper cable run"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "np5-08",
+      "type": "single",
+      "prompt": "On a multi-VLAN switch uplink (`Gi0/1`), `PC-10 (VLAN 10)` pings `R1` cleanly, while newly added `PC-40 (VLAN 40)` times out across `Gi0/1`. Inspect `show interfaces trunk` -> `Port Gi0/1: Vlans allowed: 10,20,30`. What happened?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Trunks drop frames cleanly at ingress/egress for any VLAN omitted from `allowed vlan` lists.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whoever provisioned VLAN 40 forgot to append `40` to `switchport trunk allowed vlan` on uplink `Gi0/1`"
+        },
+        {
+          "id": "b",
+          "text": "PC-40 lacks a crossover cable"
+        },
+        {
+          "id": "c",
+          "text": "Router R1 disables ARP on Tuesday"
+        },
+        {
+          "id": "d",
+          "text": "Switch STP forced PortFast"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0049"
+      ]
+    },
+    {
+      "id": "np5-09",
+      "type": "single",
+      "prompt": "Inspect `show port-security interface Fa0/4`: `Port Status: Secure-shutdown`, `Violation Mode: Shutdown`, `Last Source Address: 0011.2233.4455`. Why is the user's PC showing disconnected?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Verify unauthorized devices were removed before running `shutdown` / `no shutdown` on `Fa0/4`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "An unauthorized MAC (`0011.2233.4455`) exceeded the maximum limit on `Fa0/4`, triggering `err-disabled` shutdown"
+        },
+        {
+          "id": "b",
+          "text": "PoE voltage ran out globally"
+        },
+        {
+          "id": "c",
+          "text": "DNS TTL reached 0"
+        },
+        {
+          "id": "d",
+          "text": "VLAN 4 was deleted"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0040"
+      ]
+    },
+    {
+      "id": "np5-10",
+      "type": "input",
+      "prompt": "When testing Path MTU across a GRE tunnel cleanly via Cisco extended ping without router fragmentation, which bit/keyword flag forces the IPv4 `Don't Fragment` header bit on (`df-bit` or `broadcast`? Type exact flag name `df-bit`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "Appending `df-bit` (e.g. `ping 172.16.1.2 size 1476 df-bit`) probes exact unfragmented Path MTU cleanly.",
+      "answer": {
+        "format": "text-exact",
+        "value": "df-bit",
+        "alternatives": [
+          "DF",
+          "df"
+        ]
+      }
+    },
+    {
+      "id": "np5-11",
+      "type": "single",
+      "prompt": "A remote employee connects successfully to SSL VPN, gets IP `172.25.10.50`, and accesses internal wiki `10.10.1.20` fine\u2014yet drops all `192.168.10.0/24` lab subnets whenever VPN is active because their home Wi-Fi router ALSO uses `192.168.10.0/24`! Why?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Always avoid common default SOHO ranges (`192.168.0/1/10.x`) inside corporate VPN subnets.",
+      "options": [
+        {
+          "id": "a",
+          "text": "RFC 1918 local home LAN subnet conflict (`192.168.10.0/24`) intercepts packets locally instead of forwarding them into the VPN tunnel"
+        },
+        {
+          "id": "b",
+          "text": "Home routers block IPv4 DNS"
+        },
+        {
+          "id": "c",
+          "text": "SSL VPN disables HTTPS ports"
+        },
+        {
+          "id": "d",
+          "text": "TCP handshake TTL stays 255"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-12",
+      "type": "single",
+      "prompt": "Examine `show ip route` on Branch R2 (`0.0.0.0/0` via `198.51.100.1`), and `R1` (`10.20.0.0/24` reachable? Missing!). `PC-Branch (10.30.0.5)` sends TCP SYN -> reaches `Server (10.20.0.10)`, yet `Server`'s `SYN-ACK` never comes back (`Server-Switch-Router R1` drops return packet because `R1` has NO route back to `10.30.0.0/24`). What routing fault is this?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Ping/TCP requires working Layer 3 routing in BOTH directions (`forward` AND `return` paths).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asymmetric or missing return route (`forward path exists, return routing table lacks source subnet`)"
+        },
+        {
+          "id": "b",
+          "text": "Port security violation"
+        },
+        {
+          "id": "c",
+          "text": "APIPA failure on Server"
+        },
+        {
+          "id": "d",
+          "text": "Wireless channel overlap"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0048"
+      ]
+    },
+    {
+      "id": "np5-13",
+      "type": "single",
+      "prompt": "Users on the 3rd floor report `Wi-Fi shows Full 5 bars, Connected, No Internet`. Other 3rd floor devices using static IPs work fine (`AP -> Core-SW -> Firewall`). What failed specifically for Wi-Fi DHCP clients?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Strong RF bars prove L1/L2 association succeeded; failing IP/internet points to DHCP scope exhaustion, missing relay, or guest VLAN ACLs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Missing `VLAN-to-DHCP-Relay` path or exhausted wireless DHCP lease scope on the WLAN VLAN"
+        },
+        {
+          "id": "b",
+          "text": "Antenna gain too high"
+        },
+        {
+          "id": "c",
+          "text": "Switch fiber reversed RX/TX"
+        },
+        {
+          "id": "d",
+          "text": "WPA3 blocked static IPs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-14",
+      "type": "ordering",
+      "prompt": "Order the fastest logical ping diagnostic test progression (`Bottom-Up` from local host outward) when isolating an office outage.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Loopback -> Default Gateway -> Remote IP -> DNS/App port isolates faults at the exact failing boundary cleanly.",
+      "options": [
+        {
+          "id": "s2",
+          "text": "Ping workstation's own NIC IP + default gateway IP (Verify local L1/L2 LAN & ARP)"
+        },
+        {
+          "id": "s4",
+          "text": "Test DNS hostname (`nslookup` / curl `https://app.corp`) (Verify L7 name resolution & app port)"
+        },
+        {
+          "id": "s3",
+          "text": "Ping remote server numerical IP (`198.51.100.80`) (Verify end-to-end L3 routing)"
+        },
+        {
+          "id": "s1",
+          "text": "Ping `127.0.0.1` (Verify local OS TCP/IP stack)"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    },
+    {
+      "id": "np5-15",
+      "type": "single",
+      "prompt": "When viewing `show spanning-tree`, a switch shows its Root Port oscillating repeatedly between `Gi0/1` and `Gi0/2` accompanied by massive temporary broadcast bursts every 2 seconds. What STP fault explains this?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Flapping STP root topology drops CAM tables and floods traffic; check CRC errors, UDLD, and BPDU counts.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unidirectional link failure causing missed BPDUs (`loop/flapping`), or a faulty Layer 2 loop hiding BPDUs (missing Loop Guard/UDLD)"
+        },
+        {
+          "id": "b",
+          "text": "Normal DHCP lease renewal"
+        },
+        {
+          "id": "c",
+          "text": "SSH timeout warning"
+        },
+        {
+          "id": "d",
+          "text": "ARP aging timer set to 300s"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-16",
+      "type": "single",
+      "prompt": "Inspect `show ip nat statistics` on a branch router: `Hits: 45200, Misses: 12000, Expired translations: 45199, total active translations: 2048` on a small `/29` NAT pool without `overload`? Actually `overload` IS missing on a dynamic pool of 6 public IPs (`Misses` climbing rapidly while 250 employees try browsing!). What resolves the misses immediately?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Adding `overload` converts 1-to-1 dynamic pool exhaustion into 65k-port multiplexed PAT.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Append the `overload` keyword (`PAT`) to the `ip nat inside source list 1 pool ... overload` command"
+        },
+        {
+          "id": "b",
+          "text": "Shrink pool size to 1 IP without overload"
+        },
+        {
+          "id": "c",
+          "text": "Clear ARP cache every 5 seconds"
+        },
+        {
+          "id": "d",
+          "text": "Remove `ip nat inside`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0043"
+      ]
+    },
+    {
+      "id": "np5-17",
+      "type": "single",
+      "prompt": "When capturing an office HTTP session on a managed switch via `SPAN (Port Mirroring)`, why must the capture laptop NIC connect to the configured `destination session` port WITHOUT expecting normal production LAN access through that monitor port?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Always connect the analyst's management access on a separate NIC or keep local files offline during SPAN capture.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A SPAN destination port copies ingress/egress frames passively from monitored source ports and disables normal switching ingress on the mirror port by default"
+        },
+        {
+          "id": "b",
+          "text": "SPAN drops all TCP payloads"
+        },
+        {
+          "id": "c",
+          "text": "Wireshark removes MAC headers on capture"
+        },
+        {
+          "id": "d",
+          "text": "Switches forbid monitoring trunks"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-18",
+      "type": "single",
+      "prompt": "An engineer changes an access switchport from `VLAN 10` (`10.10.10.0/24`) cleanly into `VLAN 30` (`10.10.30.0/24`), yet the plugged Windows desktop keeps failing connections with its old `10.10.10.45` IP until rebooted. Why?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Releasing/renewing forces fresh DHCP DORA inside the new VLAN broadcast domain.",
+      "options": [
+        {
+          "id": "a",
+          "text": "PC NIC link did not bounce long enough or static DHCP client waited on old lease TTL; running `ipconfig /release` + `ipconfig /renew` refreshes VLAN 30 lease immediately"
+        },
+        {
+          "id": "b",
+          "text": "Switch deleted VLAN 30"
+        },
+        {
+          "id": "c",
+          "text": "DNS refuses VLAN 30"
+        },
+        {
+          "id": "d",
+          "text": "TCP cached gateway ports forever"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-19",
+      "type": "single",
+      "prompt": "What `show` command output immediately proves an `Extended IPv4 ACL` is actually dropping packets matching line 10 rather than failing downstream routing?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Live match counters (`(48 matches)`) prove packets actually reached and hit that exact rule.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Incrementing `(XX matches)` counters next to the `deny` ACE inside `show access-lists`"
+        },
+        {
+          "id": "b",
+          "text": "`show version` uptime counter"
+        },
+        {
+          "id": "c",
+          "text": "`show running-config` alone"
+        },
+        {
+          "id": "d",
+          "text": "`show clock`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-20",
+      "type": "single",
+      "prompt": "A VoIP desk phone boots up into `Voice VLAN 50`, yet callers report `one-way audio` (Site A hears Site B fine, Site B hears dead silence from Site A). Which network fault commonly breaks RTP media in just ONE direction?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "SIP negotiates separate inbound/outbound UDP media ports\u2014strict asymmetric NAT/ACLs frequently cause one-way audio.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asymmetric firewall NAT/ACL permitting outbound UDP RTP (`16384\u201332767`) at Site A while Site B firewall blocks incoming RTP or drops SIP ALG translation asymmetrically"
+        },
+        {
+          "id": "b",
+          "text": "Cat 6 TX wire unplugged (that breaks Ethernet link altogether)"
+        },
+        {
+          "id": "c",
+          "text": "Voice VLAN 50 missing on phone itself"
+        },
+        {
+          "id": "d",
+          "text": "OSPF Hello timer set to 10s"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-21",
+      "type": "single",
+      "prompt": "Why should a technician check `show ntp associations` cleanly (`*` synchronized vs `~` or `.`) if HTTPS API calls fail suddenly with `X.509 Certificate Not Yet Valid`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "TLS handshake validation checks current clock timestamps against certificate `NotBefore`/`NotAfter` bounds.",
+      "options": [
+        {
+          "id": "a",
+          "text": "If internal servers/devices sync to an unsynchronized switch/router clock drifted months behind (`year 2020`), valid modern TLS certificates appear invalid/future-dated"
+        },
+        {
+          "id": "b",
+          "text": "NTP encrypts TLS certificates directly"
+        },
+        {
+          "id": "c",
+          "text": "HTTP runs on UDP port 123"
+        },
+        {
+          "id": "d",
+          "text": "Switch clocks control Ethernet duplex"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-22",
+      "type": "single",
+      "prompt": "What symptom flags an `Attacker or Misconfigured Host` duplicating the exact Default Gateway IP (`192.168.10.1`) on an Ethernet VLAN without DAI enabled?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Duplicate gateway IPs trigger rapid ARP cache flip-flops (`duplicate address detected` syslogs).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users randomly ping the real router or spoofed host depending on which `Gratuitous ARP` arrived last, causing intermittent drops"
+        },
+        {
+          "id": "b",
+          "text": "Switch speed doubles to 10G"
+        },
+        {
+          "id": "c",
+          "text": "VLAN 10 tags invert to IPv6"
+        },
+        {
+          "id": "d",
+          "text": "SSH automatically shuts down globally"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-23",
+      "type": "single",
+      "prompt": "When a multi-floor switch `SW-Dist` fails over to its redundant HSRP standby gateway cleanly, why do some endpoints STILL lose packets for 4 minutes even after HSRP switched Active?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Check Gratuitous ARP propagation across intermediate L2 switches during FHRP transitions.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Access switch MAC CAM tables still hold the old virtual MAC path or an upstream firewall lacked Gratuitous ARP update if FHRP links failed silently"
+        },
+        {
+          "id": "b",
+          "text": "PCs reboot automatically"
+        },
+        {
+          "id": "c",
+          "text": "STP blocked Loopback0"
+        },
+        {
+          "id": "d",
+          "text": "DNS deleted A records"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "np5-24",
+      "type": "single",
+      "prompt": "A junior engineer asks why `traceroute` displays `* * *` on Hop 3 cleanly even while Hop 4, Hop 5, and final destination ping/HTTP respond 100% normally. Root cause?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "`* * *` at an intermediate hop when downstream hops answer proves ICMP control-plane reply filtering, NOT a transit outage.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hop 3 router drops or rate-limits outbound ICMP Type 11 Time Exceeded replies via security/CoPP policy while still forwarding transit TTL>0 data packets properly"
+        },
+        {
+          "id": "b",
+          "text": "Hop 3 unplugged all fibers"
+        },
+        {
+          "id": "c",
+          "text": "Destination host is offline"
+        },
+        {
+          "id": "d",
+          "text": "All packets dropped at Hop 1"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

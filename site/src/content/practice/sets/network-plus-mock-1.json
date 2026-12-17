@@ -1,0 +1,1964 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 1,
+  "status": "published",
+  "id": "network-plus-mock-1",
+  "slug": "network-plus-mock-1",
+  "title": "CompTIA Network+ (N10-009) mock exam 1",
+  "description": "Full-length 60-item vendor-neutral CompTIA Network+ (N10-009) mock examination balanced cleanly across all five exam domains.",
+  "track": "network-plus",
+  "kind": "mock",
+  "blueprint": null,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 90,
+  "sourceAccessDate": "2026-12-17",
+  "provenance": "Independently authored vendor-neutral CompTIA Network+ (N10-009) study set aligned with public standards.",
+  "sources": {
+    "iana-ports": {
+      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    "rfc1918": {
+      "title": "RFC 1918 Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918"
+    },
+    "rfc4291": {
+      "title": "RFC 4291 IPv6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    "ieee8021": {
+      "title": "IEEE 802.1 Bridging and Virtual LAN Standards",
+      "url": "https://www.ieee802.org/1/"
+    },
+    "nist-zt": {
+      "title": "NIST SP 800-207 Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    }
+  },
+  "relatedLabIds": [
+    "PTL-0006",
+    "PTL-0009",
+    "PTL-0015",
+    "PTL-0038",
+    "PTL-0048"
+  ],
+  "relatedToolSlugs": [
+    "ipv4-subnet-calculator",
+    "mtu-mss-overhead-calculator",
+    "wifi-channel-planner"
+  ],
+  "items": [
+    {
+      "id": "npm1-01",
+      "type": "single",
+      "prompt": "When an office router forwards an Ethernet packet toward a remote web server, what stays constant end-to-end while Source/Destination MAC addresses rewrite at every hop?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Layer 3 source/dest IPs survive unchanged (absent NAT) across intermediate routed hops, while Layer 2 frames rebuild per hop.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Source and Destination Layer 3 IP addresses"
+        },
+        {
+          "id": "b",
+          "text": "Ethernet Preamble and SFD bits"
+        },
+        {
+          "id": "c",
+          "text": "Hop-by-hop Switchport IDs"
+        },
+        {
+          "id": "d",
+          "text": "Ethernet FCS CRC trailers"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-02",
+      "type": "single",
+      "prompt": "Which network deployment places lightweight compute, firewalling, and caching hardware directly inside retail stores or factories (`<5 ms latency`) rather than strictly in distant hyperscale regions?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Edge computing processes latency-critical IoT/retail streams close to data creation sites.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Edge Computing architecture"
+        },
+        {
+          "id": "b",
+          "text": "Legacy Token Ring"
+        },
+        {
+          "id": "c",
+          "text": "Dial-up PSTN concentrator"
+        },
+        {
+          "id": "d",
+          "text": "Mainframe flat-file batching"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-03",
+      "type": "single",
+      "prompt": "What DNS resource record (`TXT / SPF` or `MX`) directs incoming external SMTP email delivery specifically toward an organization's mail gateways with numeric preference weights?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Lower-preference MX records identify primary/backup SMTP servers for a domain.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A record"
+        },
+        {
+          "id": "b",
+          "text": "CNAME record"
+        },
+        {
+          "id": "c",
+          "text": "MX (Mail Exchanger) record"
+        },
+        {
+          "id": "d",
+          "text": "PTR record"
+        }
+      ],
+      "answer": {
+        "optionId": "c"
+      }
+    },
+    {
+      "id": "npm1-04",
+      "type": "single",
+      "prompt": "A cloud architect deploys an internal containerized app requiring non-overlapping RFC 1918 VPC space spanning roughly `1,000 hosts` cleanly. Which smallest prefix fits `1,000` hosts?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "`/22` holds 1,024 total addresses (1,022 usable), fitting 1,000 hosts with minimal waste.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`/23` (`510` hosts)"
+        },
+        {
+          "id": "b",
+          "text": "`/22` (`1,022` usable hosts)"
+        },
+        {
+          "id": "c",
+          "text": "`/24` (`254` hosts)"
+        },
+        {
+          "id": "d",
+          "text": "`/21` (`2,046` hosts)"
+        }
+      ],
+      "answer": {
+        "optionId": "b"
+      }
+    },
+    {
+      "id": "npm1-05",
+      "type": "input",
+      "prompt": "Determine the first usable IPv4 address inside subnet `172.16.32.0/19`.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "Adding 1 to network base `172.16.32.0` gives `172.16.32.1`.",
+      "answer": {
+        "format": "ipv4",
+        "value": "172.16.32.1"
+      }
+    },
+    {
+      "id": "npm1-06",
+      "type": "single",
+      "prompt": "What `802.1Q` 3-bit header priority field inside Ethernet frames (`PCP / Class of Service 0\u20137`) marks Layer 2 QoS traffic priority before Layer 3 routers read DSCP?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "IEEE 802.1p encodes 3 Class of Service priority bits inside tagged Ethernet frames.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Priority Code Point (`CoS 802.1p` inside the 802.1Q tag)"
+        },
+        {
+          "id": "b",
+          "text": "Time-to-Live (`TTL`)"
+        },
+        {
+          "id": "c",
+          "text": "EtherType `0x0800`"
+        },
+        {
+          "id": "d",
+          "text": "ARP Opcode"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-07",
+      "type": "single",
+      "prompt": "Why do optical `BiDi` (`Bi-Directional`, e.g. `1000BASE-BX`) fiber SFPs use TWO different laser wavelengths (`1310 nm` TX / `1490 nm` RX) simultaneously over ONE single fiber strand?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "BiDi WDM optics transmit and receive over opposite wavelengths on a single strand cleanly (must install paired opposite ends!).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Doubles existing fiber strand capacity using Wave Division Multiplexing (`WDM`) without pulling new glass"
+        },
+        {
+          "id": "b",
+          "text": "Works over Cat 5e RJ-45 copper"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates IP subnets"
+        },
+        {
+          "id": "d",
+          "text": "Turns off switch MAC learning"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-08",
+      "type": "single",
+      "prompt": "What `Network Interface` (`RFC 3849`) prefix exists strictly for textbooks, exams, and lab topologies so examples never collide with real public companies?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "TEST-NET-1/2/3 (`RFC 5737`) and `2001:db8::/32` (`RFC 3849`) are IANA documentation reserves.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` (and IPv6 `2001:db8::/32`)"
+        },
+        {
+          "id": "b",
+          "text": "`8.8.8.0/24`"
+        },
+        {
+          "id": "c",
+          "text": "`1.1.1.0/24`"
+        },
+        {
+          "id": "d",
+          "text": "`172.217.0.0/16`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-09",
+      "type": "multi",
+      "prompt": "Which TWO characteristics differentiate `UDP` (`TCP/IP Transport`) from `TCP` cleanly? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "UDP sends tiny fast datagrams with minimal overhead and zero built-in L4 recovery.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Connectionless stateless 8-byte header minimizing latency for DNS/SNMP/VoIP/QUIC"
+        },
+        {
+          "id": "b",
+          "text": "Does NOT retransmit lost packets automatically at Layer 4"
+        },
+        {
+          "id": "c",
+          "text": "Performs mandatory SYN/SYN-ACK/ACK handshakes"
+        },
+        {
+          "id": "d",
+          "text": "Dynamic sliding window flow control"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "npm1-10",
+      "type": "single",
+      "prompt": "When reviewing an `HTTP/2 + TLS 1.3` web transaction, what `TCP Port` stays open alongside `SNMP UDP 161` and `NTP UDP 123` cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "HTTPS runs on TCP 443 (`QUIC HTTP/3` uses UDP 443).",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTPS uses TCP 443"
+        },
+        {
+          "id": "b",
+          "text": "HTTPS uses UDP 69"
+        },
+        {
+          "id": "c",
+          "text": "SNMP uses TCP 22"
+        },
+        {
+          "id": "d",
+          "text": "NTP uses TCP 53"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-11",
+      "type": "single",
+      "prompt": "Why do `Twinax / DAC` (`Direct Attach Copper`) SFP+ cables appear frequently between Top-of-Rack switches and servers just `1\u20133 meters` apart?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Passive/active DAC Twinax assemblies optimize short 10G/25G/100G intra-rack server interconnects.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Costs a fraction of optical SFPs + fiber cords with ultra-low sub-microsecond latency and lower power draw over short rack runs"
+        },
+        {
+          "id": "b",
+          "text": "Reaches 40 kilometers outdoors cleanly"
+        },
+        {
+          "id": "c",
+          "text": "Supports PoE++ 90W power"
+        },
+        {
+          "id": "d",
+          "text": "Converts IPv4 into IPv6"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-12",
+      "type": "single",
+      "prompt": "How does `Anycast DNS` (`8.8.8.8` / `1.1.1.1`) serve low-latency replies worldwide using the exact same IPv4 address on hundreds of routers?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "BGP Shortest AS-Path / IGP selection distributes Anycast queries automatically to local clusters.",
+      "options": [
+        {
+          "id": "a",
+          "text": "BGP announces identical `/24` prefixes from multiple global PoPs so routing naturally sends queries to the nearest healthy site"
+        },
+        {
+          "id": "b",
+          "text": "Ethernet hubs copy queries everywhere"
+        },
+        {
+          "id": "c",
+          "text": "DNS uses broadcast MACs across the Internet"
+        },
+        {
+          "id": "d",
+          "text": "NAT overload assigns 1,000 IPs per PC"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-13",
+      "type": "single",
+      "prompt": "A warehouse configures `5 GHz` non-overlapping `40 MHz` channels on high ceilings. If Channel `36+40` serves Bay A, which next non-overlapping 40 MHz pair cleanly serves Bay B without channel bleed?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "In 5 GHz UNII-1 (`36, 40, 44, 48`), `36+40` and `44+48` offer two separate clean 40 MHz channels.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`44 + 48` (clean adjacent UNII-1 non-overlapping `40 MHz` bond)"
+        },
+        {
+          "id": "b",
+          "text": "`38 + 40` (overlaps Bay A)"
+        },
+        {
+          "id": "c",
+          "text": "`36 + 44`"
+        },
+        {
+          "id": "d",
+          "text": "`1 + 6` (2.4 GHz)"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-14",
+      "type": "single",
+      "prompt": "What happens inside a broadcast VLAN if a technician links two redundant access switches via TWO straight patch cords while BOTH switches have STP turned OFF cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Ethernet L2 headers have no TTL hop counter, so any unblocked L2 loop amplifies broadcasts catastrophically.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ethernet broadcast storm (`ARP/DHCP` loops endlessly at wire speed), pegging switch CPUs 100% and dropping the LAN within seconds"
+        },
+        {
+          "id": "b",
+          "text": "Switches automatically form LACP"
+        },
+        {
+          "id": "c",
+          "text": "Bandwidth doubles cleanly"
+        },
+        {
+          "id": "d",
+          "text": "Packets bounce safely via IP TTL"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-15",
+      "type": "single",
+      "prompt": "When integrating `SD-WAN` at retail branches with commodity cable + 5G LTE circuits, how can critical POS credit card transactions avoid jitter spikes on the cable modem?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "SD-WAN continuously probes WAN circuit health and shifts business-critical apps dynamically.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Application-Aware Routing measures real-time loss/latency/jitter SLA across tunnels and steers POS flows smoothly onto the healthier LTE path"
+        },
+        {
+          "id": "b",
+          "text": "Turns off cable DNS forever"
+        },
+        {
+          "id": "c",
+          "text": "Switches POS terminals onto Telnet"
+        },
+        {
+          "id": "d",
+          "text": "Forces 802.1Q native VLAN 1"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-16",
+      "type": "input",
+      "prompt": "What IEEE 802 standard designation defines Port-Based Network Access Control (`Network Access Control / NAC` via EAPoL & RADIUS)?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "IEEE `802.1X` authenticates wired switches and Enterprise WLAN stations via EAP and RADIUS.",
+      "answer": {
+        "format": "text-exact",
+        "value": "802.1X",
+        "alternatives": [
+          "802.1x",
+          "IEEE 802.1X"
+        ]
+      }
+    },
+    {
+      "id": "npm1-17",
+      "type": "single",
+      "prompt": "Why do core distribution switches often deploy `SVIs (Switched Virtual Interfaces)` routing internally rather than external single-link Router-on-a-Stick subinterfaces?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Layer 3 switch SVIs route internally across the hardware backplane ASIC at wire speed.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal ASIC hardware switches packets between SVI VLANs at full wire-rate tens/hundreds of Gbps without hairpin congestion over one trunk wire"
+        },
+        {
+          "id": "b",
+          "text": "SVIs support half-duplex links only"
+        },
+        {
+          "id": "c",
+          "text": "Router-on-a-Stick supports 100 Gbps over Cat 3"
+        },
+        {
+          "id": "d",
+          "text": "SVIs bypass IP addressing"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-18",
+      "type": "single",
+      "prompt": "On a multi-floor building switch stack interconnected via dedicated stacking cables (`StackWise / VSF`), how do 4 stacked 48-port switches appear administratively?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Switch stacking unifies management control plane and permits redundant uplinks split across stack members.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operates cleanly as ONE unified logical 192-port chassis sharing a single management IP and cross-member LACP EtherChannels"
+        },
+        {
+          "id": "b",
+          "text": "Requires 4 independent STP Root Bridges cleanly"
+        },
+        {
+          "id": "c",
+          "text": "Blocks VLAN 10 between floors"
+        },
+        {
+          "id": "d",
+          "text": "Disables PoE+ on member 2"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-19",
+      "type": "single",
+      "prompt": "When extending Ethernet across an office ceiling cleanly using a `Layer 1 Copper Media Converter` -> Single-Mode Fiber -> Media Converter (`dumb transparent box`), what warning applies for troubleshooting?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Manageable SFPs natively inside switches give far cleaner optical diagnostics (`DOM dBm`) than dumb media boxes.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unflagged passive converters mask remote fiber link-loss unless `Link Loss Carry Forward / Far End Fault` (`FEFI`) is enabled, leaving copper jacks falsely lit `up`"
+        },
+        {
+          "id": "b",
+          "text": "Media converters convert IPv4 to IPv6"
+        },
+        {
+          "id": "c",
+          "text": "Fiber creates electrical short circuits"
+        },
+        {
+          "id": "d",
+          "text": "Converters enforce DHCP Snooping"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-20",
+      "type": "single",
+      "prompt": "Why does deploying `Site-to-Site IPsec` between headquarters and branch firewalls require matching `IKE Phase 1/Phase 2` cipher, hash, DH group, and lifetime proposals cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "IKE peers verify identical cryptographic suites and matching interesting-traffic proxy ACLs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mismatched Phase 1/Phase 2 transform proposals prevent peers from negotiating Security Associations (`SAs`), keeping tunnels down"
+        },
+        {
+          "id": "b",
+          "text": "Firewalls auto-downgrade to plaintext HTTP"
+        },
+        {
+          "id": "c",
+          "text": "Only Phase 1 keys carry user traffic"
+        },
+        {
+          "id": "d",
+          "text": "DH groups choose Wi-Fi channels"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-21",
+      "type": "matching",
+      "prompt": "Match each enterprise cabling/installation standard or connector detail cleanly.",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Matching fiber color/grade and connector standards prevents purchase errors during builds.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "`Cat 6A` shielded/unshielded UTP"
+        },
+        {
+          "id": "l2",
+          "text": "`OM4` Aqua Multi-Mode Fiber"
+        },
+        {
+          "id": "l3",
+          "text": "`OS2` Yellow Single-Mode Fiber"
+        },
+        {
+          "id": "l4",
+          "text": "`MPO / MTP` 12/24-fiber trunk"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "850nm high-speed short-reach 10G/40G data center trunks"
+        },
+        {
+          "id": "r2",
+          "text": "1310/1550nm kilometer+ campus/WAN backbones"
+        },
+        {
+          "id": "r3",
+          "text": "High-density parallel optics (`40G/100G-SR4`)"
+        },
+        {
+          "id": "r4",
+          "text": "10 Gbps Ethernet full 100m horizontal limit"
+        }
+      ],
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r4"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          },
+          {
+            "leftId": "l3",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l4",
+            "rightId": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npm1-22",
+      "type": "single",
+      "prompt": "When provisioning an office guest WLAN cleanly with a `Captive Portal` (terms & conditions splash page), how does the controller restrict unauthenticated browsers before they click Accept?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Walled-garden pre-auth ACLs constrain clients strictly to DHCP/DNS/portal until policy acceptance completes.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Applies a temporary pre-auth ACL allowing solely DHCP, DNS, and HTTP/HTTPS redirects toward the captive portal server"
+        },
+        {
+          "id": "b",
+          "text": "Turns off guest Wi-Fi RF power"
+        },
+        {
+          "id": "c",
+          "text": "Gives guests full access to HR servers first"
+        },
+        {
+          "id": "d",
+          "text": "Runs BGP between guest laptops"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-23",
+      "type": "single",
+      "prompt": "Why assign dedicated `Loopback` virtual IP interfaces (`lo0`) on campus routers for BGP, OSPF RIDs, and syslog/SNMP polling source?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Loopback interfaces stay reachable over any alternate ECMP path whenever one physical link fails.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remains up/up permanently unless the entire router reloads, ignoring individual physical port flaps cleanly"
+        },
+        {
+          "id": "b",
+          "text": "Speeds up RJ-45 copper above 10G"
+        },
+        {
+          "id": "c",
+          "text": "Replaces firewall NAT pools"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates MAC tables"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-24",
+      "type": "single",
+      "prompt": "A warehouse team deploys two directional `Point-to-Point 5 GHz` outdoor wireless bridges cleanly `180 meters` across a street (`Line of Sight`). What `Fresnel Zone` obstruction risk could cut throughput unexpectedly as trees grow in spring?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Clear visual AND RF Fresnel zone paths ensure outdoor bridges sustain stable RSSI/SNR year-round.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Foliage and wet leaves growing inside the invisible football-shaped RF Fresnel clearance cone attenuate/scatter 5 GHz energy severely"
+        },
+        {
+          "id": "b",
+          "text": "Trees strengthen 5 GHz gain"
+        },
+        {
+          "id": "c",
+          "text": "Fresnel zones run underground"
+        },
+        {
+          "id": "d",
+          "text": "Wireless bridges run strictly over VLAN 1"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-25",
+      "type": "single",
+      "prompt": "When managing infrastructure SLAs across a colocation provider, which metric strictly guarantees what percentage uptime (`99.99%` = ~52.6 min downtime/year) must be met?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "`Availability SLA` contractual tiers quantify allowable annual downtime cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Availability SLA (`Four Nines = 99.99%`)"
+        },
+        {
+          "id": "b",
+          "text": "Mean Time Between Failures (`MTBF` hardware spec only)"
+        },
+        {
+          "id": "c",
+          "text": "Recovery Point Objective (`RPO`)"
+        },
+        {
+          "id": "d",
+          "text": "Packet Jitter variance"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-26",
+      "type": "single",
+      "prompt": "Why should configuration backups from switches, routers, and firewalls ALWAYS execute automatically AFTER successful Change Advisory Board edits cleanly (`Oxidized/Rancid/NCM`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Automated diff backups confirm real-time config alignment and cut replacement downtime.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Captures verified post-change diffs cleanly in Git/archives so rapid replacement restores exact working state rather than months-old stale configs"
+        },
+        {
+          "id": "b",
+          "text": "Erases NVRAM `startup-config` intentionally"
+        },
+        {
+          "id": "c",
+          "text": "Stops SNMP traps cleanly"
+        },
+        {
+          "id": "d",
+          "text": "Forces hourly router reloads"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-27",
+      "type": "single",
+      "prompt": "What `Disaster Recovery Testing` practice validates runbooks WITHOUT taking production headquarters offline (`high realism, moderate interruption risk vs zero-impact read`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Structured tabletop + maintenance-window simulation/parallel tests verify recovery safely before emergencies hit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parallel / Simulation failover test (spinning up isolated standby copies or failing over one non-disruptive circuit at a time during maintenance)"
+        },
+        {
+          "id": "b",
+          "text": "Unplugging core HQ power cables randomly at 2 PM Tuesday cleanly"
+        },
+        {
+          "id": "c",
+          "text": "Skipping all tests cleanly forever"
+        },
+        {
+          "id": "d",
+          "text": "Deleting off-site backups"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-28",
+      "type": "single",
+      "prompt": "In telemetry collection, what separates `Synthetic Monitoring` (`active probe HTTP/ICMP checks every 60s`) from `Passive RUM/Flow telemetry`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Active synthetic probes detect silent overnight outages before staff arrive in the morning.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Synthetic checks proactively measure uptime/latency cleanly even at 3 AM when zero human employees are logged in"
+        },
+        {
+          "id": "b",
+          "text": "Synthetic checks disable DNS resolution"
+        },
+        {
+          "id": "c",
+          "text": "Passive flows work without routers"
+        },
+        {
+          "id": "d",
+          "text": "Both delete Syslog events"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-29",
+      "type": "single",
+      "prompt": "What `SOP / Runbook` step belongs inside EVERY network firmware upgrade checklist BEFORE running `boot system` / `reload`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Checksum verification and off-box backups turn interrupted reloads into trivial recoveries cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verify flash free disk space, SHA-256 firmware hash checksum, current config backup saved off-box, AND console/OOB recovery readiness"
+        },
+        {
+          "id": "b",
+          "text": "Erase running-config immediately"
+        },
+        {
+          "id": "c",
+          "text": "Turn off UPS batteries"
+        },
+        {
+          "id": "d",
+          "text": "Clear BGP timers silently"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-30",
+      "type": "single",
+      "prompt": "Which `RFC` or compliance driver explains why healthcare (`HIPAA`) and payment networks (`PCI-DSS`) enforce strict network segmentation (`VLAN + Firewall`) around sensitive databases?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Segmentation contains sensitive compliance zones cleanly away from general corporate/guest endpoints.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shrinks audit compliance scope cleanly (`CDE isolation`) and restricts sensitive PII/cardholder flows strictly to inspected paths"
+        },
+        {
+          "id": "b",
+          "text": "Increases broadcast traffic across desks"
+        },
+        {
+          "id": "c",
+          "text": "Requires WEP Wi-Fi everywhere"
+        },
+        {
+          "id": "d",
+          "text": "Disables NTP logs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-31",
+      "type": "single",
+      "prompt": "On an IPAM/DNS dashboard, why verify `DNS TTL` values (`lowering 86400s -> 300s` days ahead) BEFORE cutting over a production portal to a new data center IP?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Lowering DNS TTL ahead of planned server IP migrations enables fast smooth traffic shift cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduces stale global resolver caching windows cleanly so clients adopt the new server IP within ~5 minutes of cutover instead of 24 hours"
+        },
+        {
+          "id": "b",
+          "text": "Breaks HTTPS TLS certificates"
+        },
+        {
+          "id": "c",
+          "text": "Disables IPv6 AAAA records"
+        },
+        {
+          "id": "d",
+          "text": "Increases Switch CPU usage"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-32",
+      "type": "single",
+      "prompt": "What operational danger appears when admins skip `Port Descriptions` (`description Uplink_Core_SW1_Gi0/1`) across 48-port patch closets?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Clear consistent interface + patch descriptions keep production changes fast and error-free.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slows triage during outages when panicked techs accidentally bounce wrong unmarked uplinks or critical server ports"
+        },
+        {
+          "id": "b",
+          "text": "Breaks LACP negotiation automatically"
+        },
+        {
+          "id": "c",
+          "text": "Halves link speed cleanly"
+        },
+        {
+          "id": "d",
+          "text": "Forces Spanning Tree blocking"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-33",
+      "type": "single",
+      "prompt": "Under `Hardware Life-Cycle Terms`, what distinguishes `End-of-Sale (EoS)` from `End-of-Life (EoL / End-of-Support)`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Plan hardware refresh budgets between EoS announcement and final End-of-Support (`Last Day of Support`).",
+      "options": [
+        {
+          "id": "a",
+          "text": "EoS stops new unit sales while vendor security patches/RMAs continue for years; EoL/End-of-Support ends all software vulnerability updates and support"
+        },
+        {
+          "id": "b",
+          "text": "EoS means hardware immediately turns off"
+        },
+        {
+          "id": "c",
+          "text": "EoL lowers prices by 50%"
+        },
+        {
+          "id": "d",
+          "text": "Both mean identical dates cleanly"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-34",
+      "type": "single",
+      "prompt": "What monitoring telemetry approach (`Push Streaming Telemetry`) improves on older `5-minute SNMP Polling` loops across high-scale routers?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Streaming telemetry delivers sub-second microburst visibility cleanly at scale.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Devices push structured YANG/Protobuf counter updates every few seconds over persistent gRPC/NETCONF streams without heavy SNMP MIB overhead"
+        },
+        {
+          "id": "b",
+          "text": "Polls switches via serial consoles"
+        },
+        {
+          "id": "c",
+          "text": "Runs Telnet pings constantly"
+        },
+        {
+          "id": "d",
+          "text": "Disables interface buffers"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-35",
+      "type": "input",
+      "prompt": "What standard UDP port does classic unencrypted `Syslog` forward logs to on a monitoring server?",
+      "points": 1,
+      "difficulty": "beginner",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "Classic Syslog receives log messages on UDP port 514 (`RFC 5425` Syslog-over-TLS uses TCP 6514).",
+      "answer": {
+        "format": "integer",
+        "value": "514"
+      }
+    },
+    {
+      "id": "npm1-36",
+      "type": "single",
+      "prompt": "Why track `Environmental Sensors` (closet temperature, humidity, PDU amperage, fan RPM) alongside interface traffic inside monitoring alerts?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Closet HVAC failures frequently kill switches long before link bandwidth hits 100%.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Catches failing IDF closet AC units before `65C+` thermal trips shut switches down unexpectedly"
+        },
+        {
+          "id": "b",
+          "text": "Boosts wireless signal strength cleanly"
+        },
+        {
+          "id": "c",
+          "text": "Assigns IPv6 prefixes"
+        },
+        {
+          "id": "d",
+          "text": "Encrypts SNMPv3 auth keys"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-37",
+      "type": "single",
+      "prompt": "How does a `Honeypot / Honeynet` alert security analysts earlier inside an office network than standard perimeter blocks?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Zero legitimate traffic should touch a honeypot, yielding high-signal early lateral-movement alerts.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decoy non-production host invites zero legitimate employee connections, so ANY SMB scan or SSH attempt touching it signals active internal attacker recon with high fidelity"
+        },
+        {
+          "id": "b",
+          "text": "Speeds up OSPF SPF calculations"
+        },
+        {
+          "id": "c",
+          "text": "Replaces endpoint antivirus completely"
+        },
+        {
+          "id": "d",
+          "text": "Compresses HTTP traffic cleanly"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-38",
+      "type": "single",
+      "prompt": "Which wireless attack relies on capturing PMKID or 4-way EAPOL handshakes offline (`WPA2-Personal` with weak passphrase `Summer2025!`) cleanly without transmitting a single probe to RADIUS?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Short dictionary passphrases on WPA2-PSK crack rapidly offline; use strong 20+ char secrets, WPA3-SAE, or 802.1X.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offline PSK dictionary / GPU brute-force cracking (mitigated by WPA3-SAE or WPA2/3-Enterprise 802.1X)"
+        },
+        {
+          "id": "b",
+          "text": "STP Root Bridge hijacking"
+        },
+        {
+          "id": "c",
+          "text": "DNS Zone Transfer AXFR"
+        },
+        {
+          "id": "d",
+          "text": "ICMP Smurf amplification"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-39",
+      "type": "single",
+      "prompt": "Compare `MAC Filtering` vs `802.1X EAP-TLS Certificate Auth` on Wi-Fi access control. Why is standalone MAC allow-listing insufficient security?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "MAC addresses are public visible identifiers\u2014never trust MAC filtering alone for security.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Station MAC addresses transmit unencrypted in Wi-Fi headers and take 10 seconds to spoof on any laptop"
+        },
+        {
+          "id": "b",
+          "text": "MAC filters require fiber optic APs"
+        },
+        {
+          "id": "c",
+          "text": "802.1X disables WPA2 encryption"
+        },
+        {
+          "id": "d",
+          "text": "MAC addresses cannot format into hex"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-40",
+      "type": "single",
+      "prompt": "In security posture governance, what distinguishes `Defense in Depth` from relying solely on an expensive edge Next-Gen Firewall (`NGFW`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Multiple independent defensive controls protect internal East-West networks cleanly even when phishing slips past perimeter mail filters.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Combines layered perimeter firewalls, internal VLANs/microsegmentation, NAC, MFA, endpoint EDR, and encrypted telemetry so one bypassed control never grants free reign"
+        },
+        {
+          "id": "b",
+          "text": "Installs five identical firewalls sequentially on one cable"
+        },
+        {
+          "id": "c",
+          "text": "Disables internal user accounts"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates OS patching entirely"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-41",
+      "type": "single",
+      "prompt": "When reviewing public DNS security records, which trio (`SPF + DKIM + DMARC`) stops attackers from spoofing your company domain in employee phishing emails?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "DMARC enforcement ties SPF and DKIM verification together to block spoofed domain emails.",
+      "options": [
+        {
+          "id": "a",
+          "text": "SPF authorizes sending server IPs, DKIM cryptographically signs headers/body, and DMARC instructs receivers to reject unaligned spoofed mail"
+        },
+        {
+          "id": "b",
+          "text": "BGP + OSPF + EIGRP"
+        },
+        {
+          "id": "c",
+          "text": "CDP + LLDP + DTP"
+        },
+        {
+          "id": "d",
+          "text": "SNMP + NTP + TFTP"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-42",
+      "type": "single",
+      "prompt": "What specific Layer 7 threat occurs if an admin enables an HTTP management interface on a switch without HTTPS/TLS AND browses it over open Wi-Fi (`Session Hijacking / Credential Theft`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Always turn OFF `ip http server` cleanly and mandate `ip http secure-server` + SSHv2 + management ACLs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cleartext HTTP transmits Basic Auth/session cookies unencrypted so passive wireless sniffers replay full admin control instantly"
+        },
+        {
+          "id": "b",
+          "text": "Switch deletes all VLANs automatically"
+        },
+        {
+          "id": "c",
+          "text": "DNS switches to IPv6"
+        },
+        {
+          "id": "d",
+          "text": "STP shuts down trunks cleanly"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-43",
+      "type": "single",
+      "prompt": "What `On-Path / DNS Poisoning` defense verifies cryptographic RRSIG signatures directly inside DNS zone records (`recursive verification`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "DNSSEC protects record integrity/authenticity (`DoH/DoT` encrypt DNS transport confidentiality cleanly).",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNSSEC (ensures DNS records were signed authentically by the authoritative domain owner and un-tampered in transit)"
+        },
+        {
+          "id": "b",
+          "text": "DHCP Snooping only"
+        },
+        {
+          "id": "c",
+          "text": "PortFast BPDU Guard"
+        },
+        {
+          "id": "d",
+          "text": "LACP Active bundling"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-44",
+      "type": "single",
+      "prompt": "Why implement `Least Privilege + Jump Hosts (Bastion / PAM)` rather than letting 500 office employee workstations SSH directly into core switches?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Bastion/PAM isolation ensures compromised desktop workstations cannot reach switch VTY/SNMP management planes.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduces management-plane attack surface strictly to hardened logged PAM/Bastion IPs enforcing MFA + session recording"
+        },
+        {
+          "id": "b",
+          "text": "Doubles switch forwarding bandwidth"
+        },
+        {
+          "id": "c",
+          "text": "Allows Telnet logins safely everywhere"
+        },
+        {
+          "id": "d",
+          "text": "Disables RSA keys"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-45",
+      "type": "multi",
+      "prompt": "Which TWO practices harden public-facing `SSH` / VPN administrative access on edge devices cleanly? (Choose two.)",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Disabling SSHv1, applying IP source restrictions, and enforcing keys/MFA secure administrative access.",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Enforce strong asymmetric key-pair authentication (`Ed25519` / `RSA >= 2048`) or MFA alongside management IP allow-lists (`access-class`)"
+        },
+        {
+          "id": "b",
+          "text": "Disable legacy `SSHv1`, weak CBC ciphers, and root/default account logins (`ip ssh version 2`)"
+        },
+        {
+          "id": "c",
+          "text": "Switch VTY transport to Telnet port 23 cleanly"
+        },
+        {
+          "id": "d",
+          "text": "Broadcast SSH private keys via Syslog"
+        }
+      ],
+      "answer": {
+        "optionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "npm1-46",
+      "type": "single",
+      "prompt": "In `VLAN Security`, what danger arises when keeping default `Switchport Trunk` dynamic negotiation (`dynamic desirable/auto`) active on public conference room wall jacks?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Lock every edge wall jack explicitly to `switchport mode access` + `switchport nonegotiate`.",
+      "options": [
+        {
+          "id": "a",
+          "text": "An attacker plugging a laptop running DTP packets can negotiate an instant 802.1Q trunk and access sensitive campus VLANs without authorization"
+        },
+        {
+          "id": "b",
+          "text": "Jacks disable Ethernet PoE"
+        },
+        {
+          "id": "c",
+          "text": "DHCP leases shrink to 10s"
+        },
+        {
+          "id": "d",
+          "text": "APs switch off 5 GHz"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-47",
+      "type": "single",
+      "prompt": "What `Security Assessment` exercise hires external ethical hackers WITH zero prior topology maps (`Zero-Knowledge / Black-Box`) vs full internal diagrams (`Known-Environment / White-Box`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Penetration tests exploit verified flaws (`vs passive scanning`), tailored by scope knowledge.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Penetration Testing tests exploit paths actively (Black-Box simulates external attackers; White-Box checks deep code/architecture flaws rapidly)"
+        },
+        {
+          "id": "b",
+          "text": "Vulnerability scans patch servers automatically"
+        },
+        {
+          "id": "c",
+          "text": "Passive asset inventories fix bad cables"
+        },
+        {
+          "id": "d",
+          "text": "Cable toners verify firewall ACLs"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-48",
+      "type": "single",
+      "prompt": "Under `Geofencing / Conditional Access Policies`, how do IAM providers stop credential-stuffing attacks coming from impossible logins (`New York 10:00 AM -> Tokyo 10:04 AM`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Context-aware conditional access blocks impossible-travel credential replay cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Evaluates location/IP velocity anomalies and device risk scores dynamically, blocking or triggering step-up MFA challenges immediately"
+        },
+        {
+          "id": "b",
+          "text": "Upgrades fiber optics automatically"
+        },
+        {
+          "id": "c",
+          "text": "Blocks DNS over HTTPS locally"
+        },
+        {
+          "id": "d",
+          "text": "Resets STP bridge priority"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-49",
+      "type": "single",
+      "prompt": "An engineering workstation receives DHCP lease `10.50.10.20/24` with DNS `10.50.0.53`, can ping `10.50.10.1` gateway AND `10.50.0.53`, yet `nslookup app.internal` returns `Server failed / Refused`. Where is the issue?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "When gateway and server IP respond cleanly while `nslookup` returns explicit failure, investigate DNS service health/zone records/UDP 53 ACLs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Local DHCP and IP routing work fine; the `10.50.0.53` DNS daemon itself is misconfigured, missing the internal zone, or ACL-blocked on UDP/TCP 53"
+        },
+        {
+          "id": "b",
+          "text": "Workstation unplugged Cat 6 cord"
+        },
+        {
+          "id": "c",
+          "text": "VLAN trunk omitted VLAN 10"
+        },
+        {
+          "id": "d",
+          "text": "Switch Port Security tripped err-disabled"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-50",
+      "type": "single",
+      "prompt": "While troubleshooting sluggish file copies over a WAN site-to-site VPN, you see smooth `ping size 1200 df-bit` (`0% loss`), zero loss at `size 1380 df-bit`, and `100% loss` at `size 1450 df-bit`. What exact tunnel limit tripped cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Binary-searching packet sizes with `df-bit` pinpoints exact Path MTU ceilings cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Path MTU ceiling sits between `1380\u20131449` bytes; oversize 1500B DF=1 TCP packets hit an MTU/MSS ceiling (`adjust-mss` or `ip mtu` needed)"
+        },
+        {
+          "id": "b",
+          "text": "DNS is completely down"
+        },
+        {
+          "id": "c",
+          "text": "Half-duplex cable mismatch"
+        },
+        {
+          "id": "d",
+          "text": "IPv6 Neighbor Discovery loop"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedToolSlugs": [
+        "mtu-mss-overhead-calculator"
+      ]
+    },
+    {
+      "id": "npm1-51",
+      "type": "single",
+      "prompt": "Inspect `show vlan brief` + `show interfaces status`: User port `Fa0/10` displays `connected` (`notconnect`? No, `connected` in VLAN `1`) while the company `Sales` subnet lives cleanly on `VLAN 20`. Symptom?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Forgotten access VLAN assignment (`left in VLAN 1`) is one of the top campus helpdesk outage causes.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Host connects physically `up/up` yet receives wrong subnet/APIPA or wrong gateway (`Access port left in default VLAN 1 instead of VLAN 20`)"
+        },
+        {
+          "id": "b",
+          "text": "Optical fiber wavelength mismatch"
+        },
+        {
+          "id": "c",
+          "text": "OSPF Area 1 stub failure"
+        },
+        {
+          "id": "d",
+          "text": "BGP AS mismatch"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0009"
+      ]
+    },
+    {
+      "id": "npm1-52",
+      "type": "single",
+      "prompt": "On a Windows endpoint showing `arp -a` where `192.168.10.1` (`Gateway`) maps cleanly to `00-50-56-aa-bb-cc`, why might a colleague suddenly see `192.168.10.1` mapped identically to an unauthorized employee laptop MAC on the same office LAN?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Comparing gateway MACs across endpoints catches ARP spoofing/gateway conflicts immediately.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Active ARP Spoofing / duplicate static IP `192.168.10.1` conflict hijacking default-gateway frames locally"
+        },
+        {
+          "id": "b",
+          "text": "DNS cache corruption"
+        },
+        {
+          "id": "c",
+          "text": "Switch STP PortFast enabled"
+        },
+        {
+          "id": "d",
+          "text": "WAN ISP router reloaded"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-53",
+      "type": "single",
+      "prompt": "Which command on a Linux server displays the exact outbound local routing decision (`which NIC and next-hop IP will transmit traffic toward 10.90.0.25`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "`ip route get <dest>` queries the kernel FIB directly showing exact source IP, exit device, and next hop.",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ip route get 10.90.0.25`"
+        },
+        {
+          "id": "b",
+          "text": "`lsusb -v`"
+        },
+        {
+          "id": "c",
+          "text": "`chmod 600`"
+        },
+        {
+          "id": "d",
+          "text": "`free -h`"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-54",
+      "type": "single",
+      "prompt": "An admin installs an `Extended ACL` on router interface `Gi0/0 in` blocking internal PCs from reaching TCP port 23 Telnet outward (`deny tcp 10.0.0.0 0.0.255.255 any eq 23`), then immediately observes ALL users on that LAN lose Internet HTTP/DNS/Ping entirely! Root cause?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "A Cisco ACL containing strictly `deny` statements drops 100% of traffic via implicit `deny any` unless permitted explicitly below.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Omitted explicit `permit ip any any` below the `deny` line, causing the invisible implicit `deny ip any any` at the bottom to drop all other traffic"
+        },
+        {
+          "id": "b",
+          "text": "Extended ACLs require outbound mode only"
+        },
+        {
+          "id": "c",
+          "text": "Telnet runs on port 443"
+        },
+        {
+          "id": "d",
+          "text": "Switch trunks dropped VLAN 10"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      },
+      "relatedLabIds": [
+        "PTL-0041"
+      ]
+    },
+    {
+      "id": "npm1-55",
+      "type": "single",
+      "prompt": "While tracing a slow Wi-Fi lecture hall, a spectrum analyzer shows huge continuous `non-Wi-Fi` interference noise spikes spanning 2.4 GHz Channels 1\u20136 during lunch hours only. Culprit?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Spectrum analyzers reveal non-802.11 RF noise (`microwaves, radar, wireless cameras`) invisible inside standard Wi-Fi scanners.",
+      "options": [
+        {
+          "id": "a",
+          "text": "High-power breakroom microwave oven or wireless analog transmitter radiating unmodulated 2.4 GHz RF noise (`migrate classrooms onto 5 GHz / 6 GHz`)"
+        },
+        {
+          "id": "b",
+          "text": "DHCP server ran out of /24 leases"
+        },
+        {
+          "id": "c",
+          "text": "Broken Cat 6 crimp on printer"
+        },
+        {
+          "id": "d",
+          "text": "STP Root Bridge changed"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-56",
+      "type": "single",
+      "prompt": "In EtherChannel troubleshooting, why check `port-channel load-balance` algorithm if a single `10 Gbps x 2 = 20 Gbps` NAS link saturates ONE physical fiber (`9.8 Gbps`) while the second fiber sits almost completely idle (`0.1 Gbps`) during backups from ONE backup server IP?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Individual single-flow transfers top out at single physical link speed; use multi-stream transfers or `src-dst-port` hashing.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flow-based hashing (`src-dst-ip`) maps a single persistent server-to-NAS TCP conversation strictly down ONE member port; only multiple parallel client/server pairs/ports spread across members"
+        },
+        {
+          "id": "b",
+          "text": "LACP stops working above 1 Gbps"
+        },
+        {
+          "id": "c",
+          "text": "Second cable uses wrong wavelength"
+        },
+        {
+          "id": "d",
+          "text": "STP disables LACP at 5 Gbps"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-57",
+      "type": "input",
+      "prompt": "On Cisco switches or routers, what `show` command immediately reveals which interfaces entered `err-disabled` shutdown state and the exact violation reason (`bpduguard`, `psecure-violation`, `pagp-flap`)?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "rfc1918"
+      ],
+      "explanation": "`show interfaces status err-disabled` prints both failing interfaces and their exact shutdown trigger.",
+      "answer": {
+        "format": "text-exact",
+        "value": "show interfaces status err-disabled",
+        "alternatives": [
+          "show int status err-disabled",
+          "show errdisable detect"
+        ]
+      }
+    },
+    {
+      "id": "npm1-58",
+      "type": "single",
+      "prompt": "A remote office upgrades ISP speed from `50 Mbps` to `1 Gbps`, yet file downloads STILL cap at `~94 Mbps` cleanly (`no errors`). Checking the router-to-ISP-ONT port reveals `100Mb/s Full-Duplex` (`Cat 5` vs broken Pin 4/5/7/8!). Why specifically `~94 Mbps`?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "100BASE-TX runs on pins 1/2/3/6 only (`~94 Mbps`), whereas 1000BASE-T mandates all 8 pins intact cleanly.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A broken conductor on pins 4/5 or 7/8 (`or legacy Cat 5 / 100M auto-neg`) forces physical fallback from 1000BASE-T (needs all 4 pairs) down to 100BASE-TX (`2 pairs`, ~94 Mbps payload max)"
+        },
+        {
+          "id": "b",
+          "text": "TCP window capped at 1 MB"
+        },
+        {
+          "id": "c",
+          "text": "OSPF reference bandwidth stayed 100"
+        },
+        {
+          "id": "d",
+          "text": "DNS slows down downloads"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-59",
+      "type": "single",
+      "prompt": "Examine a workstation routing table (`route print`): TWO default gateways exist simultaneously (`0.0.0.0/0 -> 192.168.1.1 metric 25` Wi-Fi AND `0.0.0.0/0 -> 10.50.0.1 metric 5` Ethernet), yet `ping 10.99.0.5` only works via corporate Ethernet while Wi-Fi intercepts traffic when docked badly. What cleans dual-homed multi-NIC routing cleanly?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Dual-homed endpoints with competing default gateways risk leaks and unpredictable routing asymmetry.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use only ONE active default gateway on the corporate NIC (or disconnect personal Wi-Fi cleanly when docked onto wired corporate LAN)"
+        },
+        {
+          "id": "b",
+          "text": "Install two Wi-Fi cards simultaneously"
+        },
+        {
+          "id": "c",
+          "text": "Configure static ARP for 0.0.0.0"
+        },
+        {
+          "id": "d",
+          "text": "Set Wi-Fi subnet mask to /32"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    },
+    {
+      "id": "npm1-60",
+      "type": "single",
+      "prompt": "After resolving an urgent BGP/OSPF outage at 2 AM, why run a full verification test + `copy running-config startup-config` (`write mem`) AND document root cause cleanly before closing the bridge call?",
+      "points": 1,
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "iana-ports"
+      ],
+      "explanation": "Thorough validation, persistent NVRAM saves, and clear post-mortem notes complete professional engineering triage.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirms end-to-end app validation, survives future reloads cleanly, and equips future shifts against repeat recurrence"
+        },
+        {
+          "id": "b",
+          "text": "Clears all SNMP monitoring telemetry"
+        },
+        {
+          "id": "c",
+          "text": "Deletes routing neighbor timers"
+        },
+        {
+          "id": "d",
+          "text": "Forces PCs to run APIPA"
+        }
+      ],
+      "answer": {
+        "optionId": "a"
+      }
+    }
+  ]
+}

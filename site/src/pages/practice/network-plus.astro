@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeDisclaimer from '../../components/practice/PracticeDisclaimer.astro';
+import PracticeSubnav from '../../components/practice/PracticeSubnav.astro';
+import SetCard from '../../components/practice/SetCard.astro';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { url } from '../../lib/site';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import '../../styles/practice.css';
+
+const practice = getPracticeRepository();
+const nplusSets = practice.catalog.sets.filter((s) => s.track === 'network-plus');
+const domainSets = nplusSets.filter((s) => s.kind === 'domain');
+const mockSets = nplusSets.filter((s) => s.kind === 'mock');
+const totalItems = nplusSets.reduce((n, s) => n + s.itemCount, 0);
+const desc = `Free vendor-neutral CompTIA Network+ (N10-009) practice exams (${nplusSets.length} sets, ${totalItems} items) spanning concepts, implementation, operations, security, and troubleshooting.`;
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  collectionPageSchema({
+    name: 'CompTIA Network+ (N10-009) Practice',
+    description: desc,
+    pathname: url('/practice/network-plus/'),
+    site: policy.site,
+    items: nplusSets.map((s) => ({ name: s.title, path: url(`/practice/sets/${s.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="CompTIA Network+ (N10-009) practice"
+  seoTitle="Free CompTIA Network+ (N10-009) Practice Exams | NetWaypoint"
+  description={desc}
+  routeKind="practice-collection"
+  image={url('/og/practice-network-plus.png')}
+  imageAlt="CompTIA Network+ N10-009 practice exam preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap prac-page" data-practice-hub>
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: url('/') },
+        { label: 'Practice Center', href: url('/practice/') },
+        { label: 'Network+ N10-009' },
+      ]}
+    />
+    <PracticeSubnav active="network-plus" />
+
+    <header class="prac-head">
+      <div>
+        <span class="tag tag-orange">Network+ · N10-009</span>
+        <h1>CompTIA Network+ (N10-009) practice track</h1>
+        <p class="prac-lead">
+          Five 24-item domain assessments plus a 60-item vendor-neutral mock exam spanning concepts, switching/wireless implementation, network operations, security architecture, and systematic troubleshooting.
+        </p>
+      </div>
+    </header>
+
+    {mockSets.length > 0 && (
+      <section style="margin-bottom:var(--sp-6);" aria-labelledby="np-mocks">
+        <h2 id="np-mocks" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Full mock exam</h2>
+        <div class="prac-sets-grid">
+          {mockSets.map((s) => <SetCard set={s} />)}
+        </div>
+      </section>
+    )}
+
+    {domainSets.length > 0 && (
+      <section style="margin-bottom:var(--sp-6);" aria-labelledby="np-domains">
+        <h2 id="np-domains" style="font-size:var(--fs-lg);margin-bottom:var(--sp-3);">Domain assessments</h2>
+        <div class="prac-sets-grid">
+          {domainSets.map((s) => <SetCard set={s} />)}
+        </div>
+      </section>
+    )}
+
+    <PracticeDisclaimer />
+  </div>
+
+  <script>
+    import '../../scripts/practice/hub.ts';
+  </script>
+</BaseLayout>
