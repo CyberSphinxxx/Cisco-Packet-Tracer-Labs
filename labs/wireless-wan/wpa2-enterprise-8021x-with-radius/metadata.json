@@ -1,0 +1,53 @@
+{
+  "id": "PTL-0089",
+  "title": "WPA2-Enterprise (802.1X) with RADIUS Server",
+  "slug": "wpa2-enterprise-8021x-with-radius",
+  "category": "wireless-wan",
+  "summary": "Integrate a Cisco `WLC-PT` wireless controller and `LAP-PT` access point with an enterprise AAA RADIUS server (`192.168.20.50`, `RadSharedSecret1`) across segmented Management (`VLAN 10`) and Authentication (`VLAN 20`) networks.",
+  "difficulty": "advanced",
+  "topics": [
+    "wpa2-enterprise",
+    "802.1x",
+    "radius",
+    "wlc",
+    "wireless",
+    "security"
+  ],
+  "learning_objectives": [
+    "Provision `RADIUS-Srv` (`192.168.20.50`) with AAA RADIUS client `WLC1` (`192.168.100.5`) and user `alice`",
+    "Register `192.168.20.50:1645` in `WLC1` `RadiusClientProcess` with matching shared secret `RadSharedSecret1`",
+    "Verify CAPWAP Option 43 DHCP lease and inter-VLAN reachability between `WLC1` and `RADIUS-Srv`"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 3560-24PS Switch (1)",
+    "WLC-PT (1)",
+    "LAP-PT (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0089-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/70333-wpa2-radius.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

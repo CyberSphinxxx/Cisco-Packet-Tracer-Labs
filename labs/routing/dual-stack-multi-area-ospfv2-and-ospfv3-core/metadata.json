@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0092",
+  "title": "Dual-Stack Multi-Area OSPFv2 and OSPFv3 Core",
+  "slug": "dual-stack-multi-area-ospfv2-and-ospfv3-core",
+  "category": "routing",
+  "summary": "Run multi-area OSPFv2 (`IPv4`) and OSPFv3 (`IPv6`) in parallel across Area `1` and Backbone Area `0` through ABR `R2-ABR`, verifying `O IA` and `OI` inter-area routes alongside dual-stack host pings.",
+  "difficulty": "advanced",
+  "topics": [
+    "dual-stack",
+    "ospf",
+    "ospfv3",
+    "ipv6",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure parallel OSPFv2 (`network ... area`) and OSPFv3 (`ipv6 ospf 1 area`) across `Area 1` and `Area 0`",
+    "Verify `O IA` IPv4 and `OI` IPv6 inter-area prefixes learned on `R3-Area0`",
+    "Repair an ABR Area-ID mismatch on `R2-ABR Gi0/1` blocking Area 0 adjacency across both address families"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0092-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/ip6-route-ospfv3.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0090",
+  "title": "SOHO Wireless Router NAT and Port Forwarding",
+  "slug": "soho-wireless-router-nat-and-port-forwarding",
+  "category": "wireless-wan",
+  "summary": "Configure a consumer/SOHO Home Wireless Router (`DLC100`) with static WAN uplink addressing (`203.0.113.2/30`), LAN NAT overload for wired/wireless clients, WPA2-PSK wireless security (`SOHO-WIFI`), and Single Port Forwarding (`:8080 -> 192.168.0.50:80`).",
+  "difficulty": "beginner",
+  "topics": [
+    "soho",
+    "wireless-router",
+    "nat",
+    "port-forwarding",
+    "wifi"
+  ],
+  "learning_objectives": [
+    "Configure `SOHO-GW` WAN Internet port (`203.0.113.2/30`, GW `203.0.113.1`) and LAN gateway (`192.168.0.1/24`)",
+    "Verify automatic outbound NAT from `Home-PC` (`192.168.0.100`) to `Ext-PC` (`198.51.100.10`)",
+    "Publish internal `Home-NAS` web port `80` externally on TCP port `8080` via Single Port Forwarding"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Home Router / DLC100 (1)",
+    "Cisco 2911 Integrated Services Router (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0090-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

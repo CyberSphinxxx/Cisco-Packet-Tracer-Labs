@@ -67,6 +67,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0075: OSPFv2 Dynamic Routing Over GRE Tunnel](../labs/routing/ospfv2-dynamic-routing-over-gre-tunnel/README.md) — OSPFv2 Area 0 neighbor formation over GRE Tunnel0 with MTU and recursive-loop prevention (`reviewed`, `advanced`).
 - [PTL-0077: Single-Homed eBGP Peering and Prefix Advertisement](../labs/routing/single-homed-ebgp-peering-and-prefix-advertisement/README.md) — Single-homed eBGP peering (AS 65001 <-> AS 65100), prefix injection, and AS mismatch debugging (`reviewed`, `advanced`).
 - [PTL-0082: HSRP Multi-Group Load Balancing and Tracking](../labs/routing/hsrp-multi-group-load-balancing-and-tracking/README.md) — HSRPv2 dual-group active/standby load balancing across VLANs 10 and 20 with WAN tracking (`reviewed`, `intermediate`).
+- [PTL-0092: Dual-Stack Multi-Area OSPFv2 and OSPFv3 Core](../labs/routing/dual-stack-multi-area-ospfv2-and-ospfv3-core/README.md) — Parallel multi-area OSPFv2/OSPFv3 ABR convergence and dual-stack end-to-end validation (`reviewed`, `advanced`).
 
 ### 5. Network Services (`network-services`)
 - [PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](../labs/network-services/dhcp-server-and-relay/README.md) — Cisco IOS dynamic address allocation, pool exclusions, and IP helper-address relaying (`reviewed`, `intermediate`).
@@ -85,6 +86,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0083: Dynamic NAT Pool Versus Overload (PAT)](../labs/network-services/dynamic-nat-address-pool-versus-pat/README.md) — Dynamic NAT pool exhaustion vs PAT overload translation across multi-host LAN egress (`reviewed`, `intermediate`).
 - [PTL-0084: Static PAT (Port Forwarding) for Internal Services](../labs/network-services/static-pat-port-forwarding-internal-services/README.md) — Static PAT TCP port forwarding exposing multiple internal HTTP servers via one public WAN IP (`reviewed`, `intermediate`).
 - [PTL-0085: Syslog Severity, Authenticated NTP, and FTP Backup](../labs/network-services/syslog-severity-ntp-auth-and-ftp-backup/README.md) — MD5-authenticated NTP clock sync, Syslog severity trapping, and FTP backup readiness (`reviewed`, `intermediate`).
+- [PTL-0091: Stateless DHCPv6, SLAAC, and DHCPv6 Relay](../labs/network-services/stateless-dhcpv6-slaac-and-dhcpv6-relay/README.md) — SLAAC + O-flag Stateless DHCPv6 and DHCPv6 relay agent configuration across routed IPv6 links (`reviewed`, `intermediate`).
 
 ### 6. Network Security (`network-security`)
 - [PTL-0003: Securing Switch Management with SSH](../labs/network-security/secure-switch-ssh/README.md) — SSHv2 configuration, RSA key generation, and Telnet disabling on Catalyst switches (`reviewed`, `intermediate`).
@@ -113,11 +115,15 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0066: Wireless LAN Controller and Managed AP](../labs/wireless-wan/wireless-lan-controller-and-managed-ap/README.md) — Centralized WLC-PT management connectivity, PoE LAP-PT provisioning, and DHCP Option 43 CAPWAP discovery (`reviewed`, `advanced`).
 - [PTL-0067: Isolated Smart Office IoT Networking](../labs/wireless-wan/isolated-smart-office-iot-networking/README.md) — IoT VLAN 30 segmentation, smart device onboarding, and extended ACL isolation from Corporate LAN (`reviewed`, `intermediate`).
 - [PTL-0074: GRE Point-to-Point Tunnel Over WAN](../labs/wireless-wan/gre-point-to-point-tunnel-over-wan/README.md) — GRE Tunnel0 encapsulation, underlay/overlay routing separation, and destination troubleshooting (`reviewed`, `intermediate`).
+- [PTL-0088: Multi-AP Wi-Fi Channel Planning and Roaming](../labs/wireless-wan/multi-ap-wifi-channel-planning-and-roaming/README.md) — 2.4 GHz Channel 1/11 non-overlapping ESS planning and uniform WPA2-PSK roaming verification (`reviewed`, `intermediate`).
+- [PTL-0089: WPA2-Enterprise (802.1X) with RADIUS Server](../labs/wireless-wan/wpa2-enterprise-8021x-with-radius/README.md) — WLC RADIUS client integration, AAA server client/user mapping, and CAPWAP VLAN segmentation (`reviewed`, `advanced`).
+- [PTL-0090: SOHO Wireless Router NAT and Port Forwarding](../labs/wireless-wan/soho-wireless-router-nat-and-port-forwarding/README.md) — SOHO Wireless Router static WAN, automatic LAN PAT, WPA2-PSK Wi-Fi, and TCP port forwarding (`reviewed`, `beginner`).
 
 ### 8. Troubleshooting (`troubleshooting`)
 - [PTL-0056: ICMP, Extended Ping, Traceroute and TTL Fault Investigation](../labs/troubleshooting/icmp-ping-traceroute-ttl-investigation/README.md) — Extended ping source verification, traceroute hop-by-hop TTL analysis, and asymmetric return-route isolation (`reviewed`, `intermediate`).
 - [PTL-0057: Physical Interface, Duplex and Link Diagnostics](../labs/troubleshooting/physical-interface-duplex-link-diagnostics/README.md) — Layer 1/2 link status, administratively down uplinks, and speed/duplex interface diagnostics (`reviewed`, `beginner`).
 - [PTL-0072: EIGRP Neighbor and Metric Troubleshooting](../labs/troubleshooting/eigrp-neighbor-and-metric-troubleshooting/README.md) — Multi-fault EIGRP diagnosis covering passive transit uplinks, K-value mismatches, and AS mismatches (`reviewed`, `intermediate`).
+- [PTL-0093: IPv6 NDP, Link-Local, and RA Troubleshooting](../labs/troubleshooting/ipv6-ndp-link-local-and-ra-troubleshooting/README.md) — IPv6 unicast-routing restoration, NDP neighbor verification, and link-local static next-hop repair (`reviewed`, `intermediate`).
 
 ---
 

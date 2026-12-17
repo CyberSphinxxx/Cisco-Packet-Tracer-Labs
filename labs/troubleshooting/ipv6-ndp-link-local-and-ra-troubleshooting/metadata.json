@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0093",
+  "title": "IPv6 NDP, Link-Local, and RA Troubleshooting",
+  "slug": "ipv6-ndp-link-local-and-ra-troubleshooting",
+  "category": "troubleshooting",
+  "summary": "Diagnose and repair broken IPv6 forwarding caused by omitted `ipv6 unicast-routing` (`R2-Right`), suppressed Router Advertisements (`ipv6 nd ra suppress`), and missing link-local static next-hop exit interfaces across `FE80::1`/`FE80::2`.",
+  "difficulty": "intermediate",
+  "topics": [
+    "ipv6",
+    "ndp",
+    "link-local",
+    "troubleshooting",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Identify missing `ipv6 unicast-routing` blocking IPv6 packet forwarding and Router Advertisements on `R2-Right`",
+    "Specify explicit outgoing exit interfaces (`Gi0/1`, `Gi0/0`) alongside `FE80::` link-local next hops",
+    "Verify Layer 2/Layer 3 resolution via `show ipv6 neighbors` and `show ipv6 interface`"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0093-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/15-e/ip6b-15-e-book/ip6-nd-proc.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

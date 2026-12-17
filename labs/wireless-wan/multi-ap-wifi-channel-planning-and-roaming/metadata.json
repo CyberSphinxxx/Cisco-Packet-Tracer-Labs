@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0088",
+  "title": "Multi-AP Wi-Fi Channel Planning and Roaming",
+  "slug": "multi-ap-wifi-channel-planning-and-roaming",
+  "category": "wireless-wan",
+  "summary": "Deploy two Extended Service Set (ESS) access points (`AP-West` on Channel `1`, `AP-East` on Channel `11`) broadcasting the unified SSID `CORP-WIFI` with identical WPA2-PSK AES credentials to enable non-overlapping coverage and seamless roaming.",
+  "difficulty": "intermediate",
+  "topics": [
+    "wifi",
+    "roaming",
+    "channels",
+    "wireless",
+    "wpa2"
+  ],
+  "learning_objectives": [
+    "Configure `AP-West` (Channel `1`) and `AP-East` (Channel `11`) into one ESS (`CORP-WIFI`)",
+    "Match WPA2-PSK AES passphrases across both APs so wireless clients roam seamlessly during AP failover",
+    "Diagnose co-channel contention and credential mismatches breaking ESS client connectivity"
+  ],
+  "estimated_minutes": 25,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (1)",
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "AccessPoint-PT (2)",
+    "Laptop-PT (2)",
+    "Server-PT (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0088-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/wireless/technology/channel/deployment/guide/Channel.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

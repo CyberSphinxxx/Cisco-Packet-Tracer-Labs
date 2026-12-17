@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0091",
+  "title": "Stateless DHCPv6, SLAAC, and DHCPv6 Relay",
+  "slug": "stateless-dhcpv6-slaac-and-dhcpv6-relay",
+  "category": "network-services",
+  "summary": "Combine Stateless Address Autoconfiguration (`SLAAC`) with Stateless DHCPv6 (`O=1`, `ipv6 nd other-config-flag`) and inter-subnet DHCPv6 relay (`ipv6 dhcp relay destination`) so hosts derive EUI-64 global addresses from `R1-Edge` while requesting DNS options from central `R2-DHCP`.",
+  "difficulty": "intermediate",
+  "topics": [
+    "dhcpv6",
+    "slaac",
+    "ipv6",
+    "relay",
+    "network-services",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `ipv6 nd other-config-flag` (`O=1`, `M=0`) and `ipv6 dhcp relay destination` on `R1-Edge Gi0/0`",
+    "Create central stateless pool `STATELESS_DNS` on `R2-DHCP` supplying DNS server `2001:DB8:20::53`",
+    "Resolve `ipv6 nd ra suppress` blocking SLAAC prefix advertisements on `PC1`"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0091-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-e/dhcp-15-e-book/ip6-dhcp-stateless.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
