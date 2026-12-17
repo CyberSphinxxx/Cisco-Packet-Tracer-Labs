@@ -30,12 +30,12 @@ import {
 } from '../../src/lib/tools/utility';
 import { filterPorts } from '../../src/lib/tools/ports';
 
-describe('30-tool SEO content coverage & quality', () => {
+describe('tool SEO content coverage & quality', () => {
   const practiceRepo = getPracticeRepository();
   const publishedSlugs = new Set(practiceRepo.catalog.sets.map((s) => s.slug));
 
-  it('covers all 30 implemented tools with unique titles, descriptions, and valid practice links', () => {
-    expect(IMPLEMENTED_TOOLS).toHaveLength(30);
+  it('covers all 36 implemented tools with unique titles, descriptions, and valid practice links', () => {
+    expect(IMPLEMENTED_TOOLS).toHaveLength(36);
     const titles = new Set<string>();
     const descs = new Set<string>();
 
@@ -61,7 +61,7 @@ describe('30-tool SEO content coverage & quality', () => {
         expect(publishedSlugs.has(pSlug), `${tool.slug} references unknown practice slug ${pSlug}`).toBe(true);
       }
     }
-    expect(Object.keys(TOOL_SEO_CONTENT)).toHaveLength(30);
+    expect(Object.keys(TOOL_SEO_CONTENT)).toHaveLength(36);
   });
 
   it('mathematically cross-checks worked examples against actual tool engines', () => {

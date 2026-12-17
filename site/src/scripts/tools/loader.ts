@@ -22,6 +22,12 @@ const SLUG_OVERRIDES: Record<string, () => Promise<ToolMounter>> = {
     const m = await import('./classifier-ui');
     return (root) => m.mountT09Classifier(root);
   },
+  'ospf-configuration-generator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
+  'nat-pat-configuration-generator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
+  'acl-packet-evaluator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
+  'routing-table-lpm-simulator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
+  'etherchannel-mismatch-checker': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
+  'hsrp-vrrp-generator': async () => (await import('./cisco-advanced-tools')).mountAdvancedCiscoTool,
 };
 
 let mountSeq = 0;
