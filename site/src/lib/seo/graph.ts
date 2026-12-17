@@ -230,7 +230,11 @@ export function relatedForLab(labId: string, limit = 6): RelatedResourceLink[] {
               ? 'network-security'
               : lab?.category === 'network-services'
                 ? 'ip-services'
-                : 'network-fundamentals';
+                : lab?.category === 'troubleshooting'
+                  ? 'troubleshooting'
+                  : lab?.category === 'wireless-wan'
+                    ? 'wireless'
+                    : 'network-fundamentals';
     const tLink = makeTopicLink(fallbackSlug);
     const rLink = makeRefLink(topicHubBySlug(fallbackSlug)?.referenceSlug ?? 'packet-tracer-troubleshooting-checklist');
     if (tLink) out.push(tLink);
