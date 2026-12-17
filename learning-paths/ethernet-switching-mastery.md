@@ -18,8 +18,10 @@ Understand how switches build CAM tables, separate broadcast domains, and transp
    *Concept:* 4-byte 802.1Q tag anatomy, Native VLAN behavior, and ROAS vs. SVIs.
 4. **[PTL-0009: VLAN Segmentation and Access Port Configuration](../labs/switching/vlan-segmentation-and-access-ports/README.md)**
    *Lab:* Isolate access ports into named VLANs.
-5. **[PTL-0018: DTP and Native VLAN Security](../labs/network-security/dtp-and-native-vlan-security/README.md)** and **[PTL-0044: VLAN Trunk Allowed-List Troubleshooting](../labs/switching/vlan-trunk-allowed-list-troubleshooting/README.md)**
-   *Labs:* Lock trunks down with `switchport nonegotiate`, Native VLAN 999, and `allowed vlan add` fixes.
+5. **[PTL-0018: DTP and Native VLAN Security](../labs/network-security/dtp-and-native-vlan-security/README.md)**
+   *Lab:* Lock trunks down with `switchport nonegotiate` and Native VLAN 999.
+6. **[PTL-0044: VLAN Trunk Allowed-List Troubleshooting](../labs/switching/vlan-trunk-allowed-list-troubleshooting/README.md)**
+   *Lab:* Restore dropped VLANs with `switchport trunk allowed vlan add` fixes.
 
 *Stage 1 Checkpoint:* Inspect `show interfaces trunk` across two Catalyst switches and identify Native VLAN, encapsulation (`802.1q`), and permitted VLANs on sight.
 
@@ -29,14 +31,16 @@ Understand how switches build CAM tables, separate broadcast domains, and transp
 
 Scale switch fabrics with redundant uplinks while preventing broadcast storms and diagnosing suspended port bundles.
 
-6. **[Spanning Tree Protocol (STP & RSTP) Guide](../docs/spanning-tree-protocol-guide.md)**
+7. **[Spanning Tree Protocol (STP & RSTP) Guide](../docs/spanning-tree-protocol-guide.md)**
    *Concept:* Extended System ID math, path cost selection, RSTP port states (`Discarding`/`Learning`/`Forwarding`), and BPDU Guard.
-7. **[PTL-0017: Rapid Spanning Tree Protocol, PortFast, and BPDU Guard](../labs/switching/rapid-stp-portfast-bpduguard/README.md)**
+8. **[PTL-0017: Rapid Spanning Tree Protocol, PortFast, and BPDU Guard](../labs/switching/rapid-stp-portfast-bpduguard/README.md)**
    *Lab:* Deploy Rapid PVST+, set deterministic roots, and trip BPDU Guard on rogue edge switches.
-8. **[PTL-0045: Spanning Tree Root and Blocked-Port Investigation](../labs/switching/spanning-tree-root-and-blocked-port-investigation/README.md)**
+9. **[PTL-0045: Spanning Tree Root and Blocked-Port Investigation](../labs/switching/spanning-tree-root-and-blocked-port-investigation/README.md)**
    *Lab:* Cure suboptimal root placement (`4096`/`8192`) so core trunks carry traffic cleanly.
-9. **[PTL-0006: Configuring Layer 2 EtherChannel with LACP](../labs/switching/etherchannel-lacp/README.md)** and **[PTL-0046: LACP Member Mismatch Diagnosis](../labs/switching/lacp-etherchannel-member-mismatch-diagnosis/README.md)**
-   *Labs:* Bundle links using `active`/`passive` LACP and fix mismatched member parameters.
+10. **[PTL-0006: Configuring Layer 2 EtherChannel with LACP](../labs/switching/etherchannel-lacp/README.md)**
+    *Lab:* Bundle links using `active`/`passive` LACP negotiation.
+11. **[PTL-0046: LACP Member Mismatch Diagnosis](../labs/switching/lacp-etherchannel-member-mismatch-diagnosis/README.md)**
+    *Lab:* Fix mismatched member speed, duplex, and VLAN trunk parameters.
 
 ---
 
@@ -44,9 +48,11 @@ Scale switch fabrics with redundant uplinks while preventing broadcast storms an
 
 Move inter-VLAN traffic onto hardware Catalyst 3560 distribution SVIs and harden access ports against spoofing.
 
-10. **[PTL-0019: Layer 3 Switch SVIs and Routed Ports](../labs/routing/layer-3-switch-svis-and-routed-ports/README.md)**
+12. **[PTL-0019: Layer 3 Switch SVIs and Routed Ports](../labs/routing/layer-3-switch-svis-and-routed-ports/README.md)**
     *Lab:* Enable `ip routing`, configure `interface Vlan`, and pair `no switchport` routed uplinks.
-11. **[PTL-0049: Campus Distribution and Access VLAN Design](../labs/switching/campus-distribution-and-access-vlan-design/README.md)**
+13. **[PTL-0049: Campus Distribution and Access VLAN Design](../labs/switching/campus-distribution-and-access-vlan-design/README.md)**
     *Lab:* Combine distribution SVIs, trunks, and redundant access switches cleanly.
-12. **[PTL-0038: DHCP Snooping](../labs/network-security/dhcp-snooping-and-rogue-dhcp-detection/README.md)** and **[PTL-0039: Dynamic ARP Inspection](../labs/network-security/dynamic-arp-inspection-and-spoofing-defense/README.md)**
-    *Labs:* Protect access VLANs against rogue DHCP offers and ARP cache poisoning.
+14. **[PTL-0038: DHCP Snooping](../labs/network-security/dhcp-snooping-and-rogue-dhcp-detection/README.md)**
+    *Lab:* Permit DHCP offers strictly on trusted uplinks and drop rogue servers.
+15. **[PTL-0039: Dynamic ARP Inspection](../labs/network-security/dynamic-arp-inspection-and-spoofing-defense/README.md)**
+    *Lab:* Protect access VLANs against ARP cache poisoning using binding checks.

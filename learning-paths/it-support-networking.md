@@ -27,12 +27,16 @@ Solve the three most frequent user-facing outages: *no IP address*, *"website wo
 
 5. **[Application Protocols: DNS, HTTP, DHCP & Email](../docs/application-protocols.md)**
    *Ticket Context:* Understand DORA leases, `A`/`CNAME`/`MX` DNS records, and HTTP status codes.
-6. **[PTL-0012: DHCP Server and Relay](../labs/network-services/dhcp-server-and-relay/README.md)** and **[PTL-0052: DHCP Helper-Address Troubleshooting](../labs/network-services/dhcp-relay-troubleshooting-across-vlans/README.md)**
-   *Ticket Labs:* Understand why PCs get `169.254.x.x` when moved to a new VLAN or remote floor.
-7. **[PTL-0037: DNS Resolution Failure Troubleshooting](../labs/network-services/dns-resolution-failure-troubleshooting/README.md)**
+6. **[PTL-0012: DHCP Server and Relay](../labs/network-services/dhcp-server-and-relay/README.md)**
+   *Ticket Lab:* Understand why PCs get `169.254.x.x` when a DHCP scope or relay helper is missing.
+7. **[PTL-0052: DHCP Helper-Address Troubleshooting](../labs/network-services/dhcp-relay-troubleshooting-across-vlans/README.md)**
+   *Ticket Lab:* Trace `ip helper-address` relays when PCs move across remote floor VLANs.
+8. **[PTL-0037: DNS Resolution Failure Troubleshooting](../labs/network-services/dns-resolution-failure-troubleshooting/README.md)**
    *Ticket Lab:* Diagnose "Internet is down!" tickets where ping by IP works fine but domain lookups fail.
-8. **[PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md)** and **[PTL-0036: Wireless VLAN Separation and Guest Access](../labs/wireless-wan/wireless-vlan-separation-and-guest-access/README.md)**
-   *Ticket Labs:* Verify SSID/WPA2 passphrases, guest vs. corporate VLAN boundaries, and expected ACL restrictions.
+9. **[PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md)**
+   *Ticket Lab:* Verify SSID/WPA2 passphrases and wireless client DHCP onboarding.
+10. **[PTL-0036: Wireless VLAN Separation and Guest Access](../labs/wireless-wan/wireless-vlan-separation-and-guest-access/README.md)**
+    *Ticket Lab:* Verify guest vs. corporate VLAN boundaries and expected ACL restrictions.
 
 ---
 
@@ -40,11 +44,11 @@ Solve the three most frequent user-facing outages: *no IP address*, *"website wo
 
 Handle physical desk swaps cleanly when switchport security trips and gather crisp evidence before escalating core outages to NetOps.
 
-9. **[PTL-0040: Port Security Violation Troubleshooting](../labs/network-security/port-security-violation-troubleshooting/README.md)**
-   *Ticket Lab:* Diagnose why plugging a new PC or mini-switch into a wall jack killed the port (`err-disabled`).
-10. **[PTL-0044: VLAN Trunk Allowed-List Troubleshooting](../labs/switching/vlan-trunk-allowed-list-troubleshooting/README.md)**
+11. **[PTL-0040: Port Security Violation Troubleshooting](../labs/network-security/port-security-violation-troubleshooting/README.md)**
+    *Ticket Lab:* Diagnose why plugging a new PC or mini-switch into a wall jack killed the port (`err-disabled`).
+12. **[PTL-0044: VLAN Trunk Allowed-List Troubleshooting](../labs/switching/vlan-trunk-allowed-list-troubleshooting/README.md)**
     *Ticket Lab:* Check VLAN assignment and trunk reachability when an entire classroom or desk row loses connectivity.
-11. **[PTL-0024: CDP Neighbor Discovery and Topology Audit](../labs/network-fundamentals/cdp-neighbor-discovery-and-topology-audit/README.md)**
+13. **[PTL-0024: CDP Neighbor Discovery and Topology Audit](../labs/network-fundamentals/cdp-neighbor-discovery-and-topology-audit/README.md)**
     *Escalation Skill:* Identify exact upstream switch hostnames and port numbers cleanly for Tier 3 escalation notes.
-12. **[Wireshark Packet Analysis Guide](../docs/wireshark-packet-analysis-guide.md)**
+14. **[Wireshark Packet Analysis Guide](../docs/wireshark-packet-analysis-guide.md)**
     *Concept:* Know basic authorized display filters (`dns`, `arp`, `dhcp`, `tcp.flags.reset == 1`) when escalating stubborn application bugs.

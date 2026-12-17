@@ -53,22 +53,22 @@ test.describe('Practice Center discovery, filters, and navigation', () => {
     await expect(page).toHaveURL(/\/practice\/$/);
 
     await expect(page.locator('[data-hub-starter]')).toBeVisible();
-    await expect(page.locator('[data-prac-status]')).toContainText(/Showing (?:all )?49/);
-    await expect(page.locator('.prac-catalog-group')).toHaveCount(6);
+    await expect(page.locator('[data-prac-status]')).toContainText(/Showing (?:all )?67/);
+    await expect(page.locator('.prac-catalog-group')).toHaveCount(8);
 
     // Filter by topic
     await page.locator('[data-prac-track]').selectOption('topic');
-    await expect(page.locator('[data-prac-status]')).toContainText('Showing 12 of 49');
+    await expect(page.locator('[data-prac-status]')).toContainText('Showing 14 of 67');
     await expect(page.locator('.prac-catalog-group:not([hidden])')).toHaveCount(1);
 
     // Text filter within topic
     await page.locator('[data-prac-q]').fill('OSPF');
-    await expect(page.locator('[data-prac-status]')).toContainText('Showing 1 of 49');
+    await expect(page.locator('[data-prac-status]')).toContainText('Showing 1 of 67');
 
     // Reset filters
     await page.locator('[data-prac-reset]').click();
-    await expect(page.locator('[data-prac-status]')).toContainText(/Showing (?:all )?49/);
-    await expect(page.locator('.prac-catalog-group:not([hidden])')).toHaveCount(6);
+    await expect(page.locator('[data-prac-status]')).toContainText(/Showing (?:all )?67/);
+    await expect(page.locator('.prac-catalog-group:not([hidden])')).toHaveCount(8);
 
     // Visit CCNA track & toggle v1.1 / v2.0 blueprints
     await page.goto('/practice/ccna/');

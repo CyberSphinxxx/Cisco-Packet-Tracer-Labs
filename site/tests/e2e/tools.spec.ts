@@ -39,7 +39,7 @@ const TOOL_SLUGS = [
 const SCREENSHOT_DIR = process.env.TOOL_SCREENSHOT_DIR || '';
 
 test.describe('Tools hub and navigation integration', () => {
-  test('reachable from header, homepage, and footer; lists all 30 tools and filters accurately', async ({ page, request }, info) => {
+  test('reachable from header, homepage, and footer; lists all 48 tools and filters accurately', async ({ page, request }, info) => {
     await page.goto('/');
     if (info.project.name === 'mobile') {
       await page.locator('.menu-toggle').click();
@@ -49,12 +49,12 @@ test.describe('Tools hub and navigation integration', () => {
       await expect(page.locator('#site-nav a', { hasText: 'Tools' })).toBeVisible();
     }
 
-    await expect(page.locator('.tools-invitation a', { hasText: 'View all 30 tools' })).toBeVisible();
+    await expect(page.locator('.tools-invitation a', { hasText: 'View all 48 tools' })).toBeVisible();
     await expect(page.locator('.site-footer a', { hasText: 'Networking tools' })).toBeVisible();
 
     await page.goto('/tools/');
     const cards = page.locator('[data-tools-group] [data-tool-card]');
-    await expect(cards).toHaveCount(30);
+    await expect(cards).toHaveCount(48);
 
     // Search + category filter composition
     await page.locator('[data-tools-chip="ipv6"]').click();
@@ -66,7 +66,7 @@ test.describe('Tools hub and navigation integration', () => {
     await page.locator('[data-tools-search]').fill('zzzznotfound');
     await expect(page.locator('[data-tools-empty]')).toBeVisible();
     await page.locator('[data-tools-empty-reset]').click();
-    await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(30);
+    await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(48);
 
     for (const slug of TOOL_SLUGS) {
       const res = await request.get(`/tools/${slug}/`);

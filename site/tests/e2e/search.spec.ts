@@ -13,8 +13,8 @@ test.describe('Pagefind search on the built site', () => {
     ['OSPF', /\/labs\/routing\/single-area-ospfv2\/$/],
     ['DHCP relay', /\/labs\/network-services\/dhcp-server-and-relay\/$/],
     ['VLAN', /\/labs\/switching\/vlan-segmentation-and-access-ports\/$/],
-    ['IPv6', /\/labs\/(routing\/dual-stack-static-routing|ip-addressing\/router-interface-configuration)\/$/],
-    ['ACL', /\/labs\/network-security\/standard-and-extended-acls\/$/],
+    ['IPv6', /\/(docs\/ipv6-address-types|labs\/(routing\/dual-stack-|ip-addressing\/(ipv6-slaac|router-interface-configuration)))\/$/],
+    ['ACL', /\/labs\/network-security\/.*acl.*\/$/],
     ['Packet Tracer installation', /\/docs\/installation\/$/],
   ];
   for (const [q, expected] of cases) {

@@ -31,7 +31,7 @@ A successful `ping` proves **both** the forward path from source to destination 
 | `!` | Echo Reply received | Two-way IP reachability verified for that probe. |
 | `.` | Timed out waiting for reply | Packet dropped silently, missing return route, or destination firewall ignores ICMP. |
 | `U` | Destination Unreachable received | Router along the path lacks a route to the target subnet (or host ARP failed). |
-| `Q` / `T` / `M` | Source Quench / Could not fragment / etc. | Rarely seen congestion or MTU (`DF` bit) restriction along the path. |
+| Source Quench / Timeout / Frag-Needed | Alternate ICMP error codes | Rarely seen congestion or MTU (`DF` bit) restriction along the path. |
 
 ### Why Extended `ping` Matters on Multi-Router Topologies
 Typing plain `ping 192.168.20.10` from a router uses the **egress interface IP** closest to `192.168.20.10` as the packet source—which often skips testing whether remote routers know how to route back to your **LAN subnet**.

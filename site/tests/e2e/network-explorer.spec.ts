@@ -206,7 +206,7 @@ test('library filters, empty state, and reset work without changing the active l
   const library = page.locator('[data-library]');
   if (await library.getAttribute('open') === null) await library.locator('summary').click();
   await page.locator('button[data-category="Operations"]').click();
-  await expect(page.locator('button[data-scenario]:visible')).toHaveCount(3);
+  await expect(page.locator('button[data-scenario]:visible')).toHaveCount(7);
   await expect(page.locator(model)).toHaveAttribute('data-current-scenario', 'web');
   await page.locator('[data-lesson-search]').fill('tftp');
   await expect(page.locator('button[data-scenario]:visible')).toHaveCount(1);

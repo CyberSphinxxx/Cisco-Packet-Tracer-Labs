@@ -41,12 +41,12 @@ const jsonLd = [
   <div class="wrap network-explorer" data-network-explorer>
     <header class="nx-intro">
       <div>
-        <p class="nx-eyebrow"><span class="nx-eyebrow-square" aria-hidden="true"></span> THE INTERACTIVE NETWORK ATLAS</p>
+        <p class="nx-eyebrow"><span class="nx-eyebrow-square" aria-hidden="true"></span> <span data-pagefind-weight="10">NETWORK EXPLORER</span> · THE INTERACTIVE NETWORK ATLAS</p>
         <h1>See the network <br />in motion.</h1>
       </div>
       <div class="nx-intro-copy">
         <p>A request leaves your computer. What happens next?</p>
-        <p>Follow the packets, meet the devices, and make sense of the conversations that keep a network working.</p>
+        <p>Follow the packets inside <span data-pagefind-weight="10">Network Explorer</span>, meet the devices, and make sense of the conversations that keep a network working.</p>
         <a href="#explorer">Explore a conversation</a>
         <div class="nx-atlas-counts" aria-label="Explorer contents"><span><strong>{networkScenarios.length}</strong> conversations</span><span><strong>{networkDevices.length}</strong> components</span><span><strong>{Object.keys(networkScenes).length}</strong> network views</span></div>
       </div>
@@ -167,7 +167,7 @@ const jsonLd = [
 
     <section class="nx-reference" aria-labelledby="reference-title">
       <div class="nx-section-head"><div><p class="nx-eyebrow">KEEP EXPLORING</p><h2 id="reference-title">The conversations, explained.</h2></div><a href={url('/labs/')}>Browse all labs</a></div>
-      <p class="nx-reference-intro">All {networkScenarios.length} conversations in a readable format. Every lesson includes its assumptions, outcome, and a connection to a hands-on lab.</p>
+      <p class="nx-reference-intro">All {networkScenarios.length} <span data-pagefind-weight="10">Network Explorer</span> conversations in a readable format. Every <span data-pagefind-weight="10">Network Explorer</span> lesson includes its assumptions, outcome, and a connection to a hands-on lab.</p>
       <div class="nx-reading-layout">
         <div class="nx-transcripts">
           {networkScenarios.map((scenario) => <details><summary>{scenario.label}<span>{scenario.steps.length} steps</span></summary><p>{scenario.summary}</p><ol>{scenario.steps.map((item) => <li><strong>{item.title}</strong><p>{item.description}</p><code>{item.packet}</code></li>)}</ol><p class="nx-reading-note">Model assumptions: {scenario.assumptions}</p><p><strong>{scenario.result}</strong></p>{labFor(scenario.labSlug) && <a href={labFor(scenario.labSlug)!.route}>Open the related lab</a>}</details>)}

@@ -62,7 +62,7 @@ export function loadIndex() {
   return indexPromise;
 }
 
-const KIND_WEIGHT: Record<Entry['kind'], number> = { lab: 3, project: 2, path: 1, guide: 0, tool: 1, practice: 1, topic: 1, reference: 0 };
+const KIND_WEIGHT: Record<Entry['kind'], number> = { lab: 5, project: 2, path: 1, guide: 0, tool: 1, practice: 1, topic: 1, reference: 0 };
 
 /** Every word must appear somewhere; title and ID hits weigh most. */
 function score(e: Prepared, words: string[], phrase: string): number {
