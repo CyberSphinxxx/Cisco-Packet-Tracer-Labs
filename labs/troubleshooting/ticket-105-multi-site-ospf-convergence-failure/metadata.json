@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0098",
+  "title": "Troubleshooting Ticket 105: Multi-Site OSPF Convergence Failure",
+  "slug": "ticket-105-multi-site-ospf-convergence-failure",
+  "category": "troubleshooting",
+  "summary": "Resolve a 3-router Area 0 OSPF outage (`Ticket 105`) caused by an interface `hello-interval 15` mismatch (`R1-HQ Gi0/1`), an Area ID mismatch (`area 1` vs `area 0` on `R2-Core`), and an omitted branch LAN advertisement (`10.30.3.0/24` on `R3-Branch`).",
+  "difficulty": "intermediate",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "ospf",
+    "routing",
+    "timers",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Restore default `10`-second Hello intervals (`no ip ospf hello-interval 15`) on `R1-HQ Gi0/1`",
+    "Align `R2-Core` `10.0.23.0/30` transit network into `area 0`",
+    "Advertise `10.30.3.0/24` from `R3-Branch` and verify full end-to-end reachability"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0098-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13699-29.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

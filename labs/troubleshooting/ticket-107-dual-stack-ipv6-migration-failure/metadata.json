@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0100",
+  "title": "Troubleshooting Ticket 107: Dual-Stack IPv6 Migration Failure",
+  "slug": "ticket-107-dual-stack-ipv6-migration-failure",
+  "category": "troubleshooting",
+  "summary": "Diagnose an IPv6 migration regression (`Ticket 107`) where IPv4 (`OSPFv2`) works cleanly between `PC-Dev` and `App-Srv`, while IPv6 fails across three faults: missing `ipv6 unicast-routing` (`R1-Dev`), OSPFv3 Area mismatch (`area 1` on `R2-Prod Gi0/0`), and an outbound `V6_LOCK` traffic filter on `R2-Prod Gi0/1`.",
+  "difficulty": "advanced",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "dual-stack",
+    "ospfv3",
+    "ipv6",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Re-enable `ipv6 unicast-routing` on `R1-Dev` so OSPFv3 and IPv6 forwarding start",
+    "Realign `R2-Prod Gi0/0` to `ipv6 ospf 1 area 0`",
+    "Remove the blocking `ipv6 traffic-filter V6_LOCK out` on `R2-Prod Gi0/1`"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0100-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/ip6-route-ospfv3.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

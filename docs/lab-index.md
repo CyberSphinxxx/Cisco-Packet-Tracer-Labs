@@ -128,6 +128,10 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0095: Troubleshooting Ticket 102: Floor Switch STP and Trunk Degradation](../labs/troubleshooting/ticket-102-floor-switch-stp-trunk-degradation/README.md) — Ticket 102 trunk allowed-VLAN pruning, native VLAN mismatch, and STP root-bridge recovery (`reviewed`, `intermediate`).
 - [PTL-0096: Troubleshooting Ticket 103: Branch NAT and DNS Outage](../labs/troubleshooting/ticket-103-branch-nat-and-dns-outage/README.md) — Ticket 103 edge router NAT ACL subnet mismatch, outside tag, and default-route recovery (`reviewed`, `intermediate`).
 - [PTL-0097: Troubleshooting Ticket 104: Multi-VLAN DHCP and SVI Outage](../labs/troubleshooting/ticket-104-multi-vlan-dhcp-and-svi-outage/README.md) — Ticket 104 DHCP relay helper-address, shut SVI, and disabled MLS ip routing recovery (`reviewed`, `intermediate`).
+- [PTL-0098: Troubleshooting Ticket 105: Multi-Site OSPF Convergence Failure](../labs/troubleshooting/ticket-105-multi-site-ospf-convergence-failure/README.md) — Ticket 105 OSPF Hello-timer mismatch, Area 0/1 mismatch, and missing LAN network repair (`reviewed`, `intermediate`).
+- [PTL-0099: Troubleshooting Ticket 106: Security Policy Lockdown Outage](../labs/troubleshooting/ticket-106-security-policy-lockdown-outage/README.md) — Ticket 106 quarantine VLAN, inverted ACL ACE order, and SSH VTY lockout remediation (`reviewed`, `advanced`).
+- [PTL-0100: Troubleshooting Ticket 107: Dual-Stack IPv6 Migration Failure](../labs/troubleshooting/ticket-107-dual-stack-ipv6-migration-failure/README.md) — Ticket 107 IPv4-working / IPv6-broken dual-stack isolation across OSPFv3 and IPv6 ACLs (`reviewed`, `advanced`).
+- [PTL-0101: Troubleshooting Ticket 108: Enterprise NOC Multi-Domain Outage](../labs/troubleshooting/ticket-108-enterprise-noc-multi-domain-outage/README.md) — Ticket 108 capstone NOC troubleshooting spanning 802.1Q trunks, OSPF transit, PAT, and external DNS (`reviewed`, `advanced`).
 
 ---
 

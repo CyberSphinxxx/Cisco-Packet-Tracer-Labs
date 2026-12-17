@@ -1,0 +1,51 @@
+{
+  "id": "PTL-0099",
+  "title": "Troubleshooting Ticket 106: Security Policy Lockdown Outage",
+  "slug": "ticket-106-security-policy-lockdown-outage",
+  "category": "troubleshooting",
+  "summary": "Resolve a post-hardening security lockout (`Ticket 106`) where `PC-Admin` was left in `VLAN 99`, an extended ACL (`ADMIN_POLICY`) placed `deny ip any any` before its specific `permit` ACE, and `line vty 0 4` blocked SSH management via `transport input none`.",
+  "difficulty": "advanced",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "acl",
+    "ssh",
+    "security",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Move `SW1 Fa0/1` out of quarantine VLAN `99` back into VLAN `10` (`ADMIN`)",
+    "Reorder `ADMIN_POLICY` so `permit ip 10.60.10.0 0.0.0.255 host 10.60.20.10` precedes `deny ip any any`",
+    "Re-enable `transport input ssh` under `line vty 0 4` on `R1-Sec`"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Cisco 2911 Integrated Services Router (1)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0099-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/15-mt/sec-data-acl-15-mt-book.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

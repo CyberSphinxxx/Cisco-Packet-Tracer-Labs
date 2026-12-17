@@ -1,0 +1,52 @@
+{
+  "id": "PTL-0101",
+  "title": "Troubleshooting Ticket 108: Enterprise NOC Multi-Domain Outage",
+  "slug": "ticket-108-enterprise-noc-multi-domain-outage",
+  "category": "troubleshooting",
+  "summary": "Triage and restore full external partner connectivity (`Ticket 108`) across four protocol layers: a pruned trunk missing `VLAN 10` on `SW-HQ Gi0/1`, `passive-interface Gi0/1` dropping `R1-HQ <-> R2-Edge` OSPF adjacency, and missing `ip nat outside` breaking PAT egress on `R2-Edge`.",
+  "difficulty": "advanced",
+  "topics": [
+    "troubleshooting",
+    "ticket",
+    "noc",
+    "trunk",
+    "ospf",
+    "nat",
+    "dns"
+  ],
+  "learning_objectives": [
+    "Restore `VLAN 10` (`switchport trunk allowed vlan 10,99`) on `SW-HQ Gi0/1`",
+    "Remove `passive-interface Gi0/1` on `R1-HQ` to re-establish OSPF `FULL` adjacency and `O*E2` default route",
+    "Re-apply `ip nat outside` on `R2-Edge Gi0/1` and verify `nslookup partner.netwaypoint.org`"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco Catalyst 2960-24TT Switch (1)",
+    "Cisco 2911 Integrated Services Router (3)",
+    "Server-PT (1)",
+    "PC-PT Workstation (1)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0101-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13699-29.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
