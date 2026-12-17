@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0075",
+  "title": "OSPFv2 Dynamic Routing Over GRE Tunnel",
+  "slug": "ospfv2-dynamic-routing-over-gre-tunnel",
+  "category": "routing",
+  "summary": "Form an OSPFv2 Area 0 adjacency across a point-to-point GRE `Tunnel0` overlay while isolating WAN underlay default routing so private enterprise LANs converge dynamically without recursive routing loops.",
+  "difficulty": "advanced",
+  "topics": [
+    "ospf",
+    "gre",
+    "tunnel",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `ip mtu 1400` and `ip ospf network point-to-point` on `Tunnel0` interfaces",
+    "Form an OSPF `FULL` adjacency across `Tunnel0` while excluding public WAN transit links from OSPF",
+    "Diagnose missing OSPF adjacency over GRE caused by an omitted `network 10.255.1.0 0.0.0.3 area 0` statement"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0075-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/25885-recursive-routing.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

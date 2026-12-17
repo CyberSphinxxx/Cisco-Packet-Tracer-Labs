@@ -1,0 +1,50 @@
+{
+  "id": "PTL-0076",
+  "title": "Site-to-Site IPsec VPN with IKEv1",
+  "slug": "site-to-site-ipsec-vpn-with-ikev1",
+  "category": "network-security",
+  "summary": "Activate Cisco `securityk9` technology licensing on Cisco 2911 routers, establish an IKEv1 ISAKMP Phase 1 policy with AES/SHA pre-shared keys, and apply a crypto map protecting LAN-to-LAN traffic across an unrouted ISP core.",
+  "difficulty": "advanced",
+  "topics": [
+    "ipsec",
+    "vpn",
+    "ikev1",
+    "isakmp",
+    "crypto",
+    "security",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Enable `license boot module c2900 technology-package securityk9` and reload `2911` routers to unlock crypto commands",
+    "Configure matching `crypto isakmp policy 10`, pre-shared key, `esp-aes esp-sha-hmac` transform set, and ACL `110`",
+    "Verify Phase 1 (`QM_IDLE`) and Phase 2 encapsulation (`show crypto ipsec sa`) across `ISP`"
+  ],
+  "estimated_minutes": 45,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0076-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/15-mt/sec-ike-for-ipsec-vpn-15-mt-book.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

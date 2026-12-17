@@ -60,6 +60,9 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0069: OSPFv2 Multi-Area Summarization and Authentication](../labs/routing/ospfv2-multi-area-summarization-and-authentication/README.md) — ABR `area range` Type-3 LSA summarization, OSPF Area 0 MD5 authentication, and key mismatch debugging (`reviewed`, `advanced`).
 - [PTL-0070: EIGRP for IPv4 Configuration and Summarization](../labs/routing/eigrp-for-ipv4-configuration-and-summarization/README.md) — EIGRP AS 100 DUAL convergence, `no auto-summary`, and manual interface summary routes (`reviewed`, `intermediate`).
 - [PTL-0071: EIGRP for IPv6 Dynamic Routing](../labs/routing/eigrp-for-ipv6-dynamic-routing/README.md) — EIGRPv6 interface activation, link-local next-hop adjacencies, and process `no shutdown` recovery (`reviewed`, `intermediate`).
+- [PTL-0073: Route Redistribution Between Static, OSPF, and EIGRP](../labs/routing/route-redistribution-static-ospf-eigrp/README.md) — Two-way redistribution between OSPF, EIGRP, and static routes with ASBR seed metrics (`reviewed`, `advanced`).
+- [PTL-0075: OSPFv2 Dynamic Routing Over GRE Tunnel](../labs/routing/ospfv2-dynamic-routing-over-gre-tunnel/README.md) — OSPFv2 Area 0 neighbor formation over GRE Tunnel0 with MTU and recursive-loop prevention (`reviewed`, `advanced`).
+- [PTL-0077: Single-Homed eBGP Peering and Prefix Advertisement](../labs/routing/single-homed-ebgp-peering-and-prefix-advertisement/README.md) — Single-homed eBGP peering (AS 65001 <-> AS 65100), prefix injection, and AS mismatch debugging (`reviewed`, `advanced`).
 
 ### 5. Network Services (`network-services`)
 - [PTL-0012: Configuring Cisco IOS DHCPv4 Server and Relay Agent](../labs/network-services/dhcp-server-and-relay/README.md) — Cisco IOS dynamic address allocation, pool exclusions, and IP helper-address relaying (`reviewed`, `intermediate`).
@@ -92,12 +95,14 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0053: Secure Management Network Design](../labs/network-security/secure-management-network-design/README.md) — Dedicated management VLAN segmentation, cryptographic SSHv2 access, VTY access-class filtering, and data-plane boundary defense (`reviewed`, `advanced`).
 - [PTL-0062: IPv6 ACL Policy and Diagnostic Matrix](../labs/network-security/ipv6-acl-policy-and-diagnostic-matrix/README.md) — Named IPv6 access-lists, inbound `ipv6 traffic-filter` enforcement, and multi-subnet matrix validation (`reviewed`, `intermediate`).
 - [PTL-0063: Network Device AAA Authentication with RADIUS](../labs/network-security/network-device-aaa-with-radius-server/README.md) — Centralized AAA authentication with RADIUS server client registration and local fallback (`reviewed`, `advanced`).
+- [PTL-0076: Site-to-Site IPsec VPN with IKEv1](../labs/network-security/site-to-site-ipsec-vpn-with-ikev1/README.md) — IKEv1 ISAKMP Phase 1, IPsec ESP Phase 2 crypto map encryption, and PSK troubleshooting (`reviewed`, `advanced`).
 
 ### 7. Wireless and WAN Technologies (`wireless-wan`)
 - [PTL-0035: WPA2 Wireless LAN Fundamentals](../labs/wireless-wan/wpa2-wireless-lan-fundamentals/README.md) — Autonomous access point deployment, WPA2-Personal (Pre-Shared Key with AES encryption), Cisco IOS DHCP services, and client association verification (`reviewed`, `beginner`).
 - [PTL-0036: Wireless VLAN Separation and Guest Access](../labs/wireless-wan/wireless-vlan-separation-and-guest-access/README.md) — Multilayer switch SVIs, corporate vs guest VLAN isolation, multi-pool DHCP, WPA2-PSK security, and Extended ACL traffic restriction (`reviewed`, `intermediate`).
 - [PTL-0066: Wireless LAN Controller and Managed AP](../labs/wireless-wan/wireless-lan-controller-and-managed-ap/README.md) — Centralized WLC-PT management connectivity, PoE LAP-PT provisioning, and DHCP Option 43 CAPWAP discovery (`reviewed`, `advanced`).
 - [PTL-0067: Isolated Smart Office IoT Networking](../labs/wireless-wan/isolated-smart-office-iot-networking/README.md) — IoT VLAN 30 segmentation, smart device onboarding, and extended ACL isolation from Corporate LAN (`reviewed`, `intermediate`).
+- [PTL-0074: GRE Point-to-Point Tunnel Over WAN](../labs/wireless-wan/gre-point-to-point-tunnel-over-wan/README.md) — GRE Tunnel0 encapsulation, underlay/overlay routing separation, and destination troubleshooting (`reviewed`, `intermediate`).
 
 ### 8. Troubleshooting (`troubleshooting`)
 - [PTL-0056: ICMP, Extended Ping, Traceroute and TTL Fault Investigation](../labs/troubleshooting/icmp-ping-traceroute-ttl-investigation/README.md) — Extended ping source verification, traceroute hop-by-hop TTL analysis, and asymmetric return-route isolation (`reviewed`, `intermediate`).

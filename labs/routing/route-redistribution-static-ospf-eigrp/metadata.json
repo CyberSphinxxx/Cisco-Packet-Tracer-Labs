@@ -1,0 +1,49 @@
+{
+  "id": "PTL-0073",
+  "title": "Route Redistribution Between Static, OSPF, and EIGRP",
+  "slug": "route-redistribution-static-ospf-eigrp",
+  "category": "routing",
+  "summary": "Configure two-way redistribution across OSPFv2 Area 0, EIGRP AS 100, and static routes on an Autonomous System Boundary Router (`R2-ASBR`) using OSPF `subnets` and explicit EIGRP 5-tuple seed metrics.",
+  "difficulty": "advanced",
+  "topics": [
+    "redistribution",
+    "ospf",
+    "eigrp",
+    "asbr",
+    "routing",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Redistribute EIGRP AS 100 and static routes into OSPFv2 using the `subnets` keyword (`O E2`)",
+    "Redistribute OSPFv2 and static routes into EIGRP AS 100 with an explicit 5-tuple `metric` (`D EX`)",
+    "Diagnose missing external routes caused by omitted seed metrics during redistribution"
+  ],
+  "estimated_minutes": 40,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0073-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-redistribution.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

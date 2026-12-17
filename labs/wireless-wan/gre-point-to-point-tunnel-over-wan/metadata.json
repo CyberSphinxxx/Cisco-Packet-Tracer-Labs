@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0074",
+  "title": "GRE Point-to-Point Tunnel Over WAN",
+  "slug": "gre-point-to-point-tunnel-over-wan",
+  "category": "wireless-wan",
+  "summary": "Encapsulate private LAN subnets (`192.168.10.0/24` and `192.168.20.0/24`) across a public provider core (`ISP-Core`) that holds zero private routes by deploying a point-to-point `Tunnel0` GRE interface.",
+  "difficulty": "intermediate",
+  "topics": [
+    "gre",
+    "tunnel",
+    "wan",
+    "overlay",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Configure `interface Tunnel0` with `tunnel source`, `tunnel destination`, and `tunnel mode gre ip`",
+    "Separate WAN underlay default routing from GRE overlay static routes across `ISP-Core`",
+    "Troubleshoot a misconfigured `tunnel destination` breaking cross-site reachability"
+  ],
+  "estimated_minutes": 30,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (3)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0074-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/xe-16/ir-xe-16-book/ir-gre-tunnel.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0077",
+  "title": "Single-Homed eBGP Peering and Prefix Advertisement",
+  "slug": "single-homed-ebgp-peering-and-prefix-advertisement",
+  "category": "routing",
+  "summary": "Establish an External BGP (`eBGP`) peering between Customer AS `65001` and ISP AS `65100`, advertise exact prefix-mask pairs via `network ... mask ...`, and inspect `show ip bgp summary` and `B` RIB entries.",
+  "difficulty": "advanced",
+  "topics": [
+    "bgp",
+    "ebgp",
+    "routing",
+    "wan",
+    "cisco-ios"
+  ],
+  "learning_objectives": [
+    "Establish an eBGP TCP/179 session between `R1-Cust` (AS `65001`) and `R2-ISP` (AS `65100`)",
+    "Advertise exact CIDR prefixes via `network <prefix> mask <mask>` matching connected RIB entries",
+    "Diagnose eBGP peering stuck out of Established state due to an incorrect `remote-as` number"
+  ],
+  "estimated_minutes": 35,
+  "activity_reference": null,
+  "packet_tracer_version": "9.0.1",
+  "devices": [
+    "Cisco 2911 Integrated Services Router (2)",
+    "PC-PT Workstation (2)"
+  ],
+  "source": {
+    "type": "original",
+    "origin": "Independently authored for NetWaypoint and verified live in Cisco Packet Tracer 9.0.1",
+    "url": null,
+    "permission_evidence": null
+  },
+  "license_decision": "approved_dual_license",
+  "assets": {
+    "starter": "assets/starter.pkt",
+    "completed": "assets/completed.pkt",
+    "topology": "assets/topology.png"
+  },
+  "status": {
+    "documentation": "reviewed",
+    "simulator": "tested_pass",
+    "simulator_evidence": "verification/simulator/PTL-0077-SIMULATOR-RESULTS.md"
+  },
+  "references": [
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/xe-16/irg-xe-16-book/irg-basic-bgp.html"
+  ],
+  "last_reviewed": "2026-12-18"
+}
