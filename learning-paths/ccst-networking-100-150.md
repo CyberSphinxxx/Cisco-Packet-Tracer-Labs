@@ -94,3 +94,5 @@ Structured troubleshooting methodology, `ping`/`traceroute`/`ipconfig`/`nslookup
    *Lab:* Diagnose host subnet mask and missing gateway failures.
 26. **[PTL-0037: DNS Resolution Failure Troubleshooting](../labs/network-services/dns-resolution-failure-troubleshooting/README.md)**
    *Lab:* Isolate client DNS resolver errors from Layer 3 routing faults using `nslookup`.
+27. **[Capstone Project: Secure Home & Small Office Network](../projects/secure-home-small-office-network/README.md)**
+   *Final SOHO Capstone:* Configure static WAN routing, WPA2-PSK wireless, NAS `:8080 -> :80` port forwarding, and cloud DNS resolution end-to-end.

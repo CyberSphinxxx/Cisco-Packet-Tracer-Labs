@@ -39,7 +39,7 @@ describe('catalog filters on the real lab metadata', () => {
     const expectedOspf = items.filter((i) => matches(i, parseState('q=OSPF', facets))).map((i) => i.id);
     expect(ids('q=OSPF')).toEqual(expectedOspf);
     expect(ids('q=ptl-0012')).toEqual(['PTL-0012']);
-    expect(ids('q=dhcp relay')).toEqual(['PTL-0012']);
+    expect(ids('q=dhcp relay')).toEqual(['PTL-0012', 'PTL-0091', 'PTL-0097']);
     expect(ids('q=ospf dhcp')).toEqual([]);
   });
 

@@ -72,6 +72,6 @@ describe('SEO resource graph & topic/reference coverage', () => {
     const idx = searchIndex();
     expect(idx.entries.some((e) => e.kind === 'topic')).toBe(true);
     expect(idx.entries.some((e) => e.kind === 'reference')).toBe(true);
-    expect(idx.entries.filter((e) => e.kind === 'lab')).toHaveLength(55);
+    expect(idx.entries.filter((e) => e.kind === 'lab')).toHaveLength(101);
   });
 });

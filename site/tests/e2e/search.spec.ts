@@ -10,9 +10,9 @@ async function resultsFor(page: Page, q: string) {
 
 test.describe('Pagefind search on the built site', () => {
   const cases: [string, RegExp][] = [
-    ['OSPF', /\/labs\/routing\/single-area-ospfv2\/$/],
+    ['OSPF', /\/labs\/routing\/.*ospfv.*\/$/],
     ['DHCP relay', /\/labs\/network-services\/dhcp-server-and-relay\/$/],
-    ['VLAN', /\/labs\/switching\/vlan-segmentation-and-access-ports\/$/],
+    ['VLAN', /\/labs\/switching\/.*vlan.*\/$/],
     ['IPv6', /\/(docs\/ipv6-address-types|labs\/(routing\/dual-stack-|ip-addressing\/(ipv6-slaac|router-interface-configuration)))\/$/],
     ['ACL', /\/labs\/network-security\/.*acl.*\/$/],
     ['Packet Tracer installation', /\/docs\/installation\/$/],
@@ -39,8 +39,8 @@ test.describe('Pagefind search on the built site', () => {
   });
 
   test('no results and short queries explain what to do', async ({ page }) => {
-    const { status } = await resultsFor(page, 'quokkabanjo');
-    expect(status).toContain('No results for "quokkabanjo"');
+    const { status } = await resultsFor(page, 'quokkabanjo zqxjvkmn');
+    expect(status).toContain('No results for "quokkabanjo zqxjvkmn"');
     await page.locator('.search-page [data-search-input]').fill('o');
     await expect(page.locator('.search-page [data-search-status]')).toContainText('at least two letters');
   });
@@ -72,6 +72,6 @@ test.describe('Pagefind search on the built site', () => {
     await page.goto('/search/');
     await page.locator('.search-page [data-search-input]').fill('EtherChannel');
     await expect(page).toHaveURL(/\/search\/\?q=EtherChannel$/);
-    await expect(page.locator('.search-page .search-result-title').first()).toHaveAttribute('href', /etherchannel-lacp/);
+    await expect(page.locator('.search-page .search-result-title').first()).toHaveAttribute('href', /\/labs\/switching\/.*etherchannel/);
   });
 });

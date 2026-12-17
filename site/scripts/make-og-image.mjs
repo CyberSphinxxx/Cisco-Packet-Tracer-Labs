@@ -65,7 +65,7 @@ const cards = [
   {
     outPath: path.join(ogDir, 'labs.png'),
     kicker: 'HANDS-ON TOPOLOGIES',
-    title: '55 Cisco Packet Tracer Labs with .pkt Files',
+    title: '101 Cisco Packet Tracer Labs with .pkt Files',
     chip: 'Starter + Completed .pkt · Configs · Verification',
     note: 'Step-by-step topologies across switching, routing, IP addressing, services, security, and wireless.',
   },

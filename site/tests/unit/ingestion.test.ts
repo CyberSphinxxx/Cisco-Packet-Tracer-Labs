@@ -58,7 +58,7 @@ describe('canonical ingestion (real repository)', () => {
     expect(lab.simulatorEvidenceUrl).toMatch(/\/blob\/main\/verification\/simulator\/PTL-0008-SIMULATOR-RESULTS\.md$/);
     // every tested_pass lab resolves to the relocated simulator evidence directory
     const testedLabs = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass');
-    expect(testedLabs.length).toBe(55);
+    expect(testedLabs.length).toBe(101);
     for (const tested of testedLabs) {
       expect(tested.simulatorEvidenceUrl, tested.id).toMatch(/\/blob\/main\/verification\/simulator\/PTL-\d{4}-SIMULATOR-RESULTS\.md$/);
       expect(tested.simulatorEvidenceUrl, tested.id).not.toContain('AI_AGENT_GUIDE');
@@ -73,7 +73,14 @@ describe('canonical ingestion (real repository)', () => {
   });
 
   it('discovers the capstone, learning paths and all docs', () => {
-    expect(repo.projects.map((p) => p.route)).toEqual(['/projects/small-office-network/']);
+    expect(repo.projects.map((p) => p.route)).toEqual([
+      '/projects/business-hq-branch-network/',
+      '/projects/enterprise-campus-wan-capstone/',
+      '/projects/networking-1-small-network/',
+      '/projects/school-computer-lab-network/',
+      '/projects/secure-home-small-office-network/',
+      '/projects/small-office-network/',
+    ]);
     expect(repo.paths.map((p) => p.slug)).toEqual([
       'networking-beginner',
       'bsit-networking',

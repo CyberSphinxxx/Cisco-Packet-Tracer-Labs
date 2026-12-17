@@ -68,13 +68,15 @@ test.describe('lab catalog', () => {
     await page.goto('/labs/');
     if (info.project.name === 'mobile') await page.getByRole('button', { name: /show filters/i }).click();
     await page.getByLabel('Contains words').fill('OSPF');
-    const ospfLabs = allLabs.filter((l) => l.topics.includes('ospf') || l.slug.includes('ospf') || l.id === 'PTL-0011');
+    const ospfLabs = allLabs.filter((l) => [l.id, l.title, l.summary, ...l.topics].some((v) => v.toLowerCase().includes('ospf')));
     await expect(page.locator('[data-lab-id]:visible')).toHaveCount(ospfLabs.length);
     await expect(page).toHaveURL(/q=OSPF/);
     await page.getByLabel('Contains words').fill('');
     await page.getByLabel('Sort by').selectOption('time');
     const first = await page.locator('[data-lab-id]:visible').first().getAttribute('data-lab-id');
-    expect(['PTL-0002', 'PTL-0005', 'PTL-0008', 'PTL-0003']).toContain(first);
+    const minMinutes = Math.min(...allLabs.filter((l) => l.minutes !== null).map((l) => l.minutes!));
+    const shortestIds = allLabs.filter((l) => l.minutes === minMinutes).map((l) => l.id);
+    expect(shortestIds).toContain(first);
   });
 
   test('without JavaScript the full list and category links remain usable', async ({ browser }) => {

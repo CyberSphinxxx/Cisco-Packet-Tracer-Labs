@@ -7,6 +7,8 @@ export const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../..', import.m
 
 export interface LabInfo {
   id: string;
+  title: string;
+  summary: string;
   category: string;
   slug: string;
   route: string;
@@ -30,6 +32,8 @@ export function canonicalLabs(): LabInfo[] {
       const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
       out.push({
         id: meta.id,
+        title: meta.title ?? '',
+        summary: meta.summary ?? '',
         category,
         slug,
         route: `/labs/${category}/${slug}/`,

@@ -117,23 +117,25 @@ def run_audit(root: Path) -> int:
         print(f"ERROR missing evidence: {missing_evidence}")
     print(f"Restricted .pka files in labs/ or projects/:  {len(pka_files)}")
 
-    # 5. Capstone Project Check
+    # 5. Capstone Projects Check
     print("\n--- 5. CAPSTONE PROJECTS AUDIT ---")
-    proj_dir = root / 'projects' / 'small-office-network'
+    projects_dir = root / 'projects'
+    proj_dir = projects_dir / 'small-office-network'
     proj_readme = proj_dir / 'README.md'
-    proj_starter = proj_dir / 'assets' / 'starter.pkt'
-    proj_completed = proj_dir / 'assets' / 'completed.pkt'
-    proj_topology = proj_dir / 'assets' / 'topology.png'
-    proj_ver = proj_dir / 'verification.md'
     print(f"Small Office Capstone Project Present: {proj_readme.exists()}")
-    print(f"  starter.pkt present:   {proj_starter.exists()} ({proj_starter.stat().st_size if proj_starter.exists() else 0} bytes)")
-    print(f"  completed.pkt present: {proj_completed.exists()} ({proj_completed.stat().st_size if proj_completed.exists() else 0} bytes)")
-    print(f"  topology.png present:  {proj_topology.exists()} ({proj_topology.stat().st_size if proj_topology.exists() else 0} bytes)")
-    print(f"  verification.md:       {proj_ver.exists()}")
-    if proj_starter.exists() and proj_completed.exists():
-        diff = proj_starter.stat().st_size != proj_completed.stat().st_size or proj_starter.read_bytes() != proj_completed.read_bytes()
-        print(f"  Starter != Completed:  {diff}")
-        if not diff:
+    all_projs = sorted(d for d in projects_dir.glob('*') if d.is_dir()) if projects_dir.is_dir() else []
+    print(f"Total Capstone Projects Present: {len(all_projs)}")
+    for pd in all_projs:
+        p_readme = pd / 'README.md'
+        p_starter = pd / 'assets' / 'starter.pkt'
+        p_completed = pd / 'assets' / 'completed.pkt'
+        p_topology = pd / 'assets' / 'topology.png'
+        p_ver = pd / 'verification.md'
+        diff = False
+        if p_starter.exists() and p_completed.exists():
+            diff = p_starter.stat().st_size != p_completed.stat().st_size or p_starter.read_bytes() != p_completed.read_bytes()
+        print(f"  [{pd.name}] readme={p_readme.exists()}, starter={p_starter.exists()}, completed={p_completed.exists()}, topo={p_topology.exists()}, ver={p_ver.exists()}, diff={diff}")
+        if not (p_readme.exists() and p_starter.exists() and p_completed.exists() and p_topology.exists() and p_ver.exists() and diff):
             errors += 1
 
     # 6. Simulator Assets Verification
@@ -142,7 +144,7 @@ def run_audit(root: Path) -> int:
     total_completed = 0
     total_topos = 0
     non_identical_pairs = 0
-    all_entities = [ent for ent in list(labs_dir.glob('*/*')) + ([proj_dir] if proj_dir.is_dir() else []) if ent.is_dir()]
+    all_entities = [ent for ent in list(labs_dir.glob('*/*')) + all_projs if ent.is_dir()]
     expected_total = len(all_entities)
     for ent in all_entities:
         s = ent / 'assets' / 'starter.pkt'

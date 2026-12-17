@@ -85,3 +85,5 @@ Verify end-to-end delivery, secure switch/router access, and synthesize everythi
    *Module 17 · CO4:* 6-step troubleshooting workflow and divide-and-conquer OSI verification.
 26. **[Small Office Multi-VLAN Capstone Project](../projects/small-office-network/README.md)**
    *Module 17 · CO1–CO4 Capstone:* Build and verify a complete multi-subnet secured office network end-to-end.
+27. **[USTP IT222 Networking 1 Small Enterprise Capstone](../projects/networking-1-small-network/README.md)**
+   *Module 17 · Department Synthesis:* Integrate Admin/Faculty/Student VLANs, native VLAN `99` trunking, IOS DHCP pools, HTTP/DNS portal access, and Student-to-Admin ACL isolation.

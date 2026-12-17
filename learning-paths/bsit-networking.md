@@ -142,7 +142,17 @@ Focuses on Layer 3 routing mechanisms, inter-VLAN routing, dynamic OSPF routing,
 
 ---
 
-## Term Capstone Integration Project
+## Term Capstone Integration Projects
 
 - **[PTL Capstone: Small Office Multi-VLAN Network Design](../projects/small-office-network/README.md)**
   A complete synthesis project simulating a real-world multi-department corporate branch network integrating all competencies covered across both terms.
+- **[PRJ-IT222: USTP IT222 Networking 1 Small Enterprise Network](../projects/networking-1-small-network/README.md)**
+  Integrates Admin, Faculty, and Student VLANs, native VLAN `99` trunks, central DHCP pools, DNS/HTTP services, and ACL isolation.
+- **[PRJ-HOME: Secure Home & Small Office Network](../projects/secure-home-small-office-network/README.md)**
+  Combines a `DLC100` SOHO router, bridged WPA2-PSK `AP-Home`, static WAN NAT, NAS port forwarding, and cloud DNS.
+- **[PRJ-SCHOOL: School Computer Lab Multi-VLAN Network](../projects/school-computer-lab-network/README.md)**
+  Engineers LACP EtherChannel (`Po1(SU)`), Catalyst 3560 SVI routing, centralized `ip helper-address` DHCP, and internal Exam server delivery.
+- **[PRJ-BRANCH: Business HQ-to-Branch Routed WAN & NAT](../projects/business-hq-branch-network/README.md)**
+  Connects HQ and remote branch LANs across an ISP core using a GRE `Tunnel0` OSPFv2 overlay with local PAT overload.
+- **[PRJ-CAMPUS: Enterprise Campus & WAN Core Network](../projects/enterprise-campus-wan-capstone/README.md)**
+  Integrates HSRPv2 active/standby gateway tracking, OSPFv2 default-route injection, edge BPDU Guard, and perimeter PAT.

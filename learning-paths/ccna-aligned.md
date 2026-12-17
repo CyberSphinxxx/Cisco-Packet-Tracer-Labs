@@ -156,3 +156,9 @@ Device access hardening, port security, and packet filtering.
 
 - **[PTL Capstone: Small Office Multi-VLAN Network Design](../projects/small-office-network/README.md)**
   *Topics:* Multi-domain architectural synthesis combining switching, routing, services, and security.
+- **[PRJ-SCHOOL: School Computer Lab Multi-VLAN Network](../projects/school-computer-lab-network/README.md)**
+  *Topics:* LACP EtherChannel (`Po1(SU)`), Layer 3 Switch SVIs, and central `ip helper-address` DHCP relay.
+- **[PRJ-BRANCH: Business HQ-to-Branch Routed WAN & NAT](../projects/business-hq-branch-network/README.md)**
+  *Topics:* Site-to-site GRE `Tunnel0` OSPFv2 overlay routing combined with dual-edge PAT overload.
+- **[PRJ-CAMPUS: Enterprise Campus & WAN Core Network](../projects/enterprise-campus-wan-capstone/README.md)**
+  *Topics:* HSRPv2 redundancy with interface tracking, OSPFv2 default-route injection, BPDU Guard, and perimeter NAT.

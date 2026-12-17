@@ -138,6 +138,11 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 ## Comprehensive Capstone Projects
 
 - [PTL Capstone: Small Office Multi-VLAN Network Design](../projects/small-office-network/README.md) — Comprehensive network integration combining VLANs, 802.1Q trunking, Router-on-a-Stick, OSPF routing, DHCP relay, SSH hardening, and ACL perimeter security (`reviewed`, `intermediate`).
+- [PRJ-IT222: USTP IT222 Networking 1 Small Enterprise Network](../projects/networking-1-small-network/README.md) — Multi-VLAN Access/Router-on-a-Stick topology with native VLAN `99`, IOS DHCP pools, DNS/HTTP portal, and Student-to-Admin ACL isolation (`reviewed`, `intermediate`).
+- [PRJ-HOME: Secure Home & Small Office Network](../projects/secure-home-small-office-network/README.md) — `DLC100` SOHO router + bridged WPA2-PSK AES `AP-Home` (`HOME-SECURE`), static ISP routing, PAT, NAS TCP `:8080 -> :80` forwarding, and external DNS (`reviewed`, `beginner`).
+- [PRJ-SCHOOL: School Computer Lab Multi-VLAN Network](../projects/school-computer-lab-network/README.md) — LACP EtherChannel (`Po1(SU)`), Catalyst 3560 SVI routing, centralized `ip helper-address` DHCP, and Exam portal HTTP/DNS services (`reviewed`, `intermediate`).
+- [PRJ-BRANCH: Business HQ-to-Branch Routed WAN & NAT](../projects/business-hq-branch-network/README.md) — HQ-to-Branch GRE `Tunnel0` OSPFv2 overlay paired with local dual-site PAT overload across an ISP core (`reviewed`, `advanced`).
+- [PRJ-CAMPUS: Enterprise Campus & WAN Core Network](../projects/enterprise-campus-wan-capstone/README.md) — HSRPv2 Active/Standby gateway redundancy with WAN tracking, OSPFv2 Area 0 default-route injection, edge BPDU Guard, and perimeter PAT (`reviewed`, `advanced`).
 
 ---
 
