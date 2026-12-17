@@ -17,7 +17,7 @@ describe('network teaching model', () => {
   });
 
   it('gives every lesson a valid knowledge check and every scene a coherent device layout', () => {
-    expect(networkScenarios.length).toBeGreaterThanOrEqual(18);
+    expect(networkScenarios.length).toBeGreaterThanOrEqual(30);
     expect(new Set(networkScenarios.map((s) => s.id)).size).toBe(networkScenarios.length);
     expect(new Set(networkDevices.map((d) => d.id)).size).toBe(networkDevices.length);
     for (const scenario of networkScenarios) {
