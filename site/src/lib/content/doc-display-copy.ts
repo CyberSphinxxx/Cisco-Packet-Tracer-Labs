@@ -160,6 +160,38 @@ export const DOC_DISPLAY_META: Record<string, DocDisplayMeta> = {
     summary: 'Ownership, non-affiliation statement, CC BY-SA 4.0 / MIT licensing split, and verification policy.',
     label: 'Policy & license',
   },
+  'ospf-vs-eigrp-vs-static-routing': {
+    summary: 'Compare static/floating routes, OSPF, and EIGRP across AD, metrics, convergence, and IOS templates.',
+    label: 'Comparison',
+  },
+  'tcp-vs-udp-comparison': {
+    summary: 'Compare TCP connection setup and reliability against stateless UDP overhead, latency, and port behavior.',
+    label: 'Comparison',
+  },
+  'layer2-switch-vs-layer3-switch-vs-router': {
+    summary: 'Choose between 2960 L2 access switches, 3560 multilayer SVIs, and 2911 routers for NAT, ACLs, and VLANs.',
+    label: 'Comparison',
+  },
+  'hsrp-vs-vrrp-vs-glbp': {
+    summary: 'Side-by-side comparison of HSRP, VRRP, and GLBP preemption rules, timers, virtual MACs, and failover.',
+    label: 'Comparison',
+  },
+  'slaac-vs-stateless-vs-stateful-dhcpv6': {
+    summary: 'Compare IPv6 RA M/O flags, SLAAC prefix assignment, stateless DNS delivery, and stateful DHCPv6 pools.',
+    label: 'Comparison',
+  },
+  'standard-acl-vs-extended-acl': {
+    summary: 'Compare IPv4/IPv6 Standard vs. Extended ACL capabilities, interface placement, and NAT/VPN uses.',
+    label: 'Comparison',
+  },
+  'access-port-vs-trunk-port-8021q': {
+    summary: 'Compare 1-VLAN untagged access ports with 802.1Q multi-VLAN trunks, Native VLANs, and DTP traps.',
+    label: 'Comparison',
+  },
+  'wpa2-personal-vs-wpa2-enterprise-8021x': {
+    summary: 'Compare shared PSK Wi-Fi security against 802.1X RADIUS per-user authentication and guest isolation.',
+    label: 'Comparison',
+  },
 };
 
 export function getDocDisplaySummary(slug: string, fallback?: string | null): string {

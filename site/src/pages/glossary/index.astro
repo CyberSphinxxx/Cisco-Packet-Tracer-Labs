@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { GLOSSARY_TERMS } from '../../lib/seo/glossary-data';
+import { seoPolicy } from '../../lib/seo';
+import { definedTermSetSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+const sorted = [...GLOSSARY_TERMS].sort((a, b) => a.term.localeCompare(b.term));
+const letters = [...new Set(sorted.map((t) => (/^[A-Z]/.test(t.term[0].toUpperCase()) ? t.term[0].toUpperCase() : '#')))];
+const firstByLetter = new Map<string, string>();
+for (const item of sorted) {
+  const ch = /^[A-Z]/.test(item.term[0].toUpperCase()) ? item.term[0].toUpperCase() : '#';
+  if (!firstByLetter.has(ch)) firstByLetter.set(ch, item.id);
+}
+
+const policy = seoPolicy(process.env, Astro.site);
+const desc = `Concise, practical definitions for ${sorted.length} core Cisco IOS, subnetting, switching, routing, security, IPv6, and NetOps terms with links to live Packet Tracer labs and calculators.`;
+const jsonLd = [
+  definedTermSetSchema({
+    name: 'NetWaypoint Networking Glossary',
+    description: desc,
+    pathname: url('/glossary/'),
+    site: policy.site,
+    terms: sorted.map((t) => ({ id: t.id, name: t.term, description: t.definition })),
+  }),
+];
+---
+<BaseLayout
+  title="Networking glossary"
+  seoTitle="Networking Glossary A–Z — Cisco, TCP/IP, Routing & Security | NetWaypoint"
+  description={desc}
+  routeKind="glossary"
+  image={url('/og/glossary.png')}
+  imageAlt="Networking A to Z glossary preview"
+  jsonLd={jsonLd}
+>
+  <div class="wrap seo-hub-page" data-glossary-page>
+    <header class="seo-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Glossary' }]} />
+      <h1>Networking glossary</h1>
+      <p class="intro">
+        {sorted.length} essential networking, Cisco IOS, subnetting, switching, routing, and security definitions linked directly to tutorials, calculators, and labs.
+      </p>
+      <div class="gl-controls js-only" data-pagefind-ignore>
+        <input
+          type="search"
+          class="gl-search"
+          placeholder="Search terms (e.g., OSPF, VLSM, DHCPv6, LACP, APIPA)..."
+          aria-label="Filter glossary terms"
+          data-glossary-search
+        />
+        <span class="gl-count" data-glossary-count>Showing {sorted.length} of {sorted.length} terms</span>
+      </div>
+      <nav class="gl-az" aria-label="Jump by letter" data-pagefind-ignore>
+        {letters.map((l) => (
+          <a class="chip" href={`#${firstByLetter.get(l)}`}>{l}</a>
+        ))}
+      </nav>
+    </header>
+
+    <dl class="gl-list">
+      {sorted.map((item) => (
+        <div
+          id={item.id}
+          class="seo-card gl-item"
+          data-glossary-item
+          data-glossary-text={`${item.term} ${item.category} ${item.definition}`}
+        >
+          <dt>
+            <span class="tag tag-blue">{item.category}</span>
+            <strong>{item.term}</strong>
+          </dt>
+          <dd>
+            <p>{item.definition}</p>
+            <a href={url(item.linkHref)}>{item.linkLabel} →</a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="gl-empty" data-glossary-empty hidden>No glossary terms match your query.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/glossary-filter.ts';
+</script>
+
+<style>
+  .gl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+  .gl-search {
+    width: min(100%, 26rem);
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  .gl-count,
+  .gl-empty {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .gl-az {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+    margin-top: var(--sp-3);
+  }
+  .gl-list {
+    display: grid;
+    gap: var(--sp-3);
+    margin: var(--sp-5) 0 0;
+  }
+  .gl-item dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-md);
+  }
+  .gl-item dd {
+    margin: var(--sp-2) 0 0;
+    color: var(--ink-2);
+  }
+  .gl-item dd p {
+    margin: 0 0 var(--sp-2);
+  }
+  .gl-item dd a {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .gl-item[hidden] {
+    display: none;
+  }
+</style>

@@ -974,7 +974,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       },
     ],
     sources: [
-      { label: 'NetWaypoint Practice Center', href: '/practice/' },
+      { label: 'NetWaypoint Certification Trackers', href: '/certifications/' },
     ],
   },
 ];

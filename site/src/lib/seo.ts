@@ -21,6 +21,8 @@ export type RouteKind =
   | 'reference'
   | 'command'
   | 'troubleshoot'
+  | 'certification'
+  | 'glossary'
   | 'about'
   | 'legal'
   | 'search'
@@ -52,6 +54,8 @@ export const ROUTE_POLICIES: Record<RouteKind, RoutePolicy> = {
   reference: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
   command: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
   troubleshoot: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
+  certification: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
+  glossary: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
   about: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'website' },
   legal: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'website' },
   search: { defaultIndexable: false, defaultRobots: 'noindex, follow', defaultOgType: 'website' },

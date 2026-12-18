@@ -1,0 +1,261 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getRepository } from '../../lib/content/repository';
+import { getPracticeRepository } from '../../lib/practice/loader';
+import { IMPLEMENTED_TOOLS } from '../../lib/tools/registry';
+import { CERTIFICATION_TRACKS, type CertificationTrack } from '../../lib/seo/certifications-data';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+export const getStaticPaths = (() =>
+  CERTIFICATION_TRACKS.map((track) => ({ params: { slug: track.slug }, props: { track } }))) satisfies GetStaticPaths;
+
+const { track } = Astro.props as { track: CertificationTrack };
+const repo = getRepository();
+const practice = getPracticeRepository();
+const totalObjectives = track.domains.reduce((n, d) => n + d.objectives.length, 0);
+const projects = track.projectSlugs
+  .map((s) => repo.projects.find((p) => p.slug === s))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  techArticleSchema({
+    headline: track.name,
+    description: track.description,
+    pathname: url(`/certifications/${track.slug}/`),
+    site: policy.site,
+    about: track.examCode,
+  }),
+];
+---
+<BaseLayout
+  title={track.name}
+  seoTitle={track.seoTitle}
+  description={track.description}
+  routeKind="certification"
+  image={url('/og/certifications.png')}
+  imageAlt={`${track.name} study checklist preview`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap seo-hub-page" data-cert-tracker data-cert-slug={track.slug}>
+    <header class="seo-hub-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Certifications', href: url('/certifications/') },
+          { label: track.examCode },
+        ]}
+      />
+      <h1>{track.name}</h1>
+      <p class="intro">{track.blueprintNote}</p>
+      <div class="print-actions" data-pagefind-ignore>
+        <a class="btn btn-primary" href={url(track.practiceHubPath)}>Practice sets &amp; mocks</a>
+        <a class="btn" href={url('/certifications/')}>All trackers</a>
+        <button type="button" class="btn js-only" data-cert-print>Print checklist</button>
+        <button type="button" class="btn js-only" data-cert-export>Export JSON</button>
+        <label class="btn js-only" style="cursor:pointer;">
+          Import JSON
+          <input type="file" accept="application/json" hidden data-cert-import />
+        </label>
+        <button type="button" class="btn js-only" data-cert-reset>Reset</button>
+      </div>
+      <p class="cert-status-msg js-only" role="status" aria-live="polite" data-cert-msg></p>
+    </header>
+
+    <section class="seo-card cert-overall js-only" aria-label="Overall certification readiness" data-pagefind-ignore>
+      <div class="cert-overall-row">
+        <span>Browser-local mastery (saved to <code>ptl-cert-tracker:v1</code>)</span>
+        <strong data-cert-overall-label>0 / {totalObjectives} objectives checked (0%)</strong>
+      </div>
+      <div class="cert-bar-track" aria-hidden="true">
+        <div class="cert-bar-fill" data-cert-overall-fill style="width: 0%"></div>
+      </div>
+    </section>
+
+    <div class="cert-domains">
+      {track.domains.map((dom) => {
+        const docs = dom.docSlugs.map((s) => repo.docs.find((d) => d.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+        const tools = dom.toolSlugs.map((s) => IMPLEMENTED_TOOLS.find((t) => t.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+        const sets = dom.practiceSlugs.map((s) => practice.catalog.sets.find((p) => p.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+        const labs = dom.labIds.map((id) => repo.labs.find((l) => l.id === id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+        return (
+          <section class="seo-card cert-domain-card" aria-labelledby={dom.id}>
+            <div class="cert-domain-head">
+              <div>
+                <span class="tag tag-blue">Weight {dom.weight}</span>
+                <h2 id={dom.id}>{dom.title}</h2>
+              </div>
+              <strong class="cert-dom-count js-only" data-domain-progress={dom.id}>0 / {dom.objectives.length}</strong>
+            </div>
+
+            <ul class="cert-obj-list">
+              {dom.objectives.map((obj, idx) => {
+                const objKey = `${dom.id}-${idx}`;
+                return (
+                  <li>
+                    <label class="cert-obj-label">
+                      <input type="checkbox" class="js-only" data-cert-obj={objKey} data-cert-domain={dom.id} />
+                      <span>{obj}</span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div class="cert-res-grid" data-pagefind-ignore>
+              {docs.length > 0 && (
+                <div>
+                  <h3>Guides</h3>
+                  <ul>
+                    {docs.map((d) => <li><a href={d.route}>{d.title}</a></li>)}
+                  </ul>
+                </div>
+              )}
+              {tools.length > 0 && (
+                <div>
+                  <h3>Tools</h3>
+                  <ul>
+                    {tools.map((t) => <li><a href={url(`/tools/${t.slug}/`)}>{t.name}</a></li>)}
+                  </ul>
+                </div>
+              )}
+              {sets.length > 0 && (
+                <div>
+                  <h3>Practice sets</h3>
+                  <ul>
+                    {sets.map((s) => <li><a href={url(`/practice/sets/${s.slug}/`)}>{s.title}</a></li>)}
+                  </ul>
+                </div>
+              )}
+              {labs.length > 0 && (
+                <div>
+                  <h3>Packet Tracer labs</h3>
+                  <ul>
+                    {labs.map((l) => <li><a href={l.route}>{l.id}: {l.title}</a></li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    {projects.length > 0 && (
+      <section class="seo-section" aria-labelledby="cert-capstones-title" data-pagefind-ignore>
+        <h2 id="cert-capstones-title">Recommended capstone integration projects</h2>
+        <ul class="seo-related-grid">
+          {projects.map((p) => (
+            <li>
+              <a class="seo-related-card" href={p.route}>
+                <span class="tag tag-orange">Capstone</span>
+                <strong>{p.title}</strong>
+                {p.summary && <span class="seo-related-meta">{p.summary}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/cert-tracker.ts';
+</script>
+
+<style>
+  .cert-status-msg {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--tag-green);
+  }
+  .cert-overall {
+    margin-top: var(--sp-4);
+  }
+  .cert-overall-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+  .cert-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+    margin-top: var(--sp-2);
+  }
+  .cert-bar-fill {
+    height: 100%;
+    background: var(--tag-green);
+    transition: width var(--dur) var(--ease);
+  }
+  .cert-domains {
+    display: grid;
+    gap: var(--sp-5);
+    margin-top: var(--sp-5);
+  }
+  .cert-domain-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+  .cert-domain-head h2 {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-lg);
+  }
+  .cert-dom-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .cert-obj-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-3) 0 0;
+    display: grid;
+    gap: var(--sp-2);
+  }
+  .cert-obj-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .cert-obj-label input {
+    margin-top: 0.28rem;
+  }
+  .cert-res-grid {
+    display: grid;
+    gap: var(--sp-4);
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--line-subtle);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .cert-res-grid h3 {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .cert-res-grid ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--fs-sm);
+  }
+</style>

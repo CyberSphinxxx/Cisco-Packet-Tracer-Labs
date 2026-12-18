@@ -112,6 +112,11 @@ const tsSrc = fs.readFileSync(path.join(siteRoot, 'src/lib/seo/troubleshoot-data
 for (const m of tsSrc.matchAll(/^\s{4}slug:\s*'([a-z0-9-]+)'/gm)) {
   expected.push(`troubleshoot/${m[1]}/index.html`);
 }
+expected.push('certifications/index.html', 'glossary/index.html');
+const certSrc = fs.readFileSync(path.join(siteRoot, 'src/lib/seo/certifications-data.ts'), 'utf8');
+for (const m of certSrc.matchAll(/^\s{4}slug:\s*'([a-z0-9-]+)'/gm)) {
+  expected.push(`certifications/${m[1]}/index.html`);
+}
 // Astro writes output to dist/ itself; the base path only prefixes URLs.
 const inDist = (r) => path.join(dist, ...r.split('/'));
 for (const e of expected) if (!fs.existsSync(inDist(e))) fail(`missing page for canonical source: /${e.replace(/index\.html$/, '')}`);

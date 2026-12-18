@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { CERTIFICATION_TRACKS } from '../../lib/seo/certifications-data';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+const policy = seoPolicy(process.env, Astro.site);
+const desc =
+  'Browser-local certification study trackers mapping CCNA 200-301 v2.0, Cisco CCST Networking 100-150, and CompTIA Network+ N10-009 exam domains to guides, calculators, practice sets, and Packet Tracer labs.';
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Networking Certification Study Trackers',
+    description: desc,
+    pathname: url('/certifications/'),
+    site: policy.site,
+    items: CERTIFICATION_TRACKS.map((t) => ({ name: t.name, path: url(`/certifications/${t.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Certification trackers"
+  seoTitle="Free CCNA, CCST & Network+ Study Trackers — Lab Checklists | NetWaypoint"
+  description={desc}
+  routeKind="hub"
+  image={url('/og/certifications.png')}
+  imageAlt="Networking certification study trackers preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page">
+    <header class="seo-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Certifications' }]} />
+      <h1>Certification study trackers</h1>
+      <p class="intro">
+        Unofficial self-study checklists saved locally in your browser (<code>ptl-cert-tracker:v1</code>). Every domain maps directly to NetWaypoint reference guides, interactive tools, Practice Center mocks, and Packet Tracer labs.
+      </p>
+      <div class="print-actions">
+        <a class="btn" href={url('/practice/')}>Open Practice Center</a>
+        <a class="btn" href={url('/references/ccna-ccst-network-plus-exam-cheat-sheet/')}>Exam formula cheat sheet</a>
+      </div>
+    </header>
+
+    <div class="seo-hub-grid">
+      {CERTIFICATION_TRACKS.map((track) => {
+        const objCount = track.domains.reduce((n, d) => n + d.objectives.length, 0);
+        const labCount = new Set(track.domains.flatMap((d) => d.labIds)).size;
+        return (
+          <a class="seo-hub-card" href={url(`/certifications/${track.slug}/`)}>
+            <div>
+              <span class="seo-hub-eyebrow">{track.examCode}</span>
+              <h2>{track.name}</h2>
+              <p>{track.summary}</p>
+            </div>
+            <div class="seo-hub-meta">
+              <span>{track.domains.length} domains · {objCount} checkpoints · {labCount} labs</span>
+              <span>Open tracker →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

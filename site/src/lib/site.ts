@@ -8,6 +8,8 @@ import { REFERENCE_SHEETS } from './seo/references-data';
 import { TOPIC_HUBS } from './seo/topics-data';
 import { IOS_COMMAND_GUIDES } from './seo/commands-data';
 import { TROUBLESHOOT_PLAYBOOKS } from './seo/troubleshoot-data';
+import { CERTIFICATION_TRACKS } from './seo/certifications-data';
+import { GLOSSARY_TERMS } from './seo/glossary-data';
 import { IMPLEMENTED_TOOLS, categoryMeta } from './tools/registry';
 
 export const SITE_NAME = 'NetWaypoint';
@@ -346,6 +348,24 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
     covers: [t.osiLayer],
     terms: join(t.title, t.slug.replace(/-/g, ' '), t.symptom, t.osiLayer, ...t.steps.map((s) => s.command)),
   }));
+  const certEntries: SearchEntry[] = CERTIFICATION_TRACKS.map((c) => ({
+    kind: 'practice',
+    url: url(`/certifications/${c.slug}/`),
+    title: c.name,
+    meta: `Certification tracker · ${c.examCode}`,
+    summary: c.summary,
+    covers: [c.examCode],
+    terms: join(c.name, c.slug.replace(/-/g, ' '), c.examCode, c.summary),
+  }));
+  const glossaryEntry: SearchEntry = {
+    kind: 'reference',
+    url: url('/glossary/'),
+    title: 'Networking glossary',
+    meta: `Glossary · ${GLOSSARY_TERMS.length} terms A–Z`,
+    summary: 'Concise networking definitions across subnetting, switching, routing, security, and NetOps.',
+    covers: ['A–Z Definitions', 'IOS Terms'],
+    terms: join('glossary terms definitions', ...GLOSSARY_TERMS.map((t) => t.term)),
+  };
   return {
     entries: [
       ...labs,
@@ -362,6 +382,8 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
       ...referenceEntries,
       ...commandEntries,
       ...troubleshootEntries,
+      ...certEntries,
+      glossaryEntry,
     ],
     featured,
   };

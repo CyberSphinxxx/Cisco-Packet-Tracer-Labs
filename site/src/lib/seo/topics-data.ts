@@ -89,7 +89,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['ipv6-cidr-calculator', 'ipv6-address-converter', 'ipv6-subnet-calculator', 'ipv6-eui-64-generator'],
     practiceSlugs: ['topic-ipv6-addressing', 'skills-dual-stack', 'ccna-v1-1-domain-1'],
     labIds: ['PTL-0026', 'PTL-0001', 'PTL-0027', 'PTL-0033', 'PTL-0034', 'PTL-0054'],
-    docSlugs: ['ipv6-address-types', 'cisco-ios-cheatsheet'],
+    docSlugs: ['ipv6-address-types', 'cisco-ios-cheatsheet', 'slaac-vs-stateless-vs-stateful-dhcpv6'],
     sources: [
       { label: 'RFC 4291 — IPv6 Addressing Architecture', href: 'https://www.rfc-editor.org/info/rfc4291/' },
       { label: 'RFC 5952 — IPv6 Address Text Representation', href: 'https://www.rfc-editor.org/info/rfc5952/' },
@@ -123,7 +123,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['vlan-configuration-generator', 'router-on-a-stick-generator', 'ip-addressing-planner'],
     practiceSlugs: ['topic-vlan-trunk', 'skills-vlan-trunk', 'skills-inter-vlan', 'troubleshoot-vlan', 'ccna-v1-1-domain-2', 'ccna-v2-0-domain-2'],
     labIds: ['PTL-0009', 'PTL-0010', 'PTL-0018', 'PTL-0019', 'PTL-0044', 'PTL-0065', 'PTL-0080', 'PTL-0097'],
-    docSlugs: ['vlan-and-8021q-trunking', 'cisco-ios-cheatsheet', 'ethernet-frames'],
+    docSlugs: ['vlan-and-8021q-trunking', 'cisco-ios-cheatsheet', 'ethernet-frames', 'access-port-vs-trunk-port-8021q', 'layer2-switch-vs-layer3-switch-vs-router'],
     sources: [
       { label: 'IEEE 802.1Q — Bridges and Bridged Networks', href: 'https://standards.ieee.org/' },
     ],
@@ -189,7 +189,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['route-lookup-practice', 'routing-table-lpm-simulator', 'static-route-generator', 'ip-route-summarization', 'ipv4-subnet-calculator'],
     practiceSlugs: ['topic-static-routing', 'skills-static-routing', 'troubleshoot-route'],
     labIds: ['PTL-0001', 'PTL-0014', 'PTL-0027', 'PTL-0028', 'PTL-0032', 'PTL-0048', 'PTL-0070', 'PTL-0071', 'PTL-0073', 'PTL-0077'],
-    docSlugs: ['routing-fundamentals-and-lpm', 'cisco-ios-cheatsheet'],
+    docSlugs: ['routing-fundamentals-and-lpm', 'cisco-ios-cheatsheet', 'ospf-vs-eigrp-vs-static-routing'],
     sources: [
       { label: 'RFC 1812 — Requirements for IP Version 4 Routers', href: 'https://www.rfc-editor.org/info/rfc1812/' },
     ],
@@ -289,7 +289,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['wildcard-acl-practice', 'cisco-acl-generator', 'ipv6-acl-generator', 'acl-packet-evaluator', 'subnet-wildcard-mask-calculator', 'ip-range-to-cidr', 'tcp-udp-port-reference'],
     practiceSlugs: ['topic-acl-security', 'skills-acl-l2', 'troubleshoot-acl-port'],
     labIds: ['PTL-0013', 'PTL-0041', 'PTL-0042', 'PTL-0050', 'PTL-0051', 'PTL-0062', 'PTL-0099'],
-    docSlugs: ['cisco-ios-cheatsheet'],
+    docSlugs: ['cisco-ios-cheatsheet', 'standard-acl-vs-extended-acl'],
     sources: [
       { label: 'Cisco IOS Security — IP Access Lists', href: 'https://www.cisco.com/c/en/us/support/index.html' },
     ],
@@ -355,7 +355,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['number-base-converter', 'binary-to-dotted-decimal', 'binary-conversion-practice', 'mac-address-converter', 'bandwidth-transfer-calculator', 'packet-header-explorer'],
     practiceSlugs: ['topic-binary-hex', 'itn-practice-1', 'itn-practice-2', 'ccna-v1-1-domain-1', 'ccst-networking-domain-1', 'network-plus-domain-1'],
     labIds: ['PTL-0008', 'PTL-0016', 'PTL-0014', 'PTL-0024', 'PTL-0058'],
-    docSlugs: ['networking-today', 'osi-tcpip-models', 'encapsulation-and-pdus', 'physical-layer-media', 'mac-arp-forwarding', 'number-systems', 'tcp-handshake', 'getting-started', 'installation', 'provenance-and-licensing'],
+    docSlugs: ['networking-today', 'osi-tcpip-models', 'encapsulation-and-pdus', 'physical-layer-media', 'mac-arp-forwarding', 'number-systems', 'tcp-handshake', 'tcp-vs-udp-comparison', 'getting-started', 'installation', 'provenance-and-licensing'],
     sources: [
       { label: 'RFC 826 — Address Resolution Protocol (ARP)', href: 'https://www.rfc-editor.org/info/rfc826/' },
       { label: 'RFC 1122 — Requirements for Internet Hosts', href: 'https://www.rfc-editor.org/info/rfc1122/' },
@@ -492,7 +492,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['wifi-channel-planner', 'dhcp-configuration-generator', 'vlan-configuration-generator', 'ip-addressing-planner'],
     practiceSlugs: ['topic-wireless-rf', 'topic-automation-wireless', 'srwe-practice-2', 'ccna-v2-0-domain-1'],
     labIds: ['PTL-0035', 'PTL-0036', 'PTL-0066', 'PTL-0067', 'PTL-0088', 'PTL-0089', 'PTL-0090'],
-    docSlugs: ['wireless-rf-and-80211-guide', 'physical-layer-media'],
+    docSlugs: ['wireless-rf-and-80211-guide', 'physical-layer-media', 'wpa2-personal-vs-wpa2-enterprise-8021x'],
     sources: [
       { label: 'IEEE 802.11 Wireless LAN Standards', href: 'https://standards.ieee.org/' },
       { label: 'RFC 5415 — CAPWAP Protocol Specification', href: 'https://www.rfc-editor.org/info/rfc5415/' },
@@ -526,7 +526,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     toolSlugs: ['hsrp-vrrp-generator', 'static-route-generator', 'ipv4-subnet-calculator', 'ip-addressing-planner'],
     practiceSlugs: ['skills-ospf-fhrp', 'troubleshoot-fhrp-wan', 'srwe-practice-2', 'ccna-v1-1-domain-3', 'ccna-v2-0-domain-3'],
     labIds: ['PTL-0032', 'PTL-0028', 'PTL-0019', 'PTL-0082'],
-    docSlugs: ['routing-fundamentals-and-lpm', 'cisco-ios-cheatsheet'],
+    docSlugs: ['routing-fundamentals-and-lpm', 'cisco-ios-cheatsheet', 'hsrp-vs-vrrp-vs-glbp'],
     sources: [
       { label: 'RFC 2281 — Cisco Hot Standby Router Protocol (HSRP)', href: 'https://www.rfc-editor.org/info/rfc2281/' },
       { label: 'RFC 5798 — Virtual Router Redundancy Protocol (VRRPv3)', href: 'https://www.rfc-editor.org/info/rfc5798/' },
