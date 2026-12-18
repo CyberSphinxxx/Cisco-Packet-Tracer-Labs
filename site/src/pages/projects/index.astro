@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getRepository } from '../../lib/content/repository';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+const repo = getRepository();
+const policy = seoPolicy(process.env, Astro.site);
+const desc = `Explore ${repo.projects.length} multi-device Cisco Packet Tracer capstone projects combining starter/completed .pkt topologies, reference configurations, and verification checklists.`;
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Cisco Packet Tracer Capstone Projects',
+    description: desc,
+    pathname: url('/projects/'),
+    site: policy.site,
+    items: repo.projects.map((p) => ({ name: p.title, path: p.route })),
+  }),
+];
+---
+<BaseLayout
+  title="Capstone projects"
+  seoTitle="Cisco Packet Tracer Capstone Projects with .pkt Files | NetWaypoint"
+  description={desc}
+  routeKind="hub"
+  image={url('/og/projects.png')}
+  imageAlt="Cisco Packet Tracer capstone projects preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page">
+    <header class="seo-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Projects' }]} />
+      <h1>Packet Tracer capstone projects</h1>
+      <p class="intro">
+        Multi-device capstone topologies that integrate switching, routing, IP addressing, network services, wireless, and security skills across end-to-end scenarios.
+      </p>
+      <div class="print-actions">
+        <a class="btn" href={url('/labs/')}>Browse all {repo.labs.length} labs</a>
+        <a class="btn" href={url('/learning-paths/')}>Explore learning paths</a>
+      </div>
+    </header>
+
+    <div class="seo-hub-grid">
+      {repo.projects.map((project) => (
+        <article class="seo-hub-card">
+          <div>
+            <span class="seo-hub-eyebrow">Capstone project</span>
+            <h2><a href={project.route}>{project.title}</a></h2>
+            {project.summary && <p>{project.summary}</p>}
+          </div>
+          <div class="seo-hub-meta">
+            <span>
+              {project.linkedLabIds.length > 0 ? `${project.linkedLabIds.length} prerequisite labs · ` : ''}
+              {project.configs.length} configs
+            </span>
+            <span>
+              <a href={project.route}>Open project →</a>
+              {project.verification && (
+                <> · <a href={project.verification.route}>Verification</a></>
+              )}
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .seo-hub-card h2 a,
+  .seo-hub-meta a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .seo-hub-card h2 a:hover,
+  .seo-hub-meta a:hover {
+    text-decoration: underline;
+  }
+</style>

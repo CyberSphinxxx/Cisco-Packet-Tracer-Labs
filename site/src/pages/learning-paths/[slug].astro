@@ -4,7 +4,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getRepository, type LearningPath } from '../../lib/content/repository';
 import { difficultyLabel, labById, url } from '../../lib/site';
 import { seoPolicy } from '../../lib/seo';
-import { techArticleSchema } from '../../lib/seo/schema';
+import { courseSchema, techArticleSchema } from '../../lib/seo/schema';
 
 export const getStaticPaths = (() => getRepository().paths.map((path) => ({ params: { slug: path.slug }, props: { path } }))) satisfies GetStaticPaths;
 
@@ -32,6 +32,14 @@ const jsonLd = [
     description: pathDesc,
     pathname: path.route,
     site: policy.site,
+    about: path.title,
+  }),
+  courseSchema({
+    name: path.title,
+    description: pathDesc,
+    pathname: path.route,
+    site: policy.site,
+    stepCount: path.steps.length,
     about: path.title,
   }),
 ];

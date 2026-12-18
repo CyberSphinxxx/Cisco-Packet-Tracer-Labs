@@ -4,6 +4,7 @@ import {
   relatedForDoc,
   relatedForLab,
   relatedForPracticeSet,
+  relatedForProject,
   relatedForReference,
   relatedForTool,
   relatedForTopic,
@@ -16,43 +17,57 @@ import { IMPLEMENTED_TOOLS } from '../../src/lib/tools/registry';
 import { getPracticeRepository } from '../../src/lib/practice/loader';
 
 describe('SEO resource graph & topic/reference coverage', () => {
-  it('validates 20 topic hubs and 20 reference sheets with zero broken references', () => {
+  it('validates 24 topic hubs and 24 reference sheets with zero broken references', () => {
     const res = validateSeoGraph();
-    expect(res.topics).toBe(20);
-    expect(res.references).toBe(20);
-    expect(res.edgeCount).toBeGreaterThan(50);
+    expect(res.topics).toBe(24);
+    expect(res.references).toBe(24);
+    expect(res.edgeCount).toBeGreaterThan(100);
 
     const topicSlugs = new Set(TOPIC_HUBS.map((t) => t.slug));
     const refSlugs = new Set(REFERENCE_SHEETS.map((r) => r.slug));
-    expect(topicSlugs.size).toBe(20);
-    expect(refSlugs.size).toBe(20);
+    expect(topicSlugs.size).toBe(24);
+    expect(refSlugs.size).toBe(24);
   });
 
-  it('provides non-empty deduplicated cross-type links for every tool, practice set, lab, guide, topic, and reference', () => {
+  it('wires every lab, project, tool, doc, and practice set directly inside TOPIC_HUBS without gaps', () => {
     const repo = getRepository();
     const practice = getPracticeRepository();
+    const hubLabIds = new Set(TOPIC_HUBS.flatMap((h) => h.labIds));
+    const hubDocSlugs = new Set(TOPIC_HUBS.flatMap((h) => h.docSlugs));
+    const hubToolSlugs = new Set(TOPIC_HUBS.flatMap((h) => h.toolSlugs));
+    const hubPracticeSlugs = new Set(TOPIC_HUBS.flatMap((h) => h.practiceSlugs));
 
     for (const tool of IMPLEMENTED_TOOLS) {
+      expect(hubToolSlugs.has(tool.slug), `missing hub link for tool ${tool.slug}`).toBe(true);
       const links = relatedForTool(tool.slug);
       expect(links.length, tool.slug).toBeGreaterThanOrEqual(1);
       expect(new Set(links.map((l) => l.href)).size).toBe(links.length);
     }
 
     for (const set of practice.catalog.sets) {
+      expect(hubPracticeSlugs.has(set.slug), `missing hub link for practice set ${set.slug}`).toBe(true);
       const links = relatedForPracticeSet(set.slug);
       expect(links.length, set.slug).toBeGreaterThanOrEqual(1);
       expect(new Set(links.map((l) => l.href)).size).toBe(links.length);
     }
 
     for (const lab of repo.labs) {
+      expect(hubLabIds.has(lab.id), `missing direct hub link for lab ${lab.id}`).toBe(true);
       const links = relatedForLab(lab.id);
       expect(links.length, lab.id).toBeGreaterThanOrEqual(1);
       expect(new Set(links.map((l) => l.href)).size).toBe(links.length);
     }
 
     for (const doc of repo.docs) {
+      expect(hubDocSlugs.has(doc.slug), `missing hub link for doc ${doc.slug}`).toBe(true);
       const links = relatedForDoc(doc.slug);
       expect(links.length, doc.slug).toBeGreaterThanOrEqual(1);
+    }
+
+    for (const project of repo.projects) {
+      const links = relatedForProject(project.slug);
+      expect(links.length, project.slug).toBeGreaterThanOrEqual(1);
+      expect(new Set(links.map((l) => l.href)).size).toBe(links.length);
     }
 
     for (const hub of TOPIC_HUBS) {

@@ -351,7 +351,9 @@ for (const file of htmlFiles) {
       continue;
     }
     const s = JSON.stringify(obj);
-    if (s.includes('aggregateRating') || s.includes('correctOption') || s.includes('acceptedAnswer')) {
+    const types = Array.isArray(obj?.['@type']) ? obj['@type'] : [obj?.['@type']];
+    const isFaqPage = types.includes('FAQPage');
+    if (s.includes('aggregateRating') || s.includes('correctOption') || (s.includes('acceptedAnswer') && !isFaqPage)) {
       err(`${r}: disallowed schema property (fake rating or answer key) in JSON-LD`);
     }
   }

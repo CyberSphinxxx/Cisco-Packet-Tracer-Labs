@@ -838,6 +838,145 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       { label: 'NIST AI RMF', href: 'https://www.nist.gov/itl/ai-risk-management-framework' },
     ],
   },
+  {
+    slug: 'eigrp-configuration-and-troubleshooting-cheat-sheet',
+    topicSlug: 'eigrp',
+    title: 'EIGRP configuration and troubleshooting cheat sheet',
+    seoTitle: 'EIGRP Cheat Sheet — Classic/Named Mode, K-Values, FD/RD & Labs | NetWaypoint',
+    description:
+      'Printable EIGRP quick reference covering Autonomous System matching, K-values, Feasible Distance vs Reported Distance, Feasibility Condition, and IOS commands.',
+    summary: 'EIGRP neighbor requirements, DUAL Feasibility Condition rules, summarization, and IPv6 EIGRPv6 CLI.',
+    audience: 'Intermediate networking learners configuring EIGRPv4, EIGRPv6, and OSPF redistribution.',
+    lastReviewed: '2026-12-18',
+    keyTakeaways: [
+      'EIGRP neighbors must match AS number, K-values (`k1-k5`), subnet membership, and optional authentication.',
+      'Feasibility Condition: a neighbor qualifies as a loop-free Feasible Successor only if its Reported Distance (RD) is strictly less than the current Feasible Distance (FD).',
+      'Always configure `no auto-summary` and verify `passive-interface` exceptions on transit links.',
+    ],
+    tables: [
+      {
+        caption: 'EIGRP Adjacency & Convergence Verification',
+        headers: ['Check / Table', 'IOS Command', 'Healthy Result'],
+        rows: [
+          ['Neighbor table', 'show ip eigrp neighbors', 'Peer listed with non-zero Hold time and Q Cnt = 0'],
+          ['Topology table', 'show ip eigrp topology', 'Routes marked P (Passive) with valid Successor + FS'],
+          ['Routing table', 'show ip route eigrp', 'Internal routes shown as D (AD 90), external as D EX (AD 170)'],
+          ['Interface timers', 'show ip eigrp interfaces detail', 'Active interfaces only; passive LAN ports excluded cleanly'],
+        ],
+      },
+    ],
+    commandBlocks: [
+      {
+        title: 'IPv4 EIGRP Configuration & Manual Summary',
+        commands: [
+          'router eigrp 100',
+          ' eigrp router-id 1.1.1.1',
+          ' no auto-summary',
+          ' passive-interface GigabitEthernet0/0',
+          ' network 10.1.0.0 0.0.255.255',
+          'interface Serial0/0/0',
+          ' ip summary-address eigrp 100 10.1.0.0 255.255.252.0',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RFC 7868 — Cisco EIGRP', href: 'https://www.rfc-editor.org/info/rfc7868/' },
+    ],
+  },
+  {
+    slug: 'network-incident-troubleshooting-cheat-sheet',
+    topicSlug: 'troubleshooting-tickets',
+    title: 'Network incident ticket troubleshooting cheat sheet',
+    seoTitle: 'Network Troubleshooting Tickets Cheat Sheet — Symptom to Root Cause | NetWaypoint',
+    description:
+      'Printable NOC incident triage cheat sheet mapping common Packet Tracer and enterprise symptoms across L1–L7 to exact verification commands and fixes.',
+    summary: 'Rapid symptom-to-command triage matrix for workstation, STP, NAT, DHCP relay, OSPF, ACL, and IPv6 tickets.',
+    audience: 'Students solving Ticket 101–108 labs and technicians triaging production faults.',
+    lastReviewed: '2026-12-18',
+    keyTakeaways: [
+      'Confirm forward and return routing paths separately before changing firewall or ACL policies.',
+      'Isolate client/gateway issues locally (`ipconfig`, `arp -a`, gateway ping) before debugging remote protocols.',
+      'Never declare an incident resolved until end-to-end negative and positive verification checks both pass.',
+    ],
+    tables: [
+      {
+        caption: 'Incident Symptom to Primary Command Triage',
+        headers: ['Reported Symptom', 'First Inspection Command', 'Most Frequent Root Cause'],
+        rows: [
+          ['Host has 169.254.x.x APIPA IP', 'show ip interface brief / ip helper-address', 'Missing DHCP helper-address or exhausted pool'],
+          ['VLANs fail across switch uplink', 'show interfaces trunk', 'Allowed VLAN list or native VLAN mismatch'],
+          ['OSPF neighbor stuck INIT or EXSTART', 'show ip ospf interface', 'MTU mismatch or blocked multicast / passive link'],
+          ['LAN hosts cannot browse internet', 'show ip nat translations / statistics', 'Missing inside/outside NAT markers or ACL mismatch'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'NetWaypoint Ticket Labs PTL-0094–PTL-0101', href: '/labs/troubleshooting/' },
+    ],
+  },
+  {
+    slug: 'cisco-ios-show-commands-cheat-sheet',
+    topicSlug: 'ios-show-commands',
+    title: 'Cisco IOS show commands cheat sheet',
+    seoTitle: 'Cisco IOS Show Commands Cheat Sheet — Switching, Routing & Services | NetWaypoint',
+    description:
+      'Printable reference of the essential Cisco IOS show commands across Layer 1/2 switching, OSPF/EIGRP routing, NAT/DHCP services, ACLs, and IPv6.',
+    summary: 'All must-know Cisco IOS verification commands organized by OSI layer and key status fields.',
+    audience: 'CCST, CCNA, and BSIT networking learners verifying topologies inside Cisco Packet Tracer.',
+    lastReviewed: '2026-12-18',
+    keyTakeaways: [
+      'Check `Status` vs `Protocol` together: `up/down` points to Layer 2 mismatch or encapsulation; `administratively down` means `no shutdown` is missing.',
+      'Append `| include`, `| section`, or `| begin` on long outputs like `show running-config` to isolate stanzas rapidly.',
+      'Prefer `show protocols` / `show interface` counters alongside routing tables when hunting silent drops.',
+    ],
+    tables: [
+      {
+        caption: 'Essential Cisco IOS Show Commands by Layer',
+        headers: ['Layer / Domain', 'Command', 'What It Confirms'],
+        rows: [
+          ['L1/L3 Interfaces', 'show ip interface brief', 'IP assignments and L1/L2 up/up interface states'],
+          ['L2 Switching', 'show vlan brief / show interfaces trunk', 'Port-to-VLAN mapping and active 802.1Q allowed VLANs'],
+          ['Spanning Tree', 'show spanning-tree', 'Root bridge election, port roles (Root/Desg/Altn), costs'],
+          ['L3 Routing', 'show ip route / show ipv6 route', 'Installed routes, AD/metrics, next hops, gateway of last resort'],
+          ['Services & Security', 'show ip nat translations / show access-lists', 'Active PAT translations and ACL ACE hit counters'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'NetWaypoint IOS CLI Practice', href: '/tools/ios-cli-command-practice/' },
+    ],
+  },
+  {
+    slug: 'ccna-ccst-network-plus-exam-cheat-sheet',
+    topicSlug: 'exam-preparation',
+    title: 'CCNA, CCST, and Network+ quick review cheat sheet',
+    seoTitle: 'CCNA 200-301, CCST & Network+ Exam Review Cheat Sheet | NetWaypoint',
+    description:
+      'Printable last-mile certification formula sheet comparing Administrative Distances, subnet host counts, syslog severities, OSPF states, and IPv6 multicast scopes.',
+    summary: 'Consolidated exam memory sheet: AD table, OSPF neighbor states, syslog 0–7, IPv6 scopes, and OSI/TCP ports.',
+    audience: 'Candidates preparing for CCNA 200-301 v2.0, Cisco CCST 100-150, and CompTIA Network+ N10-009.',
+    lastReviewed: '2026-12-18',
+    keyTakeaways: [
+      'Default Administrative Distances: Connected (0), Static (1), eBGP (20), Internal EIGRP (90), OSPF (110), IS-IS (115), RIP (120), External EIGRP (170), iBGP (200).',
+      'OSPF Full Adjacency Progression: Down -> Attempt -> Init -> 2-Way -> ExStart -> Exchange -> Loading -> Full.',
+      'Syslog Severities (0–7): Emergencies, Alerts, Critical, Errors, Warnings, Notifications, Informational, Debugging.',
+    ],
+    tables: [
+      {
+        caption: 'High-Yield Exam Reference Numbers',
+        headers: ['Topic', 'Key Metric / Code', 'Exam Fact'],
+        rows: [
+          ['IPv4 AD Order', '0 / 1 / 20 / 90 / 110 / 120', 'Connected < Static < eBGP < EIGRP < OSPF < RIP'],
+          ['IPv6 Multicast', 'ff02::1 / ::2 / ::5 / ::6', 'All-nodes / All-routers / All-OSPFv3 / OSPF DR'],
+          ['802.11 2.4 GHz', 'Channels 1, 6, 11', 'Three non-overlapping 20 MHz channels in North America'],
+          ['Syslog Levels', '0–7 (lower = more severe)', '`logging trap informational` captures levels 0 through 6'],
+        ],
+      },
+    ],
+    sources: [
+      { label: 'NetWaypoint Practice Center', href: '/practice/' },
+    ],
+  },
 ];
 
 export function referenceBySlug(slug: string): ReferenceSheet | undefined {

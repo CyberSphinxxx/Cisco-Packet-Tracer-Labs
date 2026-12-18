@@ -307,3 +307,32 @@ export function relatedForReference(refSlug: string, limit = 6): RelatedResource
   }
   return dedupeAndLimit(out, limit);
 }
+
+export function relatedForProject(projectSlug: string, limit = 6): RelatedResourceLink[] {
+  const project = getRepository().projects.find((p) => p.slug === projectSlug);
+  if (!project) return [];
+  const linked = new Set(project.linkedLabIds);
+  const matchingHubs = TOPIC_HUBS.filter((h) => h.labIds.some((id) => linked.has(id)));
+  const out: RelatedResourceLink[] = [];
+  for (const h of matchingHubs) {
+    const tLink = makeTopicLink(h.slug);
+    if (tLink) out.push(tLink);
+    const rLink = makeRefLink(h.referenceSlug);
+    if (rLink) out.push(rLink);
+    if (h.toolSlugs[0]) {
+      const tl = makeToolLink(h.toolSlugs[0]);
+      if (tl) out.push(tl);
+    }
+    if (h.practiceSlugs[0]) {
+      const pl = makePracticeLink(h.practiceSlugs[0]);
+      if (pl) out.push(pl);
+    }
+  }
+  if (out.length === 0) {
+    for (const slug of ['exam-preparation', 'troubleshooting-tickets']) {
+      const tLink = makeTopicLink(slug);
+      if (tLink) out.push(tLink);
+    }
+  }
+  return dedupeAndLimit(out, limit);
+}

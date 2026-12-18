@@ -97,7 +97,7 @@ const cards = [
   {
     outPath: path.join(ogDir, 'topics.png'),
     kicker: 'CURATED CLUSTERS',
-    title: '20 Core Networking Topic Hubs',
+    title: '24 Core Networking Topic Hubs',
     chip: 'Learn → Calculate → Practice → Lab',
     note: 'Unified study tracks connecting concepts, calculators, assessments, and Packet Tracer labs.',
     accent: '#1554a1',
@@ -106,11 +106,18 @@ const cards = [
   {
     outPath: path.join(ogDir, 'references.png'),
     kicker: 'PRINTABLE CHEAT SHEETS',
-    title: '20 Original Networking Reference Sheets',
-    chip: 'CIDR · IPv6 · VLAN · OSPF · ACL · Ports',
+    title: '24 Original Networking Reference Sheets',
+    chip: 'CIDR · IPv6 · VLAN · OSPF · EIGRP · ACL · Ports',
     note: 'Printer-friendly standards tables, IOS verification commands, and checklists.',
     accent: '#1554a1',
     chipBg: '#e8f1fd',
+  },
+  {
+    outPath: path.join(ogDir, 'projects.png'),
+    kicker: 'MULTI-DEVICE TOPOLOGIES',
+    title: 'Packet Tracer Capstone Projects',
+    chip: 'Starter + Completed .pkt · Configs · Verification',
+    note: 'End-to-end multi-device network designs tested in Cisco Packet Tracer with starter files.',
   },
   {
     outPath: path.join(ogDir, 'practice.png'),

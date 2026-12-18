@@ -229,6 +229,15 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
       terms: join(lab.id, lab.id.replace(/^PTL-0*/, ''), lab.title, category, lab.difficulty, ...lab.topics.map((t) => `${t.replace(/-/g, ' ')} ${topicLabel(t)}`), ...lab.objectives, ...lab.devices),
     };
   });
+  const projectsHub: SearchEntry = {
+    kind: 'project',
+    url: url('/projects/'),
+    title: 'Capstone projects',
+    meta: `Capstones hub · ${repo.projects.length} projects`,
+    summary: 'Multi-device Cisco Packet Tracer capstone scenarios combining switching, routing, services, wireless, and security.',
+    covers: ['Multi-device', 'Starter + completed .pkt', 'Verification'],
+    terms: 'capstone projects portfolio multi-device topologies packet tracer scenarios',
+  };
   const projects: SearchEntry[] = repo.projects.map((p) => ({
     kind: 'project', url: p.route, title: p.title, meta: 'Capstone project', summary: p.summary ?? '', covers: [],
     ...(p.starter ? { starter: { url: p.starter.url, fileName: p.starter.fileName } } : {}),
@@ -320,6 +329,7 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
   return {
     entries: [
       ...labs,
+      projectsHub,
       ...projects,
       ...paths,
       ...guides,

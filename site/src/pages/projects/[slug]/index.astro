@@ -3,7 +3,10 @@ import type { GetStaticPaths } from 'astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import ConfigFiles from '../../../components/ConfigFiles.astro';
 import DownloadPanel from '../../../components/DownloadPanel.astro';
+import RelatedResources from '../../../components/RelatedResources.astro';
 import { getRepository, type Project } from '../../../lib/content/repository';
+import { relatedForProject } from '../../../lib/seo/graph';
+import { absolute, seoPolicy } from '../../../lib/seo';
 import { difficultyLabel, labById, url } from '../../../lib/site';
 
 export const getStaticPaths = (() => getRepository().projects.map((project) => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
@@ -11,6 +14,21 @@ export const getStaticPaths = (() => getRepository().projects.map((project) => (
 const { project } = Astro.props as { project: Project };
 const install = getRepository().docs.find((d) => d.slug === 'installation');
 const prereqs = project.linkedLabIds.map((id) => labById(id)!).sort((a, b) => a.learningOrder - b.learningOrder);
+const related = relatedForProject(project.slug);
+const policy = seoPolicy(process.env, Astro.site);
+const projectDesc = project.summary ?? `Capstone Packet Tracer network project combining ${prereqs.length} prerequisite labs with starter topology and verification guide.`;
+const learningResource: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: project.title,
+  description: projectDesc,
+  learningResourceType: 'Capstone project',
+  teaches: prereqs.map((l) => l.title),
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  ...(policy.site && { url: absolute(project.route, policy.site) }),
+};
 const tocExtra = [
   ...(project.configs.length ? [{ id: 'site-config-files', text: 'Reference configurations' }] : []),
   ...(project.verification ? [{ id: 'site-verification', text: 'Verification guide' }] : []),
@@ -19,9 +37,9 @@ const tocExtra = [
 <ArticleLayout
   title={project.title}
   seoTitle={`${project.title} — Packet Tracer Capstone Project | NetWaypoint`}
-  description={project.summary ?? `Capstone Packet Tracer network project combining ${prereqs.length} prerequisite labs with starter topology and verification guide.`}
+  description={projectDesc}
   routeKind="project"
-  crumbs={[{ label: 'Home', href: url('/') }, { label: 'Capstone' }]}
+  crumbs={[{ label: 'Home', href: url('/') }, { label: 'Projects', href: url('/projects/') }, { label: project.title }]}
   html={project.doc.html}
   toc={project.doc.toc}
   tocExtra={tocExtra}
@@ -31,6 +49,7 @@ const tocExtra = [
   imageAlt={`Topology diagram for ${project.title}`}
   imageWidth={project.topology?.width}
   imageHeight={project.topology?.height}
+  jsonLd={[learningResource]}
 >
   <header slot="header" class="proj-header">
     <p class="kicker"><span class="tag tag-orange">CAPSTONE</span></p>
@@ -60,6 +79,7 @@ const tocExtra = [
         <p>Assembly checklist, expected outputs and negative tests: <a href={project.verification.route}>{project.verification.title}</a>.</p>
       </section>
     )}
+    <RelatedResources title="Related topics, cheat sheets & tools" items={related} />
   </Fragment>
 </ArticleLayout>
 <style>

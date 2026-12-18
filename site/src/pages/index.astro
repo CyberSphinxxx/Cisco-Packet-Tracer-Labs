@@ -4,16 +4,35 @@ import AdSlot from '../components/AdSlot.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
 import HeroSearch from '../components/HeroSearch.astro';
 import BeginnerPath from '../components/BeginnerPath.astro';
-import { getRepository, labelFromSlug } from '../lib/content/repository';
+import { getRepository } from '../lib/content/repository';
 import { IMPLEMENTED_TOOLS, featuredTools } from '../lib/tools/registry';
-import { SITE_NAME, TAGLINE, beginnerPath, labTopics, pathLabs, url } from '../lib/site';
+import { SITE_NAME, TAGLINE, beginnerPath, pathLabs, url } from '../lib/site';
 import { seoPolicy } from '../lib/seo';
 import { websiteSchema } from '../lib/seo/schema';
 
 const repo = getRepository();
 const beginner = beginnerPath(repo);
 const beginnerLabs = pathLabs(beginner, repo);
-const topics = labTopics(repo).slice(0, 18);
+const homeTopicLinks: { label: string; href: string }[] = [
+  { label: 'Network fundamentals', href: url('/topics/network-fundamentals/') },
+  { label: 'IPv4 subnetting', href: url('/topics/subnetting/') },
+  { label: 'VLSM', href: url('/topics/subnetting/') },
+  { label: 'IPv6', href: url('/topics/ipv6/') },
+  { label: 'VLANs & 802.1Q', href: url('/topics/vlan/') },
+  { label: 'Switching & STP', href: url('/topics/switching/') },
+  { label: 'Routing', href: url('/topics/routing/') },
+  { label: 'OSPF', href: url('/topics/ospf/') },
+  { label: 'EIGRP', href: url('/topics/eigrp/') },
+  { label: 'DHCP', href: url('/topics/dhcp/') },
+  { label: 'NAT & PAT', href: url('/topics/nat-pat/') },
+  { label: 'ACLs', href: url('/topics/access-control-lists/') },
+  { label: 'Network security', href: url('/topics/network-security/') },
+  { label: 'Wireless & Wi-Fi', href: url('/topics/wireless/') },
+  { label: 'HSRP & FHRP', href: url('/topics/fhrp-redundancy/') },
+  { label: 'GRE & IPsec VPN', href: url('/topics/wan-vpn/') },
+  { label: 'Troubleshooting', href: url('/topics/troubleshooting/') },
+  { label: 'AI NetOps', href: url('/topics/ai-netops/') },
+];
 const homeTools = featuredTools(IMPLEMENTED_TOOLS);
 const toolCount = IMPLEMENTED_TOOLS.length;
 const description = 'Learn computer networking with free Packet Tracer labs, subnetting calculators, CCNA practice exams, interactive network visualizations, and structured learning paths.';
@@ -83,11 +102,11 @@ const homeJsonLd = [websiteSchema(policy.site, import.meta.env.BASE_URL, descrip
     </div>
   </section>
 
-  {topics.length > 0 && (
+  {homeTopicLinks.length > 0 && (
     <section class="wrap topics" aria-labelledby="topics-title">
       <h2 id="topics-title">Browse by topic</h2>
       <ul class="chips">
-        {topics.map((t) => <li><a class="chip" href={url(`/labs/?topic=${encodeURIComponent(t)}`)}>{labelFromSlug(t)}</a></li>)}
+        {homeTopicLinks.map((t) => <li><a class="chip" href={t.href}>{t.label}</a></li>)}
         <li><a class="chip chip-more" href={url('/topics/')}>Explore topic hubs</a></li>
         <li><a class="chip chip-more" href={url('/references/')}>Printable cheat sheets</a></li>
         <li><a class="chip chip-more" href={url('/labs/')}>All labs and topics</a></li>

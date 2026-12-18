@@ -5,6 +5,7 @@ import { getRepository } from '../lib/content/repository';
 import { getPracticeRepository } from '../lib/practice/loader';
 import { IMPLEMENTED_TOOLS } from '../lib/tools/registry';
 import { networkScenarios } from '../lib/network-explorer';
+import { faqPageSchema } from '../lib/seo/schema';
 import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
 const repo = getRepository();
@@ -17,12 +18,44 @@ const itemCount = practice.catalog.itemCount;
 const conversationCount = networkScenarios.length;
 const repoUrl = repo.config.repoUrl;
 const sourceRef = repo.config.sourceRef;
+
+const helpFaqJsonLd = faqPageSchema([
+  {
+    question: `What is ${SITE_NAME}?`,
+    answer: `${SITE_NAME} is an independent, open educational networking library maintained by ${SITE_MAINTAINER}, offering ${labCount} Cisco Packet Tracer lab guides, curated learning paths, ${toolCount} browser networking tools, ${setCount} Practice Center sets (${itemCount} items), Network Explorer, and reference guides.`,
+  },
+  {
+    question: `Is ${SITE_NAME} free and affiliated with Cisco?`,
+    answer: `Every lab guide, downloadable .pkt file, calculator, Practice Center set, and reference sheet on ${SITE_NAME} is free to use under CC BY-SA 4.0 (content) and MIT (code). ${SITE_NAME} is an independent educational project not affiliated with or endorsed by Cisco Systems, Inc.`,
+  },
+  {
+    question: 'Do I need an account to access labs or tools?',
+    answer: 'No user accounts or logins are required on NetWaypoint. Practice progress is stored locally in your browser. Downloading Cisco Packet Tracer itself requires free registration on Cisco Skills for All / NetAcad.',
+  },
+  {
+    question: 'What is the difference between starter and completed .pkt files?',
+    answer: 'starter.pkt contains the pre-wired baseline topology so you can perform the configuration tasks yourself. completed.pkt contains the finished reference configuration for comparison and verification.',
+  },
+  {
+    question: 'Which Packet Tracer versions are supported?',
+    answer: 'Labs target Cisco Packet Tracer 8.2 or newer (tracked verification runs in this repository use Packet Tracer 9.0.1), and plain-text configurations are provided on every lab page.',
+  },
+  {
+    question: 'Do the networking tools run locally in my browser?',
+    answer: `Yes. All ${toolCount} calculators, generators, and drills run purely in client-side JavaScript without sending inputs or generated passwords to any backend.`,
+  },
+  {
+    question: 'Where is my Practice Center progress stored and can I back it up?',
+    answer: 'Preferences and offline metadata stay in localStorage, while quiz attempts, scores, bookmarks, and checklists stay in IndexedDB (ptl-practice). You can export and restore JSON backups from Practice progress & backups.',
+  },
+]);
 ---
 <BaseLayout
   title="FAQ & Help"
   seoTitle="FAQ & Help Center — Packet Tracer Labs, Tools & Practice | NetWaypoint"
   description="Answers to common questions about NetWaypoint, Cisco Packet Tracer labs, browser-local networking tools, the Practice Center, Network Explorer, and privacy."
   routeKind="about"
+  jsonLd={[helpFaqJsonLd]}
 >
   <div class="wrap page-head">
     <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'FAQ & Help' }]} />

@@ -64,6 +64,7 @@ for (const category of dirs(path.join(repoRoot, 'labs'))) {
 for (const p of dirs(path.join(repoRoot, 'projects'))) {
   if (fs.existsSync(path.join(repoRoot, 'projects', p, 'README.md'))) expected.push(`projects/${p}/index.html`);
 }
+expected.push('projects/index.html', 'rss.xml');
 for (const f of fs.readdirSync(path.join(repoRoot, 'learning-paths')).filter((f) => f.endsWith('.md'))) {
   expected.push(`learning-paths/${f.replace(/\.md$/, '')}/index.html`);
 }

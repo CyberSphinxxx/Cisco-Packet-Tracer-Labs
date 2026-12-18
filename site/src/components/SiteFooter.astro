@@ -4,7 +4,6 @@ import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url }
 
 const repo = getRepository();
 const currentYear = new Date().getFullYear();
-const capstoneRoute = repo.projects[0]?.route ?? url('/projects/small-office-network/');
 ---
 <footer class="site-footer" data-pagefind-ignore>
   <div class="wrap footer-main">
@@ -42,7 +41,7 @@ const capstoneRoute = repo.projects[0]?.route ?? url('/projects/small-office-net
           <li><a href={url('/practice/')}>Practice Center</a></li>
           <li><a href={url('/network-explorer/')}>Network Explorer</a></li>
           <li><a href={url('/practice/ccna/')}>CCNA preparation</a></li>
-          <li><a href={capstoneRoute}>Capstone projects</a></li>
+          <li><a href={url('/projects/')}>Capstone projects</a></li>
         </ul>
       </div>
 
