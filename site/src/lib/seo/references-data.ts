@@ -943,7 +943,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       },
     ],
     sources: [
-      { label: 'NetWaypoint IOS CLI Practice', href: '/tools/ios-cli-command-practice/' },
+      { label: 'NetWaypoint IOS Command Explorer', href: '/commands/' },
     ],
   },
   {

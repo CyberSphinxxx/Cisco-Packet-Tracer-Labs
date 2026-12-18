@@ -1,0 +1,221 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedResources from '../../components/RelatedResources.astro';
+import { getRepository } from '../../lib/content/repository';
+import { relatedForTopic } from '../../lib/seo/graph';
+import { commandBySlug } from '../../lib/seo/commands-data';
+import { TROUBLESHOOT_PLAYBOOKS, type TroubleshootPlaybook } from '../../lib/seo/troubleshoot-data';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
+import { difficultyLabel, url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+export const getStaticPaths = (() =>
+  TROUBLESHOOT_PLAYBOOKS.map((pb) => ({ params: { slug: pb.slug }, props: { pb } }))) satisfies GetStaticPaths;
+
+const { pb } = Astro.props as { pb: TroubleshootPlaybook };
+const repo = getRepository();
+const relatedLabsList = pb.relatedLabIds
+  .map((id) => repo.labs.find((l) => l.id === id))
+  .filter((l): l is NonNullable<typeof l> => Boolean(l));
+const relatedCommands = pb.relatedCommandSlugs
+  .map((s) => commandBySlug(s))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+const topicRel = relatedForTopic(pb.relatedTopicSlug);
+const relatedItems = [
+  ...(topicRel.reference ? [topicRel.reference] : []),
+  ...topicRel.tools.slice(0, 2),
+  ...topicRel.practice.slice(0, 2),
+];
+
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  techArticleSchema({
+    headline: pb.title,
+    description: pb.description,
+    pathname: url(`/troubleshoot/${pb.slug}/`),
+    site: policy.site,
+    about: pb.osiLayer,
+  }),
+];
+---
+<BaseLayout
+  title={pb.title}
+  seoTitle={pb.seoTitle}
+  description={pb.description}
+  routeKind="troubleshoot"
+  image={url('/og/troubleshoot.png')}
+  imageAlt={`${pb.title} troubleshooting playbook`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap seo-hub-page">
+    <header class="seo-hub-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Troubleshooting', href: url('/troubleshoot/') },
+          { label: pb.title },
+        ]}
+      />
+      <h1>{pb.title}</h1>
+      <p class="intro"><strong>Observed symptom:</strong> {pb.symptom}</p>
+      <p class="ts-layer-line">
+        <span class="tag tag-orange">{pb.osiLayer}</span>
+        <a class="btn" href={url('/troubleshoot/')}>All playbooks</a>
+        <a class="btn" href={url(`/topics/${pb.relatedTopicSlug}/`)}>Topic hub</a>
+      </p>
+    </header>
+
+    <section class="seo-section" aria-labelledby="ts-steps-heading" data-troubleshoot-checklist>
+      <div class="ts-check-head">
+        <h2 id="ts-steps-heading">Diagnostic verification steps</h2>
+        <div class="ts-progress-controls js-only" data-pagefind-ignore>
+          <strong data-ts-progress-label>0 / {pb.steps.length} steps verified (0%)</strong>
+          <button type="button" class="btn tool-btn-sm" data-ts-reset>Reset</button>
+        </div>
+      </div>
+      <div class="ts-progress-track js-only" aria-hidden="true">
+        <div class="ts-progress-fill" data-ts-progress-fill style="width: 0%"></div>
+      </div>
+
+      <ol class="ts-step-list">
+        {pb.steps.map((step, idx) => (
+          <li class="seo-card ts-step-card">
+            <label class="ts-step-check-label">
+              <input type="checkbox" class="js-only" data-ts-check={String(idx)} />
+              <strong>Step {idx + 1}: {step.title}</strong>
+            </label>
+            <p class="ts-cmd-line">Run: <code>{step.command}</code></p>
+            <dl class="ts-step-details">
+              <div><dt>Healthy output</dt><dd>{step.healthySign}</dd></div>
+              <div><dt>Fault indicator</dt><dd>{step.faultIndicator}</dd></div>
+              <div><dt>Fix</dt><dd>{step.fixAction}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {pb.commonMistakes.length > 0 && (
+      <section class="seo-section" aria-labelledby="ts-mistakes-heading">
+        <h2 id="ts-mistakes-heading">Common configuration mistakes</h2>
+        <div class="seo-card">
+          <ul style="margin:0;padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
+            {pb.commonMistakes.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {relatedCommands.length > 0 && (
+      <section class="seo-section" aria-labelledby="ts-cmds-heading" data-pagefind-ignore>
+        <h2 id="ts-cmds-heading">Annotated command references</h2>
+        <ul class="seo-related-grid">
+          {relatedCommands.map((cmd) => (
+            <li>
+              <a class="seo-related-card" href={url(`/commands/${cmd.slug}/`)}>
+                <span class="tag tag-blue">Command guide</span>
+                <strong><code>{cmd.command}</code></strong>
+                <span class="seo-related-meta">{cmd.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {relatedLabsList.length > 0 && (
+      <section class="seo-section" aria-labelledby="ts-labs-heading" data-pagefind-ignore>
+        <h2 id="ts-labs-heading">Related Packet Tracer labs &amp; tickets</h2>
+        <ul class="seo-related-grid">
+          {relatedLabsList.map((lab) => (
+            <li>
+              <a class="seo-related-card" href={lab.route}>
+                <span class="tag tag-green">{lab.id}</span>
+                <strong>{lab.title}</strong>
+                <span class="seo-related-meta">{difficultyLabel(lab.difficulty)}{lab.minutes != null && ` · ${lab.minutes} min`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <RelatedResources title="Related cheat sheets, tools & practice" items={relatedItems} />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/troubleshoot-guide.ts';
+</script>
+
+<style>
+  .ts-layer-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+    margin: var(--sp-3) 0 0;
+  }
+  .ts-check-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+  .ts-progress-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .ts-progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+    margin-top: var(--sp-2);
+  }
+  .ts-progress-fill {
+    height: 100%;
+    background: var(--tag-green);
+    transition: width var(--dur) var(--ease);
+  }
+  .ts-step-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-4) 0 0;
+    display: grid;
+    gap: var(--sp-4);
+  }
+  .ts-step-check-label {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    cursor: pointer;
+    font-size: var(--fs-md);
+  }
+  .ts-cmd-line {
+    margin: var(--sp-2) 0 0;
+    color: var(--ink-2);
+  }
+  .ts-step-details {
+    margin: var(--sp-3) 0 0;
+    display: grid;
+    gap: var(--sp-2);
+  }
+  .ts-step-details dt {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .ts-step-details dd {
+    margin: 0.15rem 0 0;
+    color: var(--ink-2);
+  }
+</style>

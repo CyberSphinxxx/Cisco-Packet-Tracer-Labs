@@ -6,6 +6,8 @@ import { getRepository, type Lab, type Repository } from './content/repository';
 import { getPracticeRepository } from './practice/loader';
 import { REFERENCE_SHEETS } from './seo/references-data';
 import { TOPIC_HUBS } from './seo/topics-data';
+import { IOS_COMMAND_GUIDES } from './seo/commands-data';
+import { TROUBLESHOOT_PLAYBOOKS } from './seo/troubleshoot-data';
 import { IMPLEMENTED_TOOLS, categoryMeta } from './tools/registry';
 
 export const SITE_NAME = 'NetWaypoint';
@@ -326,6 +328,24 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
     covers: r.tables.map((t) => t.caption).slice(0, 2),
     terms: join(r.slug.replace(/-/g, ' '), r.topicSlug.replace(/-/g, ' '), r.title, r.summary, ...r.keyTakeaways),
   }));
+  const commandEntries: SearchEntry[] = IOS_COMMAND_GUIDES.map((c) => ({
+    kind: 'reference',
+    url: url(`/commands/${c.slug}/`),
+    title: c.command,
+    meta: `IOS Command · ${c.category}`,
+    summary: c.summary,
+    covers: [c.category],
+    terms: join(c.command, c.slug.replace(/-/g, ' '), c.category, c.summary, ...c.syntax),
+  }));
+  const troubleshootEntries: SearchEntry[] = TROUBLESHOOT_PLAYBOOKS.map((t) => ({
+    kind: 'guide',
+    url: url(`/troubleshoot/${t.slug}/`),
+    title: t.title,
+    meta: `Troubleshoot · ${t.osiLayer}`,
+    summary: t.symptom,
+    covers: [t.osiLayer],
+    terms: join(t.title, t.slug.replace(/-/g, ' '), t.symptom, t.osiLayer, ...t.steps.map((s) => s.command)),
+  }));
   return {
     entries: [
       ...labs,
@@ -340,6 +360,8 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
       ...practiceEntries,
       ...topicEntries,
       ...referenceEntries,
+      ...commandEntries,
+      ...troubleshootEntries,
     ],
     featured,
   };

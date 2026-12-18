@@ -1,0 +1,293 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedResources from '../../components/RelatedResources.astro';
+import { IOS_COMMAND_GUIDES, type CommandOutputLine, type IosCommandGuide } from '../../lib/seo/commands-data';
+import { relatedForTopic } from '../../lib/seo/graph';
+import { getRepository } from '../../lib/content/repository';
+import { seoPolicy } from '../../lib/seo';
+import { techArticleSchema } from '../../lib/seo/schema';
+import { difficultyLabel, url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+export const getStaticPaths = (() =>
+  IOS_COMMAND_GUIDES.map((cmd) => ({ params: { slug: cmd.slug }, props: { cmd } }))) satisfies GetStaticPaths;
+
+const { cmd } = Astro.props as { cmd: IosCommandGuide };
+const repo = getRepository();
+const relatedLabsList = cmd.relatedLabIds
+  .map((id) => repo.labs.find((l) => l.id === id))
+  .filter((l): l is NonNullable<typeof l> => Boolean(l));
+const topicRel = relatedForTopic(cmd.relatedTopicSlug);
+const relatedItems = [
+  ...(topicRel.reference ? [topicRel.reference] : []),
+  ...topicRel.tools.slice(0, 2),
+  ...topicRel.practice.slice(0, 1),
+  ...topicRel.guides.slice(0, 2),
+];
+
+const allFields = cmd.sampleOutput.flatMap((line) => line.fields ?? []);
+const firstField = allFields[0];
+
+type Segment = { text: string; fieldId?: string; label?: string };
+function segmentLine(line: CommandOutputLine): Segment[] {
+  const fields = line.fields ?? [];
+  if (fields.length === 0) return [{ text: line.text }];
+  const sorted = [...fields]
+    .map((f) => ({ field: f, idx: line.text.indexOf(f.token) }))
+    .filter((x) => x.idx !== -1)
+    .sort((a, b) => a.idx - b.idx);
+  const segs: Segment[] = [];
+  let cursor = 0;
+  for (const { field, idx } of sorted) {
+    if (idx < cursor) continue;
+    if (idx > cursor) segs.push({ text: line.text.slice(cursor, idx) });
+    segs.push({ text: field.token, fieldId: field.id, label: field.label });
+    cursor = idx + field.token.length;
+  }
+  if (cursor < line.text.length) segs.push({ text: line.text.slice(cursor) });
+  return segs;
+}
+
+const policy = seoPolicy(process.env, Astro.site);
+const jsonLd = [
+  techArticleSchema({
+    headline: `${cmd.command} — Cisco IOS Command Guide`,
+    description: cmd.description,
+    pathname: url(`/commands/${cmd.slug}/`),
+    site: policy.site,
+    about: cmd.command,
+  }),
+];
+---
+<BaseLayout
+  title={cmd.command}
+  seoTitle={cmd.seoTitle}
+  description={cmd.description}
+  routeKind="command"
+  image={url('/og/commands.png')}
+  imageAlt={`${cmd.command} output guide`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap seo-hub-page" data-command-inspector>
+    <header class="seo-hub-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: url('/') },
+          { label: 'Commands', href: url('/commands/') },
+          { label: cmd.command },
+        ]}
+      />
+      <h1><code>{cmd.command}</code></h1>
+      <p class="intro">{cmd.summary}</p>
+      <p class="cmd-meta-line">
+        <span class="tag tag-blue">{cmd.category}</span>
+        <span>CLI mode: <code>{cmd.mode}</code></span>
+      </p>
+      <div class="print-actions" data-pagefind-ignore>
+        <button type="button" class="btn btn-primary js-only" data-copy-text={cmd.command}>Copy command</button>
+        <a class="btn" href={url('/commands/')}>All IOS commands</a>
+        <a class="btn" href={url(`/topics/${cmd.relatedTopicSlug}/`)}>Topic hub</a>
+      </div>
+    </header>
+
+    <section class="seo-section" aria-labelledby="syntax-heading">
+      <h2 id="syntax-heading">Common syntax variants</h2>
+      <ul class="cmd-syntax-list">
+        {cmd.syntax.map((line) => (
+          <li><code>{line}</code></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="seo-section" aria-labelledby="output-heading">
+      <h2 id="output-heading">Interactive sample output</h2>
+      <p class="cmd-hint js-only">Select any highlighted field inside the terminal block below to inspect what it indicates.</p>
+      <div class="cmd-terminal" role="region" aria-label="Annotated Cisco IOS CLI output">
+        <pre><code>{cmd.sampleOutput.map((line) => (
+          <span class="cmd-line">{segmentLine(line).map((seg) =>
+            seg.fieldId ? (
+              <button
+                type="button"
+                class={`cli-token ${seg.fieldId === firstField?.id ? 'is-active' : ''}`}
+                data-field-id={seg.fieldId}
+                aria-pressed={seg.fieldId === firstField?.id ? 'true' : 'false'}
+                title={seg.label}
+              >{seg.text}</button>
+            ) : (
+              seg.text
+            )
+          )}{'\n'}</span>
+        ))}</code></pre>
+      </div>
+
+      {firstField && (
+        <div class="cmd-callout js-only" aria-live="polite">
+          <strong data-active-field-label>{firstField.label}</strong>
+          <p data-active-field-meaning>{firstField.meaning}</p>
+        </div>
+      )}
+
+      {allFields.length > 0 && (
+        <dl class="cmd-field-glossary">
+          {allFields.map((f, idx) => (
+            <div
+              class={`cmd-field-item ${idx === 0 ? 'is-highlighted' : ''}`}
+              data-field-note={f.id}
+              data-field-label={f.label}
+              data-field-meaning={f.meaning}
+            >
+              <dt><code>{f.token}</code> — {f.label}</dt>
+              <dd>{f.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+
+    <section class="seo-section" aria-labelledby="faults-heading">
+      <h2 id="faults-heading">Common fault clues &amp; fixes</h2>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Observed symptom</th>
+              <th>Diagnostic clue in output</th>
+              <th>Recommended fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cmd.faultPatterns.map((fp) => (
+              <tr>
+                <td>{fp.symptom}</td>
+                <td>{fp.clue}</td>
+                <td>{fp.fix}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {relatedLabsList.length > 0 && (
+      <section class="seo-section" aria-labelledby="cmd-labs-heading" data-pagefind-ignore>
+        <h2 id="cmd-labs-heading">Practice this command in Packet Tracer</h2>
+        <ul class="seo-related-grid">
+          {relatedLabsList.map((lab) => (
+            <li>
+              <a class="seo-related-card" href={lab.route}>
+                <span class="tag tag-green">{lab.id}</span>
+                <strong>{lab.title}</strong>
+                <span class="seo-related-meta">{difficultyLabel(lab.difficulty)}{lab.minutes != null && ` · ${lab.minutes} min`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <RelatedResources title="Related cheat sheets, tools & guides" items={relatedItems} />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/command-explorer.ts';
+</script>
+
+<style>
+  .cmd-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+    margin: var(--sp-3) 0 0;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  .cmd-syntax-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-3) 0 0;
+  }
+  .cmd-syntax-list li {
+    padding: 0.45rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+  }
+  .cmd-hint {
+    margin: var(--sp-2) 0 var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .cmd-terminal {
+    padding: var(--sp-4);
+    background: #11161f;
+    color: #e6edf3;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  .cmd-terminal pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .cli-token {
+    font: inherit;
+    color: #7ee787;
+    background: rgba(126, 231, 135, 0.14);
+    border: 1px solid rgba(126, 231, 135, 0.4);
+    border-radius: 4px;
+    padding: 0 0.3em;
+    cursor: pointer;
+  }
+  .cli-token.is-active,
+  .cli-token:hover {
+    background: #1f6feb;
+    color: #ffffff;
+    border-color: #58a6ff;
+  }
+  .cmd-callout {
+    margin-top: var(--sp-3);
+    padding: var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+  }
+  .cmd-callout strong {
+    display: block;
+    color: var(--ink);
+  }
+  .cmd-callout p {
+    margin: var(--sp-1) 0 0;
+    color: var(--ink-2);
+  }
+  .cmd-field-glossary {
+    display: grid;
+    gap: var(--sp-2);
+    margin: var(--sp-4) 0 0;
+  }
+  .cmd-field-item {
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+  }
+  .cmd-field-item.is-highlighted {
+    border-color: var(--link);
+  }
+  .cmd-field-item dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cmd-field-item dd {
+    margin: var(--sp-1) 0 0;
+    color: var(--ink-2);
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { COMMAND_CATEGORIES, IOS_COMMAND_GUIDES } from '../../lib/seo/commands-data';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+const policy = seoPolicy(process.env, Astro.site);
+const desc = `Explore ${IOS_COMMAND_GUIDES.length} interactive Cisco IOS show and verification command guides with annotated outputs, common fault clues, and Packet Tracer labs.`;
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Cisco IOS Command Explorer',
+    description: desc,
+    pathname: url('/commands/'),
+    site: policy.site,
+    items: IOS_COMMAND_GUIDES.map((c) => ({ name: c.command, path: url(`/commands/${c.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Cisco IOS Command Explorer"
+  seoTitle="Cisco IOS Show Command Explorer — Annotated CLI Outputs | NetWaypoint"
+  description={desc}
+  routeKind="hub"
+  image={url('/og/commands.png')}
+  imageAlt="Cisco IOS Command Explorer preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page" data-command-hub>
+    <header class="seo-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Commands' }]} />
+      <h1>Cisco IOS command explorer</h1>
+      <p class="intro">
+        Click fields inside real Cisco IOS <code>show</code> outputs to decode what every column means, recognize failure indicators, and jump directly to matching Packet Tracer labs.
+      </p>
+      <div class="cmd-controls js-only" data-pagefind-ignore>
+        <label class="cmd-search-wrap">
+          <span class="sr-only">Filter commands</span>
+          <input
+            type="search"
+            class="cmd-search-input"
+            placeholder="Filter commands (e.g., ospf, trunk, dhcp, show ip route)..."
+            data-cmd-search
+          />
+        </label>
+        <div class="cmd-chips" role="group" aria-label="Filter by category">
+          <button type="button" class="chip" data-cmd-chip="all" aria-pressed="true">All ({IOS_COMMAND_GUIDES.length})</button>
+          {COMMAND_CATEGORIES.map((cat) => (
+            <button type="button" class="chip" data-cmd-chip={cat} aria-pressed="false">{cat}</button>
+          ))}
+        </div>
+        <p class="cmd-count" data-cmd-count>Showing {IOS_COMMAND_GUIDES.length} of {IOS_COMMAND_GUIDES.length} commands</p>
+      </div>
+    </header>
+
+    <div class="seo-hub-grid">
+      {IOS_COMMAND_GUIDES.map((cmd) => (
+        <a
+          class="seo-hub-card"
+          href={url(`/commands/${cmd.slug}/`)}
+          data-cmd-card
+          data-cmd-category={cmd.category}
+          data-cmd-search-text={`${cmd.command} ${cmd.category} ${cmd.summary} ${cmd.syntax.join(' ')}`}
+        >
+          <div>
+            <span class="seo-hub-eyebrow">{cmd.category}</span>
+            <h2><code>{cmd.command}</code></h2>
+            <p>{cmd.summary}</p>
+          </div>
+          <div class="seo-hub-meta">
+            <span>{cmd.relatedLabIds.length} labs</span>
+            <span>Inspect output →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="cmd-empty" data-cmd-empty hidden>No commands match your filter.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/command-explorer.ts';
+</script>
+
+<style>
+  .cmd-controls {
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+  .cmd-search-input {
+    width: min(100%, 28rem);
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  .cmd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+  .cmd-chips .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .cmd-count,
+  .cmd-empty {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .seo-hub-card[hidden] {
+    display: none;
+  }
+</style>

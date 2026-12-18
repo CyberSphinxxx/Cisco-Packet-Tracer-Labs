@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { TROUBLESHOOT_PLAYBOOKS } from '../../lib/seo/troubleshoot-data';
+import { seoPolicy } from '../../lib/seo';
+import { collectionPageSchema } from '../../lib/seo/schema';
+import { url } from '../../lib/site';
+import '../../styles/seo-hubs.css';
+
+const policy = seoPolicy(process.env, Astro.site);
+const desc = `Browse ${TROUBLESHOOT_PLAYBOOKS.length} interactive Cisco Packet Tracer troubleshooting guides mapping real symptoms to verification commands, root causes, and lab tickets.`;
+const jsonLd = [
+  collectionPageSchema({
+    name: 'Network Troubleshooting Playbooks',
+    description: desc,
+    pathname: url('/troubleshoot/'),
+    site: policy.site,
+    items: TROUBLESHOOT_PLAYBOOKS.map((t) => ({ name: t.title, path: url(`/troubleshoot/${t.slug}/`) })),
+  }),
+];
+---
+<BaseLayout
+  title="Troubleshooting guides"
+  seoTitle="Packet Tracer Troubleshooting Playbooks — Symptom to Fix | NetWaypoint"
+  description={desc}
+  routeKind="hub"
+  image={url('/og/troubleshoot.png')}
+  imageAlt="Network troubleshooting playbooks preview"
+  jsonLd={jsonLd}
+  noSearchIndex
+>
+  <div class="wrap seo-hub-page" data-troubleshoot-hub>
+    <header class="seo-hub-head">
+      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Troubleshooting' }]} />
+      <h1>Troubleshooting playbooks</h1>
+      <p class="intro">
+        Diagnose failing Packet Tracer topologies by starting from the exact user symptom: inspect targeted <code>show</code> outputs, spot broken flags, and isolate root causes step by step.
+      </p>
+      <div class="ts-controls js-only" data-pagefind-ignore>
+        <input
+          type="search"
+          class="ts-search-input"
+          placeholder="Search symptoms (e.g., VLAN, OSPF, DHCP relay, NAT, SSH, APIPA)..."
+          aria-label="Filter troubleshooting playbooks"
+          data-ts-search
+        />
+      </div>
+    </header>
+
+    <div class="seo-hub-grid">
+      {TROUBLESHOOT_PLAYBOOKS.map((pb) => (
+        <a
+          class="seo-hub-card"
+          href={url(`/troubleshoot/${pb.slug}/`)}
+          data-ts-card
+          data-ts-search-text={`${pb.title} ${pb.symptom} ${pb.osiLayer} ${pb.steps.map((s) => s.command).join(' ')}`}
+        >
+          <div>
+            <span class="seo-hub-eyebrow">{pb.osiLayer}</span>
+            <h2>{pb.title}</h2>
+            <p>{pb.symptom}</p>
+          </div>
+          <div class="seo-hub-meta">
+            <span>{pb.steps.length} check steps · {pb.relatedLabIds.length} labs</span>
+            <span>Open playbook →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="ts-empty" data-ts-empty hidden>No troubleshooting playbooks match your search.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/troubleshoot-guide.ts';
+</script>
+
+<style>
+  .ts-controls {
+    margin-top: var(--sp-4);
+  }
+  .ts-search-input {
+    width: min(100%, 28rem);
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  .ts-empty {
+    margin-top: var(--sp-4);
+    color: var(--muted);
+  }
+  .seo-hub-card[hidden] {
+    display: none;
+  }
+</style>

@@ -19,6 +19,8 @@ export type RouteKind =
   | 'explorer'
   | 'topic'
   | 'reference'
+  | 'command'
+  | 'troubleshoot'
   | 'about'
   | 'legal'
   | 'search'
@@ -48,6 +50,8 @@ export const ROUTE_POLICIES: Record<RouteKind, RoutePolicy> = {
   explorer: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'website' },
   topic: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
   reference: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
+  command: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
+  troubleshoot: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'article' },
   about: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'website' },
   legal: { defaultIndexable: true, defaultRobots: 'index, follow', defaultOgType: 'website' },
   search: { defaultIndexable: false, defaultRobots: 'noindex, follow', defaultOgType: 'website' },

@@ -798,7 +798,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     labIds: ['PTL-0008', 'PTL-0024', 'PTL-0056', 'PTL-0057', 'PTL-0058', 'PTL-0072', 'PTL-0093'],
     docSlugs: ['cisco-ios-cheatsheet', 'troubleshooting', 'wireshark-packet-analysis-guide'],
     sources: [
-      { label: 'NetWaypoint IOS CLI Practice', href: '/tools/ios-cli-command-practice/' },
+      { label: 'NetWaypoint Command Explorer', href: '/commands/' },
     ],
   },
   {
