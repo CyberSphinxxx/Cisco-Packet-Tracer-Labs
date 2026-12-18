@@ -56,3 +56,5 @@ Filter traffic surgically between corporate LANs, public servers, and guest wire
     *Lab:* Engineer a 3-zone perimeter firewall preventing external or compromised DMZ hosts from pivoting inward.
 16. **[VPN, GRE, and IPsec Architecture](../docs/vpn-gre-and-ipsec-architecture.md)**
     *Concept:* Cryptographic IPsec ESP tunnels, IKEv1/IKEv2 phases, and NAT-Traversal.
+17. **[PRJ-CLINIC: Healthcare Clinic Secure Multi-VLAN Capstone](../projects/healthcare-clinic-secure-network/README.md)**
+    *Capstone:* Combine VLAN segmentation, Extended ACL isolation, SSHv2 management hardening, and perimeter NAT/PAT in one healthcare topology.

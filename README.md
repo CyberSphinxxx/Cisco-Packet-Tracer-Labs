@@ -24,7 +24,7 @@ An open, free platform for learning computer networking through simulator-verifi
 | Pillar | What It Includes | Web Route | Repository Source |
 |---|---|---|---|
 | **Packet Tracer Labs** | **101 labs** (`PTL-0001`–`PTL-0101`), starter/completed `.pkt` files, topology PNGs, device configs, and simulator logs | [netwaypoint.com/labs/](https://netwaypoint.com/labs/) | [`labs/`](labs/) & [`verification/simulator/`](verification/simulator/) |
-| **Capstone Projects** | **6 integrated capstone projects** spanning SOHO, USTP IT222, school labs, branch WAN/GRE, and campus HSRPv2/OSPF | [netwaypoint.com/projects/small-office-network/](https://netwaypoint.com/projects/small-office-network/) | [`projects/`](projects/small-office-network/README.md) |
+| **Capstone Projects** | **10 integrated capstone projects** spanning SOHO, USTP IT222, school/hotel LACP, clinic ACL/NAT, branch GRE/EIGRP, dual-stack OSPFv2/v3, and campus HSRPv2 | [netwaypoint.com/projects/](https://netwaypoint.com/projects/) | [`projects/`](projects/) |
 | **Learning Paths** | **3 curated sequences** for zero-experience beginners, BSIT degree tracks, and CCNA study | [netwaypoint.com/learning-paths/](https://netwaypoint.com/learning-paths/) | [`learning-paths/`](learning-paths/) |
 | **Browser Tools** | **30 client-side tools** (`T01`–`T30`) for IPv4/IPv6 subnetting, Cisco IOS generation, drills, and IP planning | [netwaypoint.com/tools/](https://netwaypoint.com/tools/) | [`site/src/lib/tools/`](site/src/lib/tools/) |
 | **Practice Center** | **49 assessment sets / 950 items** across CCNA mocks, course exams, topic drills, skills, and troubleshooting | [netwaypoint.com/practice/](https://netwaypoint.com/practice/) | [`site/src/content/practice/sets/`](site/src/content/practice/sets/) |
@@ -35,7 +35,7 @@ An open, free platform for learning computer networking through simulator-verifi
 - **Privacy-first:** No user accounts, no tracking cookies, no publisher analytics, and no live ads. Browser preferences and Practice Center progress stay locally on your device (`localStorage`, `IndexedDB`, and optional scoped offline cache).
 - **100% client-side tools & grading:** Calculators, IOS generators, Pagefind full-text search, and Practice Center scoring run directly in your browser.
 - **Accessible by default:** Light and dark themes tested with `axe-core`, keyboard navigation, `prefers-reduced-motion` support, and full written transcripts for animated lessons.
-- **Simulator-verified honesty:** All 101 published labs and 6 capstones carry authentic Packet Tracer verification logs; new contributions without simulator traces remain marked `not_tested`.
+- **Simulator-verified honesty:** All 101 published labs and 10 capstones carry authentic Packet Tracer verification logs; new contributions without simulator traces remain marked `not_tested`.
 
 ---
 
@@ -101,6 +101,14 @@ For the full 101-lab table and CCNA/BSIT curriculum mapping, see **[docs/lab-ind
   Connects HQ and branch LANs across an ISP core using a GRE `Tunnel0` OSPFv2 overlay paired with local PAT egress.
 - **[Enterprise Campus & WAN Core Network](projects/enterprise-campus-wan-capstone/README.md)** — [View on web](https://netwaypoint.com/projects/enterprise-campus-wan-capstone/)
   Integrates dual-distribution HSRPv2 failover, tracked WAN uplinks, OSPFv2 Area 0 default-route injection, edge BPDU Guard, and perimeter PAT overload.
+- **[Healthcare Clinic Secure Multi-VLAN Network](projects/healthcare-clinic-secure-network/README.md)** — [View on web](https://netwaypoint.com/projects/healthcare-clinic-secure-network/)
+  Segments Clinical, Admin, Guest, and Medical IoT VLANs using Router-on-a-Stick subinterfaces, DHCPv4 pools, Extended ACL isolation, SSHv2 hardening, and NAT/PAT internet egress.
+- **[Multi-Branch Retail GRE Tunnel & EIGRP Network](projects/multi-branch-retail-gre-eigrp/README.md)** — [View on web](https://netwaypoint.com/projects/multi-branch-retail-gre-eigrp/)
+  Connects HQ and two store branches across an ISP core using dual GRE tunnels (`Tunnel0`, `Tunnel1`), EIGRP AS `100`, branch DHCPv4 POS pools, and centralized Syslog/NTP services.
+- **[IPv6 Dual-Stack Enterprise Migration (HSRP & OSPFv2/v3)](projects/ipv6-dual-stack-enterprise-migration/README.md)** — [View on web](https://netwaypoint.com/projects/ipv6-dual-stack-enterprise-migration/)
+  Deploys parallel IPv4/IPv6 Area 0 OSPFv2 and OSPFv3 routing, HSRP Group 10 gateway failover, and IPv6 SLAAC with Stateless DHCPv6 (`other-config-flag`).
+- **[Hospitality Multi-Floor Wi-Fi, LACP & Multilayer SVI Network](projects/hospitality-hotel-wifi-vlan-network/README.md)** — [View on web](https://netwaypoint.com/projects/hospitality-hotel-wifi-vlan-network/)
+  Combines a Catalyst 3560 multilayer core (`ip routing`), LACP EtherChannel (`Po1(SU)`), non-overlapping floor AP channels (`1` & `11`), relayed DHCP scopes, Guest ACL isolation, and PAT overload.
 
 ---
 

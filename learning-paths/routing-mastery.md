@@ -58,3 +58,7 @@ Eliminate manual route maintenance across multi-router topologies and add automa
     *Lab:* Enable dynamic IPv6 Area 0 routing using interface-level OSPFv3 activation.
 16. **[PTL-0032: HSRP First-Hop Gateway Failover](../labs/routing/hsrp-first-hop-gateway-failover/README.md)**
     *Lab:* Protect client default gateways using HSRPv2 virtual IP/MAC failover and preemption.
+17. **[PRJ-RETAIL: Multi-Branch Retail GRE & EIGRP Capstone](../projects/multi-branch-retail-gre-eigrp/README.md)**
+    *Capstone:* Route multi-store POS subnets across ISP transit using GRE tunnels (`Tunnel0`, `Tunnel1`) and EIGRP AS 100.
+18. **[PRJ-DUALSTACK: IPv6 Dual-Stack Enterprise Migration Capstone](../projects/ipv6-dual-stack-enterprise-migration/README.md)**
+    *Capstone:* Converge dual-stack OSPFv2 + OSPFv3 Area 0 routing behind an Active/Standby HSRP gateway pair.

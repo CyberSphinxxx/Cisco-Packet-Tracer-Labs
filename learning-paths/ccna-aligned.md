@@ -162,3 +162,11 @@ Device access hardening, port security, and packet filtering.
   *Topics:* Site-to-site GRE `Tunnel0` OSPFv2 overlay routing combined with dual-edge PAT overload.
 - **[PRJ-CAMPUS: Enterprise Campus & WAN Core Network](../projects/enterprise-campus-wan-capstone/README.md)**
   *Topics:* HSRPv2 redundancy with interface tracking, OSPFv2 default-route injection, BPDU Guard, and perimeter NAT.
+- **[PRJ-CLINIC: Healthcare Clinic Secure Multi-VLAN Network](../projects/healthcare-clinic-secure-network/README.md)**
+  *Topics:* Four-VLAN healthcare isolation, Extended ACL least-privilege rules, SSHv2 hardening, and NAT/PAT internet egress.
+- **[PRJ-RETAIL: Multi-Branch Retail GRE Tunnel & EIGRP Network](../projects/multi-branch-retail-gre-eigrp/README.md)**
+  *Topics:* Dual GRE overlays across ISP transit, EIGRP AS 100 dynamic routing, store DHCP scopes, and Syslog/NTP.
+- **[PRJ-DUALSTACK: IPv6 Dual-Stack Enterprise Migration](../projects/ipv6-dual-stack-enterprise-migration/README.md)**
+  *Topics:* Dual-stack OSPFv2 + OSPFv3 Area 0 routing, HSRP IPv4 redundancy, and SLAAC + Stateless DHCPv6.
+- **[PRJ-HOTEL: Hospitality Multi-Floor Wi-Fi, LACP & SVI Network](../projects/hospitality-hotel-wifi-vlan-network/README.md)**
+  *Topics:* LACP `Po1(SU)` trunks, 3560 SVI routing, `ip helper-address`, multi-floor Wi-Fi channel separation, and PAT.

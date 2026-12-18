@@ -1,0 +1,105 @@
+Current configuration : 1267 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Store1-Rtr
+!
+!
+!
+!
+ip dhcp excluded-address 10.50.20.1 10.50.20.10
+!
+ip dhcp pool STORE1_POS
+ network 10.50.20.0 255.255.255.0
+ default-router 10.50.20.1
+ dns-server 10.50.10.50
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524HA3S-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Tunnel0
+ ip address 10.255.1.2 255.255.255.252
+ mtu 1476
+ tunnel source GigabitEthernet0/0
+ tunnel destination 203.0.113.2
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.0.2.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 10.50.20.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router eigrp 100
+ eigrp router-id 2.2.2.2
+ passive-interface GigabitEthernet0/1
+ network 10.50.20.0 0.0.0.255
+ network 10.255.1.0 0.0.0.3
+!
+ip classless
+ip route 203.0.113.0 255.255.255.252 192.0.2.1 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+logging 10.50.10.60
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+ntp server 10.50.10.60
+!
+end

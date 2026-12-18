@@ -33,7 +33,15 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
     summary: 'Five CCNA v2.0 domains plus mock exams mapped directly to labs, calculators, and browser checklists.',
     blueprintNote: 'Unofficial self-study alignment to Cisco CCNA 200-301 v2.0 exam domains (v1.1 mocks also stay available in Practice Center).',
     practiceHubPath: '/practice/ccna/',
-    projectSlugs: ['small-office-network', 'business-hq-branch-network', 'enterprise-campus-wan-capstone'],
+    projectSlugs: [
+      'small-office-network',
+      'business-hq-branch-network',
+      'enterprise-campus-wan-capstone',
+      'healthcare-clinic-secure-network',
+      'multi-branch-retail-gre-eigrp',
+      'ipv6-dual-stack-enterprise-migration',
+      'hospitality-hotel-wifi-vlan-network',
+    ],
     domains: [
       {
         id: 'ccna-d1',
@@ -191,7 +199,12 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
     summary: 'Complete vendor-neutral Network+ N10-009 checklist across cloud, media, operations, security, and diagnostics.',
     blueprintNote: 'Unofficial vendor-neutral study tracker aligned to CompTIA Network+ N10-009 functional networking domains.',
     practiceHubPath: '/practice/network-plus/',
-    projectSlugs: ['school-computer-lab-network', 'business-hq-branch-network'],
+    projectSlugs: [
+      'school-computer-lab-network',
+      'business-hq-branch-network',
+      'multi-branch-retail-gre-eigrp',
+      'hospitality-hotel-wifi-vlan-network',
+    ],
     domains: [
       {
         id: 'np-d1',

@@ -1,0 +1,111 @@
+Current configuration : 1440 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Edge-R3
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524TEN1-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.90.13.2 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:13::2/64
+ ipv6 ospf network point-to-point
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1
+ ip address 10.90.23.2 255.255.255.252
+ ip ospf cost 20
+ duplex auto
+ speed auto
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:23::2/64
+ ipv6 ospf network point-to-point
+ ipv6 ospf cost 20
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/2
+ ip address 10.90.50.1 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:50::1/64
+ ipv6 ospf 1 area 0
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/2
+ network 10.90.13.0 0.0.0.3 area 0
+ network 10.90.23.0 0.0.0.3 area 0
+ network 10.90.50.0 0.0.0.255 area 0
+!
+ipv6 router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/2
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

@@ -76,6 +76,10 @@ describe('canonical ingestion (real repository)', () => {
     expect(repo.projects.map((p) => p.route)).toEqual([
       '/projects/business-hq-branch-network/',
       '/projects/enterprise-campus-wan-capstone/',
+      '/projects/healthcare-clinic-secure-network/',
+      '/projects/hospitality-hotel-wifi-vlan-network/',
+      '/projects/ipv6-dual-stack-enterprise-migration/',
+      '/projects/multi-branch-retail-gre-eigrp/',
       '/projects/networking-1-small-network/',
       '/projects/school-computer-lab-network/',
       '/projects/secure-home-small-office-network/',

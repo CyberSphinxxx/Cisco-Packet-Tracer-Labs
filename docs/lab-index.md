@@ -143,6 +143,10 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PRJ-SCHOOL: School Computer Lab Multi-VLAN Network](../projects/school-computer-lab-network/README.md) — LACP EtherChannel (`Po1(SU)`), Catalyst 3560 SVI routing, centralized `ip helper-address` DHCP, and Exam portal HTTP/DNS services (`reviewed`, `intermediate`).
 - [PRJ-BRANCH: Business HQ-to-Branch Routed WAN & NAT](../projects/business-hq-branch-network/README.md) — HQ-to-Branch GRE `Tunnel0` OSPFv2 overlay paired with local dual-site PAT overload across an ISP core (`reviewed`, `advanced`).
 - [PRJ-CAMPUS: Enterprise Campus & WAN Core Network](../projects/enterprise-campus-wan-capstone/README.md) — HSRPv2 Active/Standby gateway redundancy with WAN tracking, OSPFv2 Area 0 default-route injection, edge BPDU Guard, and perimeter PAT (`reviewed`, `advanced`).
+- [PRJ-CLINIC: Healthcare Clinic Secure Multi-VLAN Network](../projects/healthcare-clinic-secure-network/README.md) — Clinical/Admin/Guest/IoT VLAN segmentation, Router-on-a-Stick DHCP pools, least-privilege ACLs, SSHv2 hardening, and NAT/PAT egress (`reviewed`, `intermediate`).
+- [PRJ-RETAIL: Multi-Branch Retail GRE Tunnel & EIGRP Network](../projects/multi-branch-retail-gre-eigrp/README.md) — Hub-and-spoke GRE tunnels (`Tunnel0`, `Tunnel1`), EIGRP AS `100` routing, store POS DHCP pools, and centralized Syslog/NTP (`reviewed`, `advanced`).
+- [PRJ-DUALSTACK: IPv6 Dual-Stack Enterprise Migration](../projects/ipv6-dual-stack-enterprise-migration/README.md) — Simultaneous Area 0 OSPFv2 + OSPFv3 routing, HSRP Group 10 gateway failover, and IPv6 SLAAC + Stateless DHCPv6 (`reviewed`, `advanced`).
+- [PRJ-HOTEL: Hospitality Multi-Floor Wi-Fi, LACP & Multilayer SVI Network](../projects/hospitality-hotel-wifi-vlan-network/README.md) — Catalyst 3560 SVI routing, LACP `Po1(SU)` EtherChannel, multi-floor Wi-Fi channel planning, DHCP relay, Guest ACL isolation, and PAT (`reviewed`, `intermediate`).
 
 ---
 

@@ -44,3 +44,5 @@ Scale IPv6 to dynamic link-state routing and enterprise branch operations.
    *Lab:* Configure `ipv6 router ospf`, dotted-decimal 32-bit Router IDs, and interface-level Area 0 activation (`ipv6 ospf 1 area 0`).
 8. **[PTL-0054: Dual-Stack IPv4 and IPv6 Branch Network](../labs/routing/dual-stack-ipv4-and-ipv6-branch-network/README.md)**
    *Lab:* Operate simultaneous IPv4 and IPv6 branch transit routing and isolate next-hop faults cleanly.
+9. **[PRJ-DUALSTACK: IPv6 Dual-Stack Enterprise Migration Capstone](../projects/ipv6-dual-stack-enterprise-migration/README.md)**
+   *Capstone:* Pair OSPFv3 IPv6 routing, SLAAC + Stateless DHCPv6, and parallel IPv4 OSPFv2 + HSRP gateway redundancy.
