@@ -34,8 +34,8 @@ describe('tool SEO content coverage & quality', () => {
   const practiceRepo = getPracticeRepository();
   const publishedSlugs = new Set(practiceRepo.catalog.sets.map((s) => s.slug));
 
-  it('covers all 48 implemented tools with unique titles, descriptions, and valid practice links', () => {
-    expect(IMPLEMENTED_TOOLS).toHaveLength(48);
+  it('covers all 51 implemented tools with unique titles, descriptions, and valid practice links', () => {
+    expect(IMPLEMENTED_TOOLS).toHaveLength(51);
     const titles = new Set<string>();
     const descs = new Set<string>();
 
@@ -61,7 +61,7 @@ describe('tool SEO content coverage & quality', () => {
         expect(publishedSlugs.has(pSlug), `${tool.slug} references unknown practice slug ${pSlug}`).toBe(true);
       }
     }
-    expect(Object.keys(TOOL_SEO_CONTENT)).toHaveLength(48);
+    expect(Object.keys(TOOL_SEO_CONTENT)).toHaveLength(51);
   });
 
   it('mathematically cross-checks worked examples against actual tool engines', () => {

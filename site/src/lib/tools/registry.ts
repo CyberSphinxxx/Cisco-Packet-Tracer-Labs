@@ -1001,6 +1001,63 @@ export const ALL_TOOLS: ToolDefinition[] = [
     icon: 'practice',
     implemented: true,
   },
+  {
+    id: 'T49',
+    slug: 'stp-topology-simulator',
+    name: 'STP topology simulator',
+    shortDescription: 'Simulate multi-switch IEEE 802.1D / RSTP Root Bridge elections, Root Path Costs, and Root/Designated/Blocked ports.',
+    category: 'cisco',
+    mode: 'calculator',
+    keywords: ['stp simulator', 'rstp', 'root bridge', 'blocked port', 'path cost', 'pvst', 'switching'],
+    relatedLabIds: ['PTL-0006', 'PTL-0046', 'PTL-0079', 'PTL-0081'],
+    howItWorks: [
+      'Elects the lowest effective Bridge ID (Priority + VLAN Extended System ID, tie-broken by lowest MAC address).',
+      'Runs shortest-cost path resolution across inter-switch links to classify Root, Designated, and Alternate/Blocked ports.',
+    ],
+    sources: [
+      { label: 'IEEE 802.1Q / 802.1w Rapid Spanning Tree', href: 'https://standards.ieee.org/' },
+    ],
+    icon: 'route',
+    implemented: true,
+  },
+  {
+    id: 'T50',
+    slug: 'ios-config-fault-linter',
+    name: 'Cisco IOS config fault linter',
+    shortDescription: 'Inspect pasted IOS running-configs locally to catch shutdown ports, missing ipv6 unicast-routing, NAT asymmetry, and mask bugs.',
+    category: 'cisco',
+    mode: 'calculator',
+    keywords: ['ios linter', 'config checker', 'running-config', 'troubleshooting', 'wildcard', 'nat', 'ipv6'],
+    relatedLabIds: ['PTL-0055', 'PTL-0096', 'PTL-0098', 'PTL-0100'],
+    howItWorks: [
+      'Parses interface, DHCP, NAT, ACL, VTY, and OSPF blocks client-side with zero network transmission.',
+      'Flags high-frequency lab outages alongside copyable Cisco IOS remediation snippets.',
+    ],
+    sources: [
+      { label: 'Cisco IOS Troubleshooting Overview', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+    ],
+    icon: 'acl',
+    implemented: true,
+  },
+  {
+    id: 'T51',
+    slug: 'visual-subnet-tree-splitter',
+    name: 'Visual subnet tree splitter',
+    shortDescription: 'Interactively split IPv4 CIDR blocks in half (/(p+1)) or join siblings with custom labels and Markdown export.',
+    category: 'ipv4',
+    mode: 'planner',
+    keywords: ['subnet splitter', 'cidr tree', 'vlsm tree', 'subnetting', 'ipv4 planner'],
+    relatedLabIds: ['PTL-0002', 'PTL-0005', 'PTL-0015', 'PTL-0047'],
+    howItWorks: [
+      'Maintains a binary CIDR prefix tree guaranteeing non-overlapping allocations on every split or sibling join.',
+      'Computes network, usable range, broadcast, mask, and host totals per leaf and exports a Markdown addressing table.',
+    ],
+    sources: [
+      { label: 'RFC 4632 — Classless Inter-domain Routing (CIDR)', href: 'https://www.rfc-editor.org/info/rfc4632/' },
+    ],
+    icon: 'vlsm',
+    implemented: true,
+  },
 ];
 
 export const IMPLEMENTED_TOOLS: ToolDefinition[] = ALL_TOOLS.filter((t) => t.implemented);

@@ -40,6 +40,9 @@ const SLUG_OVERRIDES: Record<string, () => Promise<ToolMounter>> = {
   'ipv6-addressing-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
   'route-lookup-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
   'ios-cli-command-practice': async () => (await import('./hardening-practice-tools')).mountHardeningPracticeTool,
+  'stp-topology-simulator': async () => (await import('./phase17-ui-tools')).mountPhase17Tool,
+  'ios-config-fault-linter': async () => (await import('./phase17-ui-tools')).mountPhase17Tool,
+  'visual-subnet-tree-splitter': async () => (await import('./phase17-ui-tools')).mountPhase17Tool,
 };
 
 let mountSeq = 0;

@@ -25,6 +25,7 @@ import {
   markStale,
   renderKvGrid,
 } from './ui-helpers';
+import { attachShareButton, readShareParam } from './share-preset';
 
 export function mountCiscoTool(root: HTMLElement, slug: string): void {
   switch (slug) {
@@ -134,7 +135,7 @@ function mountT15Acl(root: HTMLElement): void {
   form.noValidate = true;
 
   const topRow = el('div', 'tool-field-row');
-  const nameF = mkInputField('t15-name', 'ACL name', 'WEB_FILTER', 'WEB_FILTER');
+  const nameF = mkInputField('t15-name', 'ACL name', readShareParam('name') ?? 'WEB_FILTER', 'WEB_FILTER');
   const typeF = el('div', 'tool-field');
   const typeL = el('label', undefined, 'ACL type');
   typeL.htmlFor = 't15-type';
@@ -145,6 +146,7 @@ function mountT15Acl(root: HTMLElement): void {
   const oStd = el('option', undefined, 'Standard IPv4 (source only)');
   oStd.value = 'standard';
   typeSel.append(oExt, oStd);
+  if (readShareParam('type') === 'standard') typeSel.value = 'standard';
   typeF.append(typeL, typeSel);
   topRow.append(nameF.wrap, typeF);
 
@@ -345,6 +347,7 @@ function mountT15Acl(root: HTMLElement): void {
   const resetBtn = el('button', 'btn tool-btn-sm', 'Reset');
   resetBtn.type = 'button';
   actions.append(genBtn, resetBtn);
+  attachShareButton(actions, () => ({ name: nameF.inp.value, type: typeSel.value }), statusLine);
 
   form.append(topRow, rulesWrap, addBtn, appRow, actions);
   inPanel.appendChild(form);

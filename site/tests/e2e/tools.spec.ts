@@ -39,7 +39,7 @@ const TOOL_SLUGS = [
 const SCREENSHOT_DIR = process.env.TOOL_SCREENSHOT_DIR || '';
 
 test.describe('Tools hub and navigation integration', () => {
-  test('reachable from header, homepage, and footer; lists all 48 tools and filters accurately', async ({ page, request }, info) => {
+  test('reachable from header, homepage, and footer; lists all 51 tools and filters accurately', async ({ page, request }, info) => {
     await page.goto('/');
     if (info.project.name === 'mobile') {
       await page.locator('.menu-toggle').click();
@@ -49,12 +49,12 @@ test.describe('Tools hub and navigation integration', () => {
       await expect(page.locator('#site-nav a', { hasText: 'Tools' })).toBeVisible();
     }
 
-    await expect(page.locator('.tools-invitation a', { hasText: 'View all 48 tools' })).toBeVisible();
+    await expect(page.locator('.tools-invitation a', { hasText: 'View all 51 tools' })).toBeVisible();
     await expect(page.locator('.site-footer a', { hasText: 'Networking tools' })).toBeVisible();
 
     await page.goto('/tools/');
     const cards = page.locator('[data-tools-group] [data-tool-card]');
-    await expect(cards).toHaveCount(48);
+    await expect(cards).toHaveCount(51);
 
     // Search + category filter composition
     await page.locator('[data-tools-chip="ipv6"]').click();
@@ -66,7 +66,7 @@ test.describe('Tools hub and navigation integration', () => {
     await page.locator('[data-tools-search]').fill('zzzznotfound');
     await expect(page.locator('[data-tools-empty]')).toBeVisible();
     await page.locator('[data-tools-empty-reset]').click();
-    await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(48);
+    await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(51);
 
     for (const slug of TOOL_SLUGS) {
       const res = await request.get(`/tools/${slug}/`);
@@ -202,6 +202,24 @@ test.describe('Deep interactive tool checks', () => {
     await expect(page.locator('[data-tool-workspace]')).toContainText('Score: 0 / 1');
     await page.getByRole('button', { name: 'Enable timer (off)' }).click();
     await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  });
+
+  test('T49 STP simulator, T50 IOS config linter, T51 subnet tree splitter, and shareable URL preset', async ({ page }) => {
+    await page.goto('/tools/ipv4-subnet-calculator/?net=10.10.20.5/28');
+    await expect(page.locator('#t01-address')).toHaveValue('10.10.20.5/28');
+    await expect(page.locator('[data-tool-workspace]')).toContainText('10.10.20.0/28');
+
+    await page.goto('/tools/stp-topology-simulator/');
+    await expect(page.locator('[data-tool-workspace]')).toContainText('SW1-Core');
+    await expect(page.locator('[data-tool-workspace]')).toContainText('Alternate');
+
+    await page.goto('/tools/ios-config-fault-linter/');
+    await expect(page.locator('[data-tool-workspace]')).toContainText('ipv6 unicast-routing');
+
+    await page.goto('/tools/visual-subnet-tree-splitter/');
+    await expect(page.locator('[data-tool-workspace]')).toContainText('192.168.10.0/25');
+    await page.getByRole('button', { name: 'Split' }).first().click();
+    await expect(page.locator('[data-tool-workspace]')).toContainText('192.168.10.0/26');
   });
 });
 

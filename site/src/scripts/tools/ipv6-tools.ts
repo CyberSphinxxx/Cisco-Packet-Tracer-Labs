@@ -17,6 +17,7 @@ import {
   renderKvGrid,
   setFieldError,
 } from './ui-helpers';
+import { attachShareButton, readShareParam } from './share-preset';
 
 export function mountIpv6Tool(root: HTMLElement, slug: string): void {
   switch (slug) {
@@ -93,8 +94,9 @@ function mountT11Ipv6Cidr(root: HTMLElement): void {
   const form = el('form', 'tool-form');
   form.noValidate = true;
 
-  const addr = makeField('t11-addr', 'IPv6 address / prefix', '2001:db8:abcd:1234::1/64', '2001:db8:abcd:1234::1/64', 'address');
-  const pref = makeField('t11-pref', 'Optional prefix override (0–128)', '', '64', 'prefix', 'Leave blank if included after / above.');
+  const addr = makeField('t11-addr', 'IPv6 address / prefix', readShareParam('addr') ?? '2001:db8:abcd:1234::1/64', '2001:db8:abcd:1234::1/64', 'address');
+  const pref = makeField('t11-pref', 'Optional prefix override (0–128)', readShareParam('prefix') ?? '', '64', 'prefix', 'Leave blank if included after / above.');
+  attachShareButton(outActions, () => ({ addr: addr.input.value, prefix: pref.input.value }), statusLine);
 
   const actions = el('div', 'tool-actions');
   const calcBtn = el('button', 'btn btn-primary', 'Calculate');

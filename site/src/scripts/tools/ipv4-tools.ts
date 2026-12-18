@@ -32,6 +32,7 @@ import {
   renderKvGrid,
   setFieldError,
 } from './ui-helpers';
+import { attachShareButton, readShareParam } from './share-preset';
 
 let dualStackParserOverride: CidrParser | null = null;
 export function registerDualStackCidrParser(parser: CidrParser): void {
@@ -136,17 +137,19 @@ function mountT01SubnetCalculator(root: HTMLElement): void {
 
   const addr = makeField('t01-address', 'IPv4 address or CIDR', {
     mono: true,
-    value: '192.168.1.130/26',
+    value: readShareParam('net') ?? '192.168.1.130/26',
     placeholder: '192.168.1.130/26',
     help: 'Include /prefix or enter a separate prefix/mask below.',
     errorName: 'address',
   });
   const mask = makeField('t01-mask', 'Optional prefix or subnet mask', {
     mono: true,
+    value: readShareParam('mask') ?? '',
     placeholder: '/26 or 255.255.255.192',
     help: 'Leave blank when using slash notation above.',
     errorName: 'mask',
   });
+  attachShareButton(outActions, () => ({ net: addr.input.value, mask: mask.input.value }), statusLine);
 
   const prefixField = el('div', 'tool-field');
   const prefixLabel = el('label', undefined, 'Quick prefix length (/0–/32)');
@@ -636,10 +639,13 @@ function mountT06MaskWildcard(root: HTMLElement): void {
 
   const val = makeField('t06-val', 'Value', {
     mono: true,
-    value: '/27',
+    value: readShareParam('val') ?? '/27',
     placeholder: '/27',
     errorName: 'value',
   });
+  const sMode = readShareParam('mode');
+  if (sMode === 'prefix' || sMode === 'mask' || sMode === 'wildcard') modeSel.value = sMode;
+  attachShareButton(outActions, () => ({ val: val.input.value, mode: modeSel.value }), statusLine);
 
   const actions = el('div', 'tool-actions');
   const calcBtn = el('button', 'btn btn-primary', 'Calculate');
@@ -724,7 +730,7 @@ function mountT04Flsm(root: HTMLElement): void {
 
   const parent = makeField('t04-parent', 'Parent network (CIDR)', {
     mono: true,
-    value: '192.168.1.0/24',
+    value: readShareParam('net') ?? '192.168.1.0/24',
     placeholder: '192.168.1.0/24',
     errorName: 'parent',
   });
@@ -747,16 +753,17 @@ function mountT04Flsm(root: HTMLElement): void {
 
   const subnets = makeField('t04-subnets', 'Requested subnets', {
     mono: true,
-    value: '4',
+    value: readShareParam('subnets') ?? '4',
     placeholder: '4',
     errorName: 'subnets',
   });
   const hosts = makeField('t04-hosts', 'Minimum usable hosts per subnet', {
     mono: true,
-    value: '30',
+    value: readShareParam('hosts') ?? '30',
     placeholder: '30',
     errorName: 'hosts',
   });
+  attachShareButton(outActions, () => ({ net: parent.input.value, subnets: subnets.input.value, hosts: hosts.input.value }), statusLine);
 
   const p2pLabel = el('label', 'tool-check');
   const p2pCheck = el('input');
@@ -968,10 +975,11 @@ function mountT05Vlsm(root: HTMLElement): void {
 
   const parent = makeField('t05-parent', 'Parent network (CIDR)', {
     mono: true,
-    value: '192.168.1.0/24',
+    value: readShareParam('net') ?? '192.168.1.0/24',
     placeholder: '192.168.1.0/24',
     errorName: 'parent',
   });
+  attachShareButton(outActions, () => ({ net: parent.input.value }), statusLine);
 
   const rowsWrap = el('div', 'tool-rows');
   rowsWrap.setAttribute('aria-label', 'Subnet requirements');
