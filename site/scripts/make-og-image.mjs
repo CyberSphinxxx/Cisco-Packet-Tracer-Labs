@@ -115,7 +115,7 @@ const cards = [
   {
     outPath: path.join(ogDir, 'projects.png'),
     kicker: 'MULTI-DEVICE TOPOLOGIES',
-    title: 'Packet Tracer Capstone Projects',
+    title: '10 Packet Tracer Capstone Projects',
     chip: 'Starter + Completed .pkt · Configs · Verification',
     note: 'End-to-end multi-device network designs tested in Cisco Packet Tracer with starter files.',
   },

@@ -218,7 +218,7 @@ test.describe('Deep interactive tool checks', () => {
 
     await page.goto('/tools/visual-subnet-tree-splitter/');
     await expect(page.locator('[data-tool-workspace]')).toContainText('192.168.10.0/25');
-    await page.getByRole('button', { name: 'Split' }).first().click();
+    await page.getByRole('button', { name: 'Split', exact: true }).first().click();
     await expect(page.locator('[data-tool-workspace]')).toContainText('192.168.10.0/26');
   });
 });
