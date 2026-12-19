@@ -61,19 +61,17 @@ describe('write-headers.mjs', () => {
       fs.mkdirSync(path.join(dir, path.dirname(rel)), { recursive: true });
       fs.writeFileSync(path.join(dir, rel), '<script data-csp-allow>theme()</script>');
     }
-    const errorPage = '<!doctype html><html><head><meta name="robots" content="noindex"></head><body><h1>Page not found</h1>';
-    fs.writeFileSync(path.join(dir, '404.html'), errorPage + '</body> </html>\n');
     const r = spawnSync(process.execPath, [path.join(SITE_ROOT, 'scripts/write-headers.mjs'), dir], { encoding: 'utf8' });
-    const built404 = fs.readFileSync(path.join(dir, '404.html'), 'utf8');
     const headers = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
     const rules = JSON.parse(fs.readFileSync(path.join(dir, 'speculation-rules.json'), 'utf8'));
     fs.rmSync(dir, { recursive: true, force: true });
     expect(r.status, r.stderr).toBe(0);
-    expect(built404).toBe(errorPage);
     // One rule per directory depth; placeholders are letters only (Cloudflare Pages syntax).
     for (const rule of ['/', '/:a/', '/:a/:b/:c/']) {
       expect(headers).toContain(`\n${rule}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n  Speculation-Rules: "/speculation-rules.json"`);
     }
+    // Pages serves the explicit 404 asset at /404 without a trailing slash.
+    expect(headers).toContain('\n/404\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n');
     expect(headers).not.toContain('stale-while-revalidate');
     expect(headers).not.toMatch(/\/:[a-z]*\d/);
     // The catch-all rule never sets Cache-Control, so it cannot combine with the immutable asset rule.

@@ -46,6 +46,7 @@ const checks = [
   { path: '/labs/', expectStatus: 200, expectIndexable: true },
   { path: '/topics/subnetting/', expectStatus: 200, expectIndexable: true },
   { path: '/references/ipv4-subnet-mask-cheat-sheet/', expectStatus: 200, expectIndexable: true },
+  { path: '/404', expectStatus: 200, expectIndexable: false },
   { path: '/nonexistent-seo-smoke-404/', expectStatus: 404, expectIndexable: false },
 ];
 
