@@ -329,6 +329,10 @@
   min-width: 0;
 }
 
+[data-tool-workspace] .tool-panel p {
+  overflow-wrap: anywhere;
+}
+
 .tool-panel h2 {
   font-size: var(--fs-lg);
   margin-bottom: var(--sp-3);

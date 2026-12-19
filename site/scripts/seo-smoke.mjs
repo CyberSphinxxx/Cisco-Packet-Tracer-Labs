@@ -23,7 +23,11 @@ async function checkUrl(url, opts = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { redirect: opts.redirect ?? 'manual', signal: ctrl.signal });
+    const res = await fetch(url, {
+      redirect: opts.redirect ?? 'manual',
+      signal: ctrl.signal,
+      headers: { Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' },
+    });
     const body = await res.text();
     return { ok: true, status: res.status, headers: res.headers, body };
   } catch (err) {
@@ -56,6 +60,12 @@ for (const c of checks) {
   if (r.status !== c.expectStatus) {
     failures.push(`${target}: expected HTTP ${c.expectStatus}, got ${r.status}`);
     continue;
+  }
+  if (!/\bno-transform\b/i.test(r.headers.get('cache-control') ?? '')) {
+    failures.push(`${target}: missing no-transform on HTML`);
+  }
+  if (/<script\b[^>]*(?:static\.cloudflareinsights\.com\/beacon|data-cf-beacon)/i.test(r.body)) {
+    failures.push(`${target}: Cloudflare analytics beacon present`);
   }
   const robots = /<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i.exec(r.body)?.[1] ?? '';
   const canonical = /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i.exec(r.body)?.[1] ?? null;

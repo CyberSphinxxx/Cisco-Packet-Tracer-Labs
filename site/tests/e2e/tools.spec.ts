@@ -215,8 +215,17 @@ test.describe('Deep interactive tool checks', () => {
 
     await page.goto('/tools/ios-config-fault-linter/');
     await expect(page.locator('[data-tool-workspace]')).toContainText('ipv6 unicast-routing');
+    await page.getByRole('button', { name: 'Load faulty sample' }).click();
+    const totals = '5 errors, 4 warnings, 0 notices';
+    await expect(page.locator('[data-tool-workspace]')).toContainText(totals);
+    const example = page.locator('.tool-worked-card');
+    await expect(example).toContainText(totals);
+    await expect(example).toContainText('0.0.0.255');
+    await expect(example).toContainText('0.0.0.3');
+    await expect(example).not.toContainText('`');
 
     await page.goto('/tools/visual-subnet-tree-splitter/');
+    await expect(page.locator('.tool-worked-card')).not.toContainText('`');
     await expect(page.locator('[data-tool-workspace]')).toContainText('192.168.10.0/25');
     await page.getByRole('button', { name: 'Split', exact: true }).first().click();
     await expect(page.locator('[data-tool-workspace]')).toContainText('192.168.10.0/26');

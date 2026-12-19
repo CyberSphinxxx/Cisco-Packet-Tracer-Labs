@@ -132,6 +132,34 @@ test.describe('small touch screens', () => {
     }
   });
 
+  test('long generated IPv6 prompts and feedback fit without horizontal scrolling', async ({ page }) => {
+    // Pick a full address, then an expansion question, without a random test outcome.
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await page.goto('/tools/ipv6-addressing-practice/');
+    const tool = page.locator('[data-tool-workspace]');
+    const prompt = tool.locator('.tool-practice-prompt');
+    await expect(prompt).toContainText('Compress 2001:0db8:');
+    await expectPhoneFit(page, 320);
+    await page.evaluate(() => { Math.random = () => 0.3; });
+    await tool.getByRole('button', { name: 'New prompt' }).tap();
+    await expect(prompt).toContainText('Expand ');
+    await tool.getByRole('button', { name: 'Hint' }).tap();
+    await expectPhoneFit(page, 320);
+    await tool.getByRole('button', { name: 'Check', exact: true }).tap();
+    await expect(tool).toContainText('Expanded 128-bit form');
+    await expectPhoneFit(page, 320);
+  });
+
+  test('populated search results and long status text wrap on phones', async ({ page }) => {
+    for (const query of ['IPv6', 'network automation', '2001:0db8:0000:0000:0000:0000:0000:0001']) {
+      await page.goto('/search/?q=' + encodeURIComponent(query));
+      const search = page.locator('.search-page');
+      await expect(search.locator('[data-search-status]')).toContainText(query, { timeout: 15_000 });
+      if (!query.includes(':')) await expect(search.locator('.search-result-excerpt').first()).toBeVisible();
+      await expectPhoneFit(page, 320);
+    }
+  });
+
   test('annotated output preserves the EIGRP address and changes the explanation on tap', async ({ page }) => {
     await page.goto('/commands/show-ip-eigrp-neighbors/');
     const terminal = page.locator('.cmd-terminal');

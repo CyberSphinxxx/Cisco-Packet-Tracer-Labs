@@ -121,13 +121,15 @@ const depths = new Set(
     .filter((f) => f.endsWith(`${path.sep}index.html`))
     .map((f) => path.relative(dist, path.dirname(f)).split(path.sep).filter(Boolean).length),
 );
+// Opt HTML out of edge rewrites, including the Cloudflare analytics beacon.
+// Keep revalidation and the strict script policy even when analytics is off.
+const htmlCache = 'public, max-age=0, must-revalidate, no-transform';
 const htmlRules = [...depths]
   .sort((a, b) => a - b)
   .map((d) => {
     const pathRule = `${base}${Array.from({ length: d }, (_, i) => `:${String.fromCharCode(97 + i)}/`).join('')}`;
-    return navMode === 'native'
-      ? `${pathRule}\n  Cache-Control: public, max-age=0, must-revalidate\n  Speculation-Rules: "${base}speculation-rules.json"`
-      : `${pathRule}\n  Cache-Control: public, max-age=0, must-revalidate`;
+    const speculation = navMode === 'native' ? `\n  Speculation-Rules: "${base}speculation-rules.json"` : '';
+    return `${pathRule}\n  Cache-Control: ${htmlCache}${speculation}`;
   })
   .join('\n\n');
 

@@ -22,6 +22,7 @@ const { idPrefix, autofocus = false } = Astro.props;
   }
   .search-ui input::placeholder { color: var(--muted); }
   .search-ui input:focus-visible { border-color: var(--focus); outline-offset: 1px; }
+  [data-search-results], [data-search-status] { overflow-wrap: anywhere; }
   .search-status { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
   .search-results { list-style: none; margin: var(--sp-3) 0 0; padding: 0; }
   /* Reserve room on the search page so results arriving do not push the footer (CLS). */

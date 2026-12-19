@@ -56,18 +56,20 @@ export const PHASE17_TOOL_SEO: Record<string, ToolSeoContent> = {
       'Copy the generated fix CLI block, test it inside your lab topology, and verify with `show` commands.',
     ],
     workedExample: {
-      scenario: 'Diagnose why Edge-R1 fails SLAAC routing, NAT overload, and OSPF peering.',
+      scenario: 'Load the faulty Edge-R1 sample. Identify the five errors before investigating the four warnings.',
       inputs: [
-        { label: 'Gi0/0', value: 'IP + IPv6 assigned, but `shutdown` present and `ip nat inside` omitted' },
-        { label: 'OSPF', value: '`passive-interface default` with subnet mask `255.255.255.252` in `network` command' },
+        { label: 'Gi0/0', value: 'IPv4 and IPv6 configured, interface shut down, missing NAT inside role' },
+        { label: 'ACL 1', value: 'access-list 1 permit 192.168.10.0 255.255.255.0' },
+        { label: 'OSPF', value: 'network 203.0.113.0 255.255.255.252 area 0' },
       ],
       steps: [
-        'Linter flags Gi0/0 administratively shutdown and flags missing `ip nat inside` alongside `ip nat outside`.',
-        'Linter catches missing global `ipv6 unicast-routing` and inverted subnet mask (`255.255.255.252`) inside `router ospf 1` and ACL 1.',
+        'Under `GigabitEthernet0/0`, use `no shutdown` and `ip nat inside`. The WAN interface already has `ip nat outside`. Enable `ipv6 unicast-routing` globally.',
+        'Replace the subnet masks with wildcards. ACL 1 needs `0.0.0.255` for 192.168.10.0/24. The OSPF network statement needs `0.0.0.3` for 203.0.113.0/30.',
+        'Review the warnings separately. With `passive-interface default`, enable Hellos only on an interface where a neighbor is intended. Check `show ip ospf neighbor` in the lab.',
       ],
       expectedOutputs: [
-        { label: 'Errors Detected', value: '4 blocking configuration faults identified cleanly' },
-        { label: 'Fix Action', value: 'Enable `no shutdown`, `ipv6 unicast-routing`, `ip nat inside`, and inverse wildcards' },
+        { label: 'Faulty sample', value: '5 errors, 4 warnings, 0 notices' },
+        { label: 'Five errors', value: 'Two incorrect wildcards, one disabled interface, missing IPv6 routing and a missing NAT inside role' },
       ],
     },
     assumptionsAndEdgeCases: [
@@ -99,7 +101,7 @@ export const PHASE17_TOOL_SEO: Record<string, ToolSeoContent> = {
       scenario: 'Carve `192.168.10.0/24` into one `/25` staff LAN (`126` hosts) and two `/26` subnets (`62` hosts each).',
       inputs: [
         { label: 'Parent CIDR', value: '192.168.10.0/24' },
-        { label: 'Splits', value: 'Split `/24` -> two `/25`, then split second `/25` -> two `/26`' },
+        { label: 'Splits', value: 'Split the /24 into two /25s, then split the second /25 into two /26s' },
       ],
       steps: [
         'First split yields `192.168.10.0/25` (`.1–.126`) and `192.168.10.128/25`.',
