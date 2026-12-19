@@ -713,6 +713,12 @@ html.js [data-session-root] {
   margin-bottom: var(--sp-3);
 }
 
+.prac-card p,
+.prac-q-title,
+.prac-review-prompt {
+  overflow-wrap: anywhere;
+}
+
 .prac-q-title {
   font-stretch: normal;
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);

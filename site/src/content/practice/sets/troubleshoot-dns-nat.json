@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-dns-nat",
   "slug": "troubleshoot-dns-nat",
@@ -92,7 +92,7 @@
         },
         {
           "id": "a",
-          "text": "ACL 1 omits 10.20.0.0/24 so its traffic is never translated by PAT"
+          "text": "ACL 1 omits 10.20.0.0/24 from PAT"
         },
         {
           "id": "d",
@@ -160,7 +160,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The Inside Local (10.30.0.80) and Inside Global (203.0.113.12) arguments are reversed"
+          "text": "Inside local and global are reversed"
         },
         {
           "id": "b",

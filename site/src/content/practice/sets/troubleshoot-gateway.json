@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-gateway",
   "slug": "troubleshoot-gateway",
@@ -79,7 +79,7 @@
       "options": [
         {
           "id": "a",
-          "text": "With /27 (255.255.255.224), PC-1 (.35) and gateway R1 (.1) are in different subnets"
+          "text": ".35 and .1 occupy different /27s"
         },
         {
           "id": "b",
@@ -123,7 +123,7 @@
         },
         {
           "id": "a",
-          "text": "Both .35 and .40 lie inside 192.168.50.32/27, so traffic stays local via ARP without R1"
+          "text": "Both addresses share 192.168.50.32/27"
         },
         {
           "id": "c",
@@ -174,7 +174,7 @@
         },
         {
           "id": "a",
-          "text": "PC-2 cannot resolve an ARP entry for 192.168.50.65 on the local /26 subnet and drops the packet"
+          "text": "The host cannot resolve .65 locally"
         },
         {
           "id": "b",
@@ -218,7 +218,7 @@
         },
         {
           "id": "a",
-          "text": "Verify gateway MAC in 'arp -a' and run 'ping 10.10.20.10' / 'tracert 10.10.20.10'"
+          "text": "Check ARP, ping and trace to 10.10.20.10"
         }
       ],
       "answer": {

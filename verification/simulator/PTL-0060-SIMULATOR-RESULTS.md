@@ -22,8 +22,8 @@ Inter-VLAN user & mail/DNS server architecture verified in PT 9.0.1.
 
 | ID | Device / Command | Actual Output / Observation | Expected | Result |
 |---|---|---|---|---|
-| POS-01 | `Alice-PC> ping 172.16.20.50` | ping 172.16.20.50 /  / Pinging 172.16.20.50 with 32 bytes of data: /  / Request timed out. / Reply from 172.16.20.50: bytes=32 time<1ms TTL=127 / Reply from 172.16.20.50: bytes=32  | 4/4 replies to Mail-DNS-Srv | PASS |
-| POS-02 | `Alice-PC> nslookup mail.corp.local` | nslookup mail.corp.local /  / Server: [172.16.20.50] / Address:  172.16.20.50 /  / Non-authoritative answer: / Name:   mail.corp.local / Address:   172.16.20.50 /             / C | Resolves to 172.16.20.50 | PASS |
+| POS-01 | `Alice-PC> ping 172.16.20.50` | Retest on 2026-12-18 · 3/4 → 4/4 replies on successive runs | 4/4 replies to Mail-DNS-Srv | PASS on repeat |
+| POS-02 | `Alice-PC> nslookup mail.corp.local` | Retest on 2026-12-18 · `mail.corp.local` returned `172.16.20.50` after 1 DNS timeout | Resolves to 172.16.20.50 | PASS |
 | POS-03 | `Mail-DNS-Srv IPC Email/DNS check` | DNS=true DB=2 SMTP=true/corp.local POP3=true ACCTS=alice:Cisco123,bob:Cisco123 | DNS, SMTP (corp.local), POP3 & accounts active | PASS |
 
 ## Negative / Fault Tests and Recovery (`starter.pkt`)
@@ -41,3 +41,85 @@ Inter-VLAN user & mail/DNS server architecture verified in PT 9.0.1.
 ## Limits and Unsupported Features
 
 Simulated in Cisco Packet Tracer 9.0.1; Server-PT Email daemon handles SMTP/POP3 mailboxes via domain/user setup without standalone external DNS MX record syntax in Packet Tracer Server DNS.
+
+## POS-01 · Repeated reachability check
+
+The original truncated excerpt did not establish four replies. It is retained here for comparison.
+
+```text
+ping 172.16.20.50 /  / Pinging 172.16.20.50 with 32 bytes of data: /  / Request timed out. / Reply from 172.16.20.50: bytes=32 time<1ms TTL=127 / Reply from 172.16.20.50: bytes=32
+```
+
+Cisco Packet Tracer 9.0.1 · 2026-12-18T10:08:08+00:00 · `Alice-PC` · completed activity SHA-256 `5bc2bba5ddd2bb2ca9ef84f68e823bb6ad422d21a7ebddfb0616fc0a98acab6c`.
+
+The retest used a byte-identical working copy. Simulation time was advanced before testing and between attempts. The pass applies to the final attempt only. The packet summaries do not establish the cause of any earlier loss.
+
+### Attempt 1
+
+```text
+ping 172.16.20.50
+
+Pinging 172.16.20.50 with 32 bytes of data:
+
+Request timed out.
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+
+Ping statistics for 172.16.20.50:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+### Attempt 2
+
+```text
+ping 172.16.20.50
+
+Pinging 172.16.20.50 with 32 bytes of data:
+
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.50: bytes=32 time<1ms TTL=127
+
+Ping statistics for 172.16.20.50:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+## POS-02 · DNS lookup retest
+
+Packet Tracer 9.0.1 on Alice-PC, started 2026-12-18T10:34:39+00:00. The completed file matched the SHA-256 above.
+
+Previous excerpt for comparison, superseded by the capture below.
+
+```text
+nslookup mail.corp.local /  / Server: [172.16.20.50] / Address:  172.16.20.50 /  / Non-authoritative answer: / Name:   mail.corp.local / Address:   172.16.20.50 /             / C
+```
+
+Lookup 1
+
+```text
+nslookup mail.corp.local
+
+Server: [172.16.20.50]
+Address:  172.16.20.50
+DNS request timed out.
+	timeout was 15000 milli seconds.
+
+Server: [172.16.20.50]
+Address:  172.16.20.50
+
+Non-authoritative answer:
+Name:   mail.corp.local
+Address:   172.16.20.50
+
+C:\>
+```

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "ccst-networking-domain-5",
   "slug": "ccst-networking-domain-5",
@@ -11,24 +11,88 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
   "sources": {
-    "cisco-ccst": {
-      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
-      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
-    },
     "rfc1122": {
-      "title": "RFC 1122 Requirements for Internet Hosts",
-      "url": "https://www.rfc-editor.org/info/rfc1122"
+      "title": "RFC 1122",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122"
     },
-    "rfc1918": {
-      "title": "RFC 1918 Address Allocation for Private Internets",
-      "url": "https://www.rfc-editor.org/info/rfc1918"
+    "security": {
+      "title": "Cisco Catalyst port security and traffic controls",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/12-2_50_se/configuration/guide/scg/swtrafc.pdf"
     },
-    "rfc4291": {
-      "title": "RFC 4291 IP Version 6 Addressing Architecture",
-      "url": "https://www.rfc-editor.org/info/rfc4291"
+    "rfc4251": {
+      "title": "RFC 4251",
+      "url": "https://www.rfc-editor.org/rfc/rfc4251"
+    },
+    "wiresec": {
+      "title": "NIST wireless LAN security",
+      "url": "https://doi.org/10.6028/NIST.SP.800-153"
+    },
+    "vlan": {
+      "title": "Cisco Catalyst VLAN configuration",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swvlan.pdf"
+    },
+    "rfc1035": {
+      "title": "RFC 1035",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035"
+    },
+    "media": {
+      "title": "Cisco physical network infrastructure",
+      "url": "https://www.cisco.com/c/en/us/td/docs/sanity/suman/CPwE-Physical-Infrastructure_Feb2023.pdf"
+    },
+    "auth": {
+      "title": "NIST authentication and authenticator management",
+      "url": "https://doi.org/10.6028/NIST.SP.800-63B-4"
+    },
+    "relay": {
+      "title": "Cisco DHCP troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/27470-100.html"
+    },
+    "test": {
+      "title": "IOS extended ping and traceroute",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13730-ext-ping-trace.html"
+    },
+    "ssh": {
+      "title": "Cisco Catalyst Secure Shell configuration",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/b_consolidated_152ex_2960-X_cg_chapter_0100110.pdf"
+    },
+    "rfc9293": {
+      "title": "RFC 9293",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    "acl": {
+      "title": "Cisco IP access lists",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-access-list-ov-0.html"
+    },
+    "control": {
+      "title": "NIST security and privacy controls",
+      "url": "https://doi.org/10.6028/NIST.SP.800-53r5"
+    },
+    "rfc5905": {
+      "title": "RFC 5905",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905"
+    },
+    "rfc5424": {
+      "title": "RFC 5424",
+      "url": "https://www.rfc-editor.org/rfc/rfc5424"
+    },
+    "dhcp": {
+      "title": "Cisco IOS XE DHCP server",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html"
+    },
+    "arp": {
+      "title": "Cisco Dynamic ARP Inspection",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/configuration_guide/sec/b_26x_sec_9400_cg/configuring_dynamic_arp_inspection.pdf"
+    },
+    "change": {
+      "title": "NIST configuration management",
+      "url": "https://doi.org/10.6028/NIST.SP.800-128"
+    },
+    "backup": {
+      "title": "Cisco configuration backup and restore",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-122-mainline/46741-backup-config.html"
     }
   },
   "relatedLabIds": [
@@ -45,29 +109,29 @@
     {
       "id": "ccst5-01",
       "type": "single",
-      "prompt": "A user reports their workstation reaches printers in the same room but cannot browse external websites or ping `10.50.0.1` across the router. Check the PC `ipconfig` output. What is the single root cause?",
+      "prompt": "The LAN is 192.168.10.0/24. A workstation can print locally but cannot reach a known working server across the router by IP address. Which setting in the exhibit explains this?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1122"
       ],
-      "explanation": "Local peers succeed via Layer 2 ARP, while remote destinations fail when the default gateway (`192.168.10.254` vs real router `.1`) is misconfigured.",
+      "explanation": "The workstation should send off-subnet packets to 192.168.10.1. It uses .254 instead. A DNS issue would not explain a failed test by IP address.",
       "options": [
-        {
-          "id": "a",
-          "text": "Missing or incorrect Default Gateway IP"
-        },
         {
           "id": "b",
           "text": "Faulty Cat 6 cable on wall jack"
         },
         {
           "id": "c",
-          "text": "Duplicate loopback IP `127.0.0.1`"
+          "text": "Incorrect subnet mask"
         },
         {
           "id": "d",
-          "text": "Wrong Wi-Fi channel width"
+          "text": "Incorrect DNS search suffix"
+        },
+        {
+          "id": "a",
+          "text": "Incorrect gateway"
         }
       ],
       "answer": {
@@ -89,25 +153,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "security"
       ],
       "explanation": "Default `shutdown` violation places the interface into `err-disabled` until manually bounced or recovered.",
       "options": [
         {
-          "id": "a",
-          "text": "Forwarding"
-        },
-        {
           "id": "b",
           "text": "Err-disabled"
+        },
+        {
+          "id": "d",
+          "text": "Listening"
         },
         {
           "id": "c",
           "text": "Trunking"
         },
         {
-          "id": "d",
-          "text": "Listening"
+          "id": "a",
+          "text": "Forwarding"
         }
       ],
       "answer": {
@@ -120,29 +184,29 @@
     {
       "id": "ccst5-03",
       "type": "single",
-      "prompt": "Why should helpdesk staff replace clear-text HTTP, FTP, and Telnet administration tools with HTTPS, SFTP, and SSH?",
+      "prompt": "Which risk on the network path is reduced when administrators switch from Telnet to SSH for remote login?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc4251"
       ],
-      "explanation": "Packet sniffers can read credentials trivially from plaintext HTTP/FTP/Telnet sessions.",
+      "explanation": "SSH encrypts the login exchange. Routers still need the source and destination addresses to forward packets.",
       "options": [
         {
-          "id": "a",
-          "text": "Unencrypted tools expose usernames, passwords, and configs in plaintext to packet capture"
-        },
-        {
           "id": "b",
-          "text": "Encrypted protocols skip TCP handshakes entirely"
+          "text": "Loss of TCP segments"
         },
         {
           "id": "c",
-          "text": "Plaintext tools cannot carry IPv4 traffic"
+          "text": "Failure of the default gateway"
         },
         {
           "id": "d",
-          "text": "SSH disables firewall checks"
+          "text": "Exposure of endpoint IP addresses"
+        },
+        {
+          "id": "a",
+          "text": "Cleartext credentials"
         }
       ],
       "answer": {
@@ -152,11 +216,12 @@
     {
       "id": "ccst5-04",
       "type": "multi",
-      "prompt": "Which TWO mechanisms harden an office wireless LAN against unauthorized neighbors joining corporate SSIDs? (Choose two.)",
+      "prompt": "Which two measures protect office Wi-Fi by controlling corporate access and limiting what guests can reach? Choose two.",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "wiresec",
+        "vlan"
       ],
       "explanation": "Strong WPA2/WPA3 encryption plus VLAN/ACL segmentation keep unauthorized wireless traffic isolated.",
       "selectCount": 2,
@@ -175,7 +240,7 @@
         },
         {
           "id": "d",
-          "text": "Disable DHCP timeouts entirely"
+          "text": "Hide the corporate network name as the sole access control"
         }
       ],
       "answer": {
@@ -195,25 +260,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1035"
       ],
       "explanation": "Successful IP ping rules out routing/L1/L2 faults and points squarely to DNS name resolution.",
       "options": [
         {
-          "id": "a",
-          "text": "Configured DNS server IP and DNS A record resolution"
+          "id": "c",
+          "text": "Default route and subnet mask"
+        },
+        {
+          "id": "d",
+          "text": "PortFast BPDU Guard"
         },
         {
           "id": "b",
           "text": "Default gateway MAC aging"
         },
         {
-          "id": "c",
-          "text": "Switch STP priority"
-        },
-        {
-          "id": "d",
-          "text": "PortFast BPDU Guard"
+          "id": "a",
+          "text": "Resolver and A record"
         }
       ],
       "answer": {
@@ -230,25 +295,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "Bottom-up OSI checks prevent wasting time debugging higher layers when a cable is unplugged or shutdown.",
       "options": [
         {
-          "id": "a",
-          "text": "Confirming Layer 1/Layer 2 physical connectivity isolates cable/power faults before complex L3/policy debugging"
-        },
-        {
           "id": "b",
-          "text": "Link LEDs automatically reset ACL counters"
+          "text": "Confirm the application response time"
         },
         {
-          "id": "c",
-          "text": "Physical ports ignore IP addressing completely"
+          "id": "a",
+          "text": "Rule out power and cabling faults"
         },
         {
           "id": "d",
           "text": "Changing ACLs requires rebooting the building"
+        },
+        {
+          "id": "c",
+          "text": "Physical ports ignore IP addressing completely"
         }
       ],
       "answer": {
@@ -262,13 +327,13 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "auth"
       ],
       "explanation": "Combining something you know (password) with something you have/are defeats stolen-password replay.",
       "options": [
         {
           "id": "a",
-          "text": "Requires an independent second factor (token, hardware key, or authenticator push) alongside the password"
+          "text": "Combine the password with an independent possession factor"
         },
         {
           "id": "b",
@@ -276,7 +341,7 @@
         },
         {
           "id": "c",
-          "text": "Disables firewall logging"
+          "text": "A second password of greater length"
         },
         {
           "id": "d",
@@ -294,9 +359,10 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "relay",
+        "test"
       ],
-      "explanation": "Matching diagnostic evidence directly accelerates Layer 1\u20137 fault isolation.",
+      "explanation": "Matching diagnostic evidence directly accelerates Layer 1–7 fault isolation.",
       "left": [
         {
           "id": "l1",
@@ -361,25 +427,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ssh"
       ],
       "explanation": "Restricting VTY lines to `transport input ssh` prevents unencrypted remote terminal logins.",
       "options": [
         {
           "id": "a",
-          "text": "Set `transport input ssh` alongside `login local` encrypted accounts"
-        },
-        {
-          "id": "b",
-          "text": "Configure `enable password cisco`"
+          "text": "SSH-only VTY with local login"
         },
         {
           "id": "c",
-          "text": "Enable HTTP server globally"
+          "text": "Local login with both SSH and Telnet"
         },
         {
           "id": "d",
           "text": "Remove all VTY lines physically"
+        },
+        {
+          "id": "b",
+          "text": "Configure `enable password cisco`"
         }
       ],
       "answer": {
@@ -393,25 +459,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "security"
       ],
       "explanation": "A `shutdown` / `no shutdown` toggle re-initializes the port once the cause (rogue MAC or BPDU) is cleared.",
       "options": [
         {
-          "id": "a",
-          "text": "Running `shutdown` followed by `no shutdown` on that interface"
-        },
-        {
           "id": "b",
-          "text": "Typing `clear vlan all`"
-        },
-        {
-          "id": "c",
-          "text": "Unplugging the core power supply"
+          "text": "Clear the dynamic MAC table only"
         },
         {
           "id": "d",
           "text": "Running `ping 127.0.0.1`"
+        },
+        {
+          "id": "a",
+          "text": "Shut then re-enable the port"
+        },
+        {
+          "id": "c",
+          "text": "Unplugging the core power supply"
         }
       ],
       "answer": {
@@ -425,25 +491,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc9293"
       ],
       "explanation": "Active RST packets immediately tear down sockets, whereas silent packet filtering causes timeout retries.",
       "options": [
         {
-          "id": "a",
-          "text": "An `RST` actively returns an immediate flag closing the socket; a silent drop triggers repeated retransmissions until timeout"
-        },
-        {
-          "id": "b",
-          "text": "Silent drops always display green TLS locks"
-        },
-        {
           "id": "c",
-          "text": "RST packets only travel over UDP port 69"
+          "text": "RST times out, a drop rejects"
+        },
+        {
+          "id": "a",
+          "text": "RST rejects, a drop times out"
         },
         {
           "id": "d",
           "text": "Retransmissions happen only inside VLAN 1"
+        },
+        {
+          "id": "b",
+          "text": "A silent drop returns an immediate TCP error flag"
         }
       ],
       "answer": {
@@ -457,25 +523,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "acl"
       ],
       "explanation": "Least privilege shrinks attack surface by allowing strictly required protocols and isolating compromised DMZ hosts.",
       "options": [
         {
-          "id": "a",
-          "text": "Permits only needed TCP 443 inbound toward the DMZ host while blocking direct access to internal LAN servers"
+          "id": "d",
+          "text": "Allow every web port to the entire DMZ"
         },
         {
           "id": "b",
-          "text": "Opens ports 1\u201365535 everywhere so apps never stall"
+          "text": "Opens ports 1–65535 everywhere so apps never stall"
         },
         {
           "id": "c",
           "text": "Disables NAT overload for external users"
         },
         {
-          "id": "d",
-          "text": "Turns off system syslog logging"
+          "id": "a",
+          "text": "Allow HTTPS to the DMZ host only"
         }
       ],
       "answer": {
@@ -492,7 +558,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "control"
       ],
       "explanation": "Confidentiality (privacy), Integrity (anti-tampering), and Availability (uptime) anchor security design.",
       "options": [
@@ -501,16 +567,16 @@
           "text": "Confidentiality, Integrity, and Availability"
         },
         {
-          "id": "b",
-          "text": "Connectivity, Inspection, and Addressing"
+          "id": "d",
+          "text": "Control, Interfaces, and Access-lists"
         },
         {
           "id": "c",
           "text": "Compression, Internet, and Authentication"
         },
         {
-          "id": "d",
-          "text": "Control, Interfaces, and Access-lists"
+          "id": "b",
+          "text": "Connectivity, Inspection, and Addressing"
         }
       ],
       "answer": {
@@ -524,14 +590,11 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc5905",
+        "rfc5424"
       ],
       "explanation": "NTP aligns clock timestamps accurately while Syslog streams real-time event severity alerts.",
       "options": [
-        {
-          "id": "a",
-          "text": "NTP + Syslog"
-        },
         {
           "id": "b",
           "text": "TFTP + Telnet"
@@ -539,6 +602,10 @@
         {
           "id": "c",
           "text": "CDP + DTP"
+        },
+        {
+          "id": "a",
+          "text": "NTP + Syslog"
         },
         {
           "id": "d",
@@ -559,25 +626,26 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "dhcp",
+        "arp"
       ],
       "explanation": "DHCP Snooping requires `ip dhcp snooping trust` on uplinks carrying server Offers/ACKs.",
       "options": [
-        {
-          "id": "a",
-          "text": "The receiving switch drops DHCP Offer messages arriving on untrusted ports"
-        },
         {
           "id": "b",
           "text": "Clients get two IP addresses simultaneously"
         },
         {
-          "id": "c",
-          "text": "STP shuts down VLAN 1"
+          "id": "a",
+          "text": "Discard offers on untrusted ports"
         },
         {
           "id": "d",
           "text": "The DHCP server crashes"
+        },
+        {
+          "id": "c",
+          "text": "Discard requests on all access ports"
         }
       ],
       "answer": {
@@ -594,7 +662,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "change"
       ],
       "explanation": "Structured methodology prevents random guesswork and builds clean post-incident records.",
       "options": [
@@ -641,25 +709,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "arp"
       ],
       "explanation": "DAI validates incoming ARP packets against known IP-to-MAC leases in the snooping binding table.",
       "options": [
         {
-          "id": "a",
-          "text": "Stops man-in-the-middle attackers from sending forged ARP replies claiming the gateway IP"
-        },
-        {
-          "id": "b",
-          "text": "Speeds up OSPF convergence to 1 millisecond"
+          "id": "d",
+          "text": "Encrypt every local ARP request"
         },
         {
           "id": "c",
           "text": "Automatically installs SSH certificates on PCs"
         },
         {
-          "id": "d",
-          "text": "Replaces DNS servers locally"
+          "id": "a",
+          "text": "Reject ARP messages inconsistent with trusted bindings"
+        },
+        {
+          "id": "b",
+          "text": "Speeds up OSPF convergence to 1 millisecond"
         }
       ],
       "answer": {
@@ -673,25 +741,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "acl"
       ],
       "explanation": "Top-down first-match evaluation causes broad earlier rules to shadow narrower later rules.",
       "options": [
         {
-          "id": "a",
-          "text": "Cisco ACLs match top-down; line 10 caught and dropped all packets before line 20 was ever reached"
-        },
-        {
-          "id": "b",
-          "text": "Line 20 lacks a TCP port number"
+          "id": "d",
+          "text": "The most specific mask wins regardless of order"
         },
         {
           "id": "c",
           "text": "Extended ACLs require outbound placement only"
         },
         {
-          "id": "d",
-          "text": "IOS evaluates ACLs bottom-up"
+          "id": "b",
+          "text": "Line 20 lacks a TCP port number"
+        },
+        {
+          "id": "a",
+          "text": "The first match ends processing"
         }
       ],
       "answer": {
@@ -708,25 +776,26 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "acl",
+        "ssh"
       ],
       "explanation": "Management ACLs plus `login block-for` rate-limiting block unauthorized remote brute-force attacks.",
       "options": [
         {
-          "id": "a",
-          "text": "Account lockout/login block-for limits, strong keys, and management VTY ACL restrictions"
+          "id": "d",
+          "text": "Connecting VTY lines directly to public DNS"
         },
         {
           "id": "b",
           "text": "Turning on `service password-recovery`"
         },
         {
-          "id": "c",
-          "text": "Replacing SSH with Telnet"
+          "id": "a",
+          "text": "Restrict management sources and rate-limit login attempts"
         },
         {
-          "id": "d",
-          "text": "Connecting VTY lines directly to public DNS"
+          "id": "c",
+          "text": "Change the login banner and session length"
         }
       ],
       "answer": {
@@ -736,29 +805,30 @@
     {
       "id": "ccst5-20",
       "type": "single",
-      "prompt": "A ticket closes after fixing a VLAN mismatch. Why should the technician update the port patch spreadsheet and save `copy running-config startup-config`?",
+      "prompt": "After correcting a VLAN mismatch, why should the technician update the port map and copy the running configuration to the startup configuration?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "backup",
+        "change"
       ],
-      "explanation": "Saving startup-config preserves changes across reboots, and accurate records prevent future troubleshooting delays.",
+      "explanation": "The map tells the next technician which port was fixed. Saving the configuration preserves the VLAN assignment after restart. Learned MAC addresses are dynamic state.",
       "options": [
         {
+          "id": "d",
+          "text": "Prevent changes to the running configuration"
+        },
+        {
           "id": "a",
-          "text": "Ensures documentation stays accurate and config survives the next power outage or switch reload"
+          "text": "Document the repair and retain it after reboot"
         },
         {
           "id": "b",
-          "text": "Deletes unused MAC table entries permanently"
+          "text": "Preserve the learned MAC table across a reload"
         },
         {
           "id": "c",
-          "text": "Doubles switch forwarding bandwidth"
-        },
-        {
-          "id": "d",
-          "text": "Disables Spanning Tree checks"
+          "text": "Synchronize VLAN settings to the neighboring switch"
         }
       ],
       "answer": {

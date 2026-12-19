@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-mock-2",
   "slug": "ccna-v1-1-mock-2",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v1.1",
   "difficulty": "intermediate",
   "estimatedMinutes": 120,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored second-form 80-item mock exam aligned with Cisco CCNA 200-301 v1.1 topics and public RFC/IEEE/Cisco references.",
   "sources": {
     "bp-v1-1": {
@@ -40,7 +40,7 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q VLAN Bridging",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "cisco-ios": {
       "title": "Cisco IOS XE Configuration Guides",
@@ -64,7 +64,7 @@
     },
     "ieee8021x": {
       "title": "IEEE 802.1X Port-Based Network Access Control",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1X/7345/"
     },
     "rfc2865": {
       "title": "RFC 2865 Remote Authentication Dial In User Service (RADIUS)",
@@ -91,8 +91,8 @@
       "url": "https://www.rfc-editor.org/info/rfc6830"
     },
     "ansible-net": {
-      "title": "Red Hat Ansible Network Automation Documentation",
-      "url": "https://docs.ansible.com/ansible/latest/network/index.html"
+      "title": "Ansible network automation guide",
+      "url": "https://docs.ansible.com/projects/ansible/latest/network/getting_started/"
     },
     "terraform": {
       "title": "HashiCorp Terraform Documentation",
@@ -166,7 +166,7 @@
         },
         {
           "id": "a",
-          "text": "IPS (Intrusion Prevention System) / Next-Generation Firewall"
+          "text": "An inline intrusion prevention system"
         },
         {
           "id": "b",
@@ -253,7 +253,7 @@
         },
         {
           "id": "a",
-          "text": "1000BASE-SX uses 850 nm multimode optics rated for ~550 m max on MMF, not 1310 nm SMF distances"
+          "text": "The run exceeds the supported SX fiber reach"
         }
       ],
       "answer": {
@@ -292,7 +292,7 @@
         },
         {
           "id": "a",
-          "text": "Layer 2 keepalive/speed/encapsulation failure (or UDLD/bundle mismatch) preventing line-protocol keepalives"
+          "text": "A Layer 2 failure such as missed keepalives"
         }
       ],
       "answer": {
@@ -547,7 +547,7 @@
         },
         {
           "id": "a",
-          "text": "Multiple interfaces share one unicast-format address, and routing selects one destination"
+          "text": "Routing selects among interfaces sharing one address"
         },
         {
           "id": "b",
@@ -590,11 +590,11 @@
         },
         {
           "id": "b",
-          "text": "The workstation lacks a valid MAC address on its NIC"
+          "text": "An expired ARP timer"
         },
         {
           "id": "a",
-          "text": "Layer 3 IP routing works, but DNS resolution (configured DNS IP or UDP/TCP 53 reachability) is broken"
+          "text": "A resolver or DNS path problem"
         }
       ],
       "answer": {
@@ -621,7 +621,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Containers share the host OS kernel using isolated user namespaces rather than booting separate guest OS kernels per instance"
+          "text": "Containers share a host kernel"
         },
         {
           "id": "c",
@@ -629,7 +629,7 @@
         },
         {
           "id": "b",
-          "text": "Containers require separate emulated BIOS/UEFI firmware per microservice"
+          "text": "One kernel per container"
         },
         {
           "id": "d",
@@ -668,11 +668,11 @@
         },
         {
           "id": "a",
-          "text": "Forwards copies out every active forwarding port in that ingress VLAN except the receiving port"
+          "text": "Flood the VLAN except the ingress port"
         },
         {
           "id": "b",
-          "text": "Drops the frame unless the switch has a static CAM entry for ffff.ffff.ffff"
+          "text": "Send only to the root port"
         }
       ],
       "answer": {
@@ -786,11 +786,11 @@
         },
         {
           "id": "b",
-          "text": "Fa0/8 and Fa0/9 automatically migrate into VLAN 1 and continue working"
+          "text": "Both ports revert to VLAN 1"
         },
         {
           "id": "a",
-          "text": "Traffic stops forwarding on Fa0/8 and Fa0/9 (shown as inactive/blank VLAN in `show vlan brief`) until VLAN 40 is recreated or ports are reassigned"
+          "text": "Both access ports become inactive"
         },
         {
           "id": "c",
@@ -821,7 +821,7 @@
       "options": [
         {
           "id": "c",
-          "text": "Because Rapid PVST+ refuses to send BPDUs when native VLAN is 1"
+          "text": "Prevent MAC table aging"
         },
         {
           "id": "d",
@@ -829,7 +829,7 @@
         },
         {
           "id": "a",
-          "text": "To defend against 802.1Q double-tagging VLAN-hopping attacks aimed at default VLAN 1 user ports"
+          "text": "Reduce the risk of double tagging"
         },
         {
           "id": "b",
@@ -907,7 +907,7 @@
         },
         {
           "id": "a",
-          "text": "`on` sends zero LACP negotiation frames, causing the `active` peer to see no LACP partner and suspend or standalone its ports"
+          "text": "The static side sends no LACP frames"
         },
         {
           "id": "b",
@@ -915,7 +915,7 @@
         },
         {
           "id": "c",
-          "text": "LACP active only negotiates with PAgP auto"
+          "text": "The static side expects PAgP"
         }
       ],
       "answer": {
@@ -1033,7 +1033,7 @@
         },
         {
           "id": "a",
-          "text": "SW4 received a superior BPDU on Gi0/1 (same cost 4, lower tie-breaker) so Gi0/2 becomes an Alternate loop-prevention standby path"
+          "text": "The tie-break favors the BPDU on Gi0/1"
         }
       ],
       "answer": {
@@ -1178,7 +1178,7 @@
       "options": [
         {
           "id": "a",
-          "text": "HTTPS (TCP 443) or SSH (TCP 22) via Management/Service interfaces with Telnet and plain HTTP disabled"
+          "text": "HTTPS or SSH on the management interface"
         },
         {
           "id": "c",
@@ -1190,7 +1190,7 @@
         },
         {
           "id": "b",
-          "text": "Cleartext HTTP (TCP 80) over the open Guest SSID"
+          "text": "HTTP on the service port"
         }
       ],
       "answer": {
@@ -1219,7 +1219,7 @@
       "options": [
         {
           "id": "a",
-          "text": "An external RADIUS Authentication Server (such as Cisco ISE on UDP 1812)"
+          "text": "A RADIUS authentication server"
         },
         {
           "id": "d",
@@ -1227,7 +1227,7 @@
         },
         {
           "id": "b",
-          "text": "A local switch STP Root Bridge priority table"
+          "text": "An SNMP manager"
         },
         {
           "id": "c",
@@ -1258,11 +1258,11 @@
       "options": [
         {
           "id": "c",
-          "text": "Removing a VLAN from allowed lists turns an 802.1Q trunk into a routed link"
+          "text": "Eliminate spanning-tree elections"
         },
         {
           "id": "a",
-          "text": "Pruning unused VLANs prevents unnecessary unknown-unicast/broadcast flooding across uplinks that serve switches without hosts in those VLANs"
+          "text": "Limit unnecessary flooding across trunk links"
         },
         {
           "id": "d",
@@ -1305,7 +1305,7 @@
         },
         {
           "id": "a",
-          "text": "A Layer 3 router subinterface pair or multilayer switch SVI routing between VLAN 15 and VLAN 25"
+          "text": "Route between VLANs with subinterfaces or SVIs"
         },
         {
           "id": "b",
@@ -1336,7 +1336,7 @@
       "options": [
         {
           "id": "b",
-          "text": "BPDU Filter triples the time required for DTP trunk negotiation"
+          "text": "Only outbound BPDUs are suppressed"
         },
         {
           "id": "c",
@@ -1348,7 +1348,7 @@
         },
         {
           "id": "a",
-          "text": "Interface-level BPDU Filter stops sending and ignores incoming BPDUs entirely, defeating STP loop prevention on switch-to-switch links"
+          "text": "Ignoring BPDUs can leave a switching loop undetected"
         }
       ],
       "answer": {
@@ -1427,7 +1427,7 @@
         },
         {
           "id": "a",
-          "text": "192.168.12.64/26 via RIP because /26 is a more specific longest prefix match than /24"
+          "text": "The more specific RIP route 192.168.12.64/26"
         }
       ],
       "answer": {
@@ -1647,11 +1647,11 @@
         },
         {
           "id": "c",
-          "text": "One router automatically increments its Router ID to 2.2.2.3 via CDP"
+          "text": "They elect a DR by interface IP"
         },
         {
           "id": "a",
-          "text": "Duplicate Router IDs prevent clean neighbor adjacency / cause continuous SPF/LSA thrashing and syslog warnings"
+          "text": "They cannot form a normal OSPF adjacency"
         },
         {
           "id": "b",
@@ -1715,11 +1715,11 @@
         },
         {
           "id": "c",
-          "text": "Set `ip ospf priority <value>` on Gi0/1"
+          "text": "Change OSPF priority"
         },
         {
           "id": "a",
-          "text": "Configure `ip ospf cost <value>` directly under `interface Gi0/1`"
+          "text": "Set ip ospf cost on Gi0/1"
         }
       ],
       "answer": {
@@ -1906,11 +1906,11 @@
         },
         {
           "id": "d",
-          "text": "OSPF Area ID (110) and Interface Bandwidth Mbps (25)"
+          "text": "Metric 110, distance 25"
         },
         {
           "id": "a",
-          "text": "Administrative Distance (110) and Routing Protocol Metric (25)"
+          "text": "Distance 110 and metric 25"
         },
         {
           "id": "b",
@@ -1954,7 +1954,7 @@
         },
         {
           "id": "a",
-          "text": "The local router received a Hello from that peer, but did NOT see its own Router ID listed inside the neighbor's Hello (one-way communication / ACL / asymmetric multicast filtering)"
+          "text": "The peer’s hello lacks the local router ID"
         }
       ],
       "answer": {
@@ -2067,7 +2067,7 @@
         },
         {
           "id": "a",
-          "text": "The Active Virtual Gateway (AVG) responds to host ARP requests for the shared VIP with different AVF virtual MAC addresses in round-robin/weighted order"
+          "text": "The AVG distributes virtual MAC addresses in ARP replies"
         },
         {
           "id": "d",
@@ -2141,7 +2141,7 @@
       "options": [
         {
           "id": "d",
-          "text": "Because `ip routing` restricts traffic to connected subnets only"
+          "text": "It installs a host route instead"
         },
         {
           "id": "b",
@@ -2153,7 +2153,7 @@
         },
         {
           "id": "a",
-          "text": "With `ip routing` enabled, IOS relies on `ip route 0.0.0.0 0.0.0.0 <next-hop>` for transit forwarding rather than host-only `ip default-gateway`"
+          "text": "The gateway setting is ignored when IP routing is active"
         }
       ],
       "answer": {
@@ -2203,7 +2203,7 @@
       "options": [
         {
           "id": "a",
-          "text": "No OSPF `network` wildcard or interface `ip ospf <pid> area` enabled OSPF on one of the two interfaces, or mismatched Area IDs"
+          "text": "OSPF is not enabled on the interface"
         },
         {
           "id": "b",
@@ -2215,7 +2215,7 @@
         },
         {
           "id": "c",
-          "text": "The two routers were configured with different locally significant OSPF Process IDs"
+          "text": "The router ID is too low"
         }
       ],
       "answer": {
@@ -2325,7 +2325,7 @@
         },
         {
           "id": "a",
-          "text": "Unicast directly from the client's leased IP to the DHCP server's IP address"
+          "text": "Unicast from the leased address to the server"
         },
         {
           "id": "c",
@@ -2407,7 +2407,7 @@
         },
         {
           "id": "a",
-          "text": "Apply Standard/Extended ACL via `access-class <acl> in` under `line vty 0 15`"
+          "text": "Apply access-class inbound to the VTY lines"
         },
         {
           "id": "c",
@@ -2559,11 +2559,11 @@
         },
         {
           "id": "a",
-          "text": "Thousands of compromised botnet endpoints flood the public WAN link simultaneously, saturating bandwidth and firewall state tables"
+          "text": "Many distributed sources saturate the WAN"
         },
         {
           "id": "b",
-          "text": "A DDoS exploits only physical console ports via RS-232 serial"
+          "text": "One host scans many ports"
         },
         {
           "id": "d",
@@ -2602,7 +2602,7 @@
         },
         {
           "id": "a",
-          "text": "Requiring an independent possession/biometric factor defeats stolen or phished single-factor passwords"
+          "text": "A stolen password alone is insufficient"
         },
         {
           "id": "d",
@@ -2637,11 +2637,11 @@
         },
         {
           "id": "a",
-          "text": "Individual named accounts (`username ... secret`) identify WHO logged in and avoid weak Type-7 shared VTY passwords"
+          "text": "Attribute logins to individual accounts"
         },
         {
           "id": "c",
-          "text": "It forces every VTY session through SNMPv2c"
+          "text": "Encrypt the VTY data stream"
         },
         {
           "id": "d",
@@ -2685,7 +2685,7 @@
         },
         {
           "id": "a",
-          "text": "No `permit any` statement follows line 10, so every remaining subnet hits the invisible implicit deny"
+          "text": "All other subnets hit the implicit deny"
         },
         {
           "id": "d",
@@ -2724,7 +2724,7 @@
         },
         {
           "id": "a",
-          "text": "Outbound on Gi0/2 (closest to destination Server VLAN 90)"
+          "text": "Outbound on Gi0/2 toward VLAN 90"
         },
         {
           "id": "d",
@@ -2767,7 +2767,7 @@
         },
         {
           "id": "a",
-          "text": "restrict (drops unauthorized frames, increments counter, logs syslog, keeps link up)"
+          "text": "Restrict"
         }
       ],
       "answer": {
@@ -2790,15 +2790,15 @@
       "sourceIds": [
         "cisco-ios"
       ],
-      "prompt": "If you enable `ip dhcp snooping` globally (`ip dhcp snooping` and `ip dhcp snooping vlan 10`), what happens by default when a router acts as DHCP relay and receives Option 82 inserted by an untrusted L2 switch?",
+      "prompt": "A DHCP snooping switch inserts Option 82 while giaddr is zero. How does a Cisco IOS relay handle this request by default on an untrusted interface?",
       "options": [
         {
           "id": "c",
-          "text": "Switches immediately forward all DHCPOFFER frames from untrusted user ports"
+          "text": "It forwards the request unchanged"
         },
         {
           "id": "a",
-          "text": "Cisco IOS access switches insert Option 82 with giaddr 0.0.0.0 by default, which routers drop unless `no ip dhcp snooping information option` is set on the switch (or relay trusts Option 82)"
+          "text": "The relay drops the untrusted request with zero giaddr"
         },
         {
           "id": "d",
@@ -2878,7 +2878,7 @@
       "options": [
         {
           "id": "d",
-          "text": "It assigns RFC 1918 addresses automatically onto external Internet links"
+          "text": "Stop DHCP relay on the gateway"
         },
         {
           "id": "b",
@@ -2886,7 +2886,7 @@
         },
         {
           "id": "a",
-          "text": "Walk-up attackers plugging into idle wall jacks cannot negotiate DTP trunks or reach active user VLANs"
+          "text": "Prevent negotiation of trunks at idle jacks"
         },
         {
           "id": "c",
@@ -2917,7 +2917,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Checks consistency between Ethernet frame L2 MACs and embedded ARP payload MACs plus blocks invalid sender/target IPs like 0.0.0.0/255.255.255.255"
+          "text": "Check MAC consistency and reject invalid ARP IP fields"
         },
         {
           "id": "c",
@@ -2925,7 +2925,7 @@
         },
         {
           "id": "b",
-          "text": "Forces every DHCP client to acquire an IPv6 link-local lease first"
+          "text": "Compare DHCP lease durations"
         },
         {
           "id": "d",
@@ -2960,7 +2960,7 @@
         },
         {
           "id": "d",
-          "text": "Establishing SSH sessions longer than 12 minutes"
+          "text": "Block passwords longer than 12"
         },
         {
           "id": "c",
@@ -2968,7 +2968,7 @@
         },
         {
           "id": "a",
-          "text": "Creating new local passwords, secrets, or line passwords shorter than 12 characters"
+          "text": "Prevent creation of shorter passwords"
         }
       ],
       "answer": {
@@ -3035,11 +3035,11 @@
       "options": [
         {
           "id": "b",
-          "text": "Hardware ASIC frame-switching latency across an access switch backplane"
+          "text": "Count assigned IP addresses"
         },
         {
           "id": "a",
-          "text": "Deployment cycle time and human configuration drift/error rate across dozens of switches"
+          "text": "Deployment time and configuration error rate"
         },
         {
           "id": "c",
@@ -3076,7 +3076,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The underlay provides physical IP reachability (switches/routers/IS-IS/OSPF), whereas the overlay encapsulates tenant traffic (VXLAN/LISP) across that IP fabric"
+          "text": "The routed underlay carries the overlay tunnels"
         },
         {
           "id": "d",
@@ -3084,7 +3084,7 @@
         },
         {
           "id": "c",
-          "text": "The underlay isolates macro-segmented Virtual Networks with VXLAN headers, while the overlay only provides copper PoE power"
+          "text": "The overlay provides transit for underlay routing"
         },
         {
           "id": "b",
@@ -3120,7 +3120,7 @@
         },
         {
           "id": "b",
-          "text": "Downloads the Catalyst 9300 IOS XE firmware `.bin` file directly"
+          "text": "A permanent SSH key pair"
         },
         {
           "id": "d",
@@ -3128,7 +3128,7 @@
         },
         {
           "id": "a",
-          "text": "Obtains a time-limited X-Auth-Token passed in headers of subsequent REST requests"
+          "text": "A temporary token for later API requests"
         }
       ],
       "answer": {
@@ -3153,7 +3153,7 @@
         "terraform",
         "bp-v1-1"
       ],
-      "prompt": "Compare Terraform and Ansible capabilities under CCNA infrastructure-as-code workflows regarding state tracking and agentless device configuration.",
+      "prompt": "Which comparison of Terraform state and Ansible network automation is accurate?",
       "options": [
         {
           "id": "c",
@@ -3165,11 +3165,11 @@
         },
         {
           "id": "b",
-          "text": "Ansible stores a persistent graph of deployed resources in a state file to destroy drifted VMs, whereas Terraform pushes imperative IOS CLI snippets via interactive Telnet"
+          "text": "Terraform discovers every previous deployment from device hostnames alone"
         },
         {
           "id": "a",
-          "text": "Terraform maintains a persistent state file to provision and reconcile cloud/SDN infrastructure declaratively, whereas Ansible executes stateless YAML playbooks agentlessly over SSH/NETCONF/HTTP"
+          "text": "Terraform tracks provisioned resources in state. Ansible can configure devices without a resident agent."
         }
       ],
       "answer": {
@@ -3241,11 +3241,11 @@
         },
         {
           "id": "a",
-          "text": "Schema modeling language defining valid configuration/operational data hierarchies, types, and constraints carried by NETCONF/RESTCONF"
+          "text": "A schema for configuration and operational data"
         },
         {
           "id": "b",
-          "text": "Transport encryption cipher suite replacing AES-GCM in SSHv2"
+          "text": "A transport for streaming RPC calls"
         },
         {
           "id": "d",
@@ -3280,11 +3280,11 @@
         },
         {
           "id": "b",
-          "text": "VTPv1 Server database replication"
+          "text": "Inventory and Discovery"
         },
         {
           "id": "a",
-          "text": "Assurance / Client 360 and Path Trace telemetry analytics"
+          "text": "Client 360 and Path Trace"
         },
         {
           "id": "d",
@@ -3329,7 +3329,7 @@
         },
         {
           "id": "a",
-          "text": "`PATCH` updates only the specified target field(s), whereas `PUT` replaces the entire resource representation at that URI"
+          "text": "PATCH modifies fields while PUT replaces the resource"
         }
       ],
       "answer": {

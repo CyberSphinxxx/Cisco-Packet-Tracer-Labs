@@ -24,7 +24,7 @@ Single-ASBR OSPF/EIGRP/Static bidirectional redistribution verified live in PT 9
 |---|---|---|---|---|
 | POS-01 | `R1-OSPF# show ip route ospf` | 10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks / O E2    10.0.23.0 [110/20] via 10.0.12.2, 00:04:32, GigabitEthernet0/1 /      172.31.0.0/24 is subnetted, 1 subnets / O E2    | O E2 192.168.30.0/24 & 172.31.1.0/24 present | PASS |
 | POS-02 | `R3-EIGRP# show ip route eigrp` | 10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks / D EX    10.0.12.0/30 [170/28416] via 10.0.23.1, 00:05:11, GigabitEthernet0/0 / D EX    10.10.1.0/24 [170/28416] via 10.0.23.1 | D EX 10.10.1.0/24 & 172.31.1.0/24 present | PASS |
-| POS-03 | `PC-OSPF> ping 192.168.30.10` | ping 192.168.30.10 /  / Pinging 192.168.30.10 with 32 bytes of data: /  / Request timed out. / Reply from 192.168.30.10: bytes=32 time<1ms TTL=125 / Reply from 192.168.30.10: bytes | 4/4 replies across ASBR | PASS |
+| POS-03 | `PC-OSPF> ping 192.168.30.10` | Retest on 2026-12-18 · 3/4 → 4/4 replies on successive runs | 4/4 replies across ASBR | PASS on repeat |
 
 ## Negative / Fault Tests and Recovery (`starter.pkt`)
 
@@ -41,3 +41,55 @@ Single-ASBR OSPF/EIGRP/Static bidirectional redistribution verified live in PT 9
 ## Limits and Unsupported Features
 
 Simulated in Cisco Packet Tracer 9.0.1 over localhost IPC; only CLI outputs, ICMP probes, and device states actually executed in PT are reported.
+
+## POS-03 · Repeated reachability check
+
+The original truncated excerpt did not establish four replies. It is retained here for comparison.
+
+```text
+ping 192.168.30.10 /  / Pinging 192.168.30.10 with 32 bytes of data: /  / Request timed out. / Reply from 192.168.30.10: bytes=32 time<1ms TTL=125 / Reply from 192.168.30.10: bytes
+```
+
+Cisco Packet Tracer 9.0.1 · 2026-12-18T10:16:29+00:00 · `PC-OSPF` · completed activity SHA-256 `0356ea6ddf84a54bde603bc9789555b5f335746270199518e580487ee5537c31`.
+
+The retest used a byte-identical working copy. Simulation time was advanced before testing and between attempts. The pass applies to the final attempt only. The packet summaries do not establish the cause of any earlier loss.
+
+### Attempt 1
+
+```text
+ping 192.168.30.10
+
+Pinging 192.168.30.10 with 32 bytes of data:
+
+Request timed out.
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+
+Ping statistics for 192.168.30.10:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+### Attempt 2
+
+```text
+ping 192.168.30.10
+
+Pinging 192.168.30.10 with 32 bytes of data:
+
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+Reply from 192.168.30.10: bytes=32 time<1ms TTL=125
+
+Ping statistics for 192.168.30.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```

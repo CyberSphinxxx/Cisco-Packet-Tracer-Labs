@@ -186,7 +186,7 @@ For detailed test logs, see [verification.md](verification.md).
 - OSPFv3 introduces new LSA types: Type 8 (Link LSA, link-local scope) advertises a router's link-local address and prefixes on a specific link; Type 9 (Intra-Area-Prefix LSA) carries IPv6 prefix information associated with a router or transit network.
 
 ## References
-- [Cisco IOS IPv6 Configuration Guide: Implementing OSPF for IPv6](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-mt/iro-15-mt-book/ip6-route-ospfv3.html)
+- [Cisco IOS XE OSPFv3](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html)
 - [RFC 5340: OSPF for IPv6](https://tools.ietf.org/html/rfc5340)
 - [Cisco CCNA Exam Topics (Topic 3.2: Configure and verify single area OSPFv2 / OSPFv3)](https://learningnetwork.cisco.com/s/ccna-exam-topics)
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "topic-nat-pat",
   "slug": "topic-nat-pat",
@@ -119,7 +119,7 @@
       "options": [
         {
           "id": "a",
-          "text": "ip nat inside on the LAN interface and ip nat outside on the WAN interface"
+          "text": "Inside on LAN, outside on WAN"
         },
         {
           "id": "c",
@@ -162,7 +162,7 @@
         },
         {
           "id": "a",
-          "text": "It translates both the source IP address and the Layer 4 source port (TCP/UDP) per session"
+          "text": "Translate the address and multiplex by port"
         },
         {
           "id": "d",
@@ -259,7 +259,7 @@
       "options": [
         {
           "id": "a",
-          "text": "New connections beyond the 8th active host are dropped until an address returns to the pool"
+          "text": "New hosts wait for a free address"
         },
         {
           "id": "b",
@@ -335,7 +335,7 @@
         },
         {
           "id": "a",
-          "text": "Inbound ACL check -> Routing lookup -> NAT source translation -> Outbound ACL check"
+          "text": "Input ACL, route, source NAT, output ACL"
         }
       ],
       "answer": {
@@ -427,7 +427,7 @@
         },
         {
           "id": "a",
-          "text": "It breaks unsolicited inbound connectivity and complicates protocols that embed IP addresses inside payloads"
+          "text": "Inbound sessions and embedded addresses are harder"
         },
         {
           "id": "c",
@@ -499,7 +499,7 @@
         },
         {
           "id": "a",
-          "text": "It validates pool boundaries so IOS avoids assigning subnet or broadcast addresses"
+          "text": "Identify subnet and broadcast boundaries"
         }
       ],
       "answer": {
@@ -519,7 +519,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Dynamic mapping entries are actively in use and must be cleared first"
+          "text": "Clear active dynamic mappings first"
         },
         {
           "id": "c",
@@ -560,7 +560,7 @@
         },
         {
           "id": "a",
-          "text": "IPv6 provides ample global unicast space so internal hosts keep globally unique addresses end-to-end"
+          "text": "Global addresses can be unique end to end"
         },
         {
           "id": "c",

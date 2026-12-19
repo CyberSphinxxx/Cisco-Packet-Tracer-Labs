@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0058-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cether/configuration/xe-16/ce-xe-16-book/ce-lldp.html"
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-lldp.html"
   ],
   "last_reviewed": "2026-12-18"
 }

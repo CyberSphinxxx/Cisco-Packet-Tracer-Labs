@@ -10,7 +10,7 @@ async function resultsFor(page: Page, q: string) {
 
 test.describe('Pagefind search on the built site', () => {
   const cases: [string, RegExp][] = [
-    ['OSPF', /\/labs\/routing\/.*ospfv.*\/$/],
+    ['OSPF', /\/labs\/routing\/single-area-ospfv2\/$/],
     ['DHCP relay', /\/labs\/network-services\/dhcp-server-and-relay\/$/],
     ['VLAN', /\/labs\/switching\/.*vlan.*\/$/],
     ['IPv6', /\/(docs\/ipv6-address-types|labs\/(routing\/dual-stack-|ip-addressing\/(ipv6-slaac|router-interface-configuration)))\/$/],

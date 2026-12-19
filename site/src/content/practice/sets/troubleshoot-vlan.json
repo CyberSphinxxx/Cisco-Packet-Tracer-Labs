@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-vlan",
   "slug": "troubleshoot-vlan",
@@ -11,7 +11,7 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored Catalyst switching fault case based on IEEE 802.1Q and Cisco Catalyst docs.",
   "sources": {
     "cisco-vlan": {
@@ -20,7 +20,7 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     }
   },
   "relatedLabIds": [
@@ -55,7 +55,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Core-SW omits VLAN 20 from its allowed list, and native VLANs mismatch (99 vs 1)"
+          "text": "VLAN 20 omitted and native IDs differ"
         },
         {
           "id": "d",
@@ -142,7 +142,7 @@
         },
         {
           "id": "a",
-          "text": "Assign Fa0/12 to VLAN 20 ('switchport access vlan 20') and ensure VLAN 20 is active"
+          "text": "Activate VLAN 20 and assign Fa0/12"
         }
       ],
       "answer": {
@@ -210,7 +210,7 @@
         },
         {
           "id": "a",
-          "text": "VLAN 20 appears in 'Vlans in spanning tree forwarding state' in 'show interfaces trunk'"
+          "text": "VLAN 20 appears in the trunk forwarding list"
         },
         {
           "id": "d",

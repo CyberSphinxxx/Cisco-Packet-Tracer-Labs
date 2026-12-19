@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-domain-5",
   "slug": "ccna-v2-0-domain-5",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v2.0",
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from CCNA 200-301 v2.0 Exam Topics Domain 5, RFC 5424, and RFC 8259.",
   "sources": {
     "bp-v2-0": {
@@ -31,8 +31,8 @@
       "url": "https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html"
     },
     "ansible-net": {
-      "title": "Red Hat Ansible Network Automation Documentation",
-      "url": "https://docs.ansible.com/ansible/latest/network/index.html"
+      "title": "Ansible network automation guide",
+      "url": "https://docs.ansible.com/projects/ansible/latest/network/getting_started/"
     },
     "cisco-ios": {
       "title": "Cisco IOS XE 17 Configuration Guides",
@@ -76,7 +76,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Independently verify the diagnosis, syntax, and impact via change review before applying"
+          "text": "Check diagnosis, syntax and impact in review"
         },
         {
           "id": "b",
@@ -123,7 +123,7 @@
         },
         {
           "id": "a",
-          "text": "Sanitize and redact credentials, secrets, PII, and internal identifiers before prompting external models"
+          "text": "Remove secrets, personal data and internal identifiers"
         },
         {
           "id": "d",
@@ -166,7 +166,7 @@
         },
         {
           "id": "a",
-          "text": "It plans multi-step tasks and calls diagnostic/API tools iteratively rather than generating one static text reply"
+          "text": "Plan steps and call tools based on results"
         }
       ],
       "answer": {
@@ -302,7 +302,7 @@
         },
         {
           "id": "a",
-          "text": "An Inform requires an acknowledgment from the NMS; a Trap is unacknowledged"
+          "text": "Only the inform requires acknowledgment"
         },
         {
           "id": "c",
@@ -393,7 +393,7 @@
         },
         {
           "id": "a",
-          "text": "Ensures syslog messages always arrive with the router's stable Loopback0 IP regardless of egress interface"
+          "text": "Use the same Loopback0 source on every path"
         }
       ],
       "answer": {
@@ -509,7 +509,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Creates or updates VLAN 30 without deleting other existing VLANs"
+          "text": "Merge VLAN 30 into the existing list"
         },
         {
           "id": "d",
@@ -632,7 +632,7 @@
         },
         {
           "id": "a",
-          "text": "Replacing SNMPv1/v2c community strings with SNMPv3 USM authPriv users"
+          "text": "Replace communities with SNMPv3 authPriv"
         },
         {
           "id": "d",
@@ -715,7 +715,7 @@
         },
         {
           "id": "a",
-          "text": "Use only organization-approved endpoints matching the log data's classification tier"
+          "text": "Use endpoints approved for that data class"
         },
         {
           "id": "c",
@@ -829,7 +829,7 @@
         },
         {
           "id": "a",
-          "text": "Rapid automated propagation of misconfigurations or outages across multiple devices"
+          "text": "A mistake can spread across the fleet"
         },
         {
           "id": "c",

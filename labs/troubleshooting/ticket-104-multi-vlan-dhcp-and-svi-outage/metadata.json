@@ -3,7 +3,7 @@
   "title": "Troubleshooting Ticket 104: Multi-VLAN DHCP and SVI Outage",
   "slug": "ticket-104-multi-vlan-dhcp-and-svi-outage",
   "category": "troubleshooting",
-  "summary": "Repair a multi-VLAN DHCP relay and inter-VLAN routing outage (`Ticket 104`) on Catalyst 3560 distribution switch `SW-Dist` by restoring `ip routing`, enabling administratively shut `Vlan10`, and fixing an erroneous `ip helper-address 10.99.0.99` on `Vlan20`.",
+  "summary": "Workstations in two departments have self-assigned addresses. The help desk needs to know whether one shared service or two different access paths account for the failures.",
   "difficulty": "intermediate",
   "topics": [
     "troubleshooting",
@@ -14,9 +14,9 @@
     "cisco-ios"
   ],
   "learning_objectives": [
-    "Identify missing `ip routing` on `SW-Dist` preventing inter-VLAN and DHCP server transit",
-    "Re-enable `interface Vlan10` (`no shutdown`) and correct `ip helper-address 10.99.0.2` on `Vlan20`",
-    "Confirm both VLANs receive central DHCP leases from `R1-DHCP` and ping across SVIs"
+    "Compare lease acquisition in two VLANs",
+    "Follow a request to the central server",
+    "Test routing between the assigned subnets"
   ],
   "estimated_minutes": 30,
   "activity_reference": null,
@@ -45,7 +45,7 @@
     "simulator_evidence": "verification/simulator/PTL-0097-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-e/dhcp-15-e-book/config-dhcp-relay-agent.html"
+    "https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/27470-100.html"
   ],
   "last_reviewed": "2026-12-18"
 }

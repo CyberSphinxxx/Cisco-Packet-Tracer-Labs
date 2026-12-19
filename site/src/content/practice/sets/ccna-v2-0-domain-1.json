@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-domain-1",
   "slug": "ccna-v2-0-domain-1",
@@ -81,7 +81,7 @@
         },
         {
           "id": "a",
-          "text": "Switchport forced to full duplex while the printer operates at half duplex"
+          "text": "Full duplex on the switch, half on the printer"
         },
         {
           "id": "c",
@@ -310,7 +310,7 @@
         },
         {
           "id": "a",
-          "text": "Uses SLAAC for its IPv6 address and Stateless DHCPv6 for DNS/other options"
+          "text": "SLAAC for addressing, DHCPv6 for DNS"
         },
         {
           "id": "d",
@@ -357,7 +357,7 @@
         },
         {
           "id": "a",
-          "text": "Containers share the host OS kernel while isolating user-space processes"
+          "text": "Separate processes share the host kernel"
         }
       ],
       "answer": {
@@ -400,7 +400,7 @@
         },
         {
           "id": "a",
-          "text": "The configured default gateway is not in PC-1's local 10.8.1.0/24 subnet"
+          "text": "The gateway lies outside 10.8.1.0/24"
         },
         {
           "id": "d",
@@ -499,7 +499,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It matches the relay agent's GIADDR field against configured subnet pools"
+          "text": "Match giaddr to a subnet pool"
         },
         {
           "id": "c",

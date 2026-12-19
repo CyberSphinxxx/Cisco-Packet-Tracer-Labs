@@ -39,8 +39,8 @@ Integrates core Networking 1 skills across three segmented departments—**Admin
 
 Review these modular labs before attempting or grading this capstone:
 
-- [PTL-0014: VLAN Segmentation and Access Ports](../../labs/switching/vlan-segmentation-and-access-ports/README.md)
-- [PTL-0015: Router-on-a-Stick Inter-VLAN Routing](../../labs/routing/inter-vlan-routing-router-on-a-stick/README.md)
+- [PTL-0009: VLAN Segmentation and Access Ports](../../labs/switching/vlan-segmentation-and-access-ports/README.md)
+- [PTL-0010: Router-on-a-Stick Inter-VLAN Routing](../../labs/routing/inter-vlan-routing-router-on-a-stick/README.md)
 - [PTL-0022: DNS Records and HTTP Web Services](../../labs/network-services/dns-records-and-http-web-services/README.md)
 - [PTL-0013: Configuring Standard and Extended IPv4 Access Control Lists](../../labs/network-security/standard-and-extended-acls/README.md)
 
@@ -49,6 +49,10 @@ Review these modular labs before attempting or grading this capstone:
 1. Restore native VLAN `99` on `SW1-Access Gi0/1` matching `R1-GW Gi0/0.99`.
 2. Recreate `ip dhcp pool STUDENT_POOL` (`192.168.30.0/24`) on `R1-GW`.
 3. Apply `ip access-group STUDENT_ISO in` on `R1-GW Gi0/0.30` to isolate VLAN 30 from Admin (`192.168.10.0/24`).
+
+### Independent acceptance exercise
+
+Renew the student lease and record the assigned subnet. Attempt to reach Web-Portal from both the faculty and student PCs, then test the restricted admin address from the student PC. Compare the policy counters. A missing student lease could otherwise look like successful isolation.
 
 ---
 

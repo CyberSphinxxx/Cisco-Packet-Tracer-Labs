@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-fhrp-wan",
   "slug": "troubleshoot-fhrp-wan",
@@ -11,20 +11,24 @@
   "blueprint": null,
   "difficulty": "advanced",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored enterprise gateway and WAN tunnel troubleshooting case.",
   "sources": {
-    "bp-v2-0": {
-      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
-      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    "hsrp": {
+      "title": "Cisco Hot Standby Router Protocol",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/hot-standby-router-protocol-hsrp/9234-hsrpguidetoc.html"
+    },
+    "gre": {
+      "title": "Cisco recursive routing and GRE",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/22327-gre-flap.html"
+    },
+    "rfc1191": {
+      "title": "RFC 1191",
+      "url": "https://www.rfc-editor.org/rfc/rfc1191"
     },
     "rfc2784": {
-      "title": "RFC 2784 Generic Routing Encapsulation (GRE)",
-      "url": "https://www.rfc-editor.org/info/rfc2784"
-    },
-    "cisco-ios": {
-      "title": "Cisco IOS XE Configuration Guides",
-      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+      "title": "RFC 2784",
+      "url": "https://www.rfc-editor.org/rfc/rfc2784"
     }
   },
   "relatedLabIds": [
@@ -44,25 +48,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "hsrp"
       ],
       "explanation": "Without `standby 10 preempt`, a higher-priority router remains Standby after reloading while the lower-priority Active router holds control.",
       "options": [
         {
           "id": "a",
-          "text": "Preemption is disabled on R1 (`Preemption disabled`)"
-        },
-        {
-          "id": "b",
-          "text": "R2 uses HSRPv1 while R1 runs HSRPv2 (no\u2014output shows HSRPv2 on both)"
+          "text": "Preemption is disabled on R1"
         },
         {
           "id": "c",
-          "text": "Virtual IP mismatch between switches"
+          "text": "The virtual addresses differ"
+        },
+        {
+          "id": "b",
+          "text": "The routers use different HSRP versions"
         },
         {
           "id": "d",
-          "text": "STP blocked the router CPU"
+          "text": "R1 has a lower effective priority"
         }
       ],
       "answer": {
@@ -80,17 +84,21 @@
     {
       "id": "tfw-02",
       "type": "single",
-      "prompt": "Incident Part 2: An operator enables `standby 10 preempt` on R1, yet when R1's WAN uplink `Gi0/1` later goes down, workstations keep dropping internet packets through R1. Check R1 tracking config\u2014what decrement mistake kept R1 stuck as Active?",
+      "prompt": "Incident Part 2: An operator enables `standby 10 preempt` on R1, yet when R1's WAN uplink `Gi0/1` later goes down, workstations keep dropping internet packets through R1. Check R1 tracking config—what decrement mistake kept R1 stuck as Active?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "hsrp"
       ],
       "explanation": "For failover to happen, the decremented priority (`150 - dec`) must drop strictly below standby priority (`100`). Setting decrement `60` gives `90 < 100`.",
       "options": [
         {
           "id": "a",
-          "text": "`decrement 20` lowers 150 -> 130, which is still higher than R2's priority 100"
+          "text": "R1 drops to 130, still above the peer at 100"
+        },
+        {
+          "id": "d",
+          "text": "R2 takes over at priority 100"
         },
         {
           "id": "b",
@@ -99,10 +107,6 @@
         {
           "id": "c",
           "text": "R2 needs lower priority 50"
-        },
-        {
-          "id": "d",
-          "text": "VIP needs changing to .2"
         }
       ],
       "answer": {
@@ -124,25 +128,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "gre"
       ],
       "explanation": "The tunnel endpoint underlay route (`203.0.113.2`) was learned over `Tunnel0` via OSPF, forcing recursive encapsulation until Tunnel0 resets.",
       "options": [
-        {
-          "id": "a",
-          "text": "`network 203.0.113.0 0.0.0.3 area 0` advertises the GRE tunnel destination WAN IP back through `Tunnel0` itself"
-        },
         {
           "id": "b",
           "text": "Tunnel0 MTU is set to 1400 bytes"
         },
         {
-          "id": "c",
-          "text": "GRE keepalives run too slowly"
-        },
-        {
           "id": "d",
           "text": "OSPF Router ID uses Loopback0"
+        },
+        {
+          "id": "a",
+          "text": "The WAN endpoint resolves via GRE"
+        },
+        {
+          "id": "c",
+          "text": "The tunnel network is absent from the WAN provider"
         }
       ],
       "answer": {
@@ -157,29 +161,30 @@
     {
       "id": "tfw-04",
       "type": "single",
-      "prompt": "Incident Part 4: After fixing recursive routing, ping works cleanly across `Tunnel0`, yet large web portal forms hang forever over `Tunnel0`. What packet-level inspection explains the symptom?",
+      "prompt": "Incident Part 4: After fixing recursive routing, ping works across `Tunnel0`, yet large web portal forms hang forever over `Tunnel0`. What packet-level inspection explains the symptom?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc1191",
+        "rfc2784"
       ],
       "explanation": "Small 64-byte pings stay under 1476 bytes while 1500B DF=1 TCP segments require `ip mtu 1400` and `ip tcp adjust-mss 1360`.",
       "options": [
         {
+          "id": "d",
+          "text": "Switch trunks reject GRE frames"
+        },
+        {
           "id": "a",
-          "text": "ICMP tiny echoes fit cleanly, while full 1500B DF=1 TCP segments exceed effective GRE MTU (~1476B) and silently drop"
+          "text": "Larger DF packets exceed tunnel MTU"
         },
         {
           "id": "b",
-          "text": "DNS fails over GRE links"
+          "text": "Every packet fails the tunnel route lookup"
         },
         {
           "id": "c",
           "text": "HSRP virtual MAC blocks port 443"
-        },
-        {
-          "id": "d",
-          "text": "Switch trunks reject GRE frames"
         }
       ],
       "answer": {
@@ -192,17 +197,18 @@
     {
       "id": "tfw-05",
       "type": "single",
-      "prompt": "Incident Part 5: Confirm the exact two CLI steps that permanently eliminate both the GRE recursive flap and the TCP large-payload stall on R1.",
+      "prompt": "Incident Part 5. Which combination addresses both recursive routing to the GRE endpoint and stalls affecting large TCP segments in this scenario?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "gre",
+        "rfc1191"
       ],
       "explanation": "Keeping underlay transport isolated from overlay OSPF and setting explicit MTU/MSS restores both stability and TCP throughput.",
       "options": [
         {
-          "id": "a",
-          "text": "Remove `203.0.113.0` from OSPF so underlay uses static ISP routing, and clamp `ip mtu 1400` + `ip tcp adjust-mss 1360` on Tunnel0"
+          "id": "d",
+          "text": "Delete Tunnel0 default gateway"
         },
         {
           "id": "b",
@@ -210,11 +216,11 @@
         },
         {
           "id": "c",
-          "text": "Turn off HSRP preemption"
+          "text": "Increase the tunnel priority and align hello timers"
         },
         {
-          "id": "d",
-          "text": "Delete Tunnel0 default gateway"
+          "id": "a",
+          "text": "Separate underlay routing and adjust MTU/MSS"
         }
       ],
       "answer": {

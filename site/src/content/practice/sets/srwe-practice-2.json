@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "srwe-practice-2",
   "slug": "srwe-practice-2",
@@ -275,7 +275,7 @@
         },
         {
           "id": "a",
-          "text": "The first router online becomes Active and retains it until it fails"
+          "text": "The first active router retains the role"
         }
       ],
       "answer": {
@@ -331,7 +331,7 @@
         },
         {
           "id": "a",
-          "text": "A static candidate default route (Gateway of last resort) via 203.0.113.1"
+          "text": "A static default via 203.0.113.1"
         },
         {
           "id": "b",
@@ -499,7 +499,7 @@
       "options": [
         {
           "id": "a",
-          "text": "To isolate untrusted guest traffic from internal corporate subnets and management planes"
+          "text": "Keep guests off internal and management networks"
         },
         {
           "id": "c",
@@ -609,7 +609,7 @@
         },
         {
           "id": "a",
-          "text": "IOS DHCP servers drop Option-82 packets with giaddr 0.0.0.0 unless Option 82 is disabled or trusted"
+          "text": "Untrusted Option 82 with a zero giaddr is dropped"
         },
         {
           "id": "b",
@@ -640,7 +640,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Configure a static ARP access-list and apply it via 'ip arp inspection filter <acl> vlan <id>'"
+          "text": "Bind a static ARP ACL to the inspected VLAN"
         },
         {
           "id": "b",
@@ -756,7 +756,7 @@
         },
         {
           "id": "a",
-          "text": "Each autonomous AP requires individual config/RF management rather than centralized WLC policy and RRM"
+          "text": "Each AP needs separate RF management"
         }
       ],
       "answer": {
@@ -923,7 +923,7 @@
         },
         {
           "id": "a",
-          "text": "Both the IP phone MAC and the attached PC MAC share the same physical switchport"
+          "text": "The phone and PC share a port"
         },
         {
           "id": "d",

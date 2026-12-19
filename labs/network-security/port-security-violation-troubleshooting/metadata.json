@@ -49,7 +49,7 @@
     "simulator_evidence": "verification/simulator/PTL-0040-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swportsec.html",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/12-2_50_se/configuration/guide/scg/swtrafc.pdf",
     "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html"
   ],
   "last_reviewed": "2026-11-01"

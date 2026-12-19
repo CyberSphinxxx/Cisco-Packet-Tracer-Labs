@@ -132,4 +132,4 @@ Why is **Ansible** widely adopted for automating Cisco IOS/IOS-XE switches and r
 ## 6. References
 - [RFC 8259 — The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/info/rfc8259/)
 - [RFC 8040 — RESTCONF Protocol](https://www.rfc-editor.org/info/rfc8040/)
-- [Ansible Network Automation Documentation (`cisco.ios`)](https://docs.ansible.com/ansible/latest/network/index.html)
+- [Ansible network automation guide](https://docs.ansible.com/projects/ansible/latest/network/getting_started/)

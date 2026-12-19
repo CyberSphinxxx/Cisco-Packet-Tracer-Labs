@@ -44,7 +44,7 @@
     "simulator_evidence": "verification/simulator/PTL-0062-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book/ip6-acls.html"
+    "https://www.rfc-editor.org/rfc/rfc4890"
   ],
   "last_reviewed": "2026-12-18"
 }

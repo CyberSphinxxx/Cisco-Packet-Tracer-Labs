@@ -44,9 +44,9 @@
     "simulator_evidence": "verification/simulator/PTL-0001-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/xe-16/ip6b-xe-16-book/ip6-stat-routes.html",
+    "https://www.cisco.com/c/en/us/support/docs/ip/ip-version-6-ipv6/113361-ipv6-static-routes.html",
     "https://datatracker.ietf.org/doc/html/rfc5737",
     "https://datatracker.ietf.org/doc/html/rfc3849"
   ],
-  "last_reviewed": "2026-10-26"
+  "last_reviewed": "2026-12-19"
 }

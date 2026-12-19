@@ -87,7 +87,7 @@ Before submitting or documenting your simulation:
 ---
 
 ## References
-- Cisco Systems, *Branch Office Network Design Guide*: [Enterprise Branch Design](https://www.cisco.com/c/en/us/solutions/enterprise/branch-office-network/index.html).
+- Cisco Systems, *Branch Office Network Design Guide*: [Cisco campus LAN and WLAN design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html).
 - IETF RFC 2131 (DHCP), RFC 2328 (OSPFv2), RFC 4253 (SSH), IEEE 802.1Q (VLANs).
 
 ---

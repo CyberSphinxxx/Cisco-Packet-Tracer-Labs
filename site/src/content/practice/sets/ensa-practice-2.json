@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ensa-practice-2",
   "slug": "ensa-practice-2",
@@ -12,7 +12,7 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 40,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from RFC 5424, RFC 8259, RFC 9110, and Cisco enterprise design/management docs (unofficial ENSA alignment).",
   "sources": {
     "rfc5424": {
@@ -36,8 +36,8 @@
       "url": "https://www.rfc-editor.org/info/rfc7567"
     },
     "cisco-qos": {
-      "title": "Cisco IOS XE Quality of Service Solutions Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos/cfg/xe-17/qos-xe-17-book.html"
+      "title": "Cisco IOS XE congestion avoidance",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/quality-of-service/quality-of-service/m_qos-conavd-oview-0.html"
     },
     "rfc7950": {
       "title": "RFC 7950 The YANG 1.1 Data Modeling Language",
@@ -108,7 +108,7 @@
         },
         {
           "id": "a",
-          "text": "At the network edge (trust boundary on access switches or trusted IP phones)"
+          "text": "At the access edge trust boundary"
         },
         {
           "id": "c",
@@ -173,7 +173,7 @@
         },
         {
           "id": "a",
-          "text": "Provides a reference of normal performance to spot anomalies during faults"
+          "text": "Identify deviations from normal performance"
         },
         {
           "id": "c",
@@ -316,7 +316,7 @@
         },
         {
           "id": "a",
-          "text": "Keep user VLANs localized to an access block and route between blocks at Layer 3"
+          "text": "Route between access blocks, keeping VLANs local"
         },
         {
           "id": "d",
@@ -379,7 +379,7 @@
         },
         {
           "id": "a",
-          "text": "The router bypasses NVRAM startup-config and boots into a blank setup prompt"
+          "text": "Skip startup-config and enter initial setup"
         },
         {
           "id": "b",
@@ -543,7 +543,7 @@
         },
         {
           "id": "a",
-          "text": "Push initiates changes from control node to targets; pull agents periodically fetch config from a server"
+          "text": "Controllers push changes, agents pull them"
         },
         {
           "id": "d",
@@ -606,7 +606,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Outbound link congestion filling the egress transmit queues faster than the link can drain"
+          "text": "Traffic arrives faster than the egress link drains"
         },
         {
           "id": "b",
@@ -674,7 +674,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Centralizes logs and preserves millisecond wall-clock ordering for multi-device incident correlation"
+          "text": "Correlate timestamped events across devices"
         },
         {
           "id": "c",
@@ -706,7 +706,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Centralized network-wide policy and automation while keeping packet forwarding fast in device hardware"
+          "text": "Central policy with local hardware forwarding"
         },
         {
           "id": "b",
@@ -770,7 +770,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Dedicated physical management network isolated from user data traffic for reliable recovery"
+          "text": "A separate physical management network"
         },
         {
           "id": "d",

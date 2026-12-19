@@ -22,7 +22,7 @@ Helpdesk Ticket 102 trunk/STP fault scenario verified live in PT 9.0.1.
 
 | ID | Device / Command | Actual Output / Observation | Expected | Result |
 |---|---|---|---|---|
-| POS-01 | `PC-Floor1> ping 10.20.20.10` | ping 10.20.20.10 /  / Pinging 10.20.20.10 with 32 bytes of data: /  / Request timed out. / Reply from 10.20.20.10: bytes=32 time<1ms TTL=127 / Reply from 10.20.20.10: bytes=32 time | 4/4 replies across repaired trunk & SVI | PASS |
+| POS-01 | `PC-Floor1> ping 10.20.20.10` | Retest on 2026-12-18 · 3/4 → 4/4 replies on successive runs | 4/4 replies across repaired trunk & SVI | PASS on repeat |
 | POS-02 | `SW-Dist# show spanning-tree vlan 10` | VLAN0010 /   Spanning tree enabled protocol ieee /   Root ID    Priority    24586 /              Address     000B.BE73.23EE /              This bridge is the root /       | SW-Dist is root bridge | PASS |
 | POS-03 | `SW-Floor1# show interfaces trunk` | ort        Vlans allowed and active in management domain / Fa0/1       10,20 /  / Port        Vlans in spanning tree forwarding state and not pruned / Fa0/1       10,20 | VLANs 10,20 permitted on trunk | PASS |
 
@@ -41,3 +41,55 @@ Helpdesk Ticket 102 trunk/STP fault scenario verified live in PT 9.0.1.
 ## Limits and Unsupported Features
 
 Simulated in Cisco Packet Tracer 9.0.1 over localhost IPC; only CLI outputs, ICMP probes, and device states actually executed in PT are reported.
+
+## POS-01 · Repeated reachability check
+
+The original truncated excerpt did not establish four replies. It is retained here for comparison.
+
+```text
+ping 10.20.20.10 /  / Pinging 10.20.20.10 with 32 bytes of data: /  / Request timed out. / Reply from 10.20.20.10: bytes=32 time<1ms TTL=127 / Reply from 10.20.20.10: bytes=32 time
+```
+
+Cisco Packet Tracer 9.0.1 · 2026-12-18T10:19:50+00:00 · `PC-Floor1` · completed activity SHA-256 `ad546fac0dca5592a03e2c45e08eae0f775b6d5eb54a7714b9136f8b7220dafe`.
+
+The retest used a byte-identical working copy. Simulation time was advanced before testing and between attempts. The pass applies to the final attempt only. The packet summaries do not establish the cause of any earlier loss.
+
+### Attempt 1
+
+```text
+ping 10.20.20.10
+
+Pinging 10.20.20.10 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.20.20.10:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+### Attempt 2
+
+```text
+ping 10.20.20.10
+
+Pinging 10.20.20.10 with 32 bytes of data:
+
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+Reply from 10.20.20.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.20.20.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```

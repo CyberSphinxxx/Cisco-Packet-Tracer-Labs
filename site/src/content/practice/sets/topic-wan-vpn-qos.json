@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-wan-vpn-qos",
   "slug": "topic-wan-vpn-qos",
@@ -11,20 +11,64 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 20,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored WAN, VPN, and QoS drill aligned with RFC 2784, RFC 4301, and Cisco QoS frameworks.",
   "sources": {
-    "bp-v2-0": {
-      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
-      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    "rfc1191": {
+      "title": "RFC 1191",
+      "url": "https://www.rfc-editor.org/rfc/rfc1191"
     },
     "rfc2784": {
-      "title": "RFC 2784 Generic Routing Encapsulation (GRE)",
-      "url": "https://www.rfc-editor.org/info/rfc2784"
+      "title": "RFC 2784",
+      "url": "https://www.rfc-editor.org/rfc/rfc2784"
+    },
+    "rfc9293": {
+      "title": "RFC 9293",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293"
     },
     "rfc4301": {
-      "title": "RFC 4301 Security Architecture for IP",
-      "url": "https://www.rfc-editor.org/info/rfc4301"
+      "title": "RFC 4301",
+      "url": "https://www.rfc-editor.org/rfc/rfc4301"
+    },
+    "rfc2409": {
+      "title": "RFC 2409",
+      "url": "https://www.rfc-editor.org/rfc/rfc2409"
+    },
+    "gre": {
+      "title": "Cisco recursive routing and GRE",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/22327-gre-flap.html"
+    },
+    "rfc3246": {
+      "title": "RFC 3246",
+      "url": "https://www.rfc-editor.org/rfc/rfc3246"
+    },
+    "rfc3290": {
+      "title": "RFC 3290",
+      "url": "https://www.rfc-editor.org/rfc/rfc3290"
+    },
+    "rfc2475": {
+      "title": "RFC 2475",
+      "url": "https://www.rfc-editor.org/rfc/rfc2475"
+    },
+    "rfc4364": {
+      "title": "RFC 4364",
+      "url": "https://www.rfc-editor.org/rfc/rfc4364"
+    },
+    "rfc7567": {
+      "title": "RFC 7567",
+      "url": "https://www.rfc-editor.org/rfc/rfc7567"
+    },
+    "routing": {
+      "title": "Cisco administrative distance and route selection",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"
+    },
+    "protocols": {
+      "title": "IANA protocol numbers",
+      "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+    },
+    "rfc4594": {
+      "title": "RFC 4594",
+      "url": "https://www.rfc-editor.org/rfc/rfc4594"
     }
   },
   "relatedLabIds": [
@@ -42,25 +86,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc1191",
+        "rfc2784"
       ],
       "explanation": "Unadjusted MSS (1460B) exceeds tunnel effective MTU (~1420B), causing silent drops if ICMP Fragmentation Needed is filtered.",
       "options": [
         {
-          "id": "a",
-          "text": "Excessive outer header overhead drops effective path MTU below 1500 bytes while DF=1 PMTUD ICMP replies get blocked"
+          "id": "d",
+          "text": "HTTPS rejects private IP addresses inside tunnels"
         },
         {
           "id": "b",
-          "text": "GRE strips all TCP source port headers"
+          "text": "A missing route to every tunnel destination"
         },
         {
           "id": "c",
           "text": "IPsec removes MAC addresses from local switches"
         },
         {
-          "id": "d",
-          "text": "HTTPS rejects private IP addresses inside tunnels"
+          "id": "a",
+          "text": "Smaller tunnel MTU and failed PMTUD"
         }
       ],
       "answer": {
@@ -73,29 +118,30 @@
     {
       "id": "twvq-02",
       "type": "single",
-      "prompt": "What interface commands resolve GRE-over-IPsec TCP Path MTU Discovery stalls on Cisco IOS `interface Tunnel0`?",
+      "prompt": "A tunnel supports inner IPv4 datagrams of 1400 bytes. Assuming ordinary 20-byte IP and TCP headers, which tunnel MTU and TCP MSS pair avoids excess size?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc9293",
+        "rfc1191"
       ],
-      "explanation": "Lowering `ip mtu` and clamping TCP SYN MSS safely prevents mid-path tunnel fragmentation.",
+      "explanation": "Subtract 20 bytes for IPv4 and 20 for TCP from the inner MTU. An MSS of 1360 leaves room for these headers. Different tunnel limits require a new calculation.",
       "options": [
         {
           "id": "a",
-          "text": "`ip mtu 1400` paired with `ip tcp adjust-mss 1360`"
+          "text": "MTU 1400, MSS 1360"
         },
         {
           "id": "b",
-          "text": "`shutdown` followed by `spanning-tree portfast`"
-        },
-        {
-          "id": "c",
-          "text": "`ip nat outside` without ACL"
+          "text": "MTU 1400, MSS 1400"
         },
         {
           "id": "d",
-          "text": "`standby 10 preempt`"
+          "text": "MTU 1400, MSS 1380"
+        },
+        {
+          "id": "c",
+          "text": "MTU 1440, MSS 1400"
         }
       ],
       "answer": {
@@ -112,21 +158,21 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc2784"
       ],
       "explanation": "GRE encapsulates diverse protocols (like OSPF multicast `224.0.0.5`) without cryptographic encryption or integrity.",
       "options": [
         {
-          "id": "a",
-          "text": "GRE adds tunneling headers and multicast support for OSPF, yet transmits inner payload in plaintext"
+          "id": "c",
+          "text": "GRE blocks ICMP echo completely"
         },
         {
           "id": "b",
-          "text": "GRE only transmits ARP frames"
+          "text": "Encryption without multicast support"
         },
         {
-          "id": "c",
-          "text": "GRE blocks ICMP echo completely"
+          "id": "a",
+          "text": "Multicast support without encryption"
         },
         {
           "id": "d",
@@ -144,7 +190,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc4301"
       ],
       "explanation": "AH ensures integrity/authentication across outer headers; ESP delivers encryption plus authentication.",
       "selectCount": 2,
@@ -180,25 +226,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc2409"
       ],
-      "explanation": "Phase 1 secures control-plane negotiation so Phase 2 can cleanly establish IPsec Transform Set data SAs.",
+      "explanation": "Phase 1 secures control-plane negotiation so Phase 2 can establish IPsec Transform Set data SAs.",
       "options": [
         {
-          "id": "a",
-          "text": "Phase 1 negotiates mutual peer authentication and an encrypted control channel; Phase 2 builds bulk data encryption SAs"
-        },
-        {
-          "id": "b",
-          "text": "Phase 1 encrypts user HTTP frames only"
+          "id": "d",
+          "text": "Data SAs followed by peer authentication"
         },
         {
           "id": "c",
           "text": "Phase 2 manages Ethernet VLAN trunks"
         },
         {
-          "id": "d",
-          "text": "Phase 1 uses Telnet port 23"
+          "id": "b",
+          "text": "Phase 1 encrypts user HTTP frames only"
+        },
+        {
+          "id": "a",
+          "text": "Peer authentication then data SAs"
         }
       ],
       "answer": {
@@ -208,29 +254,29 @@
     {
       "id": "twvq-06",
       "type": "single",
-      "prompt": "When running OSPF inside a GRE `Tunnel0`, an engineer accidentally includes the public WAN underlay subnet (`network 203.0.113.0 0.0.0.3 area 0`). What persistent error log knocks the tunnel down continuously?",
+      "prompt": "A GRE tunnel learns a preferred route to its own outer destination through Tunnel0. Which routing problem can make the tunnel flap?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "gre"
       ],
-      "explanation": "Advertising the tunnel destination underlay via the tunnel itself creates recursive routing, causing IOS to reset Tunnel0.",
+      "explanation": "The router needs an independent path to the outer destination. If the best path uses the tunnel itself, forwarding becomes recursive. Advertising a WAN subnet alone does not prove this fault.",
       "options": [
         {
-          "id": "a",
-          "text": "`%TUN-5-RECURDOWN: Tunnel0 temporarily disabled due to recursive routing`"
-        },
-        {
           "id": "b",
-          "text": "`%SPANTREE-2-BLOCK_BPDUGUARD`"
+          "text": "An OSPF area mismatch"
         },
         {
           "id": "c",
-          "text": "`%PM-4-ERR_DISABLE`"
+          "text": "A duplicate tunnel interface address"
+        },
+        {
+          "id": "a",
+          "text": "Recursive tunnel routing"
         },
         {
           "id": "d",
-          "text": "`%DHCP_SNOOPING-4-UNTRUSTED`"
+          "text": "An MTU mismatch on a transit link"
         }
       ],
       "answer": {
@@ -244,25 +290,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc3246"
       ],
       "explanation": "RFC 3246 specifies Expedited Forwarding (EF / DSCP 46) for low-latency/low-jitter voice media.",
       "options": [
+        {
+          "id": "b",
+          "text": "EF, 46"
+        },
+        {
+          "id": "d",
+          "text": "CS6 (DSCP 48 only)"
+        },
         {
           "id": "a",
           "text": "CS0 (Best Effort / DSCP 0)"
         },
         {
-          "id": "b",
-          "text": "EF (Expedited Forwarding / DSCP 46)"
-        },
-        {
           "id": "c",
-          "text": "AF11 (DSCP 10)"
-        },
-        {
-          "id": "d",
-          "text": "CS6 (DSCP 48 only)"
+          "text": "AF41, 34"
         }
       ],
       "answer": {
@@ -272,11 +318,11 @@
     {
       "id": "twvq-08",
       "type": "ordering",
-      "prompt": "Order the QoS packet handling pipeline cleanly from packet arrival at ingress to queue scheduling at egress.",
+      "prompt": "Order the QoS packet handling pipeline from packet arrival at ingress to queue scheduling at egress.",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc3290"
       ],
       "explanation": "Classify -> Mark -> Police/Shape -> Queue & Schedule outbound.",
       "options": [
@@ -313,7 +359,8 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc2475",
+        "rfc4364"
       ],
       "explanation": "Shapers delay/smooth, policers drop/remark, LLQ prioritizes voice, and WRED avoids TCP slow-start waves.",
       "left": [
@@ -349,7 +396,7 @@
         },
         {
           "id": "r4",
-          "text": "Buffers excess bursts to smooth outbound rate cleanly"
+          "text": "Buffers excess bursts to smooth outbound rate"
         }
       ],
       "answer": {
@@ -380,25 +427,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc7567"
       ],
       "explanation": "Congestion management activates strictly when outbound queues fill at speed-mismatch choke points.",
       "options": [
         {
-          "id": "a",
-          "text": "Congestion bottlenecks happen where high-speed 1G/10G LAN traffic squeezes into slower WAN circuits"
+          "id": "d",
+          "text": "Contention at every full-duplex LAN port"
         },
         {
-          "id": "b",
-          "text": "Switches cannot read IP addresses"
+          "id": "a",
+          "text": "Queuing at the slower egress"
         },
         {
           "id": "c",
           "text": "WAN interfaces have unlimited bandwidth"
         },
         {
-          "id": "d",
-          "text": "LANs only carry UDP"
+          "id": "b",
+          "text": "Switches cannot read IP addresses"
         }
       ],
       "answer": {
@@ -412,17 +459,13 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "routing"
       ],
       "explanation": "IP SLA detects upstream ISP brownouts beyond the local Ethernet port so IOS drops to the backup route.",
       "options": [
         {
           "id": "a",
-          "text": "IP SLA reachability tracking attached to a primary default static route (`track 1`) + higher-AD floating backup"
-        },
-        {
-          "id": "b",
-          "text": "Disabling IP routing globally"
+          "text": "Tracked primary and floating backup"
         },
         {
           "id": "c",
@@ -431,6 +474,10 @@
         {
           "id": "d",
           "text": "Configuring passive-interface default everywhere"
+        },
+        {
+          "id": "b",
+          "text": "Two untracked routes at equal distance"
         }
       ],
       "answer": {
@@ -444,25 +491,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc4301"
       ],
       "explanation": "Remote-access VPN termination grants encrypted remote connectivity after MFA/certificate checks.",
       "options": [
-        {
-          "id": "a",
-          "text": "Authenticates users (RADIUS/MFA) and terminates encrypted TLS/DTLS user tunnels onto the internal enterprise zone"
-        },
         {
           "id": "b",
           "text": "Replaces all campus access switches"
         },
         {
           "id": "c",
-          "text": "Provides Cat 6 PoE wattage"
+          "text": "Advertise a site prefix to the provider core"
         },
         {
           "id": "d",
           "text": "Converts private MACs to public IPs"
+        },
+        {
+          "id": "a",
+          "text": "Terminate authenticated user tunnels"
         }
       ],
       "answer": {
@@ -476,21 +523,21 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc4364"
       ],
       "explanation": "SP MPLS offers private SLA-backed any-to-any routing, whereas Internet overlays need IPsec encryption.",
       "options": [
         {
-          "id": "a",
-          "text": "Provider core routes private MPLS labels privately with QoS SLAs rather than best-effort public internet transit"
+          "id": "c",
+          "text": "MPLS eliminates subnet masks completely"
         },
         {
           "id": "b",
-          "text": "MPLS runs only over Bluetooth"
+          "text": "An encrypted tunnel guaranteed by each label"
         },
         {
-          "id": "c",
-          "text": "MPLS eliminates subnet masks completely"
+          "id": "a",
+          "text": "A private routing service managed by the provider"
         },
         {
           "id": "d",
@@ -508,7 +555,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "protocols"
       ],
       "explanation": "IPsec ESP uses IP Protocol 50 (AH uses 51, GRE uses 47).",
       "answer": {
@@ -523,25 +570,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc4594"
       ],
       "explanation": "Access switches reset/remark untrusted workstation DSCP to 0 while trusting authenticated IP phones.",
       "options": [
-        {
-          "id": "a",
-          "text": "End users could tag bulk downloads as priority EF voice and starve legitimate VoIP calls"
-        },
-        {
-          "id": "b",
-          "text": "Switches drop all DSCP 46 packets automatically"
-        },
         {
           "id": "c",
           "text": "Trusting DSCP breaks DHCP leases"
         },
         {
+          "id": "a",
+          "text": "Users could give bulk transfers the same priority as voice"
+        },
+        {
           "id": "d",
-          "text": "VoIP phones use TCP only"
+          "text": "Incorrect translation of the client IP"
+        },
+        {
+          "id": "b",
+          "text": "Switches drop all DSCP 46 packets automatically"
         }
       ],
       "answer": {

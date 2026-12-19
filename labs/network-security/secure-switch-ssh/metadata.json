@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0003-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swsecprot.html",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/b_consolidated_152ex_2960-X_cg_chapter_0100110.pdf",
     "https://datatracker.ietf.org/doc/html/rfc4253"
   ],
   "last_reviewed": "2026-10-26"

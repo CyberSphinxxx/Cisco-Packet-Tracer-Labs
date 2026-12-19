@@ -44,7 +44,7 @@
     "simulator_evidence": "verification/simulator/PTL-0065-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cme/configuration/xe-16/cme-xe-16-book.html"
+    "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmebasic.html"
   ],
   "last_reviewed": "2026-12-18"
 }

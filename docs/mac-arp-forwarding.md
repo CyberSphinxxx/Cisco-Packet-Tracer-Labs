@@ -125,4 +125,4 @@ Why does an ARP Reply use a unicast destination MAC address instead of a broadca
 
 - IETF RFC 826: [An Ethernet Address Resolution Protocol (ARP)](https://datatracker.ietf.org/doc/html/rfc826)
 - IEEE 802.3: [Media Access Control (MAC) Parameters](https://standards.ieee.org/)
-- Cisco Systems: [Configuring the MAC Address Table on Catalyst Switches](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swmacadd.html)
+- Cisco Systems: [Cisco LAN switching command reference](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_m1.html)

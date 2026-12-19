@@ -186,7 +186,7 @@ The connection is immediately rejected because `transport input ssh` disables th
 ---
 
 ## References
-- Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Configuring Secure Shell (SSH)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swsecprot.html) (Accessed 2026-10-26).
+- Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Cisco Catalyst Secure Shell configuration](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/b_consolidated_152ex_2960-X_cg_chapter_0100110.pdf) (Accessed 2026-10-26).
 - IETF, *RFC 4253: The Secure Shell (SSH) Transport Layer Protocol*: [RFC 4253](https://datatracker.ietf.org/doc/html/rfc4253).
 
 ---

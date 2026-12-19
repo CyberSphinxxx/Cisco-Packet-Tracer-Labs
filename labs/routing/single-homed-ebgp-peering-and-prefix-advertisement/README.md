@@ -10,7 +10,8 @@ Establish an External BGP (`eBGP`) peering between Customer AS `65001` and ISP A
 - Diagnose eBGP peering stuck out of Established state due to an incorrect `remote-as` number
 
 ## Prerequisites
-- Completion of PTL-0011 (Single-Area OSPFv2).
+
+- [PTL-0011 · Single-Area OSPFv2 Configuration and Verification](../single-area-ospfv2/README.md)
 
 ## Topology
 ![Single-Homed eBGP Peering and Prefix Advertisement Topology](assets/topology.png)
@@ -34,29 +35,43 @@ Establish an External BGP (`eBGP`) peering between Customer AS `65001` and ISP A
 | **PC-Cloud** | `Fa0` | `172.16.200.10` | `255.255.255.0` | ISP Host |
 
 ## Lab Tasks
+
+**Read the peer state before the prefixes.** Identify the local and remote AS numbers from the two router configurations. Check that the neighbor address belongs to the peer. In a summary display, distinguish a textual state from a numeric received-prefix count. Zero received prefixes and a failed session are different diagnoses.
+
 1. Inspect `R1-Cust# show ip bgp summary` in `starter.pkt` (`203.0.113.13` fails to establish because `remote-as` is `65999`).
 2. Fix `neighbor 203.0.113.13 remote-as 65100` under `R1-Cust router bgp 65001`.
 3. Verify `B 172.16.200.0/24` and `B 8.8.8.8/32` appear in `show ip route bgp` and ping `172.16.200.10` from `PC-Cust`.
 
 ## Configuration Walkthrough
+
+Correct the customer router's description of the remote AS. Allow the session to settle before looking for the advertised /24 and host route. Compare the BGP table against the forwarding table to see which candidates were installed.
+
 ```ios
 R1-Cust(config)# router bgp 65001
 R1-Cust(config-router)# no neighbor 203.0.113.13 remote-as 65999
 R1-Cust(config-router)# neighbor 203.0.113.13 remote-as 65100
 ```
 
+Compare the AS configured for the neighbor with the AS the provider actually runs. Check that the directly connected peer responds before correcting the definition. Read the last column in the BGP summary carefully. A number there is a prefix count, including zero.
+
 ## Verification
+
+**Targets for your run**
+
 - `R1-Cust# show ip bgp summary` lists neighbor `203.0.113.13` (AS `65100`) receiving prefixes.
 - `R1-Cust# show ip route bgp` installs `B 172.16.200.0/24 [20/0]`.
 
+Find a received prefix in the BGP table and then in the forwarding router's IP routing table. If the session is up with zero prefixes, check that the provider has the exact network and mask it intends to originate.
+
 ## Troubleshooting
-- BGP requires an exact prefix and subnet mask match in the local IP routing table before `network` advertises the NLRI to peers.
+
+If the peer remains idle or active, check the adjacent WAN addresses and reciprocal AS entries. If the session is established but the LAN is missing, examine the exact originating route and mask on the advertising side before changing the neighbor.
 
 ## Key Takeaways
 - Single-homed eBGP replaces static ISP routing when advertising provider-independent or customer-owned prefixes to an upstream AS.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/xe-16/irg-xe-16-book/irg-basic-bgp.html
+- https://www.rfc-editor.org/rfc/rfc4271
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

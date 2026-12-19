@@ -9,6 +9,8 @@ export type CommandCategory =
 export interface CommandFieldAnnotation {
   id: string;
   token: string;
+  /** Zero-based column, mandatory for repeated strings in a sample row. */
+  start?: number;
   label: string;
   meaning: string;
 }
@@ -16,6 +18,34 @@ export interface CommandFieldAnnotation {
 export interface CommandOutputLine {
   text: string;
   fields?: CommandFieldAnnotation[];
+}
+
+type Segment = { text: string; fieldId?: string; label?: string };
+export function segmentLine(line: CommandOutputLine): Segment[] {
+  const fields = line.fields ?? [];
+  if (fields.length === 0) return [{ text: line.text }];
+  const sorted = [...fields]
+    .map((field) => {
+      const idx = field.start ?? line.text.indexOf(field.token);
+      if (!field.token || !Number.isInteger(idx) || idx < 0 || !line.text.startsWith(field.token, idx)) {
+        throw new Error(`Invalid command annotation: ${field.id}`);
+      }
+      if (field.start === undefined && idx !== line.text.lastIndexOf(field.token)) {
+        throw new Error(`Ambiguous command annotation: ${field.id} needs a start column`);
+      }
+      return { field, idx };
+    })
+    .sort((a, b) => a.idx - b.idx);
+  const segs: Segment[] = [];
+  let cursor = 0;
+  for (const { field, idx } of sorted) {
+    if (idx < cursor) throw new Error(`Overlapping command annotation: ${field.id}`);
+    if (idx > cursor) segs.push({ text: line.text.slice(cursor, idx) });
+    segs.push({ text: field.token, fieldId: field.id, label: field.label });
+    cursor = idx + field.token.length;
+  }
+  if (cursor < line.text.length) segs.push({ text: line.text.slice(cursor) });
+  return segs;
 }
 
 export interface CommandFaultPattern {
@@ -341,15 +371,15 @@ export const IOS_COMMAND_GUIDES: IosCommandGuide[] = [
     seoTitle: 'show ip eigrp neighbors Explained — Hold, SRTT, RTO & Q Cnt | NetWaypoint',
     description:
       'Understand EIGRP neighbor table columns (H, Address, Interface, Hold, Uptime, SRTT, RTO, Q Cnt) to catch peering and congestion issues.',
-    summary: 'Check established EIGRP AS peers, Hold timers, Smooth Round-Trip Time (SRTT), and queued packets.',
+    summary: 'Check established EIGRP AS peers, Hold timers, Smoothed Round-Trip Time (SRTT), and queued packets.',
     syntax: ['show ip eigrp neighbors', 'show ipv6 eigrp neighbors'],
     sampleOutput: [
       { text: 'H   Address         Interface       Hold Uptime   SRTT   RTO  Q  Seq' },
       {
         text: '0   10.1.12.2       Gi0/0             12 00:08:14   14   200  0  15',
         fields: [
-          { id: 'eig-hold', token: '12', label: 'Hold Timer (sec)', meaning: 'Maximum time router waits without an EIGRP Hello (defaults to 15s on Ethernet) before tearing down peer.' },
-          { id: 'eig-q', token: '0', label: 'Queue Count (Q Cnt)', meaning: '0 means no unacknowledged reliable EIGRP packets pending transmission; sustained >0 indicates unidirectional/MTU loss.' },
+          { id: 'eig-hold', token: '12', label: 'Hold Timer (sec)', start: 38, meaning: 'The Hold column shows seconds remaining before the router declares this neighbor down. Compare consecutive readings to see the timer refresh.' },
+          { id: 'eig-q', token: '0', label: 'Queue Count (Q Cnt)', start: 62, meaning: 'Q counts EIGRP packets waiting to be sent to this peer. A persistent queue warrants checking the link and acknowledgments. The first zero in this row is the neighbor handle, H.' },
         ],
       },
     ],
@@ -731,7 +761,7 @@ export const IOS_COMMAND_GUIDES: IosCommandGuide[] = [
       {
         text: 'SSH Enabled - version 2.0',
         fields: [
-          { id: 'ssh-v2', token: 'version 2.0', label: 'SSHv2 Active', meaning: 'Requires ip domain-name and at least a 1024-bit RSA key (`crypto key generate rsa`).' },
+          { id: 'ssh-v2', token: 'version 2.0', label: 'SSHv2 Active', meaning: 'The server reports SSH version 2. Check the configured SSH version and host key on the device.' },
         ],
       },
     ],

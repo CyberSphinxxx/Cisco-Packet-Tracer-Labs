@@ -103,7 +103,7 @@ export const TRACK_META: Record<QuizTrack, { label: string; shortLabel: string; 
   ccst: {
     label: 'CCST Networking (100-150)',
     shortLabel: 'CCST',
-    description: 'Entry-level five-domain certification drills and 50-item mock exam aligned to Cisco CCST 100-150.',
+    description: 'Five study sets covering six domains and 50-item mock exam aligned to Cisco CCST 100-150.',
     route: '/practice/ccst/',
   },
   'network-plus': {

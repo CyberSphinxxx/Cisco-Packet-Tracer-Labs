@@ -44,7 +44,7 @@
     "simulator_evidence": "verification/simulator/PTL-0008-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/cli.html",
+    "https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf",
     "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/software/configuration/guide/isr4400swcfg.html"
   ],
   "last_reviewed": "2026-10-26"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-wireless-rf",
   "slug": "topic-wireless-rf",
@@ -11,16 +11,40 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 20,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored wireless LAN and RF drill aligned with IEEE 802.11 and CAPWAP standards.",
   "sources": {
-    "bp-v2-0": {
-      "title": "Cisco CCNA 200-301 v2.0 Exam Topics",
-      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+    "wifi": {
+      "title": "Cisco Wireless RF reference",
+      "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+    },
+    "channels": {
+      "title": "Cisco RF channel selection",
+      "url": "https://www.cisco.com/c/en/us/support/docs/smb/wireless/CB-Wireless-Mesh/2069-tz-Changing-RF-Channels.html"
     },
     "rfc5415": {
-      "title": "RFC 5415 CAPWAP Protocol",
-      "url": "https://www.rfc-editor.org/info/rfc5415"
+      "title": "RFC 5415",
+      "url": "https://www.rfc-editor.org/rfc/rfc5415"
+    },
+    "wlc": {
+      "title": "Cisco AP discovery using DHCP",
+      "url": "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/97066-dhcp-option-43-00.html"
+    },
+    "wifi-std": {
+      "title": "IEEE wireless LAN standards",
+      "url": "https://www.ieee802.org/11/"
+    },
+    "wpa3": {
+      "title": "Wi-Fi Alliance security",
+      "url": "https://www.wi-fi.org/discover-wi-fi/security"
+    },
+    "vlan": {
+      "title": "Cisco Catalyst VLAN configuration",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swvlan.pdf"
+    },
+    "firewall": {
+      "title": "NIST firewall guidance",
+      "url": "https://doi.org/10.6028/NIST.SP.800-41r1"
     }
   },
   "relatedLabIds": [
@@ -38,7 +62,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wifi"
       ],
       "explanation": "SNR equals Received Signal minus Noise Floor: `-58 - (-93) = +35 dB`, suitable for high MCS rates.",
       "options": [
@@ -47,16 +71,16 @@
           "text": "15 dB"
         },
         {
-          "id": "b",
-          "text": "25 dB"
-        },
-        {
           "id": "c",
           "text": "35 dB"
         },
         {
           "id": "d",
           "text": "151 dB"
+        },
+        {
+          "id": "b",
+          "text": "25 dB"
         }
       ],
       "answer": {
@@ -76,25 +100,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "channels"
       ],
-      "explanation": "With only three 20 MHz clean channels (1, 6, 11) in 2.4 GHz, 40 MHz bonding destroys spatial reuse.",
+      "explanation": "A wider channel occupies more of the small 2.4 GHz band. Fewer independent channels remain for neighboring classrooms and more radios share airtime.",
       "options": [
         {
-          "id": "a",
-          "text": "A 40 MHz bond spans ~8 of 11 US channels, leaving zero non-overlapping neighbor cells"
-        },
-        {
-          "id": "b",
-          "text": "2.4 GHz radios only support 40 MHz over fiber"
+          "id": "d",
+          "text": "More independent channels for adjacent cells"
         },
         {
           "id": "c",
           "text": "Bonding disables WPA2 encryption automatically"
         },
         {
-          "id": "d",
-          "text": "Access points lose PoE power on 40 MHz"
+          "id": "a",
+          "text": "Less spectrum for channel reuse"
+        },
+        {
+          "id": "b",
+          "text": "2.4 GHz radios only support 40 MHz over fiber"
         }
       ],
       "answer": {
@@ -108,7 +132,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc5415"
       ],
       "explanation": "CAPWAP assigns UDP 5246 to DTLS control messages and UDP 5247 to encapsulated wireless client payloads.",
       "selectCount": 2,
@@ -144,13 +168,14 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wlc",
+        "rfc5415"
       ],
       "explanation": "FlexConnect local switching bridges traffic directly into local branch VLANs instead of tunneling every packet to HQ.",
       "options": [
         {
           "id": "a",
-          "text": "Local switching (`FlexConnect Local Switching`)"
+          "text": "Local forwarding at the branch with FlexConnect"
         },
         {
           "id": "b",
@@ -158,7 +183,7 @@
         },
         {
           "id": "c",
-          "text": "Autonomous repeater mode only"
+          "text": "Central switching through the controller"
         },
         {
           "id": "d",
@@ -176,25 +201,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wifi-std"
       ],
       "explanation": "Wireless is shared half-duplex RF medium where CSMA/CA waits via random backoffs and NAV timers.",
       "options": [
-        {
-          "id": "a",
-          "text": "Stations sense RF energy plus exchange optional RTS/CTS timers before transmitting frames"
-        },
-        {
-          "id": "b",
-          "text": "Stations transmit concurrently on full-duplex wire pairs"
-        },
         {
           "id": "c",
           "text": "APs allocate fixed TDM slots to all smartphones"
         },
         {
           "id": "d",
-          "text": "Switches drop half of every SSID beacons"
+          "text": "Collision detection during transmission"
+        },
+        {
+          "id": "a",
+          "text": "Carrier sensing and random backoff"
+        },
+        {
+          "id": "b",
+          "text": "Stations transmit concurrently on full-duplex wire pairs"
         }
       ],
       "answer": {
@@ -208,25 +233,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wpa3"
       ],
       "explanation": "WPA3 SAE prevents passive eavesdroppers from offline brute-forcing captured PMKID/4-way frames.",
       "options": [
         {
-          "id": "a",
-          "text": "Simultaneous Authentication of Equals (SAE) thwarts offline dictionary cracking on captured handshakes"
+          "id": "c",
+          "text": "A longer shared password alone prevents guessing"
         },
         {
           "id": "b",
           "text": "Eliminates wireless encryption keys for faster speed"
         },
         {
-          "id": "c",
-          "text": "Runs legacy WEP RC4 ciphers"
-        },
-        {
           "id": "d",
           "text": "Replaces 5 GHz radios with 900 MHz"
+        },
+        {
+          "id": "a",
+          "text": "SAE resists passive offline guessing"
         }
       ],
       "answer": {
@@ -236,29 +261,29 @@
     {
       "id": "twrf-07",
       "type": "single",
-      "prompt": "Why do DFS-enabled `5 GHz` UNII-2 channels (`52\u2013144`) force an AP to wait on a Channel Availability Check before advertising SSIDs?",
+      "prompt": "Why do DFS-enabled `5 GHz` UNII-2 channels (`52–144`) force an AP to wait on a Channel Availability Check before advertising SSIDs?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wifi"
       ],
       "explanation": "Regulatory radar rules mandate radar listening (CAC) before DFS transmission.",
       "options": [
         {
-          "id": "a",
-          "text": "To listen for weather or airport radar pulses and vacate the frequency automatically if radar appears"
-        },
-        {
           "id": "b",
           "text": "To save PoE budget during morning hours"
+        },
+        {
+          "id": "d",
+          "text": "Find the channel with the fewest Wi-Fi stations"
         },
         {
           "id": "c",
           "text": "To obtain an IPv6 prefix via DHCPv6"
         },
         {
-          "id": "d",
-          "text": "To negotiate STP root priority"
+          "id": "a",
+          "text": "Monitor for radar and vacate the channel when required"
         }
       ],
       "answer": {
@@ -268,11 +293,11 @@
     {
       "id": "twrf-08",
       "type": "input",
-      "prompt": "On a Cisco Switch supporting a lightweight AP in Local Mode carrying multiple WLANs centrally through CAPWAP, how should the AP-facing switchport usually be configured\u2014type `access` or `trunk`?",
+      "prompt": "On a Cisco Switch supporting a lightweight AP in Local Mode carrying multiple WLANs centrally through CAPWAP, how should the AP-facing switchport usually be configured—type `access` or `trunk`?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wlc"
       ],
       "explanation": "Local-mode APs tunnel all client VLANs inside CAPWAP back to the WLC using a single AP management VLAN access port.",
       "answer": {
@@ -291,21 +316,22 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wlc",
+        "rfc5415"
       ],
       "explanation": "Centralized WLC orchestration manages RRM channel/power tuning and roaming across hundreds of APs.",
       "options": [
         {
           "id": "a",
-          "text": "Autonomous APs configure SSIDs and security locally device-by-device; CAPWAP centralizes RF RRM and policy at the WLC"
+          "text": "Local settings versus controller management"
+        },
+        {
+          "id": "c",
+          "text": "Central management versus independent configuration"
         },
         {
           "id": "b",
           "text": "Autonomous APs require two WLC controllers per room"
-        },
-        {
-          "id": "c",
-          "text": "CAPWAP APs operate without IP addresses"
         },
         {
           "id": "d",
@@ -323,7 +349,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc5415"
       ],
       "explanation": "Each specialized AP role dedicates the radio/uplink to telemetry, security, or WAN-resilient forwarding.",
       "left": [
@@ -390,13 +416,17 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wifi"
       ],
       "explanation": "Lowering cell transmit power and dynamically staggering non-overlapping channels reduces co-channel contention.",
       "options": [
         {
+          "id": "d",
+          "text": "Raise all radios to their maximum transmit power"
+        },
+        {
           "id": "a",
-          "text": "Enable Dynamic Channel Assignment (DCA) plus Transmit Power Control (TPC) lowering excessive TX power"
+          "text": "Coordinate channel and power settings"
         },
         {
           "id": "b",
@@ -405,10 +435,6 @@
         {
           "id": "c",
           "text": "Switch everyone onto 2.4 GHz Channel 3"
-        },
-        {
-          "id": "d",
-          "text": "Disable CSMA/CA acknowledgments"
         }
       ],
       "answer": {
@@ -422,25 +448,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "vlan"
       ],
       "explanation": "The WLC connects via an 802.1Q trunk so it tags packets out onto every mapped dynamic WLAN VLAN.",
       "options": [
-        {
-          "id": "a",
-          "text": "IEEE 802.1Q trunk permitting both WLC Management VLAN and WLAN VLAN 10"
-        },
-        {
-          "id": "b",
-          "text": "Access port restricted to VLAN 1 only"
-        },
         {
           "id": "c",
           "text": "EtherChannel Passive + Passive mismatch"
         },
         {
           "id": "d",
-          "text": "Shutdown unused parking VLAN"
+          "text": "Access port carrying only the management VLAN"
+        },
+        {
+          "id": "a",
+          "text": "Trunk carrying both VLANs"
+        },
+        {
+          "id": "b",
+          "text": "Access port restricted to VLAN 1 only"
         }
       ],
       "answer": {
@@ -457,7 +483,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "rfc5415"
       ],
       "explanation": "Discovery -> DTLS mutual auth -> CAPWAP Join & config sync -> Run/beaconing.",
       "options": [
@@ -494,14 +520,11 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "wifi-std",
+        "wifi"
       ],
       "explanation": "6 GHz opens massive non-overlapping channel capacity for modern WPA3 clients.",
       "options": [
-        {
-          "id": "a",
-          "text": "Clean greenfield wide 80/160 MHz channels without legacy 802.11a/b/g contention, requiring WPA3"
-        },
         {
           "id": "b",
           "text": "Penetrates thick underground concrete bunkers twice as far as 2.4 GHz"
@@ -512,7 +535,11 @@
         },
         {
           "id": "d",
-          "text": "Runs over Cat 3 copper wiring"
+          "text": "Compatibility with all legacy 2.4 GHz radios"
+        },
+        {
+          "id": "a",
+          "text": "More contiguous spectrum for wide channels"
         }
       ],
       "answer": {
@@ -526,25 +553,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "bp-v2-0"
+        "vlan",
+        "firewall"
       ],
       "explanation": "Explicit deny ACLs against `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` protect internal assets while permitting internet egress.",
       "options": [
         {
-          "id": "a",
-          "text": "Lets visitors reach external Internet resources while blocking lateral probes against finance or printer VLANs"
-        },
-        {
-          "id": "b",
-          "text": "Prevents guest browsers from parsing DNS A records"
-        },
-        {
           "id": "c",
-          "text": "Forces guests to use Telnet"
+          "text": "Permit unrestricted traffic between all VLANs"
+        },
+        {
+          "id": "a",
+          "text": "Isolate guests from internal services"
         },
         {
           "id": "d",
           "text": "Increases 2.4 GHz signal range"
+        },
+        {
+          "id": "b",
+          "text": "Prevents guest browsers from parsing DNS A records"
         }
       ],
       "answer": {

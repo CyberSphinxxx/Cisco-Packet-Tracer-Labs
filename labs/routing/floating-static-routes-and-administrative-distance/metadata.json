@@ -48,10 +48,8 @@
     "simulator_evidence": "verification/simulator/PTL-0028-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/support/docs/ip/general-routing-protocols/16631-forming-routes.html",
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book.html",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html",
     "https://learningnetwork.cisco.com/s/ccna-exam-topics"
   ],
   "last_reviewed": "2026-10-31"
 }
-

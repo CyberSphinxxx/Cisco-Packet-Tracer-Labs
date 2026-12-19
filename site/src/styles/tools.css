@@ -735,6 +735,20 @@
   color: var(--panel-text);
 }
 
+.tool-code {
+  min-width: 0;
+  max-width: 100%;
+  margin: var(--sp-2) 0;
+  padding: var(--sp-3);
+  border-radius: var(--radius-code);
+  background: var(--panel);
+  color: var(--panel-ink);
+  font: var(--fs-sm)/1.6 var(--font-mono);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  white-space: pre;
+}
+
 .tool-cli pre {
   margin: 0;
   padding: 1rem;
@@ -856,6 +870,7 @@ html.js .tool-workspace {
 }
 
 .tool-edu-prose {
+  overflow-wrap: anywhere;
   margin: 0 0 var(--sp-3);
   color: var(--ink-2);
   line-height: 1.6;

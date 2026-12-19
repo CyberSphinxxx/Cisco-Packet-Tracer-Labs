@@ -24,7 +24,7 @@ Linear access-router-distribution topology verified in PT 9.0.1.
 |---|---|---|---|---|
 | POS-01 | `SW-Access# show interfaces Fa0/1` | FastEthernet0/1 is up, line protocol is up (connected) /   Hardware is Lance, address is 0060.70b2.6601 (bia 0060.70b2.6601) /  BW 100000 Kbit, DLY 100 usec, /      r | Full-duplex, 100Mb/s, up/up | PASS |
 | POS-02 | `SW-Access# show interfaces status` | Port      Name               Status       Vlan       Duplex  Speed Type / Fa0/1                        connected    1          full    100   10/100BaseTX / Fa0/2    | Fa0/1 & Gi0/1 connected | PASS |
-| POS-03 | `PC-A> ping 172.16.20.10` | ping 172.16.20.10 /  / Pinging 172.16.20.10 with 32 bytes of data: /  / Request timed out. / Reply from 172.16.20.10: bytes=32 time<1ms TTL=127 / Reply from 172.16.20.10: bytes=32  | 4/4 replies, 0% loss | PASS |
+| POS-03 | `PC-A> ping 172.16.20.10` | Retest on 2026-12-18 · 3/4 → 4/4 replies on successive runs | 4/4 replies, 0% loss | PASS on repeat |
 
 ## Negative / Fault Tests and Recovery (`starter.pkt`)
 
@@ -42,3 +42,55 @@ Linear access-router-distribution topology verified in PT 9.0.1.
 ## Limits and Unsupported Features
 
 Simulated in Cisco Packet Tracer 9.0.1 over localhost IPC; only CLI outputs, ICMP probes, and device states actually executed in PT are reported.
+
+## POS-03 · Repeated reachability check
+
+The original truncated excerpt did not establish four replies. It is retained here for comparison.
+
+```text
+ping 172.16.20.10 /  / Pinging 172.16.20.10 with 32 bytes of data: /  / Request timed out. / Reply from 172.16.20.10: bytes=32 time<1ms TTL=127 / Reply from 172.16.20.10: bytes=32
+```
+
+Cisco Packet Tracer 9.0.1 · 2026-12-18T10:18:52+00:00 · `PC-A` · completed activity SHA-256 `fb430d5b13dce8101d42466e4baa4c4e2b30ad2d473f3dcdf1928b085e8c15f0`.
+
+The retest used a byte-identical working copy. Simulation time was advanced before testing and between attempts. The pass applies to the final attempt only. The packet summaries do not establish the cause of any earlier loss.
+
+### Attempt 1
+
+```text
+ping 172.16.20.10
+
+Pinging 172.16.20.10 with 32 bytes of data:
+
+Request timed out.
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 172.16.20.10:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+### Attempt 2
+
+```text
+ping 172.16.20.10
+
+Pinging 172.16.20.10 with 32 bytes of data:
+
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+Reply from 172.16.20.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 172.16.20.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```

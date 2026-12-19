@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-dhcp",
   "slug": "troubleshoot-dhcp",
@@ -71,7 +71,7 @@
         },
         {
           "id": "a",
-          "text": "ip helper-address is configured on WAN Gi0/1 instead of client-facing Gi0/0.30"
+          "text": "Helper on Gi0/1 instead of Gi0/0.30"
         }
       ],
       "answer": {
@@ -107,7 +107,7 @@
         },
         {
           "id": "a",
-          "text": "The /28 DHCP pool is exhausted (all 14 usable addresses are leased) and lacks gateway exclusion"
+          "text": "Exhausted /28 without a gateway exclusion"
         },
         {
           "id": "c",
@@ -148,7 +148,7 @@
         },
         {
           "id": "a",
-          "text": "192.168.30.1 was not excluded with 'ip dhcp excluded-address' and got leased to a host"
+          "text": "The pool leased gateway 192.168.30.1"
         }
       ],
       "answer": {
@@ -173,7 +173,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Configuring 'ip dhcp snooping trust' on the uplink trunk toward R-BR1"
+          "text": "Trust the DHCP uplink to R-BR1"
         },
         {
           "id": "b",

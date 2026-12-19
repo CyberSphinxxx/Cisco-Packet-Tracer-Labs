@@ -390,7 +390,7 @@ Ping statistics for 192.168.10.1:
 
 ## References
 
-- [Cisco Catalyst 2960 Switch Software Configuration Guide — Configuring Port-Based Traffic Control](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swportsec.html)
+- [Cisco Catalyst port security and traffic controls](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/12-2_50_se/configuration/guide/scg/swtrafc.pdf)
 - [Cisco Technical Support: Recovering from an errdisable State](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html)
 - [IEEE 802.1D MAC Bridges Standard](https://standards.ieee.org/)
 

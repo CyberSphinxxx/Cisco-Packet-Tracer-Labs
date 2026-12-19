@@ -51,6 +51,10 @@ Review these modular labs before attempting or grading this capstone:
 2. Restore `ip nat outside` on `R1-ClinicGW Gi0/1` for internet PAT translation.
 3. Verify `Doctor-PC` accesses `EHR-Server`, `Guest-PC` reaches `Cloud-Web`, and `Guest-PC -> EHR-Server` stays blocked.
 
+### Independent acceptance exercise
+
+Use synthetic traffic only. Test EHR-Server from Doctor-PC and Guest-PC, then test Cloud-Web from Guest-PC. A failed guest probe proves little unless the clinical client can reach the server and the guest can reach an allowed destination. Match the blocked attempt to a counter on GUEST_ISO before concluding that isolation works.
+
 ---
 
 ## 5. Configuration Reference & Deliverables

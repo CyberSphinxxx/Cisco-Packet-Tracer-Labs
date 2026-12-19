@@ -53,6 +53,10 @@ Review these modular labs before attempting or grading this capstone:
 2. Re-enable `default-information originate` under `R3-WAN router ospf 1`.
 3. Enable `ip nat outside` on `R3-WAN Gi0/2` and verify `PC-Staff` resolves `campus.netwaypoint.com`.
 
+### Independent acceptance exercise
+
+Write a failover timeline. Record the virtual address, active router and WAN default next hop. On a copy, interrupt the active LAN link and retry Corp-Web from PC-Staff after convergence. Check that the virtual address stays constant. Compare a new connection with an existing flow, then restore the link and record which router takes over.
+
 ---
 
 ## 5. Configuration Reference & Deliverables

@@ -1,4 +1,4 @@
-# PTL-0060: Email Services, DNS MX Records and SMTP/POP3
+# PTL-0060: Email Services with DNS Address Records and SMTP/POP3
 
 > **Category:** network-services · **Difficulty:** intermediate · **Lab ID:** PTL-0060 · **Document:** reviewed · **Simulator:** tested pass
 
@@ -10,10 +10,11 @@ Deploy enterprise email infrastructure combining DNS host/domain records, SMTP d
 - Verify cross-subnet DNS resolution (`nslookup mail.corp.local`) and server reachability from client workstations
 
 ## Prerequisites
-- Completion of PTL-0022 (DNS Records and HTTP Web Services).
+
+- [PTL-0022 · DNS Records and HTTP Web Services](../dns-records-and-http-web-services/README.md)
 
 ## Topology
-![Email Services, DNS MX Records and SMTP/POP3 Topology](assets/topology.png)
+![Email Services with DNS Address Records and SMTP/POP3 Topology](assets/topology.png)
 
 ```text
 [Alice-PC] (192.168.10.10) --\
@@ -33,21 +34,35 @@ Deploy enterprise email infrastructure combining DNS host/domain records, SMTP d
 | **Mail-DNS-Srv** | `Fa0` | `172.16.20.50` | `255.255.255.0` | `172.16.20.1` | `172.16.20.50` |
 
 ## Lab Tasks
+
+**Test the mail transaction in stages.** Record three independent results for Alice. Can she reach the server address, resolve the configured mail host and send to Bob? Successful name resolution establishes a destination but says nothing about the mailbox or the receiving service.
+
 1. On `Mail-DNS-Srv` -> `Services -> DNS`, enable DNS and add `mail.corp.local` -> `172.16.20.50` and `corp.local` -> `172.16.20.50`.
 2. On `Mail-DNS-Srv` -> `Services -> EMAIL`, turn ON SMTP and POP3, set Domain Name to `corp.local`, and add users `alice` and `bob`.
 3. From `Alice-PC`, verify `nslookup mail.corp.local` and configure Desktop -> Email (`alice@corp.local`) to exchange test mail with `bob@corp.local`.
 
 ## Configuration Walkthrough
+
+The two address records in this simulation let clients find the named server directly. Configure the account domain separately from the host name. The client submission and retrieval steps exercise different services. This exercise does not demonstrate an Internet MX lookup.
+
 Server-PT services enabled in `completed.pkt`:
 - **DNS:** On, records `mail.corp.local -> 172.16.20.50`, `corp.local -> 172.16.20.50`
 - **EMAIL:** SMTP On (`corp.local`), POP3 On, users `alice` and `bob` (`Cisco123`)
 
+Look up the host name before opening the mail client. Use the returned address to identify the server, then compare the account domain after the @ sign with the domain configured under EMAIL. Changing DNS cannot create a mailbox for Bob.
+
 ## Verification
+
+**Targets for your run**
+
 - `Alice-PC> nslookup mail.corp.local` returns `172.16.20.50`.
 - `Mail-DNS-Srv` SMTP/POP3 service flags read enabled (`corp.local`).
 
+Give a message a unique subject and send it from Alice to Bob. On a copy, disable only POP3 and try receiving it. Restore retrieval and check for that same subject before sending another message. A successful send and an empty inbox are compatible observations.
+
 ## Troubleshooting
-- If `nslookup` times out across subnets, verify the workstation's DNS IP is `172.16.20.50` and DNS service is ON.
+
+If the numeric test works and the name fails, check the client resolver and DNS service. If Bob can send but his inbox stays empty, verify the recipient spelling, incoming server and POP3 credentials. Use a new subject for each attempt so an old message cannot pass the test.
 
 ## Key Takeaways
 - Email delivery requires reachability to SMTP/POP3 ports plus DNS domain resolution for the target mail server.

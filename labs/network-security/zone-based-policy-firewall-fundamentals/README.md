@@ -10,7 +10,8 @@ Build a stateful Cisco IOS Zone-Based Policy Firewall (`ZBF`) on a `securityk9`-
 - Verify stateful `INSIDE -> OUTSIDE` ICMP inspection alongside default drop of unsolicited `OUTSIDE -> INSIDE` traffic
 
 ## Prerequisites
-- Completion of PTL-0076 (Site-to-Site IPsec VPN) and `securityk9` license activation.
+
+- [PTL-0076 · Site-to-Site IPsec VPN with IKEv1](../site-to-site-ipsec-vpn-with-ikev1/README.md)
 
 ## Topology
 ![Zone-Based Policy Firewall (ZBF) Fundamentals Topology](assets/topology.png)
@@ -32,28 +33,42 @@ Build a stateful Cisco IOS Zone-Based Policy Firewall (`ZBF`) on a `securityk9`-
 | **Ext-Srv** | `Fa0` | `198.51.100.10` | `255.255.255.0` | External Server |
 
 ## Lab Tasks
+
+**Distinguish replies from new sessions.** Sketch an inside-initiated exchange followed by a separate outside-initiated probe. Mark the zone of entry and exit for each. The returning packet of the first exchange and the first packet of the second may travel in the same direction but have different state.
+
 1. Observe in `starter.pkt` that `PC-Inside -> 198.51.100.10` fails because `ZP-IN-OUT` lacks an attached `service-policy`.
 2. Attach `service-policy type inspect PM-IN-OUT` inside `zone-pair security ZP-IN-OUT`.
 3. Verify `PC-Inside -> 198.51.100.10` succeeds statefully while `Ext-Srv -> 10.1.0.10` continues to drop.
 
 ## Configuration Walkthrough
+
+Inspect the class match, inspection action and attachment to the correct directional zone pair. Defining a policy alone does not apply it. Use an inside workstation rather than a router-originated test to exercise transit forwarding.
+
 ```ios
 R1-ZBF(config)# zone-pair security ZP-IN-OUT source INSIDE destination OUTSIDE
 R1-ZBF(config-sec-zone-pair)# service-policy type inspect PM-IN-OUT
 ```
 
+Read the source and destination zones in order. Find the class that should match the workstation's flow and check its action in the policy. Attach that policy to the matching direction. Traffic originated by the router can follow a different policy path.
+
 ## Verification
+
+**Targets for your run**
+
 - `R1-ZBF# show zone-pair security` confirms `ZP-IN-OUT` (`INSIDE -> OUTSIDE`) bound to `PM-IN-OUT`.
 - `PC-Inside -> 198.51.100.10` passes 4/4 while `Ext-Srv -> 10.1.0.10` drops 100%.
 
+Compare a reply belonging to the inspected session with a fresh connection initiated from the other zone. Record each direction separately. If both fail, check interface membership and the return route before changing the inspection action.
+
 ## Troubleshooting
-- Once two interfaces belong to different security zones, ALL transit traffic between them drops by default until an explicit `zone-pair` and `service-policy type inspect` permit or inspect it.
+
+If neither direction works, check interface zone membership and routing before editing the class map. If new inbound traffic also works, inspect the reverse zone pair and repeat with a fresh flow. Preserve the intended negative test.
 
 ## Key Takeaways
 - Zone-Based Policy Firewalls replace error-prone stateless interface ACLs with directional security zone pairs and stateful session inspection.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/15-mt/sec-data-zbf-15-mt-book.html
+- https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/98628-zone-design-guide.html
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

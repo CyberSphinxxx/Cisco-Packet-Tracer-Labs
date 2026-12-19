@@ -3,7 +3,7 @@
   "title": "Troubleshooting Ticket 103: Branch NAT and DNS Outage",
   "slug": "ticket-103-branch-nat-and-dns-outage",
   "category": "troubleshooting",
-  "summary": "Resolve a branch office internet/DNS outage (`Ticket 103`) caused by three simultaneous edge misconfigurations on `R1-Branch`: an unreachable static default next hop (`203.0.113.99`), omitted `ip nat outside`, and NAT ACL `10` matching the wrong subnet (`192.168.50.0/24`).",
+  "summary": "A branch user reports that portal.netwaypoint.com is down. Even a test to the resolver at 198.51.100.53 fails. Determine where the request stops before changing any DNS settings.",
   "difficulty": "intermediate",
   "topics": [
     "troubleshooting",
@@ -14,9 +14,9 @@
     "cisco-ios"
   ],
   "learning_objectives": [
-    "Correct the static default route next hop (`203.0.113.1`) on `R1-Branch`",
-    "Re-apply `ip nat outside` on `Gi0/1` and update `access-list 10` to permit `192.168.40.0 0.0.0.255`",
-    "Verify PAT translation entries and `nslookup portal.netwaypoint.com` resolution"
+    "Trace a branch request to the ISP",
+    "Correlate a workstation flow with its translation",
+    "Distinguish resolver reachability from a correct DNS answer"
   ],
   "estimated_minutes": 25,
   "activity_reference": null,

@@ -45,7 +45,7 @@
     "simulator_evidence": "verification/simulator/PTL-0010-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-interVLANrouting.html",
+    "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html",
     "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/software/configuration/guide/isr4400swcfg.html"
   ],
   "last_reviewed": "2026-10-26"

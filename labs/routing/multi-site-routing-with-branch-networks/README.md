@@ -277,7 +277,7 @@ Notice that the Time-To-Live (TTL) is `125` (decremented once by `R-BR1`, once b
 ## References
 - [Cisco 4000 Series ISR Software Configuration Guide](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/software/configuration/guide/isr4400swcfg.html)
 - [RFC 1812: Requirements for IPv4 Routers](https://datatracker.ietf.org/doc/html/rfc1812)
-- [Cisco Technology Support: Configuring a Default Route or Network](https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/8651-31.html)
+- [RFC 1812 — IPv4 routers](https://www.rfc-editor.org/rfc/rfc1812)
 
 ## Files and Validation Status
 - `assets/starter.pkt`: Initial topology with misconfigured endpoint gateway, invalid next-hop on R-BR1, and missing return route on R-HQ.

@@ -411,7 +411,7 @@ Ping statistics for 192.168.1.100:
 
 ## References
 
-- [IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges (802.1D)](https://standards.ieee.org/ieee/802.1D/1381/)
+- [IEEE 802.1Q-2022 Bridges and Bridged Networks](https://standards.ieee.org/ieee/802.1Q/10323/)
 - [Cisco Support Document 5234: Understanding and Configuring Spanning Tree Protocol (STP) on Catalyst Switches](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html)
 - [Cisco Catalyst 2960 Switch Software Configuration Guide: Configuring STP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstp.html)
 

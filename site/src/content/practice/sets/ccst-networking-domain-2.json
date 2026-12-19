@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "ccst-networking-domain-2",
   "slug": "ccst-networking-domain-2",
@@ -11,24 +11,48 @@
   "blueprint": null,
   "difficulty": "beginner",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
   "sources": {
-    "cisco-ccst": {
-      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
-      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    "rfc1918": {
+      "title": "RFC 1918",
+      "url": "https://www.rfc-editor.org/rfc/rfc1918"
+    },
+    "rfc3927": {
+      "title": "RFC 3927",
+      "url": "https://www.rfc-editor.org/rfc/rfc3927"
+    },
+    "rfc1878": {
+      "title": "RFC 1878",
+      "url": "https://www.rfc-editor.org/rfc/rfc1878"
     },
     "rfc1122": {
-      "title": "RFC 1122 Requirements for Internet Hosts",
-      "url": "https://www.rfc-editor.org/info/rfc1122"
-    },
-    "rfc1918": {
-      "title": "RFC 1918 Address Allocation for Private Internets",
-      "url": "https://www.rfc-editor.org/info/rfc1918"
+      "title": "RFC 1122",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122"
     },
     "rfc4291": {
-      "title": "RFC 4291 IP Version 6 Addressing Architecture",
-      "url": "https://www.rfc-editor.org/info/rfc4291"
+      "title": "RFC 4291",
+      "url": "https://www.rfc-editor.org/rfc/rfc4291"
+    },
+    "rfc5952": {
+      "title": "RFC 5952",
+      "url": "https://www.rfc-editor.org/rfc/rfc5952"
+    },
+    "nat": {
+      "title": "Cisco NAT configuration",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html"
+    },
+    "rfc1812": {
+      "title": "RFC 1812",
+      "url": "https://www.rfc-editor.org/rfc/rfc1812"
+    },
+    "rfc4862": {
+      "title": "RFC 4862",
+      "url": "https://www.rfc-editor.org/rfc/rfc4862"
+    },
+    "rfc3596": {
+      "title": "RFC 3596",
+      "url": "https://www.rfc-editor.org/rfc/rfc3596"
     }
   },
   "relatedLabIds": [
@@ -49,25 +73,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1918"
       ],
       "explanation": "`172.16.0.0/12` (`172.16.0.0` through `172.31.255.255`) is private space defined in RFC 1918.",
       "options": [
         {
-          "id": "a",
-          "text": "RFC 1918 Private IPv4"
+          "id": "d",
+          "text": "Public Internet Routable"
         },
         {
-          "id": "b",
-          "text": "APIPA Link-Local IPv4"
+          "id": "a",
+          "text": "RFC 1918 Private IPv4"
         },
         {
           "id": "c",
           "text": "Loopback Test IPv4"
         },
         {
-          "id": "d",
-          "text": "Public Internet Routable"
+          "id": "b",
+          "text": "APIPA Link-Local IPv4"
         }
       ],
       "answer": {
@@ -84,13 +108,17 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc3927"
       ],
       "explanation": "`169.254.0.0/16` is APIPA link-local fallback when DHCPv4 discovery fails.",
       "options": [
         {
+          "id": "d",
+          "text": "An address reserved by the DNS server"
+        },
+        {
           "id": "a",
-          "text": "The workstation failed to receive a DHCP lease and fell back to APIPA"
+          "text": "The workstation failed to obtain a DHCP lease"
         },
         {
           "id": "b",
@@ -99,10 +127,6 @@
         {
           "id": "c",
           "text": "The NIC negotiated an IPv6 link-local gateway"
-        },
-        {
-          "id": "d",
-          "text": "OSPF converged a backup WAN route"
         }
       ],
       "answer": {
@@ -116,7 +140,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "With 6 host bits (32 - 26 = 6), usable hosts = 2^6 - 2 = 62.",
       "answer": {
@@ -134,7 +158,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "Three host-octet high bits on (`128+64+32`) equal `224` in the fourth octet.",
       "answer": {
@@ -152,7 +176,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "Block size for `/25` is `128`, so `.137` belongs to subnet `192.168.40.128`.",
       "answer": {
@@ -170,7 +194,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "All 8 host bits equal 1 produces `10.12.8.255`.",
       "answer": {
@@ -185,25 +209,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1122"
       ],
       "explanation": "`127.0.0.0/8` (`127.0.0.1`) is the host loopback address testing the internal IP stack.",
       "options": [
-        {
-          "id": "a",
-          "text": "`127.0.0.1`"
-        },
         {
           "id": "b",
           "text": "`192.168.1.1`"
         },
         {
-          "id": "c",
-          "text": "`224.0.0.1`"
+          "id": "a",
+          "text": "`127.0.0.1`"
         },
         {
           "id": "d",
           "text": "`169.254.1.1`"
+        },
+        {
+          "id": "c",
+          "text": "`224.0.0.1`"
         }
       ],
       "answer": {
@@ -217,25 +241,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc4291"
       ],
       "explanation": "Routers never forward `fe80::/10` packets beyond the attached link.",
       "options": [
         {
           "id": "a",
-          "text": "Link-local addresses are valid only on one local segment and are never routed off-link"
-        },
-        {
-          "id": "b",
-          "text": "Link-local addresses require paid ARIN/RIPE registration"
+          "text": "Routers do not forward link-local traffic to another link"
         },
         {
           "id": "c",
-          "text": "Global Unicast addresses have no prefix length"
+          "text": "Routed across the entire local site"
         },
         {
           "id": "d",
           "text": "Link-local addresses replace Ethernet MAC headers"
+        },
+        {
+          "id": "b",
+          "text": "Link-local addresses require paid ARIN/RIPE registration"
         }
       ],
       "answer": {
@@ -249,7 +273,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc5952"
       ],
       "explanation": "Drop leading zeros in every hextet and replace the continuous zero run with `::`.",
       "answer": {
@@ -267,7 +291,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1918"
       ],
       "explanation": "`10.0.0.0/8` and `192.168.0.0/16` are RFC 1918 private blocks; `172.32.x.x` is public.",
       "selectCount": 2,
@@ -303,29 +327,29 @@
     {
       "id": "ccst2-11",
       "type": "single",
-      "prompt": "A small caf\u00e9 Wi-Fi gateway translates fifteen internal laptops behind a single public ISP address using distinct TCP/UDP source ports. What is this mechanism?",
+      "prompt": "A small café Wi-Fi gateway translates fifteen internal laptops behind a single public ISP address using distinct TCP/UDP source ports. What is this mechanism?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "nat"
       ],
       "explanation": "PAT multiplexes many internal private IPs onto one public IP using unique layer-4 port numbers.",
       "options": [
         {
-          "id": "a",
-          "text": "Static 1:1 NAT"
+          "id": "b",
+          "text": "PAT"
         },
         {
-          "id": "b",
-          "text": "Port Address Translation (PAT / NAT Overload)"
+          "id": "a",
+          "text": "Static NAT"
         },
         {
           "id": "c",
-          "text": "SLAAC"
+          "text": "Dynamic one-to-one NAT"
         },
         {
           "id": "d",
-          "text": "DNS Round-Robin"
+          "text": "Destination NAT"
         }
       ],
       "answer": {
@@ -342,7 +366,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc4291"
       ],
       "explanation": "RFC 3849 reserves `2001:db8::/32` for documentation; `fe80::/10` is link-local, `fd00::/8` is unique local, and `ff02::/16` is link multicast.",
       "left": [
@@ -409,21 +433,21 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1812"
       ],
       "explanation": "Matching network bits means local Layer 2 delivery; mismatch routes the frame to the default gateway MAC.",
       "options": [
         {
-          "id": "a",
-          "text": "To decide whether to ARP directly for the target or send the frame to the default gateway"
+          "id": "c",
+          "text": "Identify the DNS server address"
         },
         {
           "id": "b",
           "text": "To negotiate port speed with the access switch"
         },
         {
-          "id": "c",
-          "text": "To encrypt HTTP payloads"
+          "id": "a",
+          "text": "Choose the next hop"
         },
         {
           "id": "d",
@@ -441,10 +465,14 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc4291"
       ],
       "explanation": "Per RFC 4291, `ff00::/8` defines all IPv6 multicast addresses.",
       "options": [
+        {
+          "id": "d",
+          "text": "`20`"
+        },
         {
           "id": "a",
           "text": "`FE`"
@@ -456,10 +484,6 @@
         {
           "id": "c",
           "text": "`FF`"
-        },
-        {
-          "id": "d",
-          "text": "`20`"
         }
       ],
       "answer": {
@@ -473,7 +497,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "`255.255.254.0` has 8 + 8 + 7 = 23 network bits (`/23`).",
       "answer": {
@@ -488,25 +512,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "3 host bits yield 2^3 - 2 = 6 usable host addresses.",
       "options": [
-        {
-          "id": "a",
-          "text": "2"
-        },
         {
           "id": "b",
           "text": "6"
         },
         {
-          "id": "c",
-          "text": "14"
-        },
-        {
           "id": "d",
           "text": "30"
+        },
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "14"
         }
       ],
       "answer": {
@@ -520,7 +544,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "Fewer network bits leave more host bits: 2 < 14 < 62 < 254 hosts.",
       "options": [
@@ -557,25 +581,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc4862"
       ],
       "explanation": "Routers send ICMPv6 Type 134 Router Advertisements containing the on-link prefix and gateway link-local IP.",
       "options": [
-        {
-          "id": "a",
-          "text": "Listening to ICMPv6 Router Advertisement messages"
-        },
         {
           "id": "b",
           "text": "Sending DHCPv4 Broadcast Discover"
         },
         {
-          "id": "c",
-          "text": "Querying DNS PTR records"
-        },
-        {
           "id": "d",
           "text": "Listening to OSPF Hello packets"
+        },
+        {
+          "id": "a",
+          "text": "ICMPv6 advertisements from a router on the link"
+        },
+        {
+          "id": "c",
+          "text": "DHCPv6 address renewals"
         }
       ],
       "answer": {
@@ -592,10 +616,18 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc3596"
       ],
       "explanation": "A records hold 32-bit IPv4 addresses; AAAA (quad-A) records hold 128-bit IPv6 addresses.",
       "options": [
+        {
+          "id": "d",
+          "text": "MX record"
+        },
+        {
+          "id": "c",
+          "text": "PTR record"
+        },
         {
           "id": "a",
           "text": "A record"
@@ -603,14 +635,6 @@
         {
           "id": "b",
           "text": "AAAA record"
-        },
-        {
-          "id": "c",
-          "text": "PTR record"
-        },
-        {
-          "id": "d",
-          "text": "MX record"
         }
       ],
       "answer": {
@@ -624,10 +648,14 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
       "explanation": "`(1 * 16) + 15 = 31`.",
       "options": [
+        {
+          "id": "c",
+          "text": "33"
+        },
         {
           "id": "a",
           "text": "21"
@@ -635,10 +663,6 @@
         {
           "id": "b",
           "text": "31"
-        },
-        {
-          "id": "c",
-          "text": "33"
         },
         {
           "id": "d",

@@ -10,7 +10,8 @@ Isolate and repair three classic EIGRP neighbor blockers across a 3-router chain
 - Align `R3` into EIGRP AS 50 and verify end-to-end PC connectivity
 
 ## Prerequisites
-- Completion of PTL-0070 (EIGRP for IPv4).
+
+- [PTL-0070 · EIGRP for IPv4 Configuration and Summarization](../../routing/eigrp-for-ipv4-configuration-and-summarization/README.md)
 
 ## Topology
 ![EIGRP Neighbor and Metric Troubleshooting Topology](assets/topology.png)
@@ -34,12 +35,18 @@ Isolate and repair three classic EIGRP neighbor blockers across a 3-router chain
 | **PC-B** | `Fa0` | `10.30.0.10` | `255.255.255.0` | Dest Host |
 
 ## Lab Tasks
+
+**Build a fault ledger.** Draw R1 to R2 and R2 to R3 as two rows. Add columns for AS, passive state and metric weights at each end. Record the mismatches before editing anything. A single remaining disagreement can mask the effect of a correct repair.
+
 1. Run `show ip protocols` and `show ip eigrp neighbors` across `R1`, `R2`, and `R3` in `starter.pkt`.
 2. Remove `passive-interface Gi0/1` on `R1`.
 3. Remove `metric weights 0 1 1 1 1 0` on `R2` to restore defaults.
 4. Recreate `R3` under `router eigrp 50` and test `PC-A -> 10.30.0.10`.
 
 ## Configuration Walkthrough
+
+Enable hellos on the intended transit interface, restore compatible metric weights, then align the remote process. After each step, note which pair could now form a relationship and which condition still prevents the other one.
+
 ```ios
 R1(config)# router eigrp 50
 R1(config-router)# no passive-interface GigabitEthernet0/1
@@ -54,12 +61,20 @@ R3(config-router)# network 10.0.23.0 0.0.0.3
 R3(config-router)# network 10.30.0.0 0.0.0.255
 ```
 
+Make one column for each R2 neighbor and a row for hello transmission, autonomous system and metric weights. A passive link affects one side. Incompatible weights at the midpoint can affect both. Recheck the columns after each change.
+
 ## Verification
+
+**Targets for your run**
+
 - `R2# show ip eigrp neighbors` shows `10.0.12.1` and `10.0.23.2`.
 - `PC-A> ping 10.30.0.10` succeeds.
 
+Identify the first peer to reappear. If R3 is still absent after its process number changes, inspect the network statements in the replacement process. Restoring a process number alone does not reattach the interfaces from a removed process.
+
 ## Troubleshooting
-- Even a single differing K-value prevents EIGRP neighbor establishment; check `Metric weight K1=1, K2=0, K3=1, K4=0, K5=0` via `show ip protocols`.
+
+If neither link recovers, compare the shared middle router's protocol settings against both neighbors. If one side works, keep that evidence and inspect the other interface. Once both peers appear, confirm the remote route and its reverse before repeating the workstation test.
 
 ## Key Takeaways
 - EIGRP adjacency formation strictly requires matching subnet, AS number, K-values, and non-passive transit interfaces.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "skills-ospf-fhrp",
   "slug": "skills-ospf-fhrp",
@@ -11,16 +11,16 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored structured FHRP + OSPF configuration lab pairing.",
   "sources": {
     "rfc2328": {
-      "title": "RFC 2328 OSPF Version 2",
-      "url": "https://www.rfc-editor.org/info/rfc2328"
+      "title": "RFC 2328",
+      "url": "https://www.rfc-editor.org/rfc/rfc2328"
     },
-    "cisco-ios": {
-      "title": "Cisco IOS XE Configuration Guides",
-      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/tsd-products-support-series-home.html"
+    "hsrp": {
+      "title": "Cisco Hot Standby Router Protocol",
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/hot-standby-router-protocol-hsrp/9234-hsrpguidetoc.html"
     }
   },
   "relatedLabIds": [
@@ -41,7 +41,7 @@
       "points": 4,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ios"
+        "rfc2328"
       ],
       "relatedLabIds": [
         "PTL-0032"
@@ -201,7 +201,7 @@
       "points": 2,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ios"
+        "hsrp"
       ],
       "explanation": "Bind `standby 10 track 1 decrement 60` on `Gi0/0`, and verify Active/Standby roles via `show standby brief`.",
       "fields": [
@@ -235,13 +235,13 @@
       "id": "sk-of-04",
       "type": "structured",
       "scenarioId": "sk-of",
-      "prompt": "Task 4: Tune OSPF reference bandwidth to 10 Gbps across Core R3 and verify OSPF neighbor adjacencies cleanly.",
+      "prompt": "Task 4: Tune OSPF reference bandwidth to 10 Gbps across Core R3 and verify OSPF neighbor adjacencies.",
       "points": 2,
       "difficulty": "intermediate",
       "sourceIds": [
         "rfc2328"
       ],
-      "explanation": "Setting `auto-cost reference-bandwidth 10000` distinguishes 10G (cost 1), 1G (10), and 100M (100) links cleanly.",
+      "explanation": "Setting `auto-cost reference-bandwidth 10000` distinguishes 10G (cost 1), 1G (10), and 100M (100) links.",
       "fields": [
         {
           "id": "bw",
@@ -271,7 +271,7 @@
       "points": 2,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ios"
+        "hsrp"
       ],
       "relatedToolSlugs": [
         "hsrp-vrrp-generator"

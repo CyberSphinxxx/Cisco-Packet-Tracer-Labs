@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-route",
   "slug": "troubleshoot-route",
@@ -100,7 +100,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The default route next hop 2001:db8:12::99 does not match R1's actual address (2001:db8:12::1)"
+          "text": "Next hop ::99 should be 2001:db8:12::1"
         },
         {
           "id": "d",
@@ -138,7 +138,7 @@
         },
         {
           "id": "a",
-          "text": "A routing loop occurs between R1 and R2 until the packet TTL reaches zero"
+          "text": "R1 and R2 loop until TTL expires"
         },
         {
           "id": "c",
@@ -220,7 +220,7 @@
         },
         {
           "id": "a",
-          "text": "Each hop progresses cleanly from R1 to R2 and terminates at 2001:db8:2::50"
+          "text": "R1, R2, then 2001:db8:2::50"
         }
       ],
       "answer": {

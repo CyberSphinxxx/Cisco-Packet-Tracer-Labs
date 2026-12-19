@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-dhcp-dns",
   "slug": "topic-dhcp-dns",
@@ -163,7 +163,7 @@
         },
         {
           "id": "a",
-          "text": "The relay sets giaddr to the receiving gateway interface's IP address"
+          "text": "Set giaddr to the client-facing interface IP"
         },
         {
           "id": "c",
@@ -383,7 +383,7 @@
         },
         {
           "id": "a",
-          "text": "UDP 53 normally; TCP 53 for zone transfers and large/truncated responses"
+          "text": "UDP 53 with TCP 53 for fallback and transfers"
         },
         {
           "id": "b",
@@ -414,7 +414,7 @@
         },
         {
           "id": "a",
-          "text": "ip dhcp snooping trust on the uplink toward the legitimate DHCP server"
+          "text": "Trust the server-facing uplink"
         },
         {
           "id": "c",
@@ -518,7 +518,7 @@
         },
         {
           "id": "a",
-          "text": "DHCP failed to obtain a lease and the host fell back to APIPA (169.254.0.0/16)"
+          "text": "Link-local fallback after DHCP failure"
         }
       ],
       "answer": {

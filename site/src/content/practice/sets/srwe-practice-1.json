@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "srwe-practice-1",
   "slug": "srwe-practice-1",
@@ -12,7 +12,7 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 40,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from IEEE 802.1Q/802.1w/802.3ad and Cisco Catalyst switching guides (unofficial SRWE alignment).",
   "sources": {
     "cisco-sw": {
@@ -21,11 +21,11 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "ieee8021w": {
-      "title": "IEEE 802.1w / 802.1Q Rapid Spanning Tree Protocol",
-      "url": "https://www.ieee802.org/1/"
+      "title": "IEEE 802.1Q bridges and spanning tree protocols",
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     }
   },
   "relatedLabIds": [
@@ -133,7 +133,7 @@
         },
         {
           "id": "a",
-          "text": "All ports default to VLAN 1; dedicated user/management VLANs isolate traffic and reduce VLAN-hopping exposure"
+          "text": "Separate users and management from default ports"
         },
         {
           "id": "b",
@@ -203,7 +203,7 @@
         },
         {
           "id": "a",
-          "text": "Hairpinning all inter-VLAN flows twice across one shared physical link"
+          "text": "Inter-VLAN flows traverse one link twice"
         },
         {
           "id": "d",
@@ -270,7 +270,7 @@
         },
         {
           "id": "a",
-          "text": "Explicit Proposal/Agreement handshakes on point-to-point links bypass fixed 15s Listening/Learning timers"
+          "text": "Proposal and agreement on point-to-point links"
         },
         {
           "id": "c",
@@ -419,7 +419,7 @@
         },
         {
           "id": "a",
-          "text": "So all bundled links forward traffic together instead of STP blocking redundant links"
+          "text": "Present one logical port to spanning tree"
         },
         {
           "id": "c",
@@ -450,7 +450,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The channel fails to negotiate properly because 'on' sends no LACP PDUs"
+          "text": "Static mode sends no LACPDUs"
         },
         {
           "id": "d",
@@ -564,7 +564,7 @@
         },
         {
           "id": "a",
-          "text": "Configure 'no switchport' and assign an IP address directly to the interface"
+          "text": "Apply no switchport and assign an IP"
         }
       ],
       "answer": {
@@ -759,7 +759,7 @@
         },
         {
           "id": "a",
-          "text": "Does not bridge across VLANs; inter-VLAN communication requires a Layer 3 router or SVI"
+          "text": "Crossing VLANs requires Layer 3 forwarding"
         },
         {
           "id": "b",

@@ -150,10 +150,18 @@ All deliverables are saved in the lab repository tree and independently verified
 | `labs/routing/dual-stack-static-routing/assets/starter.pkt` | Starter activity with interfaces and host IPs configured, static routes unconfigured | 65,944 | `7c48aeb1ef390275ebd41b9e16a1b804bb361725372e21bf48465d76bc6b8774` |
 | `labs/routing/dual-stack-static-routing/assets/completed.pkt` | Completed reference solution with full dual-stack static routes and verified reachability | 65,846 | `363ed1559678cef30c92a9faed5620f6c954d66e7fde997811fd34c61d895b88` |
 | `labs/routing/dual-stack-static-routing/assets/topology.png` | Authentic canvas screenshot captured from running simulator | 52,405 | `af94fb495502cb266abeb3450e3c0fb884ccd1279d07dd1ff263471976da1710` |
-| `labs/routing/dual-stack-static-routing/dual-stack-static-routing.pkt` | Preserved original legacy reference project (verified bit-identical) | 65,846 | `8d7f62a8b4e36ef0a6efb613b92e84dbed3f1c34cb5d268b9d2b7db487680b31` |
+| `labs/routing/dual-stack-static-routing/dual-stack-static-routing.pkt` | Preserved original legacy reference project (verified bit-identical) | 64,145 | `8d7f62a8b4e36ef0a6efb613b92e84dbed3f1c34cb5d268b9d2b7db487680b31` |
 
 ### Reload Integrity Test
 - Both files reopened via IPC `ipc.appWindow().fileOpen()`.
 - Device count: 9 devices (`R1`, `R2`, `S1`, `S2`, `PC0`, `PC1`, `PC2`, `PC3`, plus 1 internal power module).
 - Link count: 7 physical connections.
 - Router prompts: `R1>` and `R2>` active upon reload.
+
+## Asset inventory correction · 2026-12-18
+
+The original inventory listed 65,846 bytes for both the legacy file and the completed solution. The legacy file is 64,145 bytes. Its SHA-256 matches the original recorded digest. The completed solution is 65,846 bytes and matches its own digest. This correction concerns file sizes only. The binaries and simulator results are unchanged.
+
+## Editorial diagram replacement · 2026-12-19
+
+The screenshot entry above documents the original run. The published `topology.png` now uses a new schematic drawn from the cabling and addressing tables by `site/scripts/render-dual-stack.mjs`. Its size is 136,961 bytes and its SHA-256 is `1454fd5d3e932f4ccbe25e1dbe3b430f16a2e58e1db1f1de624ef3a824afb4c6`. This change did not rerun the simulator or change either activity file.

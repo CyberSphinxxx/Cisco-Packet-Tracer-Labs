@@ -2,15 +2,18 @@
 
 > **Category:** troubleshooting · **Difficulty:** advanced · **Lab ID:** PTL-0101 · **Document:** reviewed · **Simulator:** tested pass
 
-Triage and restore full external partner connectivity (`Ticket 108`) across four protocol layers: a pruned trunk missing `VLAN 10` on `SW-HQ Gi0/1`, `passive-interface Gi0/1` dropping `R1-HQ <-> R2-Edge` OSPF adjacency, and missing `ip nat outside` breaking PAT egress on `R2-Edge`.
+PC-HQ cannot contact the partner at 198.51.100.80 or resolve partner.netwaypoint.org. Restore both services and show which observations justified each change.
 
 ## Learning Objectives
-- Restore `VLAN 10` (`switchport trunk allowed vlan 10,99`) on `SW-HQ Gi0/1`
-- Remove `passive-interface Gi0/1` on `R1-HQ` to re-establish OSPF `FULL` adjacency and `O*E2` default route
-- Re-apply `ip nat outside` on `R2-Edge Gi0/1` and verify `nslookup partner.netwaypoint.org`
+- Find the last reachable hop from PC-HQ
+- Distinguish an absent route from an untranslated flow
+- Verify the partner by address and by name
 
 ## Prerequisites
-- Completion of PTL-0094 through PTL-0100 (Tickets 101–107).
+
+- [PTL-0055 · Integrated Branch Network Troubleshooting Challenge](../../routing/integrated-branch-network-troubleshooting-challenge/README.md)
+- [PTL-0098 · Troubleshooting Ticket 105: Multi-Site OSPF Convergence Failure](../ticket-105-multi-site-ospf-convergence-failure/README.md)
+- [PTL-0100 · Troubleshooting Ticket 107: Dual-Stack IPv6 Migration Failure](../ticket-107-dual-stack-ipv6-migration-failure/README.md)
 
 ## Topology
 ![Troubleshooting Ticket 108: Enterprise NOC Multi-Domain Outage Topology](assets/topology.png)
@@ -34,11 +37,25 @@ Full end-to-end reachability requires L2 VLAN `10` trunking, OSPF Area `0` + `O*
 | **Partner-DNS** | `Fa0` | `198.51.100.80` | `255.255.255.0` | Public DNS |
 
 ## Lab Tasks
+
+Open [the starter activity](assets/starter.pkt) and save a working copy. Before reading the walkthrough, record the first failed check, a possible cause and a test that would rule it out.
+
+1. Find the last reachable hop from PC-HQ.
+2. Distinguish an absent route from an untranslated flow.
+3. Verify the partner by address and by name.
+
+**First hint.** Start with 10.80.10.1. If that test fails, compare VLAN 10 on the access and trunk paths. Once it works, look for the routing peer across 10.80.12.0/30 and a route beyond the edge. Only then send a new workstation probe and inspect translations while it runs.
+
+Stop here to try the repair. Keep a record of which test changed after each edit.
+
+## Configuration Walkthrough
+
+**Repair sequence**
+
 1. Isolate faults layer-by-layer from `PC-HQ` outward: gateway `10.80.10.1`, OSPF neighbor `1.1.1.1 <-> 2.2.2.2`, NAT translations, and DNS resolution.
 2. Allow `VLAN 10,99` on `SW-HQ Gi0/1`, remove `passive-interface Gi0/1` on `R1-HQ`, and enable `ip nat outside` on `R2-Edge Gi0/1`.
 3. Verify `PC-HQ` pings `198.51.100.80` and resolves `partner.netwaypoint.org`.
 
-## Configuration Walkthrough
 ```ios
 SW-HQ(config)# interface GigabitEthernet0/1
 SW-HQ(config-if)# switchport trunk allowed vlan 10,99
@@ -50,12 +67,27 @@ R2-Edge(config)# interface GigabitEthernet0/1
 R2-Edge(config-if)# ip nat outside
 ```
 
+Use the gateway as a stopping point. After the trunk repair, leave the remaining configuration untouched and repeat the local probe. With the routing peer restored, verify the default on R1-HQ before moving to R2-Edge. Trigger a new flow from the workstation to exercise translation. A probe from the outside interface skips that step.
+
+| From PC-HQ toward the partner | Collect before moving on | If the next step fails |
+|---|---|---|
+| Desk → 10.80.10.1 | A reply sourced from the gateway | Check the peer across 10.80.12.0/30. |
+| R1-HQ → R2-Edge | A FULL neighbor and a learned default | Check the edge route and both translation roles. |
+| R2-Edge → 198.51.100.80 | Inside local 10.80.10.10 paired with 203.0.113.2 during a fresh probe | Repeat by IP before testing the name. |
+| Resolver → workstation | A returned record for `partner.netwaypoint.org` | Distinguish a timeout from a reply carrying the wrong address. |
+
 ## Verification
+
+**Targets for your run**
+
 - `R2-Edge# show ip nat translations` maps `10.80.10.10 -> 203.0.113.2`.
 - `PC-HQ> nslookup partner.netwaypoint.org` resolves `198.51.100.80` cleanly.
 
+The recorded retest improved from 2/4 to 4/4 replies. The recorded name lookup returned 198.51.100.80 after two DNS timeouts. Preserve the first attempt in your handoff and note the retry separately. Which observation proves that the resolver answered, and which shows that a packet crossed the edge?
+
 ## Troubleshooting
-- In multi-domain NOC incidents, verifying one layer at a time (L2 access/trunk -> IGP -> NAT/ACL -> DNS) prevents overlooking secondary edge faults hidden behind an upstream trunk outage.
+
+If the trunk carries the expected segment but the peer list is empty, compare the interfaces sending hellos. A working peer with an empty translation table calls for checking the two edge roles. After numeric access returns, query the partner name and compare the returned IP. A cached answer alone cannot certify the path.
 
 ## Key Takeaways
 - Bottom-up isolation turns compound enterprise outages into independent, rapidly solvable tickets.

@@ -3,7 +3,7 @@
   "title": "Troubleshooting Ticket 106: Security Policy Lockdown Outage",
   "slug": "ticket-106-security-policy-lockdown-outage",
   "category": "troubleshooting",
-  "summary": "Resolve a post-hardening security lockout (`Ticket 106`) where `PC-Admin` was left in `VLAN 99`, an extended ACL (`ADMIN_POLICY`) placed `deny ip any any` before its specific `permit` ACE, and `line vty 0 4` blocked SSH management via `transport input none`.",
+  "summary": "An administrator loses access to a protected service and remote device management after a policy change. Recover the approved paths while preserving the restrictions on other users.",
   "difficulty": "advanced",
   "topics": [
     "troubleshooting",
@@ -14,9 +14,9 @@
     "cisco-ios"
   ],
   "learning_objectives": [
-    "Move `SW1 Fa0/1` out of quarantine VLAN `99` back into VLAN `10` (`ADMIN`)",
-    "Reorder `ADMIN_POLICY` so `permit ip 10.60.10.0 0.0.0.255 host 10.60.20.10` precedes `deny ip any any`",
-    "Re-enable `transport input ssh` under `line vty 0 4` on `R1-Sec`"
+    "Identify the source segment of an approved administrator",
+    "Check how the service policy handles allowed and denied flows",
+    "Confirm secure management access separately"
   ],
   "estimated_minutes": 30,
   "activity_reference": null,

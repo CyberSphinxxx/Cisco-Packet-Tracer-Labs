@@ -1,7 +1,9 @@
+import { BLUEPRINTS } from '../practice/blueprints';
+
 export interface CertDomain {
   id: string;
   title: string;
-  weight: string;
+  weight?: string;
   objectives: string[];
   docSlugs: string[];
   toolSlugs: string[];
@@ -46,7 +48,7 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccna-d1',
         title: 'Domain 1: Network infrastructure & connectivity',
-        weight: '20%',
+        weight: `${BLUEPRINTS['ccna-v2.0'].domains[0].weight}%`,
         objectives: [
           'Compare TCP vs UDP transport, OSI encapsulation, copper/fiber media, and physical interface errors',
           'Calculate IPv4 VLSM/FLSM subnetting, private vs public spaces, and IPv6 GUA/ULA/Link-Local/SLAAC',
@@ -60,7 +62,7 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccna-d2',
         title: 'Domain 2: Switching & network access',
-        weight: '20%',
+        weight: `${BLUEPRINTS['ccna-v2.0'].domains[1].weight}%`,
         objectives: [
           'Verify MAC learning tables, CDP/LLDP neighbor discovery, access VLANs, and Voice VLAN deployment',
           'Configure 802.1Q trunks, Native VLAN hygiene, Rapid PVST+ Root Bridge selection, PortFast/BPDU Guard',
@@ -74,7 +76,7 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccna-d3',
         title: 'Domain 3: IP routing & redundancy',
-        weight: '25%',
+        weight: `${BLUEPRINTS['ccna-v2.0'].domains[2].weight}%`,
         objectives: [
           'Interpret routing tables using Longest-Prefix Match, Administrative Distance, and floating static backups',
           'Configure single-area & multi-area OSPFv2/OSPFv3, cost reference bandwidth, DR/BDR, passive interfaces',
@@ -88,7 +90,7 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccna-d4',
         title: 'Domain 4: Network services & security',
-        weight: '20%',
+        weight: `${BLUEPRINTS['ccna-v2.0'].domains[3].weight}%`,
         objectives: [
           'Configure DHCPv4/v6 servers and relays, static NAT vs PAT overload, NTP sync, Syslog, and SNMPv3',
           'Harden SSHv2 management, AAA/RADIUS authentication, Port Security, DHCP Snooping, and Dynamic ARP Inspection',
@@ -102,7 +104,7 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccna-d5',
         title: 'Domain 5: AI, automation & NetOps management',
-        weight: '15%',
+        weight: `${BLUEPRINTS['ccna-v2.0'].domains[4].weight}%`,
         objectives: [
           'Compare SDN control/data/management planes, JSON vs YAML syntax, HTTP REST CRUD verbs, and Ansible',
           'Distinguish predictive, generative, and agentic AI in NetOps and verify RAG grounding safely',
@@ -121,7 +123,7 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
     examCode: '100-150 CCST Networking',
     seoTitle: 'CCST Networking 100-150 Free Study Tracker & Lab Checklist | NetWaypoint',
     description:
-      'Entry-level Cisco CCST Networking 100-150 progress tracker mapping all five domains to guides, Wireshark basics, calculators, and Packet Tracer labs.',
+      'Entry-level Cisco CCST Networking 100-150 progress tracker mapping all six domains to guides, Wireshark basics, calculators, and Packet Tracer labs.',
     summary: 'Structured beginner readiness tracker for CCST Networking domains, Packet Tracer labs, and 6 CCST practice sets.',
     blueprintNote: 'Unofficial study checklist aligned to entry-level Cisco Certified Support Technician Networking concepts.',
     practiceHubPath: '/practice/ccst/',
@@ -130,7 +132,6 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccst-d1',
         title: 'Domain 1: Standards & networking concepts',
-        weight: '25%',
         objectives: [
           'Understand OSI/TCP-IP encapsulation, PDUs, bandwidth/latency, and client-server services (DNS, DHCP, HTTP)',
         ],
@@ -142,7 +143,6 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccst-d2',
         title: 'Domain 2: Addressing & subnet formats',
-        weight: '20%',
         objectives: [
           'Convert binary/hex/decimal numbers, recognize private vs public IPv4 ranges, and read IPv6 formats',
         ],
@@ -154,7 +154,6 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccst-d3',
         title: 'Domain 3: Endpoints & physical media',
-        weight: '15%',
         objectives: [
           'Differentiate UTP Ethernet, fiber optics, Wi-Fi wireless access points, NIC settings, and speed/duplex checks',
         ],
@@ -166,7 +165,6 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       {
         id: 'ccst-d4',
         title: 'Domain 4: Switching & routing infrastructure',
-        weight: '20%',
         objectives: [
           'Trace ARP & switch CAM forwarding, identify VLAN segmentation, and read basic static/default routes',
         ],
@@ -177,15 +175,26 @@ export const CERTIFICATION_TRACKS: CertificationTrack[] = [
       },
       {
         id: 'ccst-d5',
-        title: 'Domain 5: Diagnosing problems & basic security',
-        weight: '20%',
+        title: 'Domain 5: Diagnosing problems',
         objectives: [
-          'Run ping, traceroute, and Wireshark/CDP triage; configure SSH passwords and SOHO firewall fundamentals',
+          'Record a symptom, inspect a packet capture and compare ping, traceroute and neighbor information',
         ],
-        docSlugs: ['icmp-diagnostics', 'network-troubleshooting-method', 'security-fundamentals'],
+        docSlugs: ['icmp-diagnostics', 'network-troubleshooting-method', 'cisco-ios-cheatsheet'],
         toolSlugs: ['ip-address-classifier', 'password-generator'],
         practiceSlugs: ['ccst-networking-domain-5', 'ccst-networking-mock-1'],
-        labIds: ['PTL-0003', 'PTL-0056', 'PTL-0094', 'PTL-0096'],
+        labIds: ['PTL-0056', 'PTL-0094', 'PTL-0096'],
+      },
+      {
+        id: 'ccst-d6',
+        title: 'Domain 6: Security',
+        objectives: [
+          'Explain a firewall decision and distinguish authentication from authorization',
+          'Configure home Wi-Fi security and verify who can join the network',
+        ],
+        docSlugs: ['security-fundamentals', 'wireless-rf-and-80211-guide'],
+        toolSlugs: ['acl-packet-evaluator', 'switch-hardening-ssh-generator'],
+        practiceSlugs: ['ccst-networking-domain-5', 'ccst-networking-mock-1'],
+        labIds: ['PTL-0003', 'PTL-0035', 'PTL-0090'],
       },
     ],
   },

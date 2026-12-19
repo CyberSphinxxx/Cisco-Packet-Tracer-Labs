@@ -286,7 +286,7 @@ export function loadRepository(options: LoadOptions = {}): Repository {
   const render = (rel: string, dropFirstH1 = true): RenderedDoc & { title: string | null; lead: string | null } => {
     const src = sources.get(rel);
     if (!src) throw new ContentError('document was not indexed', rel);
-    const out = renderMarkdown(src.markdown, { resolve: createResolver(env, rel), dropFirstH1 });
+    const out = renderMarkdown(src.markdown, { resolve: createResolver(env, rel), dropFirstH1, projectTables: rel.startsWith('projects/') });
     return {
       sourcePath: rel,
       githubUrl: githubUrl(cfg, rel),

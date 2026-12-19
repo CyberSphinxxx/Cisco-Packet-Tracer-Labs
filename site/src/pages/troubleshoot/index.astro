@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { TROUBLESHOOT_PLAYBOOKS } from '../../lib/seo/troubleshoot-data';
@@ -57,8 +58,8 @@ const jsonLd = [
         >
           <div>
             <span class="seo-hub-eyebrow">{pb.osiLayer}</span>
-            <h2>{pb.title}</h2>
-            <p>{pb.symptom}</p>
+            <h2><InlineCode text={pb.title} /></h2>
+            <p><InlineCode text={pb.symptom} /></p>
           </div>
           <div class="seo-hub-meta">
             <span>{pb.steps.length} check steps · {pb.relatedLabIds.length} labs</span>

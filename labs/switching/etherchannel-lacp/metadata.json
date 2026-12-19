@@ -44,7 +44,7 @@
   },
   "references": [
     "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swethchl.html",
-    "https://standards.ieee.org/ieee/802.1AX/7257/"
+    "https://standards.ieee.org/ieee/802.1AX/6768/"
   ],
   "last_reviewed": "2026-10-26"
 }

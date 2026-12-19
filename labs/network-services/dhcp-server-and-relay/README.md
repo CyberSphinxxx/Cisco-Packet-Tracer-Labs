@@ -247,7 +247,7 @@ Pool HQ_POOL :
 
 ## References
 - IETF, *RFC 2131: Dynamic Host Configuration Protocol*: [RFC 2131](https://datatracker.ietf.org/doc/html/rfc2131).
-- Cisco Systems, *IP Addressing: DHCP Configuration Guide, Cisco IOS XE Release 16*: [Configuring the Cisco IOS DHCP Server](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book/config-dhcp-server.html) (Accessed 2026-10-26).
+- Cisco Systems, *IP Addressing: DHCP Configuration Guide, Cisco IOS XE Release 16*: [Cisco IOS XE DHCP server](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html) (Accessed 2026-10-26).
 
 ---
 

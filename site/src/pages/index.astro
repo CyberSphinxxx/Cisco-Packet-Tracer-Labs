@@ -11,6 +11,8 @@ import { seoPolicy } from '../lib/seo';
 import { websiteSchema } from '../lib/seo/schema';
 
 const repo = getRepository();
+const featuredCase = repo.labs.find((lab) => lab.id === 'PTL-0101');
+const campus = repo.projects.find((project) => project.slug === 'school-computer-lab-network');
 const beginner = beginnerPath(repo);
 const beginnerLabs = pathLabs(beginner, repo);
 const homeTopicLinks: { label: string; href: string }[] = [
@@ -60,6 +62,42 @@ const homeJsonLd = [websiteSchema(policy.site, import.meta.env.BASE_URL, descrip
       )}
     </div>
   </section>
+
+  {featuredCase?.starter && (
+    <section class="wrap field-case" aria-labelledby="case-heading">
+      <div>
+        <span class="tag tag-orange">Troubleshooting · Ticket 108</span>
+        <h2 id="case-heading">The partner site is down. Where does the connection stop?</h2>
+        <p>HQ can’t reach the partner by name or IP. Open the starter network and ping the local gateway at <code>10.80.10.1</code>. If that fails, which link would you inspect before touching DNS?</p>
+        <div class="case-actions">
+          <a class="btn btn-accent" href={featuredCase.route}>Investigate the outage</a>
+          <a href={featuredCase.starter.url} download>Download starter.pkt</a>
+        </div>
+        <p class="case-note">Use Packet Tracer {featuredCase.packetTracerVersion}. After each repair, repeat the last failed test. Compare your results with the <a href={featuredCase.verification?.route ?? featuredCase.route}>verification guide</a>.</p>
+      </div>
+      <div class="case-path">
+        <h3>Trace the request</h3>
+        <ol>
+          <li><strong>PC-HQ</strong>Can the workstation reach its gateway?</li>
+          <li><strong>R1-HQ</strong>Is there a route beyond the office?</li>
+          <li><strong>R2-Edge</strong>Does the request leave with a translated address?</li>
+          <li><strong>Partner DNS</strong>Does the name resolve to 198.51.100.80?</li>
+        </ol>
+      </div>
+    </section>
+  )}
+  {campus && (
+    <section class="wrap explorer-invitation" aria-labelledby="project-heading">
+      <div class="explorer-invitation-inner">
+        <div>
+          <span class="tag tag-blue">Capstone project</span>
+          <h2 id="project-heading"><a href={campus.route}>Build a school computer lab</a></h2>
+          <p>Connect two classrooms to a shared DHCP server, bundle the uplinks and verify that students can reach the exam portal.</p>
+        </div>
+        <a class="btn" href={url('/projects/')}>Explore all {repo.projects.length} projects</a>
+      </div>
+    </section>
+  )}
 
   <section class="wrap explorer-invitation" aria-labelledby="explorer-invitation-title">
     <div class="explorer-invitation-inner">
@@ -120,6 +158,20 @@ const homeJsonLd = [websiteSchema(policy.site, import.meta.env.BASE_URL, descrip
 </BaseLayout>
 
 <style>
+  .field-case { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: var(--sp-6); padding-block: 1.5rem; }
+  .field-case > div { min-width: 0; }
+  .field-case h2 { margin: .8rem 0; max-width: 30ch; font-size: var(--fs-lg); }
+  .field-case p { max-width: 58ch; color: var(--ink-2); line-height: 1.6; }
+  .case-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; margin-block: 1.2rem; }
+  .case-note, .case-path { font-size: var(--fs-sm); }
+  .case-path { background: var(--surface); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .case-path ol { margin: 1rem 0 0; padding: 0; list-style: none; }
+  .case-path li { position: relative; padding: 0 0 1rem 1.5rem; color: var(--ink-2); }
+  .case-path li:last-child { padding-bottom: 0; }
+  .case-path li:not(:last-child)::before { content: ''; position: absolute; top: .6rem; bottom: -.6rem; left: .25rem; border-left: 1px solid var(--line-strong); }
+  .case-path li::after { content: ''; position: absolute; top: .4rem; left: 0; width: .55rem; height: .55rem; background: var(--tag-green); border-radius: 50%; }
+  .case-path strong { display: block; color: var(--ink); font-family: var(--font-mono); }
+  @media (max-width: 48rem) { .field-case { grid-template-columns: minmax(0,1fr); } }
   .hero {
     position: relative;
     isolation: isolate;

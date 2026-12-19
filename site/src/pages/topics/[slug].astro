@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -45,7 +46,7 @@ const jsonLd = [
         ]}
       />
       <h1>{hub.title}</h1>
-      <p class="intro">{hub.definition}</p>
+      <p class="intro"><InlineCode text={hub.definition} /></p>
       {related.reference && (
         <div class="print-actions" data-pagefind-ignore>
           <a class="btn btn-primary" href={related.reference.href}>Open {related.reference.title}</a>
@@ -60,20 +61,20 @@ const jsonLd = [
         {hub.learningSequence.map((item) => (
           <li>
             <strong>{item.stage}</strong>
-            <p>{item.detail}</p>
+            <p><InlineCode text={item.detail} /></p>
           </li>
         ))}
       </ol>
     </section>
 
     <section class="seo-section" aria-labelledby="worked-title">
-      <h2 id="worked-title">{hub.workedConcept.title}</h2>
+      <h2 id="worked-title"><InlineCode text={hub.workedConcept.title} /></h2>
       <div class="seo-card">
-        <p style="margin:0 0 var(--sp-3);color:var(--ink-2);"><strong>Scenario:</strong> {hub.workedConcept.scenario}</p>
+        <p style="margin:0 0 var(--sp-3);color:var(--ink-2);"><strong>Scenario:</strong> <InlineCode text={hub.workedConcept.scenario} /></p>
         <ol style="margin:0 0 var(--sp-3);padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
-          {hub.workedConcept.steps.map((s) => <li>{s}</li>)}
+          {hub.workedConcept.steps.map((s) => <li><InlineCode text={s} /></li>)}
         </ol>
-        <p style="margin:0;font-weight:600;">Result: {hub.workedConcept.outcome}</p>
+        <p style="margin:0;font-weight:600;">Result: <InlineCode text={hub.workedConcept.outcome} /></p>
       </div>
     </section>
 
@@ -150,7 +151,7 @@ const jsonLd = [
         <h2 id="hub-sources-title">Standards &amp; documentation</h2>
         <ul>
           {hub.sources.map((s) => (
-            <li><a href={s.href} rel="noopener noreferrer">{s.label}</a></li>
+            <li><a href={s.href.startsWith('/') ? url(s.href) : s.href} rel="noopener noreferrer">{s.label}</a></li>
           ))}
         </ul>
       </section>

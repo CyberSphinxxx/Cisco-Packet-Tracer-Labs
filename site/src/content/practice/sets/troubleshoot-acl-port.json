@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-acl-port",
   "slug": "troubleshoot-acl-port",
@@ -62,7 +62,7 @@
         },
         {
           "id": "a",
-          "text": "Port security maximum MAC limit was exceeded in 'shutdown' violation mode"
+          "text": "MAC limit exceeded in shutdown mode"
         },
         {
           "id": "c",
@@ -131,7 +131,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The implicit 'deny ip any any' at the end of SERVER_ACCESS drops all other traffic"
+          "text": "SERVER_ACCESS ends in implicit deny"
         },
         {
           "id": "c",
@@ -180,7 +180,7 @@
         },
         {
           "id": "a",
-          "text": "Insert the specific deny at a lower sequence number (or remove and re-add the broad permit after it)"
+          "text": "Place the specific deny before the permit"
         }
       ],
       "answer": {

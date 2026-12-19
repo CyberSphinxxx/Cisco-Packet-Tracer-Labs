@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-acl-security",
   "slug": "topic-acl-security",
@@ -50,7 +50,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Inbound on the router interface closest to source network 10.10.20.0/24"
+          "text": "Inbound nearest 10.10.20.0/24"
         },
         {
           "id": "c",
@@ -135,7 +135,7 @@
       "options": [
         {
           "id": "a",
-          "text": "All subnets with an EVEN third octet (192.168.0.x, .2.x, .4.x, ...)"
+          "text": "Even third octets only"
         },
         {
           "id": "d",
@@ -175,7 +175,7 @@
         },
         {
           "id": "a",
-          "text": "Top-down sequential evaluation stopping at the first matching ACE"
+          "text": "Stop at the first matching entry"
         },
         {
           "id": "b",
@@ -246,7 +246,7 @@
         },
         {
           "id": "a",
-          "text": "Drops unauthorized frames, keeps the port up, logs a syslog/trap, and increments the violation counter"
+          "text": "Drop, log and count, leaving the port up"
         }
       ],
       "answer": {
@@ -270,7 +270,7 @@
         },
         {
           "id": "a",
-          "text": "Static port mode such as switchport mode access (cannot be dynamic DTP)"
+          "text": "A fixed access or trunk mode"
         },
         {
           "id": "c",
@@ -305,7 +305,7 @@
         },
         {
           "id": "a",
-          "text": "Sender IP-to-MAC pairs inside ARP frames against the DHCP Snooping binding table and ARP ACLs"
+          "text": "Sender IP/MAC against bindings or ARP ACLs"
         },
         {
           "id": "b",
@@ -341,7 +341,7 @@
         },
         {
           "id": "a",
-          "text": "The `established` keyword matches only TCP segments with the ACK or RST control flag set"
+          "text": "TCP ACK or RST is set"
         },
         {
           "id": "d",
@@ -544,7 +544,7 @@
         },
         {
           "id": "a",
-          "text": "Remove the rogue device, issue shutdown, then issue no shutdown on the interface"
+          "text": "Remove the offender, then cycle the port"
         }
       ],
       "answer": {

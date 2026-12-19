@@ -92,4 +92,10 @@ const tocExtra = [
   .prereqs p { margin: var(--sp-2) 0 0; color: var(--ink-2); }
   .prereqs ol { margin: var(--sp-3) 0 0; padding-left: 1.6em; display: grid; gap: var(--sp-2); }
   .prereqs .m { color: var(--muted); font-size: var(--fs-sm); }
+  @media (max-width: 40rem) {
+    .proj-header h1 { text-wrap: balance; }
+    .lead { font-size: 1.0625rem; margin-top: var(--sp-3); }
+    .prereqs ol { gap: var(--sp-3); }
+    .prereqs .m { display: block; }
+  }
 </style>

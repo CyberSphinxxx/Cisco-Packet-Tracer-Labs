@@ -33,14 +33,15 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'IPv4 subnet mask cheat sheet',
     seoTitle: 'IPv4 Subnet Mask Cheat Sheet — CIDR, Wildcard & /31 /32 Table | NetWaypoint',
     description:
-      'Printable IPv4 CIDR subnet mask cheat sheet covering /8 to /32 masks, wildcard masks, block sizes, usable host counts, and RFC 3021 /31 point-to-point rules.',
+      'Look up IPv4 masks, wildcard masks, block sizes and host counts for /16 through /32. Compare conventional LAN addressing with RFC 3021 links.',
     summary: 'Quick-reference IPv4 CIDR prefix table, block sizes, wildcard inversions, and VLSM sizing rules.',
     audience: 'Students, CCNA candidates, and lab builders calculating subnet boundaries quickly.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Block size in the active octet equals 256 minus the subnet mask octet (or 2^(host bits in that octet)).',
       'Standard LAN prefixes (/0 to /30) reserve network + broadcast addresses: usable hosts = 2^(32 - prefix) - 2.',
       'RFC 3021 /31 links use both addresses as point-to-point endpoints; /32 identifies a single host route.',
+      'For 50 clients and a gateway, a /27 has only 30 usable addresses. A /26 has 62. Allocate the largest VLSM block first and start the next block on its own boundary.',
     ],
     tables: [
       {
@@ -84,10 +85,10 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'IPv6 addressing cheat sheet',
     seoTitle: 'IPv6 Addressing Cheat Sheet — Prefixes, Scopes & RFC 5952 Rules | NetWaypoint',
     description:
-      'Printable IPv6 addressing cheat sheet covering GUA, ULA, Link-Local, multicast scopes, RFC 5952 compression rules, /64 vs /127 prefixes, and EUI-64.',
+      'Identify IPv6 unicast and multicast scopes, apply RFC 5952 compression, compare /64 and /127 prefixes and verify addresses on IOS.',
     summary: 'IPv6 address scopes, multicast addresses, RFC 5952 shortening rules, and IOS verification commands.',
     audience: 'Learners configuring dual-stack networks, SLAAC, DHCPv6, and OSPFv3.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'RFC 5952: omit leading zeros per hextet, compress only the longest zero run (>=2 hextets), and pick leftmost on ties.',
       'IPv6 has no broadcast address; SLAAC LANs use /64 prefixes while router-to-router links may use /127 (RFC 6164).',
@@ -129,12 +130,12 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'VLAN configuration reference',
     seoTitle: 'Cisco VLAN & 802.1Q Trunk Configuration Reference | NetWaypoint',
     description:
-      'Printable Cisco IOS VLAN, access port, voice VLAN, 802.1Q trunking, native VLAN, and Router-on-a-Stick subinterface command reference.',
+      'Trace a VLAN 10 frame from a switch access port across a tagged 802.1Q trunk to its router subinterface. Verify the native VLAN and allowed list.',
     summary: 'Switchport access/trunk commands, native VLAN safety notes, and Router-on-a-Stick syntax.',
     audience: 'Packet Tracer learners setting up Layer 2 segmentation and inter-VLAN routing.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'Always turn off DTP negotiation on static access/trunk links (`switchport nonegotiate` on trunks).',
+      'Create each VLAN on both switches before testing the trunk. The example assumes VLANs 20 and 99 already exist on the switch.',
       'Native VLAN IDs must match on both ends of an 802.1Q trunk; avoid using VLAN 1 for user traffic.',
       'Use `switchport trunk allowed vlan add <id>` when appending to avoid overwriting existing allowed VLANs.',
     ],
@@ -163,6 +164,21 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
           ' switchport trunk native vlan 99',
           ' switchport trunk allowed vlan 10,20,99',
           ' switchport nonegotiate',
+          'exit',
+          'end',
+          'show interfaces trunk',
+        ],
+      },
+      {
+        title: 'Router side of VLAN 10 on the same trunk',
+        commands: [
+          'interface GigabitEthernet0/0',
+          ' no shutdown',
+          'interface GigabitEthernet0/0.10',
+          ' encapsulation dot1Q 10',
+          ' ip address 192.168.10.1 255.255.255.0',
+          'end',
+          'show ip interface brief',
         ],
       },
     ],
@@ -179,11 +195,13 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable Spanning Tree Protocol (RSTP/PVST+) and LACP EtherChannel cheat sheet with port roles, Bridge ID tie-breakers, and compatibility matrix.',
     summary: 'Root election rules, Rapid PVST+ port states, PortFast/BPDU Guard, and LACP/PAgP pairing matrix.',
     audience: 'Students building loop-free redundant switch topologies.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Lowest Bridge ID (Priority + Extended System ID, then lowest MAC) elects the Root Bridge.',
       'PortFast skips listening/learning on edge host ports; always pair it with BPDU Guard to err-disable rogue switches.',
       'LACP forms a channel only when member ports match speed, duplex, VLANs, and at least one side is `active`.',
+      'In Rapid STP, discarding ports neither learn nor forward. Learning ports populate the MAC table. Forwarding ports also carry user traffic.',
+      'On a non-root switch, trace the root port toward the root bridge. A designated port provides the best path on its segment. An alternate can stay discarding even when its link is up.',
     ],
     tables: [
       {
@@ -263,24 +281,29 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'OSPF configuration reference',
     seoTitle: 'OSPF Configuration & Neighbor States Reference | NetWaypoint',
     description:
-      'Printable Cisco OSPFv2/OSPFv3 reference: neighbor state machine, reference bandwidth cost formula, DR/BDR election, passive-interface, and verification.',
-    summary: 'OSPF neighbor states, adjacency requirements, metric formula, and essential debug/show commands.',
-    audience: 'Students configuring and troubleshooting single-area OSPFv2 and OSPFv3.',
-    lastReviewed: '2026-12-09',
+      'Diagnose OSPFv2 neighbor states, Hello compatibility, DR elections and MTU problems. Calculate interface cost and check a single-area configuration.',
+    summary: 'Interpret OSPF neighbor states and interface costs, then verify the transit link with IOS show commands.',
+    audience: 'Students troubleshooting a single OSPFv2 area on Cisco IOS.',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'Adjacencies stall in EXSTART/EXCHANGE on MTU mismatches, or INIT/2-WAY if hello/dead timers, area IDs, or masks differ.',
-      'DR/BDR election uses highest OSPF priority (default 1; 0 = never DR), then highest Router ID (manual > loopback > highest active IP).',
+      'Compare area IDs, Hello and dead intervals, and authentication on both ends. An incompatible Hello can be discarded before the routers become neighbors. Check the network mask on broadcast links too.',
+      'During a DR election the highest eligible interface priority wins. The higher router ID breaks a tie. Priority zero prevents election. A higher-priority newcomer does not displace an existing DR.',
       'Configure `passive-interface default` and `no passive-interface <transit>` on hub routers to avoid sending Hellos onto user LANs.',
+      'For an automatic IOS cost, divide reference bandwidth by interface bandwidth in the same units, discard the fraction and use at least 1. A 1000 Mbps reference gives cost 10 on a 100 Mbps link and 1 on a 1 Gbps link. An explicit interface cost overrides this calculation.',
+      'Keep the reference bandwidth consistent across the area. Check the actual cost on each outgoing interface before adding the costs along a path.',
     ],
     tables: [
       {
         caption: 'OSPF Neighbor Adjacency States',
-        headers: ['State', 'Meaning', 'Common Stuck Cause'],
+        headers: ['State', 'Meaning', 'What to check'],
         rows: [
-          ['DOWN / INIT', 'No bidirectional Hello seen yet', 'ACL blocking 224.0.0.5, passive-interface, wrong area/timers'],
-          ['2-WAY', 'Bidirectional Hellos seen; DR/BDR elected', 'Normal on DROTHER-to-DROTHER multi-access peers'],
-          ['EXSTART / EXCHANGE', 'Master/slave negotiation & DBD exchange', 'Interface IP MTU mismatch or duplicate Router ID'],
-          ['LOADING / FULL', 'LSR/LSU sync complete; SPF calculated', 'Healthy full adjacency'],
+          ['Down', 'No valid Hello is currently being received', 'Check the link, passive interfaces, area and Hello parameters on each end.'],
+          ['Attempt', 'An NBMA router is trying to reach a configured neighbor', 'Applies only to non-broadcast multi-access networks. Check unicast reachability.'],
+          ['Init', 'A Hello arrived but it does not list the local router ID', 'Trace the return path and check for one-way filtering.'],
+          ['2-Way', 'Each neighbor sees its own router ID in the other Hello', 'Two DROTHER routers on the same broadcast LAN can stay here. Check their adjacencies with the DR and BDR.'],
+          ['ExStart / Exchange', 'Neighbors negotiate and exchange database descriptions', 'Compare interface MTUs and check for duplicate router IDs.'],
+          ['Loading', 'The router still needs link-state advertisements from its neighbor', 'If requests persist, check loss, retransmissions and missing advertisements.'],
+          ['Full', 'The adjacent routers have synchronized their databases', 'Check the expected prefixes in the routing table separately.'],
         ],
       },
     ],
@@ -293,6 +316,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
           ' auto-cost reference-bandwidth 1000',
           ' passive-interface GigabitEthernet0/1',
           ' network 10.0.0.0 0.0.0.3 area 0',
+          'end',
           'show ip ospf neighbor',
           'show ip ospf interface brief',
         ],
@@ -308,12 +332,12 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'DHCP troubleshooting checklist',
     seoTitle: 'DHCP Troubleshooting Checklist — DORA, Relay & Snooping | NetWaypoint',
     description:
-      'Printable DHCPv4 & DHCPv6 troubleshooting checklist covering DORA packet flow, excluded-address reservations, ip helper-address relays, and pool exhaustion.',
+      'Follow DHCPv4 DORA across a VLAN relay. Check the client port, excluded addresses, remaining leases, helper address and DHCP snooping trust boundary.',
     summary: 'Step-by-step DORA diagnostic checklist for local pools, VLAN relays, and DHCP snooping.',
     audience: 'Learners fixing missing client IP leases (169.254.x.x APIPA) in multi-VLAN topologies.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'APIPA (169.254.0.0/16) means the host sent DHCPDISCOVER broadcasts and received no DHCPOFFER.',
+      'A self-assigned 169.254.x.x address is a clue that the host has no usable lease. Trace Discover, Offer, Request and ACK before deciding which exchange failed.',
       'When the DHCP server sits in another VLAN/subnet, `ip helper-address` belongs on the client-facing L3 gateway interface.',
       'Check `ip dhcp excluded-address` so router gateways and static servers are never leased out.',
     ],
@@ -377,7 +401,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       },
     ],
     sources: [
-      { label: 'Cisco IOS IP Access Lists Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IP access lists', href: 'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-access-list-ov-0.html' },
     ],
   },
   {
@@ -389,11 +413,12 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable Cisco IOS hardening checklist and command reference for SSHv2 management, switchport port security, DHCP snooping, and Dynamic ARP Inspection.',
     summary: 'Hardening commands for SSH management, edge port security, DHCP snooping, and DAI.',
     audience: 'Students securing Catalyst switches and routers in Packet Tracer labs.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'SSHv2 requires a non-default hostname, `ip domain-name`, RSA key >=1024/2048 bits, local user + `login local`, and `transport input ssh`.',
+      'For the IOS SSH example, provision a local administrator through your lab access policy before enabling login local. Check the device hostname, domain, host key and VTY transport.',
       'Port Security defaults to `shutdown` (err-disabled) on violation; `restrict` drops frames and increments violation counters without disabling the port.',
       'Dynamic ARP Inspection relies on the binding table populated by DHCP Snooping (or static ARP ACLs for non-DHCP servers).',
+      'Compare show ip dhcp snooping binding with show ip arp inspection statistics. Check the VLAN and client address before interpreting an inspection drop.',
     ],
     tables: [
       {
@@ -423,7 +448,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       },
     ],
     sources: [
-      { label: 'Cisco Catalyst Security Configuration Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco Catalyst Secure Shell configuration', href: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/b_consolidated_152ex_2960-X_cg_chapter_0100110.pdf' },
     ],
   },
   {
@@ -432,14 +457,15 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'OSI model and binary reference chart',
     seoTitle: 'OSI Model, TCP/IP & 8-Bit Binary Reference Chart | NetWaypoint',
     description:
-      'Printable OSI 7-layer vs TCP/IP 4-layer model comparison, PDU names, encapsulation order, and 8-bit binary/hexadecimal octet reference chart.',
+      'Match OSI layers to TCP/IP functions and packet names. Convert an octet between binary, hexadecimal and decimal using bit weights.',
     summary: 'OSI vs TCP/IP layers, PDUs, encapsulation flow, and 128-to-1 positional binary bit weights.',
     audience: 'Beginners building foundational mental models for packets, frames, and binary math.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Data -> Segment (L4) -> Packet (L3) -> Frame (L2) -> Bits (L1).',
       'IPv4 source/destination addresses stay constant across routed hops (without NAT), while Ethernet MACs change at every router.',
       'Eight bits with weights 128, 64, 32, 16, 8, 4, 2, 1 represent every decimal octet from 0 to 255.',
+      'Split 11000000 into 1100 and 0000. Those nibbles are C and 0, so the octet is hexadecimal C0. The two set bits also give 128 + 64 = 192.',
     ],
     tables: [
       {
@@ -467,11 +493,11 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable cheat sheet of essential TCP and UDP service ports (FTP, SSH, Telnet, SMTP, DNS, DHCP, TFTP, HTTP, HTTPS, NTP, SNMP, Syslog) from IANA.',
     summary: 'Core well-known TCP and UDP port numbers, transport roles, and Cisco ACL keywords.',
     audience: 'Learners memorizing standard application ports and writing extended ACLs.',
-    lastReviewed: '2026-12-09',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'Connection-oriented services (SSH 22, HTTP 80, HTTPS 443, BGP 179) rely on TCP.',
-      'Low-overhead or broadcast/timing protocols (DHCP 67/68, TFTP 69, NTP 123, SNMP 161, Syslog 514) rely on UDP.',
-      'DNS uses UDP 53 for standard queries and TCP 53 for zone transfers or large responses.',
+      'SSH uses TCP 22 and BGP uses TCP 179. For web traffic, distinguish HTTPS over TCP 443 from HTTP/3 over QUIC on UDP 443.',
+      'Check which endpoint owns the service port. A resolver usually sends its DNS request from a temporary client port to destination port 53.',
+      'DNS can use UDP or TCP 53. An answer marked truncated over UDP can trigger a TCP retry. Allowing only UDP can leave some lookups working while others fail.',
     ],
     tables: [
       {
@@ -491,9 +517,20 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
           ['514', 'UDP', 'Syslog', 'Centralized network event logging'],
         ],
       },
+      {
+        caption: 'Reading extended IOS ACL port expressions',
+        headers: ['Expression', 'Interpretation', 'Example check'],
+        rows: [
+          ['eq 53', 'Exactly one port', 'After the destination address it matches the DNS service port. Check TCP and UDP separately.'],
+          ['range 8000 8002', 'Includes both endpoints', '8001 matches, but 8003 does not.'],
+          ['gt 1023', 'Strictly greater than 1023', '1024 matches. 1023 does not.'],
+          ['lt 1024', 'Strictly less than 1024', '1023 matches. 1024 does not.'],
+        ],
+      },
     ],
     sources: [
       { label: 'IANA Service Name & Port Registry', href: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
+      { label: 'Cisco — Configure IP Access Lists', href: 'https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html' },
     ],
   },
   {
@@ -531,22 +568,22 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Check bidirectional routes on every router between source and destination.',
     ],
     sources: [
-      { label: 'Cisco IOS Troubleshooting Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IOS command line basics', href: 'https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf' },
     ],
   },
   {
     slug: 'nat-pat-configuration-cheat-sheet',
     topicSlug: 'nat-pat',
     title: 'NAT and PAT configuration cheat sheet',
-    seoTitle: 'NAT & PAT Cheat Sheet — Terminology, Overload Syntax & Order of Operations | NetWaypoint',
+    seoTitle: 'NAT & PAT Cheat Sheet — Addresses, Overload and Verification | NetWaypoint',
     description:
-      'Printable Cisco IOS NAT and PAT overload cheat sheet covering Inside/Outside Local/Global terminology, static NAT, port forwarding, CGNAT, and verification commands.',
-    summary: 'Inside/Outside NAT definitions, Dynamic PAT overload templates, and Cisco IOS order of operations.',
+      'Compare the four Cisco NAT address terms and trace an inside host through a PAT overload example. Inspect static mappings and active translations.',
+    summary: 'Read an IOS translation table, distinguish NAT from PAT and verify which side of a router owns each address.',
     audience: 'Students and engineers configuring edge PAT, static NAT servers, and troubleshooting translations.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Always assign both `ip nat inside` (LAN) and `ip nat outside` (WAN) on interfaces before testing translations.',
-      'Forgetting `overload` converts Dynamic PAT into 1:1 Dynamic NAT, stalling after the single WAN IP is leased.',
+      'With overload, several inside hosts can share one outside address. Generate traffic from two clients and compare the inside global ports in show ip nat translations.',
       'CGNAT (RFC 6598) uses `100.64.0.0/10` between subscriber gateways and ISP core NAT.',
     ],
     tables: [
@@ -567,8 +604,10 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
         commands: [
           'ip access-list standard NAT_INSIDE',
           ' permit 192.168.10.0 0.0.0.255',
+          'exit',
           'ip nat inside source list NAT_INSIDE interface GigabitEthernet0/1 overload',
           'ip nat inside source static 192.168.50.10 203.0.113.10',
+          'end',
           'show ip nat translations',
           'show ip nat statistics',
         ],
@@ -585,29 +624,33 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     title: 'Wireless 802.11 and security cheat sheet',
     seoTitle: 'Wi-Fi 802.11 Cheat Sheet — Channels 1/6/11, CAPWAP & WPA2/WPA3 | NetWaypoint',
     description:
-      'Printable IEEE 802.11 wireless cheat sheet comparing 2.4/5/6 GHz channels, RSSI/SNR targets, CAPWAP UDP 5246/5247 ports, and WPA2 vs WPA3 security.',
+      'Compare 2.4, 5 and 6 GHz Wi-Fi planning concerns, work through an RSSI and SNR survey example, and check CAPWAP ports and personal security modes.',
     summary: 'Non-overlapping RF channels, RSSI/SNR benchmarks, CAPWAP control/data ports, and WPA2 vs WPA3.',
     audience: 'Learners building autonomous or WLC Wi-Fi topologies and preparing for CCNA wireless topics.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'Use only channels `1`, `6`, and `11` at `20 MHz` width in `2.4 GHz` deployments.',
+      'In a US 2.4 GHz plan using 20 MHz channels, start with 1, 6 and 11. Check the local regulatory domain and survey adjacent access points before assigning channels.',
       'CAPWAP uses `UDP 5246` (DTLS Control) and `UDP 5247` (Data) between Lightweight APs and the WLC.',
-      'WPA3 replaces static WPA2-PSK four-way hashes with SAE (Dragonfly) to stop offline dictionary cracking.',
+      'WPA2-Personal uses a pre-shared key. WPA3-Personal uses SAE. Check client support and the selected security mode when a client sees an SSID but cannot join.',
+      'For a voice survey, Cisco gives example minimums of −67 dBm signal and 25 dB signal-to-noise ratio. Determine the actual requirements of the application and client before judging coverage.',
+      'At a classroom desk the signal is −65 dBm and noise is −86 dBm. Subtract the noise reading to get 21 dB. The signal meets that voice target but the noise margin falls 4 dB short. Check for interference before adding transmit power.',
     ],
     tables: [
       {
-        caption: '802.11 Wi-Fi Standards & Security Comparison',
-        headers: ['Property', '2.4 GHz (802.11b/g/n/ax)', '5 GHz (802.11a/n/ac/ax)'],
+        caption: 'Choosing a wireless band',
+        headers: ['Band', 'Channel planning', 'Check at the client'],
         rows: [
-          ['Clean 20 MHz Channels', '3 (`1`, `6`, `11`)', 'Up to 25 (UNII-1/2/2e/3, some DFS)'],
-          ['Range vs Speed', 'Longer penetration, lower capacity', 'Shorter range, high multi-channel capacity'],
-          ['Media Access', 'CSMA/CA (Half-duplex)', 'CSMA/CA (Half-duplex)'],
+          ['2.4 GHz', 'Limited non-overlapping channels at 20 MHz', 'Check neighboring Wi-Fi and other sources of interference.'],
+          ['5 GHz', 'More channel choices, some subject to radar avoidance rules', 'Check DFS support and whether a channel change coincides with the interruption.'],
+          ['6 GHz', 'Availability and permitted channels vary by country', 'Check for a 6 GHz capable client such as Wi-Fi 6E or Wi-Fi 7. Survey coverage at the actual desk.'],
         ],
       },
     ],
     sources: [
       { label: 'IEEE 802.11 Standards', href: 'https://standards.ieee.org/' },
       { label: 'RFC 5415 — CAPWAP Specification', href: 'https://www.rfc-editor.org/info/rfc5415/' },
+      { label: 'Cisco — WLAN site survey guidelines', href: 'https://www.cisco.com/c/en/us/support/docs/wireless/5500-series-wireless-controllers/116057-site-survey-guidelines-wlan-00.html' },
+      { label: 'Cisco — Wi-Fi 6, 6E and 7', href: 'https://www.cisco.com/site/us/en/learn/topics/networking/what-is-wifi-6-vs-wifi-6e.html' },
     ],
   },
   {
@@ -619,11 +662,12 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable First Hop Redundancy Protocol (FHRP) reference comparing HSRPv1, HSRPv2, VRRP, virtual MAC formats, preemption, and object tracking.',
     summary: 'HSRPv1/v2 vs VRRP default priorities, virtual MAC prefixes, preemption, and interface tracking.',
     audience: 'Students configuring redundant default gateways in enterprise campus topologies.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'Default HSRP/VRRP priority is `100` (highest wins; tie broken by highest active interface IP).',
-      'Always configure `standby <grp> preempt` on the primary router so it reclaims Active status after recovery.',
-      'HSRPv1 uses `0000.0c07.acXX` (group 0–255); HSRPv2 uses `0000.0c9f.fXXX` (group 0–4095); VRRP uses `0000.5e00.01XX`.',
+      'HSRP and a VRRP backup commonly start at priority 100. A VRRP router that owns the virtual IP address uses priority 255.',
+      'Enable preemption when the preferred HSRP router should regain the active role. Allow upstream routing to recover before it takes traffic back.',
+      'For decimal group 10 (hexadecimal 0A), the IPv4 virtual MAC is 0000.0c07.ac0a for HSRPv1, 0000.0c9f.f00a for HSRPv2 and 0000.5e00.010a for VRRP.',
+      'Tracking example for HSRP group 10. A router at priority 110 loses 20 points with its uplink, leaving 90. A healthy peer at 100 can take over if preemption is enabled on that peer.',
     ],
     tables: [
       {
@@ -646,13 +690,14 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
           ' standby 10 ip 192.168.10.1',
           ' standby 10 priority 150',
           ' standby 10 preempt',
+          'end',
           'show standby brief',
         ],
       },
     ],
     sources: [
       { label: 'RFC 2281 — HSRP', href: 'https://www.rfc-editor.org/info/rfc2281/' },
-      { label: 'RFC 5798 — VRRPv3', href: 'https://www.rfc-editor.org/info/rfc5798/' },
+      { label: 'RFC 9568 — VRRPv3', href: 'https://www.rfc-editor.org/rfc/rfc9568.html' },
     ],
   },
   {
@@ -664,11 +709,11 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable site-to-site VPN reference comparing plain GRE, IPsec ESP vs AH, IKE Phase 1/2, NAT-T UDP 4500, and GRE MTU/MSS calculations.',
     summary: 'GRE vs IPsec protocols, header overhead math, IKE Phase 1/2 checks, and recursive routing avoidance.',
     audience: 'Learners building site-to-site WAN tunnels and studying CCNA v2.0 Security & VPNs.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'GRE (`Protocol 47`) carries multicast dynamic routing (OSPF/EIGRP) cleanly but provides zero encryption.',
-      'IPsec ESP (`Protocol 50`) provides both encryption and integrity (`UDP 4500` when traversing NAT).',
-      'Standard IPv4 GRE leaves `1476` bytes MTU (`1500 - 24`) and requires adjusting TCP MSS (`1436` for GRE; `~1360` with IPsec).',
+      'IPsec ESP uses IP protocol 50. NAT traversal can carry ESP inside UDP 4500. Check the negotiated protection and packet counters on both peers.',
+      'For a 1500-byte IPv4 path with a 20-byte outer IPv4 header and 4-byte GRE header, the inner MTU is 1476. Subtract another 40 bytes for basic inner IPv4 and TCP headers to get an MSS of 1436. IPsec or extra headers change this budget.',
     ],
     tables: [
       {
@@ -682,9 +727,15 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
         ],
       },
     ],
+    checklist: [
+      'For a GRE destination of 198.51.100.2, run `show ip route 198.51.100.2`. Follow its next hop to a physical path. If it resolves back through Tunnel0 itself, the tunnel may repeatedly go down.',
+      'Restore an independent route to the outer endpoint. Check that learning remote LAN routes through the tunnel no longer changes that endpoint path.',
+      'For an IKEv1 lab, check `show crypto isakmp sa` for the peer association, then send traffic matching the VPN policy. Compare `show crypto ipsec sa` encapsulation and decapsulation counters on both peers before and after the test.',
+    ],
     sources: [
       { label: 'RFC 2784 — GRE', href: 'https://www.rfc-editor.org/info/rfc2784/' },
       { label: 'RFC 4301 — IPsec Architecture', href: 'https://www.rfc-editor.org/info/rfc4301/' },
+      { label: 'Cisco — Recursive routing on a GRE tunnel', href: 'https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/22327-gre-flap.html' },
     ],
   },
   {
@@ -696,11 +747,12 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable Cisco IOS management cheat sheet listing RFC 5424 Syslog severities (0–7), NTP stratum rules, SNMPv3 levels, and RADIUS/TACACS+ port comparison.',
     summary: 'Syslog severity table 0–7, NTP stratum hierarchy, SNMPv3 authPriv, and RADIUS vs TACACS+.',
     audience: 'NOC engineers, sysadmins, and CCNA v2.0 candidates verifying centralized monitoring.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      '`logging trap warnings` (`4`) drops `5` (link up/down) and `6` (OSPF changes); prefer level `6` (`informational`).',
-      'TACACS+ uses `TCP 49` (encrypts entire payload, separates A/A/A); RADIUS uses `UDP 1812/1813` (combines auth/authz).',
+      'The syslog threshold includes all numerically lower levels. `logging trap warnings` selects 0 through 4. A level 5 event can appear locally yet be absent from that remote feed.',
+      'TACACS+ uses TCP 49 and separates authentication, authorization and accounting. RADIUS typically uses UDP 1812 for access and UDP 1813 for accounting.',
       'Always prefer SNMPv3 `authPriv` (hashed auth + AES encryption) over plaintext SNMPv2c community strings.',
+      'An NTP server directly synchronized to a reference clock advertises stratum 1. A client synchronized to it normally reports 2. Check `show ntp associations` and `show ntp status` together. Stratum 16 indicates an unsynchronized clock.',
     ],
     tables: [
       {
@@ -721,6 +773,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     sources: [
       { label: 'RFC 5424 — The Syslog Protocol', href: 'https://www.rfc-editor.org/info/rfc5424/' },
       { label: 'RFC 3414 — SNMPv3 USM', href: 'https://www.rfc-editor.org/info/rfc3414/' },
+      { label: 'RFC 5905 — Network Time Protocol', href: 'https://www.rfc-editor.org/info/rfc5905/' },
     ],
   },
   {
@@ -732,20 +785,20 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable IPv6 routing reference covering OSPFv3 interface activation, static link-local next-hop syntax, SLAAC vs stateless/stateful DHCPv6 RA flags.',
     summary: 'OSPFv3 CLI syntax, link-local static routes, and SLAAC vs DHCPv6 M/O flag combinations.',
     audience: 'Learners building routed IPv6 backbones and debugging dual-stack networks.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Always verify `ipv6 unicast-routing` first before configuring OSPFv3, SLAAC RAs, or static IPv6 forwarding.',
-      'SLAAC vs DHCPv6 follows Router Advertisement flags: `M=0 O=0` (SLAAC), `M=0 O=1` (Stateless DHCPv6), `M=1` (Stateful DHCPv6).',
-      'Packet Tracer IOS uses `show ipv6 route` (OSPFv3 routes show code `O`, Intra-area default `OI`, Static `S`).',
+      'The M and O flags advertise DHCPv6 services. The prefix A flag independently allows autonomous addressing. A host may use SLAAC and DHCPv6 together. Check the router lifetime for the default gateway.',
+      'A link-local next hop needs a link. For example, `ipv6 route 2001:db8:20::/64 GigabitEthernet0/0 fe80::2` identifies both the interface and the neighbor. Verify the neighbor entry on that interface.',
     ],
     tables: [
       {
-        caption: 'IPv6 Host Autoconfiguration RA Flag Matrix',
+        caption: 'Reading RA flags when the prefix permits SLAAC',
         headers: ['M Flag (Managed)', 'O Flag (Other)', 'Mode', 'Address & DNS Source'],
         rows: [
           ['0', '0', 'Pure SLAAC', 'RA prefix /64 + host IID (RDNSS if configured)'],
           ['0', '1', 'Stateless DHCPv6', 'SLAAC for address; DHCPv6 server for DNS/domain options'],
-          ['1', '1', 'Stateful DHCPv6', 'DHCPv6 server leases both address and DNS options'],
+          ['1', '0 or 1', 'Managed addressing available', 'Check DHCPv6 address and option delivery. The O flag is redundant when M is set.'],
         ],
       },
     ],
@@ -758,6 +811,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
           ' router-id 1.1.1.1',
           'interface GigabitEthernet0/0',
           ' ipv6 ospf 1 area 0',
+          'end',
           'show ipv6 ospf neighbor',
           'show ipv6 route',
         ],
@@ -777,11 +831,11 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable automation quick reference comparing JSON vs YAML rules, HTTP CRUD REST methods and status codes, SDN planes, and Ansible vs Terraform.',
     summary: 'JSON vs YAML syntax traps, REST HTTP CRUD table, SDN plane split, and Ansible/Terraform comparison.',
     audience: 'Candidates preparing for CCNA automation objectives and modern programmable NetOps.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
-      'JSON enforces double quotes (`"key"`) and forbids trailing commas; YAML uses spaces (never tabs) and dashes (`-`) for lists.',
-      'REST CRUD: `POST`=Create, `GET`=Read, `PUT`/`PATCH`=Update, `DELETE`=Delete.',
-      'Ansible is agentless over SSH/NETCONF using YAML playbooks; idempotent modules leave compliant devices unchanged.',
+      'JSON uses double quotes around keys and forbids trailing commas. YAML uses spaces for indentation. Compare `{"vlan": 20}` with the YAML mapping `vlan: 20`.',
+      'In a resource API, read the current interface with GET before choosing PUT for a complete replacement or PATCH for a supported partial change. Check the API contract and read back the result.',
+      'For a classroom VLAN rollout, decide which tool owns the configuration. Changing one object through two independent tools can produce conflicting changes on the next run.',
     ],
     tables: [
       {
@@ -790,14 +844,35 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
         rows: [
           ['Create', 'POST', '201 Created', 'No'],
           ['Read', 'GET', '200 OK', 'Yes'],
-          ['Replace / Partial Update', 'PUT / PATCH', '200 OK / 204 No Content', 'Yes (PUT)'],
+          ['Replace', 'PUT', '200 OK / 204 No Content', 'Yes'],
+          ['Partial update', 'PATCH', '200 OK / 204 No Content', 'Depends on the operation'],
           ['Delete', 'DELETE', '200 OK / 204 No Content', 'Yes'],
+        ],
+      },
+      {
+        caption: 'Trace one SDN change through three planes',
+        headers: ['Plane', 'Role', 'VLAN 20 example'],
+        rows: [
+          ['Management', 'Express intent and read status', 'An operator requests the classroom segment and checks its deployment status.'],
+          ['Control', 'Derive forwarding behavior', 'The controller selects which ports and paths may carry classroom traffic.'],
+          ['Data', 'Apply rules to frames and packets', 'The switch forwards a frame only to eligible ports. Confirm this with interface counters.'],
+        ],
+      },
+      {
+        caption: 'Ansible and Terraform in the same lab',
+        headers: ['Tool', 'How a change is described', 'What to inspect'],
+        rows: [
+          ['Ansible', 'A YAML playbook runs tasks on the selected hosts through modules.', 'Inspect the inventory and task results. Idempotent tasks should report no change on a second run.'],
+          ['Terraform', 'Resource definitions express desired infrastructure. State maps configured resources to managed objects.', 'Inspect the plan for unexpected replacements or deletions before applying a change.'],
         ],
       },
     ],
     sources: [
       { label: 'RFC 8259 — JSON', href: 'https://www.rfc-editor.org/info/rfc8259/' },
       { label: 'RFC 8040 — RESTCONF', href: 'https://www.rfc-editor.org/info/rfc8040/' },
+      { label: 'RFC 7426 — SDN architecture', href: 'https://www.rfc-editor.org/rfc/rfc7426' },
+      { label: 'Ansible — Playbooks', href: 'https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html' },
+      { label: 'HashiCorp — Terraform workflow', href: 'https://developer.hashicorp.com/terraform/cli/run' },
     ],
   },
   {
@@ -809,7 +884,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable CCNA 200-301 v2.0 Domain 5 safety checklist covering RAG telemetry grounding, secret redaction before prompting, blast-radius audits, and lab staging.',
     summary: 'Practical human-in-the-loop safety, secret sanitization, and RAG verification checklist for AI NetOps.',
     audience: 'Network engineers and CCNA 200-301 v2.0 candidates evaluating AI-assisted troubleshooting.',
-    lastReviewed: '2026-12-17',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Sanitize passwords, SNMP community strings, RADIUS secrets, and PSKs before sending configs to external AI systems.',
       'Check every AI-proposed IOS command for missing safety keywords (e.g., `add` on trunk allowed lists or management VTY locks).',
@@ -831,7 +906,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Keep agentic AI tools scoped to read-only GET/show access by default.',
       'Verify NTP synchronization across logs before feeding telemetry to correlation pipelines.',
       'Inspect generated wildcard masks (`0` vs `1` bits) and ACL rule top-down ordering by hand.',
-      'Save pre-change rollback configurations (`copy running-config startup-config` / TFTP backup) prior to cutover.',
+      'Preserve both the running and startup configurations in an approved backup location. Document how to restore them before changing a device.',
     ],
     sources: [
       { label: 'CCNA 200-301 v2.0 Exam Topics (Domain 5)', href: 'https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf' },
@@ -842,16 +917,16 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     slug: 'eigrp-configuration-and-troubleshooting-cheat-sheet',
     topicSlug: 'eigrp',
     title: 'EIGRP configuration and troubleshooting cheat sheet',
-    seoTitle: 'EIGRP Cheat Sheet — Classic/Named Mode, K-Values, FD/RD & Labs | NetWaypoint',
+    seoTitle: 'EIGRP Cheat Sheet — Neighbors, K-Values and Feasibility | NetWaypoint',
     description:
       'Printable EIGRP quick reference covering Autonomous System matching, K-values, Feasible Distance vs Reported Distance, Feasibility Condition, and IOS commands.',
-    summary: 'EIGRP neighbor requirements, DUAL Feasibility Condition rules, summarization, and IPv6 EIGRPv6 CLI.',
-    audience: 'Intermediate networking learners configuring EIGRPv4, EIGRPv6, and OSPF redistribution.',
-    lastReviewed: '2026-12-18',
+    summary: 'Check IPv4 EIGRP neighbors, evaluate a backup path with the feasibility condition and verify a manual summary.',
+    audience: 'Intermediate learners checking IPv4 EIGRP adjacencies and alternate routes.',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'EIGRP neighbors must match AS number, K-values (`k1-k5`), subnet membership, and optional authentication.',
       'Feasibility Condition: a neighbor qualifies as a loop-free Feasible Successor only if its Reported Distance (RD) is strictly less than the current Feasible Distance (FD).',
-      'Always configure `no auto-summary` and verify `passive-interface` exceptions on transit links.',
+      'If the feasible distance is 30, a neighbor advertising distance 24 passes the strict test. A reported distance of 30 does not. A stable route can have no feasible successor.',
     ],
     tables: [
       {
@@ -859,7 +934,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
         headers: ['Check / Table', 'IOS Command', 'Healthy Result'],
         rows: [
           ['Neighbor table', 'show ip eigrp neighbors', 'Peer listed with non-zero Hold time and Q Cnt = 0'],
-          ['Topology table', 'show ip eigrp topology', 'Routes marked P (Passive) with valid Successor + FS'],
+          ['Topology table', 'show ip eigrp topology', 'A stable learned route is passive with a successor. A feasible backup is optional.'],
           ['Routing table', 'show ip route eigrp', 'Internal routes shown as D (AD 90), external as D EX (AD 170)'],
           ['Interface timers', 'show ip eigrp interfaces detail', 'Active interfaces only; passive LAN ports excluded cleanly'],
         ],
@@ -892,7 +967,7 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
       'Printable NOC incident triage cheat sheet mapping common Packet Tracer and enterprise symptoms across L1–L7 to exact verification commands and fixes.',
     summary: 'Rapid symptom-to-command triage matrix for workstation, STP, NAT, DHCP relay, OSPF, ACL, and IPv6 tickets.',
     audience: 'Students solving Ticket 101–108 labs and technicians triaging production faults.',
-    lastReviewed: '2026-12-18',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Confirm forward and return routing paths separately before changing firewall or ACL policies.',
       'Isolate client/gateway issues locally (`ipconfig`, `arp -a`, gateway ping) before debugging remote protocols.',
@@ -901,12 +976,15 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     tables: [
       {
         caption: 'Incident Symptom to Primary Command Triage',
-        headers: ['Reported Symptom', 'First Inspection Command', 'Most Frequent Root Cause'],
+        headers: ['Reported symptom', 'First check', 'What to test next'],
         rows: [
-          ['Host has 169.254.x.x APIPA IP', 'show ip interface brief / ip helper-address', 'Missing DHCP helper-address or exhausted pool'],
+          ['Host has a 169.254.x.x address', 'show ip interface vlan 10', 'For a client in VLAN 10, compare the helper address with the DHCP server and inspect available leases.'],
           ['VLANs fail across switch uplink', 'show interfaces trunk', 'Allowed VLAN list or native VLAN mismatch'],
-          ['OSPF neighbor stuck INIT or EXSTART', 'show ip ospf interface', 'MTU mismatch or blocked multicast / passive link'],
-          ['LAN hosts cannot browse internet', 'show ip nat translations / statistics', 'Missing inside/outside NAT markers or ACL mismatch'],
+          ['OSPF neighbor stays in Init', 'show ip ospf neighbor', 'Check for a one-way Hello path. If the state is ExStart instead, compare link MTUs.'],
+          ['LAN cannot reach a public service', 'show ip nat translations', 'Create a new connection and check for the inside local address. Verify routes and NAT interface roles.'],
+          ['Redundant switch link appears blocked', 'show spanning-tree vlan 10', 'Identify the root and forwarding path. An alternate can be discarding by design.'],
+          ['One application fails across a router', 'show access-lists', 'Compare matching counters before and after a single test. Verify the interface and direction.'],
+          ['IPv6 host has no default route', 'show ipv6 interface', 'Check the client-facing interface for router advertisements and a nonzero router lifetime.'],
         ],
       },
     ],
@@ -921,9 +999,9 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     seoTitle: 'Cisco IOS Show Commands Cheat Sheet — Switching, Routing & Services | NetWaypoint',
     description:
       'Printable reference of the essential Cisco IOS show commands across Layer 1/2 switching, OSPF/EIGRP routing, NAT/DHCP services, ACLs, and IPv6.',
-    summary: 'All must-know Cisco IOS verification commands organized by OSI layer and key status fields.',
+    summary: 'Choose a Cisco IOS verification command by symptom and identify the field that should change after a repair.',
     audience: 'CCST, CCNA, and BSIT networking learners verifying topologies inside Cisco Packet Tracer.',
-    lastReviewed: '2026-12-18',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Check `Status` vs `Protocol` together: `up/down` points to Layer 2 mismatch or encapsulation; `administratively down` means `no shutdown` is missing.',
       'Append `| include`, `| section`, or `| begin` on long outputs like `show running-config` to isolate stanzas rapidly.',
@@ -939,6 +1017,9 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
           ['Spanning Tree', 'show spanning-tree', 'Root bridge election, port roles (Root/Desg/Altn), costs'],
           ['L3 Routing', 'show ip route / show ipv6 route', 'Installed routes, AD/metrics, next hops, gateway of last resort'],
           ['Services & Security', 'show ip nat translations / show access-lists', 'Active PAT translations and ACL ACE hit counters'],
+          ['OSPF', 'show ip ospf neighbor', 'Check the expected state for the network type and neighbor role.'],
+          ['EIGRP', 'show ip eigrp neighbors', 'Check the interface, remaining hold time and queue count.'],
+          ['DHCP server', 'show ip dhcp binding', 'Compare the client identifier with the leased address on an IOS DHCP server.'],
         ],
       },
     ],
@@ -953,12 +1034,12 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
     seoTitle: 'CCNA 200-301, CCST & Network+ Exam Review Cheat Sheet | NetWaypoint',
     description:
       'Printable last-mile certification formula sheet comparing Administrative Distances, subnet host counts, syslog severities, OSPF states, and IPv6 multicast scopes.',
-    summary: 'Consolidated exam memory sheet: AD table, OSPF neighbor states, syslog 0–7, IPv6 scopes, and OSI/TCP ports.',
+    summary: 'Review subnet capacity, routing preference, OSPF states, syslog thresholds, IPv6 multicast groups and service ports.',
     audience: 'Candidates preparing for CCNA 200-301 v2.0, Cisco CCST 100-150, and CompTIA Network+ N10-009.',
-    lastReviewed: '2026-12-18',
+    lastReviewed: '2026-12-19',
     keyTakeaways: [
       'Default Administrative Distances: Connected (0), Static (1), eBGP (20), Internal EIGRP (90), OSPF (110), IS-IS (115), RIP (120), External EIGRP (170), iBGP (200).',
-      'OSPF Full Adjacency Progression: Down -> Attempt -> Init -> 2-Way -> ExStart -> Exchange -> Loading -> Full.',
+      'A typical point-to-point OSPF adjacency moves from Down through Init, 2-Way, ExStart and Exchange. Loading is needed only for missing advertisements. Full means synchronization is complete. Attempt is specific to NBMA neighbors.',
       'Syslog Severities (0–7): Emergencies, Alerts, Critical, Errors, Warnings, Notifications, Informational, Debugging.',
     ],
     tables: [
@@ -967,14 +1048,20 @@ export const REFERENCE_SHEETS: ReferenceSheet[] = [
         headers: ['Topic', 'Key Metric / Code', 'Exam Fact'],
         rows: [
           ['IPv4 AD Order', '0 / 1 / 20 / 90 / 110 / 120', 'Connected < Static < eBGP < EIGRP < OSPF < RIP'],
-          ['IPv6 Multicast', 'ff02::1 / ::2 / ::5 / ::6', 'All-nodes / All-routers / All-OSPFv3 / OSPF DR'],
+          ['IPv6 multicast', 'ff02::1, ff02::2, ff02::5, ff02::6', 'Link-local groups for all nodes, all routers, all OSPF routers, and the OSPF DR and BDR respectively.'],
           ['802.11 2.4 GHz', 'Channels 1, 6, 11', 'Three non-overlapping 20 MHz channels in North America'],
           ['Syslog Levels', '0–7 (lower = more severe)', '`logging trap informational` captures levels 0 through 6'],
+          ['IPv4 LAN sizing', '/27 or /26 for 31 endpoints?', 'A /27 yields 32 − 2 = 30 usable addresses. A /26 yields 64 − 2 = 62. Include the gateway when budgeting.'],
+          ['Point-to-point IPv4', '/31 under RFC 3021', 'Both addresses can be endpoints. A /32 identifies one address.'],
+          ['OSI layers', 'L2 frame, L3 packet, L4 transport', 'A MAC belongs to the frame, an IP address to the packet and a TCP or UDP port to transport.'],
+          ['Service ports', 'SSH 22, DNS 53, HTTPS 443', 'SSH uses TCP. DNS supports UDP and TCP. HTTPS can use TCP or HTTP/3 over QUIC.'],
         ],
       },
     ],
     sources: [
       { label: 'NetWaypoint Certification Trackers', href: '/certifications/' },
+      { label: 'RFC 2328 — OSPF neighbor states', href: 'https://www.rfc-editor.org/info/rfc2328/' },
+      { label: 'RFC 3021 — Point-to-point addressing', href: 'https://www.rfc-editor.org/info/rfc3021/' },
     ],
   },
 ];

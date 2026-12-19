@@ -19,9 +19,11 @@ Standards governing all educational materials across `labs/`, `projects/`, `lear
   - Labs authored and checked against Cisco IOS documentation/RFCs without live Packet Tracer execution must remain `simulator: "not_tested"` with `simulator_evidence: null`.
 - **Owner `.pkt` provenance confirmation (`2026-12-10`):** Owner `John Lemar Gonzales` (`CyberSphinxxx`) confirmed ownership of the educational Packet Tracer `.pkt` project files — including the historical `PTL-0001` `.pkt` project (`labs/routing/dual-stack-static-routing/dual-stack-static-routing.pkt`) and associated `starter.pkt` / `completed.pkt` files — and authorized public redistribution under **CC BY-SA 4.0**. This confirmation is scoped strictly to those `.pkt` files and does not establish independent copyright verification or extend to unrelated third-party assets or images.
 
+- The PTL-0001 teaching diagram is generated from the cabling and addressing tables. The source is [render-dual-stack.mjs](../site/scripts/render-dual-stack.mjs). The original simulator receipt identifies the archived screenshot separately from the schematic published on 19 December 2026. Future redraws should preserve this separation and verify the port labels and digest.
+
 ## 3. Practice Center Assessments (`site/src/content/practice/sets/`)
 
-- **Scope:** 49 published sets / 950 scored items across CCNA 200-301 v1.1 (`8` sets, `280` items), CCNA 200-301 v2.0 (`7` sets, `260` items), course (`6` sets, `150` items), topic drills (`12` sets, `180` items), skills (`8` sets, `40` items), and troubleshooting (`8` sets, `40` items).
+- The 67 published sets contain 1,480 items. CCNA v1.1 has 8 sets and 280 items, and CCNA v2.0 has 9 sets and 420 items. The remaining 50 sets comprise course (6 sets, 150 items), topic drills (14, 210), skills (9, 45), troubleshooting (9, 45), CCST (6, 150) and Network+ (6, 180).
 - **Review requirements:**
   - All stems, distractors, exhibits, and explanations must be original and grounded in public RFCs, IEEE specs, or Cisco documentation with explicit `https://` citations.
   - CCNA items must map to valid objective codes in `site/src/lib/practice/blueprints.ts` (`validate-practice.mjs` rejects out-of-range codes).

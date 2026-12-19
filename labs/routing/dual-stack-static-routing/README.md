@@ -7,7 +7,7 @@ This lab guides learners through the end-to-end design, configuration, and verif
 ---
 
 ## Learning Objectives
-- Configure dual-stack IPv4 and IPv6 addresses on Cisco router and switch management interfaces.
+- Configure dual-stack IPv4 and IPv6 addresses on router interfaces and IPv4 management addresses on the switches.
 - Enable global IPv6 packet forwarding on Cisco routers using the `ipv6 unicast-routing` command.
 - Configure IPv4 and IPv6 next-hop static routes on multi-router topologies.
 - Explain the role of Layer 2 switches in forwarding IPv6 Ethernet frames without requiring switch SVI IPv6 configuration.
@@ -18,24 +18,17 @@ This lab guides learners through the end-to-end design, configuration, and verif
 ## Prerequisites
 - Basic familiarity with Cisco IOS command modes (User EXEC, Privileged EXEC, Global Configuration).
 - Understanding of IPv4 dotted-decimal subnetting (/24 and /30) and IPv6 hex-colon global unicast notation (/64).
-- Cisco Packet Tracer 8.0 or newer installed on Windows, Linux, or macOS.
+- Cisco Packet Tracer 8.2 or newer installed on Windows, Linux, or macOS.
 
 ---
 
 ## Topology
 
-![PTL-0001 Topology Diagram](assets/topology.png)
+![PC0 and PC1 connect through S1 and R1 to the transit link. R2 and S2 connect the other end to PC2 and PC3.](assets/topology.png)
 
-The topology consists of two local area networks (LANs) connected via a point-to-point transit network between two Cisco ISR 4331 routers:
+Trace a packet from PC0 to PC2. PC0 sends the frame to the LAN 1 gateway on R1. R1 forwards the packet across the transit link to R2. R2 delivers it through S2. For the reply, check the route back to LAN 1 on R2.
 
-```text
-[PC0]──Fa0/1──┐                                              ┌──Fa0/1──[PC2]
-              [Switch S1]──Fa0/24──Gi0/0/0──[R1]──Gi0/0/1    [Switch S2]──Fa0/24──Gi0/0/1──[R2]
-[PC1]──Fa0/2──┘                                   │          │                                   │
-                                                  └──Gi0/0/0─┘                                   └──Gi0/0/0
-                                                  Transit: 209.165.200.224/30
-                                                  Transit: 2001:db8:feed:224::/64
-```
+The diagram uses suffixes on the transit link. R1 uses `209.165.200.225` and `2001:db8:feed:224::1`. R2 uses `209.165.200.226` and `2001:db8:feed:224::2`.
 
 | Device Name | Model | Port / Interface | Connected To | Neighbor Port | Cable Type |
 |---|---|---|---|---|---|
@@ -310,7 +303,7 @@ Verify that `10.1.1.0/24` appears in the IPv4 routing table via `209.165.200.226
 ---
 
 ## References
-- Cisco Systems, *IP Addressing: IPv6 Configuration Guide, Cisco IOS XE Release 16*: [Cisco IPv6 Static Routes Guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/xe-16/ip6b-xe-16-book/ip6-stat-routes.html) (Accessed 2026-10-26).
+- Cisco Systems, *IP Addressing: IPv6 Configuration Guide, Cisco IOS XE Release 16*: [Cisco IPv6 static routes](https://www.cisco.com/c/en/us/support/docs/ip/ip-version-6-ipv6/113361-ipv6-static-routes.html) (Accessed 2026-10-26).
 - IETF, *RFC 5737: IPv4 Address Blocks Reserved for Documentation*: [RFC 5737](https://datatracker.ietf.org/doc/html/rfc5737).
 - IETF, *RFC 3849: IPv6 Address Prefix Reserved for Documentation*: [RFC 3849](https://datatracker.ietf.org/doc/html/rfc3849).
 

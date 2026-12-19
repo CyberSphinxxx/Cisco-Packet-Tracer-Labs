@@ -203,7 +203,7 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
             severity: 'error',
             line: lineNum,
             title: `Subnet mask "${wc}" used instead of wildcard mask in ACL`,
-            explanation: 'Cisco ACLs treat 255 as wildcard bits (`11111111` = ignore) instead of match bits. Use `255.255.255.255 - mask` (e.g., `0.0.0.255`).',
+            explanation: 'An ACL wildcard bit of 1 ignores that address bit. To match a /24 subnet, subtract 255.255.255.0 from 255.255.255.255 to get 0.0.0.255.',
             fixCli: `Replace ${wc} with ${octs.map((o) => 255 - o).join('.')}`,
           });
         }
@@ -219,7 +219,7 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
         severity: 'error',
         line: intf.startLine,
         title: `Configured interface ${intf.name} is still administratively shutdown`,
-        explanation: 'The interface holds an IPv4 address but contains `shutdown`, leaving L1/L2 state down.',
+        explanation: 'The interface has an IPv4 address, but the shutdown command keeps it administratively down.',
         fixCli: `interface ${intf.name}\n no shutdown`,
       });
     }
@@ -229,7 +229,7 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
         severity: 'info',
         line: intf.startLine,
         title: `Trunk ${intf.name} uses default Native VLAN 1`,
-        explanation: 'Moving Native VLAN off default VLAN 1 prevents VLAN hopping and matches security hardening baselines.',
+        explanation: 'Use the same dedicated native VLAN on both trunk endpoints. Keep user access ports out of it and verify which VLANs the trunk allows.',
         fixCli: `interface ${intf.name}\n switchport trunk native vlan 99`,
       });
     }
@@ -298,7 +298,7 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
       severity: 'warning',
       line: null,
       title: 'Cleartext passwords detected without "service password-encryption"',
-      explanation: 'Running-config exposes plaintext secrets cleanly on screen and backups.',
+      explanation: 'Plaintext passwords can appear in configuration exports, screenshots and backups. Remove sensitive values before sharing a configuration.',
       fixCli: 'service password-encryption',
     });
   }

@@ -134,6 +134,6 @@ Which type of network environment is specifically designed to allow external bus
 
 ## 7. Official References
 
-- Cisco Systems: [Introduction to Networking and Types of Networks](https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/network-types.html)
+- Cisco Systems: [Cisco campus LAN and WLAN design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
 - Cisco Certified Support Technician (CCST) Networking Exam Topics: [Exam 100-150 Blueprint](https://learningnetwork.cisco.com/s/ccst-networking-exam-topics)
 - IEEE 802.3 Standard for Ethernet: [IEEE Standards Association](https://standards.ieee.org/)

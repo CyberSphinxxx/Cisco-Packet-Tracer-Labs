@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "topic-flsm-vlsm",
   "slug": "topic-flsm-vlsm",
@@ -199,7 +199,7 @@
         },
         {
           "id": "a",
-          "text": ".48 is not a multiple of the /27 block size (32); it sits inside 192.168.10.32/27"
+          "text": ".48 lies within the .32/27 block"
         }
       ],
       "answer": {
@@ -268,7 +268,7 @@
         },
         {
           "id": "a",
-          "text": "No; two 100-host LANs require two /25 blocks, consuming the entire /24"
+          "text": "No, two /25s consume the /24"
         },
         {
           "id": "c",
@@ -327,7 +327,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Reduces IPv4 address waste by sizing each subnet mask to its specific host requirement"
+          "text": "Fit each subnet to its host count"
         },
         {
           "id": "d",
@@ -459,7 +459,7 @@
         },
         {
           "id": "a",
-          "text": "Contiguous VLSM subnets under one aligned parent block can be advertised as a single summary route"
+          "text": "Advertise one aligned aggregate"
         }
       ],
       "answer": {

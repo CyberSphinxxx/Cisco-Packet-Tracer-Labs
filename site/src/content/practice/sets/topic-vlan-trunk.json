@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "topic-vlan-trunk",
   "slug": "topic-vlan-trunk",
@@ -11,12 +11,12 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 20,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored switching drill verified against IEEE 802.1Q VLAN tagging behavior and Cisco Catalyst trunking documentation.",
   "sources": {
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "cisco-vlan": {
       "title": "Cisco IOS VLAN and Trunking Configuration Guide",
@@ -152,7 +152,7 @@
         },
         {
           "id": "a",
-          "text": "Traffic leaks between VLAN 10 and VLAN 20 and CDP logs a native VLAN mismatch"
+          "text": "Native mismatch and traffic leakage"
         },
         {
           "id": "c",
@@ -255,7 +255,7 @@
         },
         {
           "id": "a",
-          "text": "VLAN 30 exists, the SVI is no shutdown, and at least one forwarding port carries VLAN 30"
+          "text": "Active SVI, VLAN 30 and a forwarding member"
         },
         {
           "id": "d",
@@ -315,7 +315,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Phone voice frames use an 802.1Q tag for VLAN 50 while PC frames arrive untagged in VLAN 10"
+          "text": "Voice tagged 50, data untagged in 10"
         },
         {
           "id": "b",

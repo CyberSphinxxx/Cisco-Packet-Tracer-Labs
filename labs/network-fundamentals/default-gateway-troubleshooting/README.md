@@ -224,7 +224,7 @@ C:\>arp -a
 ## References
 
 - [Cisco IP Routing Protocols and Default Gateway Fundamentals](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html)
-- [Cisco IOS IP Addressing Configuration Guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_l2/configuration/15-mt/ip2-15-mt-book.html)
+- [RFC 1122 — Internet host requirements](https://www.rfc-editor.org/rfc/rfc1122)
 - [Repository Troubleshooting Guide](../../../docs/troubleshooting.md)
 
 ---

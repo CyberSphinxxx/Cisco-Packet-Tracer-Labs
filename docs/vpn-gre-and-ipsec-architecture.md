@@ -48,7 +48,7 @@ show crypto isakmp sa          ! Verify Phase 1 status = QM_IDLE (IKEv1)
 show crypto ipsec sa           ! Confirm #pkts encaps / #pkts decaps increment during traffic
 ```
 
-*(Note: Verify in [docs/lab-index.md](lab-index.md) or future Phase 16 `routing/` & `network-security/` labs for GRE and IPsec topologies built with Packet Tracer.)*
+Try [building a GRE tunnel](../labs/wireless-wan/gre-point-to-point-tunnel-over-wan/README.md) and then [checking an IPsec association](../labs/network-security/site-to-site-ipsec-vpn-with-ikev1/README.md). A working GRE ping proves forwarding. To test protection, send traffic that matches the IPsec policy and compare the encryption and decryption counters on both peers.
 
 ---
 

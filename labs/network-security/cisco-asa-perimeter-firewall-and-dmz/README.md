@@ -10,7 +10,9 @@ Deploy a 3-zone Cisco ASA 5505 perimeter firewall (`inside` level 100, `dmz` lev
 - Permit inbound outside-to-DMZ traffic explicitly via `access-list OUT_TO_DMZ` and stateful `inspect icmp`
 
 ## Prerequisites
-- Completion of PTL-0018 (NAT and PAT Fundamentals) and PTL-0013 (Extended IPv4 ACLs).
+
+- [PTL-0020 · IPv4 Dynamic PAT at the Edge](../../network-services/ipv4-dynamic-pat-at-the-edge/README.md)
+- [PTL-0013 · Configuring Standard and Extended IPv4 Access Control Lists](../standard-and-extended-acls/README.md)
 
 ## Topology
 ![Cisco ASA 5505 Perimeter Firewall and 3-Zone DMZ Topology](assets/topology.png)
@@ -37,11 +39,17 @@ Deploy a 3-zone Cisco ASA 5505 perimeter firewall (`inside` level 100, `dmz` lev
 | **PC-Ext** | `Fa0` | `198.51.100.10` | `255.255.255.0` | External Host |
 
 ## Lab Tasks
+
+**Separate outbound and inbound policy.** On paper, follow an inside client toward the external service and an external client toward the DMZ. Label the source before and after translation on the first path. On the second, distinguish the public address used by the client from the real server address in the policy.
+
 1. Observe in `starter.pkt` that `PC-Inside` fails outbound Internet reachability and `PC-Ext` is denied when reaching DMZ NAT `203.0.113.10`.
 2. Add `nat (inside,outside) dynamic interface` inside `object network INSIDE_NET`.
 3. Re-bind `access-group OUT_TO_DMZ in interface outside` and test both `PC-Inside -> 198.51.100.10` and `PC-Ext -> 203.0.113.10`.
 
 ## Configuration Walkthrough
+
+The dynamic interface mapping supplies outbound translation. The outside access group controls incoming traffic to the published service. Make one change at a time and check its corresponding flow before proceeding.
+
 ```ios
 FW1(config)# object network INSIDE_NET
 FW1(config-network-object)# nat (inside,outside) dynamic interface
@@ -49,12 +57,20 @@ FW1(config-network-object)# exit
 FW1(config)# access-group OUT_TO_DMZ in interface outside
 ```
 
+Draw two arrows through FW1. An inside client starts the first flow toward the outside. An external client starts the second toward the published DMZ service. Identify the translation and the permission each flow needs before changing either rule.
+
 ## Verification
+
+**Targets for your run**
+
 - `FW1# show nat` verifies inside dynamic PAT (`INSIDE_NET`) and DMZ static NAT (`DMZ_WEB -> 203.0.113.10`).
 - `PC-Inside -> 198.51.100.10` and `PC-Ext -> 203.0.113.10` both succeed 4/4.
 
+Use the same external source to try the published service and a service excluded by the policy. Compare rule hits, including the translated destination. If the web page fails even from the DMZ, inspect the server before broadening the outside rule.
+
 ## Troubleshooting
-- ASA ACLs match real internal host IPs (`172.16.10.10`), not pre-NAT translated outside IPs (`203.0.113.10`). Also remember `no forward interface Vlan1` when configuring a 3rd VLAN on ASA 5505 Base licenses and `no dhcpd enable inside` if altering the default inside subnet.
+
+If inside traffic fails, examine the selected route and translation for that source. If the outside service fails, compare the published mapping with the real DMZ host and the bound rule. Retest a disallowed path to ensure that restoring service did not broaden access.
 
 ## Key Takeaways
 - Cisco ASA enforces directional security-level zoning plus MPF inspection (`inspect icmp`) across inside, DMZ, and untrusted WAN edges.

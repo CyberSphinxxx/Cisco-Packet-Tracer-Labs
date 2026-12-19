@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-domain-4",
   "slug": "ccna-v1-1-domain-4",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v1.1",
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from RFC 2131, RFC 1034, RFC 5424, and Cisco IOS IP Services documentation.",
   "sources": {
     "bp-v1-1": {
@@ -39,8 +39,8 @@
       "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg.html"
     },
     "cisco-qos": {
-      "title": "Cisco IOS XE Quality of Service Solutions Configuration Guide",
-      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos/cfg/xe-17/qos-xe-17-book.html"
+      "title": "Cisco IOS XE policing and shaping",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/quality-of-service/quality-of-service/m_qos-plcshp-oview-0.html"
     },
     "rfc1350": {
       "title": "RFC 1350 The TFTP Protocol (Revision 2)",
@@ -163,7 +163,7 @@
         },
         {
           "id": "b",
-          "text": "The 'ip nat inside' and 'ip nat outside' interface markings are swapped"
+          "text": "Inside and outside NAT roles are reversed"
         }
       ],
       "answer": {
@@ -341,7 +341,7 @@
         },
         {
           "id": "a",
-          "text": "To prevent those static gateway/server addresses from being leased to clients"
+          "text": "Keep static addresses out of the lease pool"
         },
         {
           "id": "c",
@@ -566,8 +566,7 @@
       ],
       "sourceIds": [
         "rfc3246",
-        "rfc4594",
-        "cisco-qos"
+        "rfc4594"
       ],
       "explanation": "Expedited Forwarding (EF, DSCP 46) provides strict priority low-latency, low-jitter queuing for voice bearer packets.",
       "options": [
@@ -617,7 +616,7 @@
         },
         {
           "id": "a",
-          "text": "Shaping buffers excess traffic to delay it; policing drops or re-marks excess packets"
+          "text": "Shaping queues excess, policing drops or remarks it"
         },
         {
           "id": "c",
@@ -960,7 +959,7 @@
       "options": [
         {
           "id": "a",
-          "text": "New flows requiring translation are dropped until an existing pool entry expires"
+          "text": "New flows needing a pool address fail"
         },
         {
           "id": "b",

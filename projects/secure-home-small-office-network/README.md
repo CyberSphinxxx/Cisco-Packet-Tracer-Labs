@@ -51,6 +51,10 @@ Review these modular labs before attempting or grading this capstone:
 2. Restore WPA2-PSK AES passphrase `HomeSafe2026!` for SSID `HOME-SECURE` on `AP-Home` (`Ethernet 3`).
 3. Add Single Port Forwarding `NAS_WEB` (`8080 -> 192.168.0.50:80`).
 
+### Independent acceptance exercise
+
+Test NAS access from the LAN before checking the published port from the simulated ISP side. Compare the externally requested port with the actual listening port on NAS-Srv. A successful outbound wireless session tests the shared WAN path but cannot establish that an unsolicited inbound request reaches the NAS.
+
 ---
 
 ## 5. Configuration Reference & Deliverables

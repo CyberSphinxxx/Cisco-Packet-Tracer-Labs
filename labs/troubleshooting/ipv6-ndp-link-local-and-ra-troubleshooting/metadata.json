@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0093-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/15-e/ip6b-15-e-book/ip6-nd-proc.html"
+    "https://www.rfc-editor.org/rfc/rfc4861"
   ],
   "last_reviewed": "2026-12-18"
 }

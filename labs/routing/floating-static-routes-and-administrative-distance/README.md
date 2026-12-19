@@ -331,8 +331,8 @@ Trace complete.
 
 ## References
 
-- [Cisco Technical Support - What Is Administrative Distance?](https://www.cisco.com/c/en/us/support/docs/ip/general-routing-protocols/16631-forming-routes.html)
-- [Cisco IOS IP Routing: Protocol-Independent Configuration Guide - Floating Static Routes](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book.html)
+- [Cisco administrative distance and route selection](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html)
+- [Cisco administrative distance and route selection](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html)
 - [Cisco CCNA Exam Topic 3.4 - Configure and verify IPv4 and IPv6 static routing (floating static routes)](https://learningnetwork.cisco.com/s/ccna-exam-topics)
 
 ---

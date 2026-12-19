@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-automation-wireless",
   "slug": "topic-automation-wireless",
@@ -11,7 +11,7 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 20,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored automation & wireless drill verified against RFC 8259 (JSON), RFC 9110 (HTTP), IEEE 802.11, and Cisco Wireless/DNA Center architectural guides.",
   "sources": {
     "rfc8259": {
@@ -31,8 +31,8 @@
       "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg.html"
     },
     "ansible-net": {
-      "title": "Red Hat Ansible Network Automation Documentation",
-      "url": "https://docs.ansible.com/ansible/latest/network/index.html"
+      "title": "Ansible network automation guide",
+      "url": "https://docs.ansible.com/projects/ansible/latest/network/getting_started/"
     },
     "cisco-ios": {
       "title": "Cisco IOS XE 17 Configuration Guides",
@@ -154,7 +154,7 @@
         },
         {
           "id": "a",
-          "text": "Square brackets [ ] for ordered arrays and curly braces { } for key-value objects"
+          "text": "Arrays use brackets, objects use braces"
         },
         {
           "id": "b",
@@ -378,7 +378,7 @@
         },
         {
           "id": "a",
-          "text": "Simultaneous Authentication of Equals (SAE) key exchange with forward secrecy"
+          "text": "SAE with forward secrecy"
         },
         {
           "id": "d",
@@ -472,7 +472,7 @@
         },
         {
           "id": "a",
-          "text": "RF radios cannot reliably detect collisions while transmitting and face hidden nodes"
+          "text": "Hidden nodes and unreliable collision detection"
         },
         {
           "id": "c",

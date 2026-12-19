@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0071-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book/ire-eigrp-for-ipv6.html"
+    "https://www.rfc-editor.org/rfc/rfc7868"
   ],
   "last_reviewed": "2026-12-18"
 }

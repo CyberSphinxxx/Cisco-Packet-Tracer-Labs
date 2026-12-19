@@ -10,7 +10,8 @@ Split Spanning Tree root bridge responsibilities across two distribution switche
 - Reclaim root bridge ownership when an access switch carries an aggressive priority (`4096`)
 
 ## Prerequisites
-- Completion of PTL-0016 (Spanning Tree Protocol Operations).
+
+- [PTL-0017 · Rapid Spanning Tree Protocol, PortFast, and BPDU Guard](../rapid-stp-portfast-bpduguard/README.md)
 
 ## Topology
 ![PVST+ Per-VLAN Root Bridge Load Balancing Topology](assets/topology.png)
@@ -35,22 +36,36 @@ Split Spanning Tree root bridge responsibilities across two distribution switche
 | **PC-V20-B** | `Fa0` | `192.168.20.20` | `255.255.255.0` | VLAN 20 |
 
 ## Lab Tasks
+
+**Draw separate trees.** Make two copies of the topology, one per VLAN. Underline each switch's bridge ID and circle the lowest in each copy. Compare the root ID with the local bridge ID before interpreting uplink roles. The same physical cable can have different roles in different trees.
+
 1. Run `show spanning-tree vlan 10` and `show spanning-tree vlan 20` on `SW-Acc1` in `starter.pkt` (`SW-Acc1` erroneously won Root via `priority 4096`).
 2. Remove `spanning-tree vlan 10,20 priority 4096` on `SW-Acc1`.
 3. Verify `SW-Dist1` owns VLAN 10 Root and `SW-Dist2` owns VLAN 20 Root, then ping across both VLANs.
 
 ## Configuration Walkthrough
+
+Remove the unintended access-layer preference and allow both trees to settle. The distribution switches have different priorities per VLAN. Compare the path from the access layer to each newly elected root.
+
 ```ios
 SW-Acc1(config)# no spanning-tree vlan 10 priority 4096
 SW-Acc1(config)# no spanning-tree vlan 20 priority 4096
 ```
 
+Copy the root ID and the local bridge ID for each VLAN on the same access switch. Compare priority before using the MAC tie breaker. Correct the unintended election for VLAN 10 independently of the intended primary on VLAN 20.
+
 ## Verification
+
+**Targets for your run**
+
 - `SW-Dist1# show spanning-tree vlan 10` prints `This bridge is the root`.
 - `SW-Dist2# show spanning-tree vlan 20` prints `This bridge is the root`.
 
+On an access switch, predict the root port for each VLAN and verify it with the per-VLAN table. Different root locations can distribute traffic across the topology. They do not guarantee that a single conversation uses both uplinks.
+
 ## Troubleshooting
-- Leaving access switches at default priority `32768` risks suboptimal topologies if an older switch holds a lower base MAC address than core hardware.
+
+If one root is still unexpected, compare the complete bridge IDs for that VLAN, including the MAC tie breaker. If the election is correct but traffic fails, check whether the intended VLAN is actually allowed on the forwarding trunk.
 
 ## Key Takeaways
 - Per-VLAN STP (`PVST+`) uses both redundant distribution uplinks simultaneously by placing alternate blocked ports on opposing links per VLAN.

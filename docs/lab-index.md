@@ -10,7 +10,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [Cisco IOS Cheatsheet](cisco-ios-cheatsheet.md) — Command modes, shortcuts, and core syntax.
 - [Troubleshooting Guide](troubleshooting.md) — Layered diagnostic model and common error resolutions.
 - [Provenance and Licensing](provenance-and-licensing.md) — Content taxonomy, rights boundaries, and simulation testing standards.
-- [Migration Map](migration-map.md) — Mapping from legacy course folders to the topical library.
+- [Find a lab from a course reference](migration-map.md) — Match a skill in your notes to a current exercise.
 
 ---
 
@@ -81,7 +81,7 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 - [PTL-0043: NAT and PAT Troubleshooting Challenge](../labs/network-services/nat-and-pat-troubleshooting-challenge/README.md) — Diagnosis and remediation of NAT inside/outside interface errors, translation ACL mismatches, and dynamic PAT overload verification (`reviewed`, `intermediate`).
 - [PTL-0052: DHCP Helper-Address Multi-Subnet Troubleshooting](../labs/network-services/dhcp-relay-troubleshooting-across-vlans/README.md) — Multi-subnet DHCP helper-address forwarding diagnosis, subinterface helper-address misdirection remediation, and central server scope mismatch resolution (`reviewed`, `intermediate`).
 - [PTL-0059: DHCP Scope Exhaustion and Lease Recovery](../labs/network-services/dhcp-scope-exhaustion-and-lease-recovery/README.md) — DHCPv4 address exhaustion, over-excluded scope remediation, and lease binding recovery (`reviewed`, `intermediate`).
-- [PTL-0060: Email Services, DNS MX Records and SMTP/POP3](../labs/network-services/email-dns-mx-smtp-pop3-services/README.md) — DNS mail hostname resolution, SMTP domain configuration, POP3 activation, and email account provisioning (`reviewed`, `intermediate`).
+- [PTL-0060: Email Services with DNS Address Records and SMTP/POP3](../labs/network-services/email-dns-mx-smtp-pop3-services/README.md) — DNS mail hostname resolution, SMTP domain configuration, POP3 activation, and email account provisioning (`reviewed`, `intermediate`).
 - [PTL-0064: SNMP Monitoring and Event Observation](../labs/network-services/snmp-monitoring-and-event-observation/README.md) — SNMPv2c community configuration, trap target setup, and MIB monitoring readiness (`reviewed`, `intermediate`).
 - [PTL-0083: Dynamic NAT Pool Versus Overload (PAT)](../labs/network-services/dynamic-nat-address-pool-versus-pat/README.md) — Dynamic NAT pool exhaustion vs PAT overload translation across multi-host LAN egress (`reviewed`, `intermediate`).
 - [PTL-0084: Static PAT (Port Forwarding) for Internal Services](../labs/network-services/static-pat-port-forwarding-internal-services/README.md) — Static PAT TCP port forwarding exposing multiple internal HTTP servers via one public WAN IP (`reviewed`, `intermediate`).
@@ -150,6 +150,6 @@ This index catalogs the educational Packet Tracer lab guides available in this r
 
 ---
 
-## Lab Expansion Roadmap
-Additional capstone labs (including enterprise multi-area OSPF and WLAN controller topologies) are planned for future curriculum expansion — see [CONTRIBUTING.md](../CONTRIBUTING.md) and [docs/coverage-matrix.md](coverage-matrix.md).
+## Choose a next challenge
 
+After the single-area OSPF lab, follow [route propagation across areas](../labs/routing/multi-area-ospfv2-route-propagation-and-abr/README.md). For wireless networks, investigate [controller discovery](../labs/wireless-wan/wireless-lan-controller-and-managed-ap/README.md). Compare the skills in the [coverage matrix](coverage-matrix.md).

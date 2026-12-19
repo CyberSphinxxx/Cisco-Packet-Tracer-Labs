@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-stp-lacp",
   "slug": "troubleshoot-stp-lacp",
@@ -11,7 +11,7 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored switching redundancy fault case based on IEEE 802.1w/802.3ad and Cisco Catalyst docs.",
   "sources": {
     "cisco-stp": {
@@ -19,12 +19,12 @@
       "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/lyr2/b_179_lyr2_9300_cg.html"
     },
     "ieee8021w": {
-      "title": "IEEE 802.1w / 802.1Q Rapid Spanning Tree Protocol",
-      "url": "https://www.ieee802.org/1/"
+      "title": "IEEE 802.1Q bridges and spanning tree protocols",
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "ieee8021ax": {
       "title": "IEEE 802.1AX Link Aggregation (LACP)",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1AX/6768/"
     }
   },
   "relatedLabIds": [
@@ -67,7 +67,7 @@
         },
         {
           "id": "a",
-          "text": "ACC-3 accidentally won Root Bridge election due to default equal priorities and lower MAC"
+          "text": "Equal priorities let ACC-3 win by MAC"
         },
         {
           "id": "c",
@@ -141,7 +141,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Gi0/1 and Gi0/2 have mismatched 'switchport trunk allowed vlan' lists"
+          "text": "Inconsistent allowed VLAN lists"
         },
         {
           "id": "d",
@@ -190,7 +190,7 @@
         },
         {
           "id": "a",
-          "text": "Neither switch initiates LACPDUs, so the LACP bundle never forms"
+          "text": "Neither side initiates LACP"
         }
       ],
       "answer": {

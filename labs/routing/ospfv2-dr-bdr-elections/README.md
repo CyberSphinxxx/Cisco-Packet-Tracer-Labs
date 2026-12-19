@@ -204,7 +204,7 @@ Reply from 10.3.3.1: bytes=32 time=1ms TTL=255
 ## References
 
 - Cisco Systems: *OSPF Neighbor States and DR/BDR Election Overview* ([cisco.com](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/7039-1.html))
-- Cisco IOS IP Routing: *OSPF Configuration Guide, Cisco IOS Release 15M&T* ([cisco.com](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-mt/iro-15-mt-book.html))
+- Cisco IOS IP Routing: *OSPF Configuration Guide, Cisco IOS Release 15M&T* ([RFC 2328 — OSPFv2](https://www.rfc-editor.org/rfc/rfc2328))
 - Cisco CCNA 200-301 Official Cert Guide: *OSPFv2 Concepts and Implementation*
 
 ## Files and Validation Status

@@ -45,7 +45,7 @@
     "simulator_evidence": "verification/simulator/PTL-0088-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/wireless/technology/channel/deployment/guide/Channel.html"
+    "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
   ],
   "last_reviewed": "2026-12-18"
 }

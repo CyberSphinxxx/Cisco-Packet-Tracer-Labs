@@ -50,7 +50,7 @@
     "simulator_evidence": "verification/simulator/PTL-0045-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://standards.ieee.org/ieee/802.1D/1381/",
+    "https://standards.ieee.org/ieee/802.1Q/10323/",
     "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html",
     "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstp.html"
   ],

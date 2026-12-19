@@ -119,6 +119,6 @@ Why is a modular layered model beneficial for network hardware and software manu
 
 ## 7. Official References
 
-- ISO/IEC 7498-1: [Information Technology - Open Systems Interconnection - Basic Reference Model](https://www.iso.org/standard/20269.html)
+- [Cloudflare guide to the seven OSI layers](https://developers.cloudflare.com/fundamentals/reference/network-layers/)
 - IETF RFC 1122: [Requirements for Internet Hosts - Communication Layers](https://datatracker.ietf.org/doc/html/rfc1122)
 - Cisco Learning Network: [CCNA 200-301 Exam Topics Blueprint](https://learningnetwork.cisco.com/s/ccna-exam-topics)

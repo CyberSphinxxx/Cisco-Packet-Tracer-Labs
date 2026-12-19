@@ -1,7 +1,7 @@
 {
   "generated_utc": "2026-10-28",
   "base_commit": "234d9eedcc93ae0583eac2a319e5147ff3aaa6a2",
-  "note": "SHA-256 of every tracked binary asset at baseline. Used by site tests and final audit to prove no mutation. Contains hashes only (no private content).",
+  "note": "Binary release pins from base_commit. The PTL-0001 image was replaced on 2026-12-19 with an original diagram. The simulator record preserves the historical image digest. All other pins are unchanged.",
   "files": {
     "labs/ip-addressing/router-interface-configuration/assets/completed.pkt": {
       "sha256": "a5c8299c67985afbdc37337ec6d4d3ce7540130d5b715614d151b7c5451dbb65",
@@ -108,8 +108,8 @@
       "bytes": 65944
     },
     "labs/routing/dual-stack-static-routing/assets/topology.png": {
-      "sha256": "af94fb495502cb266abeb3450e3c0fb884ccd1279d07dd1ff263471976da1710",
-      "bytes": 52405
+      "sha256": "1454fd5d3e932f4ccbe25e1dbe3b430f16a2e58e1db1f1de624ef3a824afb4c6",
+      "bytes": 136961
     },
     "labs/routing/dual-stack-static-routing/dual-stack-static-routing.pkt": {
       "sha256": "8d7f62a8b4e36ef0a6efb613b92e84dbed3f1c34cb5d268b9d2b7db487680b31",

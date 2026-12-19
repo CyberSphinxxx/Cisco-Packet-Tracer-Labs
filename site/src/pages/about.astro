@@ -28,6 +28,38 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
       <strong>{SITE_MAINTAINER}</strong> maintains the project with contributors to the <a href={repo.config.repoUrl} rel="noopener noreferrer">public GitHub repository</a>.
     </p>
 
+    <h2 id="editorial-process">Who builds the labs and how to check them</h2>
+    <p>
+      {SITE_MAINTAINER} maintains the lab library, browser tools and Practice Center in one public project.
+      Each lab has a stable ID so learners can compare its instructions, device configurations and recorded tests across revisions.
+      The <a href={`${repo.config.repoUrl}/commits/${repo.config.sourceRef}/`}>change history</a> shows who made each edit.
+    </p>
+    <p>
+      Start with the scenario and try the starter file. The walkthrough explains the relevant settings.
+      The verification guide lists what to check, including traffic that should stay blocked.
+      <a href={url('/docs/getting-started/')}>Follow the first lab walkthrough</a> to see how to compare your own results.
+    </p>
+    <p>
+      Automated checks cover file integrity, links and assessment scoring. Simulator records document individual observations.
+      A successful ping demonstrates reachability at that moment. It cannot confirm a web login, wireless handoff or every firewall rule.
+      If a result differs, <a href={url('/contact/')}>send a correction</a> with the lab ID, simulator version, command and result.
+      Remove personal details and credentials first.
+    </p>
+
+    <h2 id="corrections">Recent corrections</h2>
+    <p><time datetime="2026-12-19">19 December 2026</time></p>
+    <ul>
+      <li>The <a href={url('/commands/show-ip-eigrp-neighbors/')}>EIGRP neighbor example</a> now highlights the remaining hold time and queue count in their correct columns.</li>
+      <li>The <a href={url('/references/ospf-configuration-reference/')}>OSPF reference</a> distinguishes Loading from Full and explains when a neighbor can remain at 2-Way.</li>
+      <li>The <a href={url('/labs/routing/dual-stack-static-routing/')}>dual-stack routing lab</a> has a new wiring diagram showing both gateways and the transit addresses.</li>
+    </ul>
+    <p><time datetime="2026-12-18">18 December 2026</time></p>
+    <ul>
+      <li>The <a href={url('/certifications/ccna-200-301/')}>CCNA v2.0 tracker</a> now uses the practice blueprint's domain weights. We corrected topic references in the third and fourth mocks and left supplemental questions unnumbered.</li>
+      <li>The <a href={url('/certifications/ccst-networking/')}>CCST checklist</a> separates diagnosis and security. The final topic drill covers both groups.</li>
+      <li>We restored the <a href={url('/labs/routing/integrated-branch-network-troubleshooting-challenge/')}>branch troubleshooting solution</a> that matches the original simulator record. Verification tables distinguish short excerpts from complete repeat tests.</li>
+    </ul>
+
     <h2 id="independence">Independent, not affiliated with Cisco</h2>
     <p>
       This is an independent educational project. It is not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc. or the Cisco Networking Academy.
@@ -70,7 +102,7 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
 
     <h2 id="privacy">Privacy</h2>
     <p>
-      This site has no user accounts, publisher analytics, advertising scripts, or tracking cookies. Calculations, Pagefind search, and Practice Center grading run in your browser. Theme preference (<code>ptl-theme</code>), Practice Center preferences and offline study caches (<code>localStorage</code>, <code>IndexedDB</code>, and scoped Cache Storage under <code>/practice/</code>) stay on your device unless you export a JSON backup. Static files are served via Cloudflare Pages. Read the full <a href={url('/privacy/')}>Privacy Policy</a>, <a href={url('/terms/')}>Terms of Use</a>, and <a href={url('/contact/')}>Contact &amp; Corrections</a> pages for details.
+      This site has no user accounts, publisher analytics, advertising scripts, or tracking cookies. Calculations, Pagefind search, and Practice Center grading run in your browser. Lab and certification checklists, theme preference (<code>ptl-theme</code>), Practice Center preferences and offline study caches (<code>localStorage</code>, <code>IndexedDB</code>, and scoped Cache Storage under <code>/practice/</code>) stay on your device unless you export a JSON backup. Static files are served via Cloudflare Pages. Read the full <a href={url('/privacy/')}>Privacy Policy</a>, <a href={url('/terms/')}>Terms of Use</a>, and <a href={url('/contact/')}>Contact &amp; Corrections</a> pages for details.
     </p>
 
     <h2 id="accessibility">Accessibility statement</h2>

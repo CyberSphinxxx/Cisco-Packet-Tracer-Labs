@@ -10,7 +10,9 @@ Combine Stateless Address Autoconfiguration (`SLAAC`) with Stateless DHCPv6 (`O=
 - Resolve `ipv6 nd ra suppress` blocking SLAAC prefix advertisements on `PC1`
 
 ## Prerequisites
-- Completion of PTL-0032 (IPv6 SLAAC and Stateful DHCPv6).
+
+- [PTL-0026 · IPv6 SLAAC and Neighbor Discovery](../../ip-addressing/ipv6-slaac-and-neighbor-discovery/README.md)
+- [PTL-0033 · Stateful DHCPv6 Address Assignment](../stateful-dhcpv6-address-assignment/README.md)
 
 ## Topology
 ![Stateless DHCPv6, SLAAC, and DHCPv6 Relay Topology](assets/topology.png)
@@ -32,11 +34,17 @@ Combine Stateless Address Autoconfiguration (`SLAAC`) with Stateless DHCPv6 (`O=
 | **PC-Server** | `Fa0` | `2001:DB8:20::53/64` | DNS Target Host |
 
 ## Lab Tasks
+
+**Identify the source of each setting.** Prepare three lines for the client address, default router and resolver. The router advertisement supplies the prefix and router information. In this stateless design the client creates its address and asks DHCPv6 for additional settings.
+
 1. Observe in `starter.pkt` that `PC1` fails SLAAC addressing because `R1-Edge Gi0/0` has `ipv6 nd ra suppress` active and omits `other-config-flag` and Stateless DHCPv6 bindings.
 2. Remove `ipv6 nd ra suppress` and apply `ipv6 nd other-config-flag` plus `ipv6 dhcp server STATELESS_DNS` on `R1-Edge Gi0/0` (mirroring central `R2-DHCP` pool `STATELESS_DNS`; note Cisco IOS hardware also supports `ipv6 dhcp relay destination 2001:DB8:12::2`).
 3. Verify `PC1` learns a `2001:DB8:1::/64` address via SLAAC and pings `2001:DB8:20::53`.
 
 ## Configuration Walkthrough
+
+Restore advertisements before inspecting other configuration. The O flag signals that additional information is available. Check the local pool binding in this file. A mirrored local pool alone does not prove that a central relay exchanged messages.
+
 ```ios
 R1-Edge(config)# interface GigabitEthernet0/0
 R1-Edge(config-if)# no ipv6 nd ra suppress
@@ -46,18 +54,26 @@ R1-Edge(config-if)# ipv6 dhcp server STATELESS_DNS
 ! R1-Edge(config-if)# ipv6 dhcp relay destination 2001:DB8:12::2
 ```
 
+Read the router advertisement in two parts. The autonomous prefix supports address formation and the router lifetime supplies a default router. The other-configuration flag directs the host to look for additional information. Bind the local pool only after the advertisement works.
+
 ## Verification
+
+**Targets for your run**
+
 - `PC1` auto-configures `2001:DB8:1::/64` (`SLAAC`) and reaches `2001:DB8:20::53` 4/4.
 - `R1-Edge# show running-config` confirms `other-config-flag` and `ipv6 dhcp server STATELESS_DNS`.
 
+Record the global address, default router and DNS option separately. A numeric ping to the resolver establishes routing. It cannot tell you how the resolver address was learned. Inspect the client settings and identify which device supplied the information.
+
 ## Troubleshooting
-- Stateless DHCPv6 sets `O=1` (`other-config-flag`) with `M=0`, unlike Stateful DHCPv6 (`managed-config-flag`). Suppressing RAs breaks both SLAAC addressing and flag delivery.
+
+If the PC has only a link-local address, inspect the advertised prefix and autonomous flag. If a global address exists but remote traffic fails, examine the default router. If numeric traffic succeeds, inspect the advertised options and DNS service before changing the prefix.
 
 ## Key Takeaways
 - Relaying Stateless DHCPv6 consolidates DNS and domain configuration onto a central server without losing zero-touch SLAAC host addressing.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-e/dhcp-15-e-book/ip6-dhcp-stateless.html
+- https://www.rfc-editor.org/rfc/rfc8415
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

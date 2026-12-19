@@ -46,7 +46,7 @@
   },
   "references": [
     "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html",
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_l2/configuration/15-mt/ip2-15-mt-book.html"
+    "https://www.rfc-editor.org/rfc/rfc1122"
   ],
   "last_reviewed": "2026-10-30"
 }

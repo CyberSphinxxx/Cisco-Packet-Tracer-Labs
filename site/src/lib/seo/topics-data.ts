@@ -291,7 +291,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     labIds: ['PTL-0013', 'PTL-0041', 'PTL-0042', 'PTL-0050', 'PTL-0051', 'PTL-0062', 'PTL-0099'],
     docSlugs: ['cisco-ios-cheatsheet', 'standard-acl-vs-extended-acl'],
     sources: [
-      { label: 'Cisco IOS Security — IP Access Lists', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IP access lists', href: 'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-access-list-ov-0.html' },
     ],
   },
   {
@@ -427,7 +427,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     labIds: ['PTL-0014', 'PTL-0031', 'PTL-0041', 'PTL-0043', 'PTL-0044', 'PTL-0047', 'PTL-0055', 'PTL-0056', 'PTL-0057', 'PTL-0072', 'PTL-0093'],
     docSlugs: ['troubleshooting', 'network-troubleshooting-method', 'icmp-diagnostics', 'wireshark-packet-analysis-guide', 'cisco-ios-cheatsheet'],
     sources: [
-      { label: 'Cisco IOS Troubleshooting Overview', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IOS command line basics', href: 'https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf' },
     ],
   },
   {
@@ -848,7 +848,7 @@ export const TOPIC_HUBS: TopicHub[] = [
       'network-plus-mock-1',
     ],
     labIds: ['PTL-0001', 'PTL-0011', 'PTL-0015', 'PTL-0055', 'PTL-0101'],
-    docSlugs: ['ccna-v1-1-vs-v2-0-transition-guide', 'coverage-matrix', 'lab-index', 'migration-map'],
+    docSlugs: ['ccna-v1-1-vs-v2-0-transition-guide', 'coverage-matrix', 'lab-index', 'migration-map', 'getting-started'],
     sources: [
       { label: 'NetWaypoint Practice Center', href: '/practice/' },
     ],

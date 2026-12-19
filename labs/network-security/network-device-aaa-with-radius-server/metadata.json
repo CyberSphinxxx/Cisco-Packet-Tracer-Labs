@@ -44,7 +44,7 @@
     "simulator_evidence": "verification/simulator/PTL-0063-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/xe-16/sec-usr-aaa-xe-16-book/sec-cfg-authent.html"
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-cfg-authentifcn-0.html"
   ],
   "last_reviewed": "2026-12-18"
 }

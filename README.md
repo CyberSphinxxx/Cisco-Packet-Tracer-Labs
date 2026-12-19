@@ -13,9 +13,9 @@
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC_BY--SA_4.0-lightgrey.svg)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
-An open, free platform for learning computer networking through simulator-verified Cisco Packet Tracer labs, 30 interactive browser tools, a 950-item Practice Center, animated packet visualizations, structured learning paths, and technical reference guides — built for Bachelor of Science in Information Technology (BSIT) students, CCNA candidates, and independent networking learners.
+An open, free platform for learning computer networking through simulator-verified Cisco Packet Tracer labs, 51 interactive browser tools, a 1,480-item Practice Center, animated packet visualizations, structured learning paths, and technical reference guides — built for Bachelor of Science in Information Technology (BSIT) students, CCNA candidates, and independent networking learners.
 
-[Platform Overview](#platform-at-a-glance) · [Learning Paths](#curated-learning-paths) · [Lab Library](#packet-tracer-lab-library-ptl-0001ptl-0101) · [Browser Tools](#interactive-networking-tools-t01t30) · [Practice Center](#networking-practice-center) · [Network Explorer](#network-explorer) · [Docs & References](#reference-library-topic-hubs--cheat-sheets) · [Architecture & Dev](#architecture--local-development) · [Contributing](#contributing--validation)
+[Platform Overview](#platform-at-a-glance) · [Learning Paths](#curated-learning-paths) · [Lab Library](#packet-tracer-lab-library-ptl-0001ptl-0101) · [Browser Tools](#interactive-networking-tools-t01t51) · [Practice Center](#networking-practice-center) · [Network Explorer](#network-explorer) · [Docs & References](#reference-library-topic-hubs--cheat-sheets) · [Architecture & Dev](#architecture--local-development) · [Contributing](#contributing--validation)
 
 ---
 
@@ -25,11 +25,11 @@ An open, free platform for learning computer networking through simulator-verifi
 |---|---|---|---|
 | **Packet Tracer Labs** | **101 labs** (`PTL-0001`–`PTL-0101`), starter/completed `.pkt` files, topology PNGs, device configs, and simulator logs | [netwaypoint.com/labs/](https://netwaypoint.com/labs/) | [`labs/`](labs/) & [`verification/simulator/`](verification/simulator/) |
 | **Capstone Projects** | **10 integrated capstone projects** spanning SOHO, USTP IT222, school/hotel LACP, clinic ACL/NAT, branch GRE/EIGRP, dual-stack OSPFv2/v3, and campus HSRPv2 | [netwaypoint.com/projects/](https://netwaypoint.com/projects/) | [`projects/`](projects/) |
-| **Learning Paths** | **3 curated sequences** for zero-experience beginners, BSIT degree tracks, and CCNA study | [netwaypoint.com/learning-paths/](https://netwaypoint.com/learning-paths/) | [`learning-paths/`](learning-paths/) |
-| **Browser Tools** | **30 client-side tools** (`T01`–`T30`) for IPv4/IPv6 subnetting, Cisco IOS generation, drills, and IP planning | [netwaypoint.com/tools/](https://netwaypoint.com/tools/) | [`site/src/lib/tools/`](site/src/lib/tools/) |
-| **Practice Center** | **49 assessment sets / 950 items** across CCNA mocks, course exams, topic drills, skills, and troubleshooting | [netwaypoint.com/practice/](https://netwaypoint.com/practice/) | [`site/src/content/practice/sets/`](site/src/content/practice/sets/) |
-| **Network Explorer** | **18 guided packet conversations**, 13 component roles, and 8 logical network scenes | [netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/) | [`site/src/lib/network-explorer.ts`](site/src/lib/network-explorer.ts) |
-| **Reference Library** | **17 reference guides**, **12 topic hubs**, and **12 printable cheat sheets** | [netwaypoint.com/docs/](https://netwaypoint.com/docs/) | [`docs/`](docs/) & [`site/src/lib/seo/`](site/src/lib/seo/) |
+| **Learning Paths** | **15 curated sequences** for zero-experience beginners, BSIT degree tracks, and CCNA study | [netwaypoint.com/learning-paths/](https://netwaypoint.com/learning-paths/) | [`learning-paths/`](learning-paths/) |
+| **Browser Tools** | **51 client-side tools** (`T01`–`T51`) for IPv4/IPv6 subnetting, Cisco IOS generation, drills, and IP planning | [netwaypoint.com/tools/](https://netwaypoint.com/tools/) | [`site/src/lib/tools/`](site/src/lib/tools/) |
+| **Practice Center** | **67 assessment sets / 1,480 items** across CCNA mocks, course exams, topic drills, skills, and troubleshooting | [netwaypoint.com/practice/](https://netwaypoint.com/practice/) | [`site/src/content/practice/sets/`](site/src/content/practice/sets/) |
+| **Network Explorer** | **30 guided packet conversations**, 13 component roles, and 8 logical network scenes | [netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/) | [`site/src/lib/network-explorer.ts`](site/src/lib/network-explorer.ts) |
+| **Reference Library** | **46 reference guides**, **24 topic hubs**, and **24 printable cheat sheets** | [netwaypoint.com/docs/](https://netwaypoint.com/docs/) | [`docs/`](docs/) & [`site/src/lib/seo/`](site/src/lib/seo/) |
 
 **Core design commitments:**
 - **Privacy-first:** No user accounts, no tracking cookies, no publisher analytics, and no live ads. Browser preferences and Practice Center progress stay locally on your device (`localStorage`, `IndexedDB`, and optional scoped offline cache).
@@ -41,7 +41,7 @@ An open, free platform for learning computer networking through simulator-verifi
 
 ## Curated Learning Paths
 
-Choose a structured sequence tailored to your background and goals (listed in curriculum order):
+Explore [all 15 learning paths](learning-paths/) or start with one of these three sequences.
 
 1. **[Beginner Networking Path](learning-paths/networking-beginner.md)** — [View on web](https://netwaypoint.com/learning-paths/networking-beginner/)
    *For newcomers with zero prior CLI experience.* Progresses step-by-step from workspace setup and cable selection to basic IOS commands, IP interface addressing, subnetting, ARP, VLANs, and default gateway concepts.
@@ -112,32 +112,34 @@ For the full 101-lab table and CCNA/BSIT curriculum mapping, see **[docs/lab-ind
 
 ---
 
-## Interactive Networking Tools (`T01`–`T30`)
+## Interactive Networking Tools (`T01`–`T51`)
 
-Available at **[netwaypoint.com/tools/](https://netwaypoint.com/tools/)**, all **30 browser-based tools** run locally with zero server calls, RFC/Cisco source references, and direct links to related labs:
+The [51 browser tools](https://netwaypoint.com/tools/) run locally. Use a calculator to plan a configuration, then test it in a lab.
 
-| Category | Count | Included Tools |
+| Category | Count | Examples |
 |---|---:|---|
-| **IPv4 & Subnetting** | 10 | IPv4 Subnet Calculator (`/31` & `/32` aware), IPv4 Address Converter, Binary to Dotted Decimal, FLSM Calculator, VLSM Calculator, Subnet & Wildcard Mask, IP Route Summarization, IP Range to CIDR, IANA IP Address Classifier, Subnet Overlap Checker |
-| **IPv6** | 4 | IPv6 CIDR Calculator (`BigInt` 128-bit exact counts), IPv6 Address Converter (RFC 5952), IPv6 Subnet Calculator, IPv6 Modified EUI-64 Generator |
-| **Cisco Configuration** | 7 | Cisco ACL Generator, VLAN Configuration Generator, DHCP Configuration Generator, Static Route Generator, OSPF Cost Calculator, STP Root Bridge Calculator, Router-on-a-Stick Generator |
-| **Utilities** | 5 | Web Crypto CSPRNG Password Generator, MAC Address Converter, Binary/Decimal/Hex Converter (`BigInt` up to 256-bit), Bandwidth & Transfer Time Calculator, Searchable TCP/UDP Port Reference |
-| **Interactive Drills** | 3 | IPv4 Subnetting Practice, VLSM Design Practice, Binary Conversion Practice (with hints, worked solutions, and optional timer) |
+| IPv4 and subnetting | 12 | Subnet calculator, address converter, FLSM calculator |
+| IPv6 | 4 | Address conversion, subnet calculation, EUI-64 generation |
+| Cisco | 17 | ACL, VLAN, DHCP and static route configuration |
+| Utilities | 10 | Transfer time, MAC address and number base conversion |
+| Practice | 7 | Binary conversion, VLSM and wildcard ACL drills |
 | **Addressing Planner** | 1 | Multi-subnet IP Addressing Planner with VLAN/gateway conflict detection and OWASP CSV-safe / versioned JSON export |
 
 ---
 
 ## Networking Practice Center
 
-Available at **[netwaypoint.com/practice/](https://netwaypoint.com/practice/)**, the Practice Center ships **49 original assessment sets (950 scored items)** authored from public standards (RFCs, IANA registries, IEEE specs, Cisco documentation):
+Available at **[netwaypoint.com/practice/](https://netwaypoint.com/practice/)**, the Practice Center ships **67 original assessment sets (1,480 scored items)** authored from public standards (RFCs, IANA registries, IEEE specs, Cisco documentation):
 
 | Track | Sets | Items | Focus |
 |---|---:|---:|---|
-| **CCNA 200-301** | 15 | 540 | Full-length v1.1 & v2.0 mock exams plus weighted domain assessments |
+| **CCNA 200-301** | 17 | 700 | Full-length v1.1 & v2.0 mock exams plus weighted domain assessments |
+| **CCST Networking** | 6 | 150 | Six domains across five drills and one practice exam |
+| **CompTIA Network+** | 6 | 180 | Vendor-neutral domain practice and a mixed exam |
 | **Course Practice** | 6 | 150 | ITN, SRWE, and ENSA course-aligned module checks |
-| **Topic Drills** | 12 | 180 | Focused drills on subnetting, IPv6, VLANs, STP, OSPF, DHCP, NAT, ACLs, and security |
-| **Skills Assessments** | 8 | 40 | Structured scenario-based configuration and CLI verification checks |
-| **Troubleshooting** | 8 | 40 | Multi-step fault isolation cases from L1 to L7 |
+| **Topic Drills** | 14 | 210 | Focused drills on subnetting, IPv6, VLANs, STP, OSPF, DHCP, NAT, ACLs, and security |
+| **Skills Assessments** | 9 | 45 | Structured scenario-based configuration and CLI verification checks |
+| **Troubleshooting** | 9 | 45 | Multi-step fault isolation cases from L1 to L7 |
 
 All grading runs in the browser. Attempt history and preferences are stored locally (`localStorage` + `IndexedDB`), support portable JSON backup export/import, and offer an optional scoped offline Service Worker under `/practice/`.
 
@@ -145,7 +147,7 @@ All grading runs in the browser. Attempt history and preferences are stored loca
 
 ## Network Explorer
 
-Available at **[netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/)**, the interactive Network Explorer provides **18 guided packet conversations**, **13 component roles**, and **8 logical network scenes** covering DNS/HTTP, HTTPS/TLS, DHCP & relay, ARP/ping, IPv6 Neighbor Discovery, Wi-Fi, guest isolation, VLAN routing, NAT/PAT, SSH, NTP, syslog, TFTP, and DMZ policy.
+Available at **[netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/)**, the interactive Network Explorer provides **30 guided packet conversations**, **13 component roles**, and **8 logical network scenes** covering DNS/HTTP, HTTPS/TLS, DHCP & relay, ARP/ping, IPv6 Neighbor Discovery, Wi-Fi, guest isolation, VLAN routing, NAT/PAT, SSH, NTP, syslog, TFTP, and DMZ policy.
 
 - Inspect protocol layers and step-by-step packet trails, check understanding with inline prompts, or link directly to a lesson via `?scenario=<id>`.
 - Includes full keyboard stepping (`Space` / arrow keys), `prefers-reduced-motion` static routes, and server-rendered written transcripts that work with JavaScript disabled.
@@ -154,10 +156,10 @@ Available at **[netwaypoint.com/network-explorer/](https://netwaypoint.com/netwo
 
 ## Reference Library, Topic Hubs & Cheat Sheets
 
-All **17 canonical reference guides** under `docs/` are published directly at **[netwaypoint.com/docs/](https://netwaypoint.com/docs/)**, complemented by **12 Topic Hubs** ([netwaypoint.com/topics/](https://netwaypoint.com/topics/)) and **12 Printable Cheat Sheets** ([netwaypoint.com/references/](https://netwaypoint.com/references/)).
+All **46 canonical reference guides** under `docs/` are published directly at **[netwaypoint.com/docs/](https://netwaypoint.com/docs/)**, complemented by **24 Topic Hubs** ([netwaypoint.com/topics/](https://netwaypoint.com/topics/)) and **24 Printable Cheat Sheets** ([netwaypoint.com/references/](https://netwaypoint.com/references/)).
 
 <details>
-<summary>Complete Catalog of All 17 Canonical Guides in docs/</summary>
+<summary>Selected reference guides and indexes</summary>
 
 | Group | Guide | Purpose |
 |---|---|---|
@@ -176,7 +178,7 @@ All **17 canonical reference guides** under `docs/` are published directly at **
 | | [Binary & Subnet Math](docs/binary-subnet-math.md) | Bitwise ANDing, CIDR prefixes, and subnet mask calculation |
 | **Index & Governance** | [Master Lab Index](docs/lab-index.md) | Searchable index of all 101 labs (`PTL-0001`–`PTL-0101`) |
 | | [Coverage Matrix](docs/coverage-matrix.md) | CCNA/BSIT topic mapping & release validation status |
-| | [Migration Map](docs/migration-map.md) | Legacy folder mapping to the modern canonical layout |
+| | [Older course references](docs/migration-map.md) | Match a skill to a current lab. See the [historical folder mapping](maintenance/migration-map.md) for repository history. |
 | | [Provenance & Licensing](docs/provenance-and-licensing.md) | Content classification, IP boundaries, and QA policy |
 
 </details>
@@ -200,11 +202,11 @@ flowchart LR
 
 ```text
 ├── labs/<category>/<slug>/   # 101 canonical labs (README.md, metadata.json, configs/, assets/, verification.md)
-├── projects/                 # 6 verified capstone integration projects
+├── projects/                 # 10 capstone integration projects
 ├── learning-paths/           # 15 curated multi-lab learning sequences
 ├── docs/                     # Public networking guides & catalog indexes
-├── verification/simulator/   # 106 Packet Tracer verification logs (101 labs + 5 batch capstones, excluded from dist/)
-├── site/                     # Astro + TypeScript website, 30 browser tools, Practice Center, Network Explorer
+├── verification/simulator/   # 110 Packet Tracer verification logs (101 labs + 9 capstones, excluded from dist/)
+├── site/                     # Astro + TypeScript website, 51 browser tools, Practice Center, Network Explorer
 ├── tools/                    # Python static schema/link validator, repo auditor, and hygiene scanner
 ├── tests/                    # Python unittest suite for validators and release hygiene
 ├── templates/                # Authoring templates (lab-README.md, simulator-evidence.md)
@@ -233,7 +235,7 @@ For full website engineering documentation — including environment variables, 
 ## Quality, Simulator Verification & Provenance
 
 - **`documentation: reviewed`**: Syntax, topologies, and diagnostic steps are verified against official Cisco IOS documentation and IETF/IEEE standards.
-- **`simulator: tested_pass`**: All 101 active labs (`PTL-0001`–`PTL-0101`) and 6 capstones carry authentic Packet Tracer verification logs and distinct starter/completed `.pkt` binaries.
+- All 101 active labs have simulator records. The 10 capstones have verification guides, including the [small-office matrix](projects/small-office-network/verification.md). Each lab and project has separate starter and completed `.pkt` files.
 - **`simulator: not_tested`**: Newly contributed labs without documented simulator execution traces must be marked `not_tested`.
 - **Zero Fabrication Guarantee**: We never fabricate `.pkt` binaries, CLI outputs, or pass claims. Simulator verification requires documented execution traces following [`templates/simulator-evidence.md`](templates/simulator-evidence.md).
 - **100% Original Content**: All labs, guides, and Practice Center items are original, clean-room educational works. Proprietary Cisco NetAcad `.pka` packages, exam dumps, and copied textbook prose are strictly prohibited. See [`docs/provenance-and-licensing.md`](docs/provenance-and-licensing.md).

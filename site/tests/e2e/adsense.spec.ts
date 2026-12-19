@@ -133,7 +133,7 @@ test.describe('Trust, privacy, legal pages & footer navigation', () => {
     }
     await expect(page.getByRole('link', { name: 'Open a GitHub Issue' })).toBeVisible();
     await page.goto('/privacy/');
-    await expect(page.locator('time[datetime="2026-12-10"]')).toBeVisible();
+    await expect(page.locator('time[datetime="2026-12-18"]')).toBeVisible();
     await expect(page.locator('main')).toContainText('hosting request metadata');
   });
 

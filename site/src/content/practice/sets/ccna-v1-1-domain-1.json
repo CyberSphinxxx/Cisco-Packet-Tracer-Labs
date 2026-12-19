@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-domain-1",
   "slug": "ccna-v1-1-domain-1",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v1.1",
   "difficulty": "beginner",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from public RFCs, IANA registries, IEEE Ethernet standards, and Cisco CCNA v1.1 exam topics.",
   "sources": {
     "bp-v1-1": {
@@ -64,7 +64,7 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "ieee8023": {
       "title": "IEEE 802.3 Ethernet Working Group",
@@ -434,7 +434,7 @@
         },
         {
           "id": "b",
-          "text": "Floods the frame out all ports in the same VLAN except Fa0/3"
+          "text": "Flood within the VLAN except on Fa0/3"
         }
       ],
       "answer": {
@@ -466,7 +466,7 @@
       "options": [
         {
           "id": "c",
-          "text": "Physical signal is present, but Layer 2 framing or keepalive failed"
+          "text": "Carrier present, Layer 2 down"
         },
         {
           "id": "a",
@@ -509,7 +509,7 @@
         },
         {
           "id": "b",
-          "text": "Every leaf connects to every spine for predictable east-west hop count"
+          "text": "Each leaf connects to every spine"
         },
         {
           "id": "d",
@@ -664,7 +664,7 @@
         },
         {
           "id": "b",
-          "text": "To supply DC power over Ethernet twisted pairs to edge devices such as APs"
+          "text": "Power edge devices over Ethernet"
         },
         {
           "id": "d",
@@ -905,7 +905,7 @@
         },
         {
           "id": "a",
-          "text": "The L2 switch forwards frames within a broadcast domain by destination MAC, whereas the L3 router switches packets between IP subnets using its routing table"
+          "text": "Switch by MAC within a VLAN, route by IP between subnets"
         },
         {
           "id": "d",

@@ -2,15 +2,17 @@
 
 > **Category:** troubleshooting · **Difficulty:** intermediate · **Lab ID:** PTL-0095 · **Document:** reviewed · **Simulator:** tested pass
 
-Resolve a switched distribution/access outage (`Ticket 102`) caused by an allowed-VLAN trunk prune (`allowed vlan 20` excluding VLAN `10`), native VLAN mismatch (`99` vs `1`), and an access switch stealing STP root priority (`4096`).
+A floor workstation cannot reliably reach 10.20.20.10 after an uplink change. Identify which VLANs cross the floor boundary and which switch controls the forwarding tree.
 
 ## Learning Objectives
-- Diagnose allowed-VLAN pruning (`switchport trunk allowed vlan 20`) dropping `VLAN 10` frames on `SW-Floor1 Fa0/1`
-- Resolve the native VLAN `99` vs `1` mismatch and remove rogue `spanning-tree vlan 10 priority 4096`
-- Restore distribution root ownership on `SW-Dist` and verify inter-floor VLAN `10 <-> 20` connectivity
+- Compare floor and distribution uplinks
+- Identify the forwarding path for each VLAN
+- Confirm the intended root and cross-floor connectivity
 
 ## Prerequisites
-- Completion of PTL-0016 (STP) and PTL-0019 (Layer 3 Switch SVIs).
+
+- [PTL-0017 · Rapid Spanning Tree Protocol, PortFast, and BPDU Guard](../../switching/rapid-stp-portfast-bpduguard/README.md)
+- [PTL-0019 · Layer 3 Switch SVIs and Routed Ports](../../routing/layer-3-switch-svis-and-routed-ports/README.md)
 
 ## Topology
 ![Troubleshooting Ticket 102: Floor Switch STP and Trunk Degradation Topology](assets/topology.png)
@@ -30,11 +32,25 @@ Resolve a switched distribution/access outage (`Ticket 102`) caused by an allowe
 | **PC-Floor2** | `Fa0` | `10.20.20.10` | `255.255.255.0` | VLAN 20 Host |
 
 ## Lab Tasks
+
+Open [the starter activity](assets/starter.pkt) and save a working copy. Before reading the walkthrough, record the first failed check, a possible cause and a test that would rule it out.
+
+1. Compare floor and distribution uplinks.
+2. Identify the forwarding path for each VLAN.
+3. Confirm the intended root and cross-floor connectivity.
+
+**First hint.** Compare the two trunk reports side by side. Separate the permitted tagged VLANs from the VLAN receiving untagged frames. Then compare the root and local bridge IDs for VLAN 10 before selecting a repair.
+
+Stop here to try the repair. Keep a record of which test changed after each edit.
+
+## Configuration Walkthrough
+
+**Repair sequence**
+
 1. Inspect `SW-Floor1# show interfaces trunk` and `SW-Dist# show spanning-tree vlan 10` in `starter.pkt`.
 2. Restore `switchport trunk allowed vlan 10,20` and `no switchport trunk native vlan 99` on `SW-Floor1 Fa0/1`.
 3. Remove `spanning-tree vlan 10 priority 4096` from `SW-Floor1` and verify `PC-Floor1 -> 10.20.20.10`.
 
-## Configuration Walkthrough
 ```ios
 SW-Floor1(config)# no spanning-tree vlan 10 priority 4096
 SW-Floor1(config)# interface FastEthernet0/1
@@ -42,12 +58,20 @@ SW-Floor1(config-if)# no switchport trunk native vlan 99
 SW-Floor1(config-if)# switchport trunk allowed vlan 10,20
 ```
 
+Compare the two sides of the trunk in three columns for allowed, active and forwarding VLANs. Fix the agreement between peers before inspecting the election. An allowed VLAN can still be missing from the forwarding list while the tree converges.
+
 ## Verification
+
+**Targets for your run**
+
 - `SW-Floor1# show interfaces trunk` forwards VLANs `10,20` on native VLAN `1`.
 - `SW-Dist` is Root for VLAN `10` and `PC-Floor1 -> 10.20.20.10` passes 4/4.
 
+Use one endpoint from each floor as a control. Record the root ID seen from both switches and compare the port roles per VLAN. Explain why restoring one floor's traffic cannot establish that the intended distribution switch won.
+
 ## Troubleshooting
-- Forgetting `add` in `switchport trunk allowed vlan <id>` overwrites existing VLANs silently and blackholes user segments.
+
+If one VLAN is absent from the allowed list, preserve the working entries when restoring it. If both VLANs are present but the paths are unexpected, inspect the root election after convergence. Use a known peer in each segment so one successful ping cannot hide another outage.
 
 ## Key Takeaways
 - Trunk allowed-VLAN lists, native VLAN consistency, and distribution-layer STP root election must all align cleanly.

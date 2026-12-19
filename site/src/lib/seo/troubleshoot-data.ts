@@ -77,9 +77,9 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
         fixAction: 'Confirm bidirectional reachability on the transit subnet via direct interface ping.',
       },
       {
-        title: 'Compare Area ID, Hello/Dead timers, and MTU on both peers',
-        command: 'show ip protocols',
-        healthySign: 'Area, Hello/Dead intervals (10/40), subnet mask, and MTU match on both ends; transit port is NOT passive.',
+        title: 'Compare area and timers, then use show interfaces for MTU',
+        command: 'show ip ospf interface',
+        healthySign: 'The area and hello/dead intervals agree. Both ports send hellos and have compatible MTUs.',
         faultIndicator: 'Transit uplink marked passive-interface or mismatched area/MTU.',
         fixAction: 'Run `no passive-interface <intf>` or align `ip mtu` and `ip ospf hello-interval`.',
       },
@@ -290,7 +290,7 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
   },
   {
     slug: 'port-security-err-disabled',
-    title: 'Switch access port disabled (`err-disabled`) by Port Security',
+    title: 'Switch access port disabled (err-disabled) by Port Security',
     seoTitle: 'Switch Port Err-Disabled Recovery — Port Security Troubleshooting | NetWaypoint',
     description:
       'Identify and recover Cisco switchports locked in err-disabled state after MAC violation or BPDU Guard triggers.',
@@ -321,7 +321,7 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
   },
   {
     slug: 'etherchannel-not-bundling',
-    title: 'EtherChannel ports suspended (`s`) or stand-alone (`I`)',
+    title: 'EtherChannel ports suspended (s) or stand-alone (I)',
     seoTitle: 'EtherChannel Not Forming — LACP P/I/s Flag Troubleshooting | NetWaypoint',
     description:
       'Fix broken LACP/PAgP EtherChannels by aligning channel modes (`active`/`passive`), speeds, duplex, and trunk allowed VLANs.',
@@ -329,17 +329,31 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
     osiLayer: 'Layer 2 (Link Aggregation)',
     steps: [
       {
-        title: 'Inspect member port bundling flags',
-        command: 'show etherchannel summary',
-        healthySign: 'Port-channel shows `(SU)`/`(RU)` and members show `(P)`.',
-        faultIndicator: 'Members display `(I)` stand-alone or `(s)` suspended.',
-        fixAction: 'Set at least one peer to LACP `active` and align speed/duplex/trunk config identically.',
+        title: "Identify the negotiation protocol",
+        command: "show etherchannel summary",
+        healthySign: "Both ends agree on LACP and the logical link is in use. Each intended member has a P flag.",
+        faultIndicator: "A standalone or suspended port appears, or only one side reports LACP.",
+        fixAction: "Compare the two channel groups. For an LACP design use active on at least one side and active or passive on the other. A static bundle cannot negotiate with LACP.",
+      },
+      {
+        title: "Compare the individual ports",
+        command: "show interfaces switchport",
+        healthySign: "The local Layer 2 members agree on access or trunk mode, native VLAN and permitted VLANs. Routed members are all Layer 3.",
+        faultIndicator: "Only one cable remains outside the group despite a working physical link.",
+        fixAction: "Compare the failed member to a working one, including speed and duplex. Correct the specific difference. Check routed port settings in the running configuration for a Layer 3 bundle.",
+      },
+      {
+        title: "Test the logical path",
+        command: "show etherchannel summary",
+        healthySign: "Every expected member is bundled and the same test flow crosses the aggregate in each direction.",
+        faultIndicator: "All ports join but traffic in one VLAN still fails.",
+        fixAction: "Check the logical trunk and the affected VLAN on the peer. Retest with a host on each side. A single flow using only one member is normal with flow hashing.",
       },
     ],
     commonMistakes: [
       'Mixing `mode on` with LACP `active` across two switches.',
     ],
-    relatedLabIds: ['PTL-0017', 'PTL-0078', 'PTL-0095'],
+    relatedLabIds: ['PTL-0006', 'PTL-0046', 'PTL-0078'],
     relatedCommandSlugs: ['show-etherchannel-summary', 'show-interfaces-trunk', 'show-spanning-tree'],
     relatedTopicSlug: 'switching',
   },
@@ -353,11 +367,25 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
     osiLayer: 'Layer 3/4 (Packet Filtering)',
     steps: [
       {
-        title: 'Inspect hit counters and wildcard inversion',
-        command: 'show access-lists',
-        healthySign: 'Expected permit/deny ACEs show increments without absorbing legitimate traffic into implicit deny.',
-        faultIndicator: 'Subnet mask used instead of wildcard mask or missing explicit `permit` statement.',
-        fixAction: 'Verify wildcard bits (`255 - mask`), add `established` where needed, and add explicit final permits.',
+        title: "Map the packet at the interface",
+        command: "show ip interface",
+        healthySign: "The intended list is attached in the direction the failing packet actually travels.",
+        faultIndicator: "The list filters requests when the intended rule describes replies, or it is attached on another interface.",
+        fixAction: "Write down source, destination, protocol and ports for each direction. Compare them with the attachment before proposing any rule change.",
+      },
+      {
+        title: "Locate the first match",
+        command: "show access-lists",
+        healthySign: "One controlled test increments the intended entry on platforms that report counters.",
+        faultIndicator: "An earlier broad deny matches first, or no entry covers the reply before the implicit deny.",
+        fixAction: "Check wildcard masks and ordering. For replies from a web server the service port is the source. Correct only the intended exception. TCP established tests flags and does not track a session.",
+      },
+      {
+        title: "Retest the policy boundary",
+        command: "show ip ospf neighbor",
+        healthySign: "Approved sessions succeed, required routing peers stay up and a disallowed source still fails.",
+        faultIndicator: "Opening a service disrupts an adjacency or admits unintended sources.",
+        fixAction: "Check the routing protocol actually in use. Restore only required peer traffic and repeat both positive and negative tests. Avoid a blanket permit.",
       },
     ],
     commonMistakes: [
@@ -377,11 +405,25 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
     osiLayer: 'Layer 2 / Layer 3 (FHRP)',
     steps: [
       {
-        title: 'Check HSRP states, priority, and preempt `P` flag',
-        command: 'show standby brief',
-        healthySign: 'One router Active, one Standby, matching Virtual IP, and `P` flag set on primary.',
-        faultIndicator: 'Active listed as local on BOTH routers or `P` absent.',
-        fixAction: 'Configure `standby <grp> preempt` on primary and restore trunk path between gateways.',
+        title: "Separate two active routers from a normal standby",
+        command: "show standby brief",
+        healthySign: "Both routers agree on the group and virtual address. One is active and the other is standby.",
+        faultIndicator: "Each router claims to be active, or both report an unknown peer.",
+        fixAction: "Compare HSRP versions, addresses and group numbers. Trace the shared VLAN between them. Changing priority cannot restore missing hellos.",
+      },
+      {
+        title: "Calculate the effective priority",
+        command: "show standby",
+        healthySign: "After an upstream failure, the tracked router falls below a healthy peer that can preempt.",
+        faultIndicator: "Tracking points to the wrong interface or the decrement leaves the original router ahead.",
+        fixAction: "Subtract the decrement from the original priority. With priorities 110 and 100 a drop of 5 is insufficient. Inspect the actual tracked object and intended failback policy before editing.",
+      },
+      {
+        title: "Verify return to service",
+        command: "show standby brief",
+        healthySign: "The client uses the virtual address and can reach a destination beyond the active router after convergence.",
+        faultIndicator: "The gateway answers locally but traffic fails beyond it, or the former primary stays standby.",
+        fixAction: "Check the active route upstream. If the design requires automatic failback, check preemption and any delay on the preferred router. Retest both the normal and failure paths in the simulator.",
       },
     ],
     commonMistakes: [
@@ -402,7 +444,7 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
     steps: [
       {
         title: 'Audit DHCP server DNS option and server reachability',
-        command: 'show ip dhcp binding',
+        command: 'ipconfig /all',
         healthySign: 'Client received correct DNS server IP matching the active DNS service host.',
         faultIndicator: 'Wrong DNS IP handed out in DHCP pool (`dns-server`) or static PC config.',
         fixAction: 'Fix `dns-server <ip>` under `ip dhcp pool`, renew client lease (`ipconfig /renew`).',
@@ -432,11 +474,25 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
     osiLayer: 'Layer 3 / UDP 5246–5247 (CAPWAP)',
     steps: [
       {
-        title: 'Verify AP management VLAN DHCP lease & routing to WLC',
-        command: 'show ip dhcp binding',
-        healthySign: 'AP receives lease in AP-mgmt VLAN and can reach WLC management subnet.',
-        faultIndicator: 'Switch port connecting LAP sits in wrong VLAN or lacks DHCP Option 43.',
-        fixAction: 'Assign LAP switchport to AP management VLAN and set `option 43 ip <wlc-ip>` in DHCP pool.',
+        title: "Confirm management addressing",
+        command: "show ip dhcp binding",
+        healthySign: "The AP has an address in the intended management subnet with a usable gateway.",
+        faultIndicator: "The lease is missing or belongs to the client WLAN subnet.",
+        fixAction: "Match the AP identifier to its lease on the DHCP server. Compare the switch access VLAN and relay with the management scope. Renew the AP lease after a correction.",
+      },
+      {
+        title: "Trace controller discovery",
+        command: "show ip route",
+        healthySign: "The AP network can reach the controller management IP and has a return route. The configured discovery method identifies that address.",
+        faultIndicator: "The controller works from the admin PC but the AP network lacks a route or points at an old address.",
+        fixAction: "Test from the AP subnet. Check DHCP option 43 only when this design uses it. Confirm the format expected by the AP model and inspect CAPWAP control reachability on UDP 5246.",
+      },
+      {
+        title: "Distinguish a failed join from a client problem",
+        command: "Controller AP list and join events",
+        healthySign: "The AP appears on the intended controller and advertises the expected WLAN.",
+        faultIndicator: "The controller reports a join rejection, or the AP is present but clients cannot obtain a lease.",
+        fixAction: "For a rejected join compare time, compatibility and trust diagnostics. For a joined AP follow the WLAN mapping and client VLAN. Test a fresh client association and record its lease.",
       },
     ],
     commonMistakes: [
@@ -448,7 +504,7 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
   },
   {
     slug: 'gre-tunnel-up-down',
-    title: 'GRE Tunnel flaps (`%TUN-5-RECURDOWN`) or stays `up/down`',
+    title: 'GRE Tunnel flaps (%TUN-5-RECURDOWN) or stays up/down',
     seoTitle: 'GRE Tunnel Up/Down or Recursive Routing Loop Fix | NetWaypoint',
     description:
       'Diagnose and stop GRE recursive routing loops (%TUN-5-RECURDOWN) and missing tunnel source/destination underlay reachability.',
@@ -456,15 +512,29 @@ export const TROUBLESHOOT_PLAYBOOKS: TroubleshootPlaybook[] = [
     osiLayer: 'Layer 3 Overlay (GRE)',
     steps: [
       {
-        title: 'Confirm physical underlay reachability for tunnel destination',
-        command: 'show ip route',
-        healthySign: 'Tunnel destination WAN IP resolves via physical WAN next-hop—never via `Tunnel0`.',
-        faultIndicator: 'OSPF advertises the outer WAN prefix across `Tunnel0` causing recursive routing.',
-        fixAction: 'Exclude outer WAN link subnet from OSPF `network` or advertise only LAN/Tunnel prefixes.',
+        title: "Resolve the remote outer address",
+        command: "show ip route",
+        healthySign: "The remote WAN endpoint resolves through a physical next hop even when the overlay changes.",
+        faultIndicator: "The most specific installed route to the endpoint points back through the tunnel.",
+        fixAction: "Restore an independent underlay route. Check which prefixes enter the overlay and keep its own transport endpoints reachable without using GRE.",
+      },
+      {
+        title: "Compare the two tunnel endpoints",
+        command: "show interfaces tunnel 0",
+        healthySign: "The source is operational and each destination matches the opposite WAN address.",
+        faultIndicator: "The underlay works but a destination is mistyped, the source is down or tunnel modes differ.",
+        fixAction: "Compare source, destination and mode on both routers. Verify that the path permits GRE, IP protocol 47. An up interface alone cannot prove two-way transport.",
+      },
+      {
+        title: "Test overlay routing after convergence",
+        command: "show ip ospf neighbor",
+        healthySign: "The tunnel peer answers, any expected routing adjacency forms and the far LAN has a return path.",
+        faultIndicator: "The inner peer responds but the remote LAN remains unreachable, or the endpoint route changes after adjacency.",
+        fixAction: "For dynamic routing check interface participation and the remote LAN advertisement. For static routing check both next hops. Recheck the outer route after learning routes and trace from the LAN.",
       },
     ],
     commonMistakes: [
-      'Advertising `0.0.0.0 255.255.255.255` into OSPF over GRE, sucking the underlay endpoint into the tunnel.',
+      'Enabling OSPF on every interface without checking how each tunnel endpoint is reached.',
     ],
     relatedLabIds: ['PTL-0074', 'PTL-0075'],
     relatedCommandSlugs: ['show-ip-route', 'show-ip-interface-brief', 'show-ip-ospf-neighbor'],

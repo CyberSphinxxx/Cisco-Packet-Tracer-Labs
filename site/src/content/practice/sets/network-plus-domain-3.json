@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "network-plus-domain-3",
   "slug": "network-plus-domain-3",
@@ -11,28 +11,80 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored vendor-neutral CompTIA Network+ (N10-009) study set aligned with public standards.",
   "sources": {
-    "iana-ports": {
-      "title": "IANA Service Name and Transport Protocol Port Number Registry",
-      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    "metrics": {
+      "title": "NIST engineering statistics handbook",
+      "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr16.htm"
     },
-    "rfc1918": {
-      "title": "RFC 1918 Private Internets",
-      "url": "https://www.rfc-editor.org/info/rfc1918"
+    "availability": {
+      "title": "Google SRE availability table",
+      "url": "https://sre.google/sre-book/availability-table/"
     },
-    "rfc4291": {
-      "title": "RFC 4291 IPv6 Addressing Architecture",
-      "url": "https://www.rfc-editor.org/info/rfc4291"
+    "backupplan": {
+      "title": "NIST contingency planning guide",
+      "url": "https://doi.org/10.6028/NIST.SP.800-34r1"
     },
-    "ieee8021": {
-      "title": "IEEE 802.1 Bridging and Virtual LAN Standards",
-      "url": "https://www.ieee802.org/1/"
+    "change": {
+      "title": "NIST configuration management",
+      "url": "https://doi.org/10.6028/NIST.SP.800-128"
     },
-    "nist-zt": {
-      "title": "NIST SP 800-207 Zero Trust Architecture",
-      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    "campus": {
+      "title": "Cisco campus LAN and WLAN design",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
+    },
+    "monitor": {
+      "title": "NIST continuous monitoring",
+      "url": "https://doi.org/10.6028/NIST.SP.800-137"
+    },
+    "dhcp": {
+      "title": "Cisco IOS XE DHCP server",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html"
+    },
+    "rfc3414": {
+      "title": "RFC 3414",
+      "url": "https://www.rfc-editor.org/rfc/rfc3414"
+    },
+    "rfc5425": {
+      "title": "RFC 5425",
+      "url": "https://www.rfc-editor.org/rfc/rfc5425"
+    },
+    "control": {
+      "title": "NIST security and privacy controls",
+      "url": "https://doi.org/10.6028/NIST.SP.800-53r5"
+    },
+    "rfc7011": {
+      "title": "RFC 7011",
+      "url": "https://www.rfc-editor.org/rfc/rfc7011"
+    },
+    "rfc5424": {
+      "title": "RFC 5424",
+      "url": "https://www.rfc-editor.org/rfc/rfc5424"
+    },
+    "lacp": {
+      "title": "Cisco EtherChannel configuration",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide.pdf"
+    },
+    "rfc3416": {
+      "title": "RFC 3416",
+      "url": "https://www.rfc-editor.org/rfc/rfc3416"
+    },
+    "ansible": {
+      "title": "Ansible playbooks",
+      "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html"
+    },
+    "cloud": {
+      "title": "NIST definition of cloud computing",
+      "url": "https://doi.org/10.6028/NIST.SP.800-145"
+    },
+    "rfc5905": {
+      "title": "RFC 5905",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905"
+    },
+    "rfc2578": {
+      "title": "RFC 2578",
+      "url": "https://www.rfc-editor.org/rfc/rfc2578"
     }
   },
   "relatedLabIds": [
@@ -47,29 +99,30 @@
     {
       "id": "np3-01",
       "type": "single",
-      "prompt": "When measuring enterprise network reliability, what distinguishes `MTBF` (Mean Time Between Failures) from `MTTR` (Mean Time to Repair / Recover)?",
+      "prompt": "A service team tracks MTBF and MTTR. What does each measure, in that order?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "metrics",
+        "availability"
       ],
-      "explanation": "High availability maximizes MTBF while automated backups and spare kits drive down MTTR.",
+      "explanation": "MTBF measures the average operating interval between failures. MTTR here measures the average time to repair after failure. A fast repair can lower MTTR without affecting failure frequency.",
       "options": [
         {
           "id": "a",
-          "text": "MTBF measures average uptime hours between component failures; MTTR measures average elapsed time spent diagnosing and restoring failed service"
-        },
-        {
-          "id": "b",
-          "text": "MTBF measures cable length in meters"
-        },
-        {
-          "id": "c",
-          "text": "MTTR measures peak link gigabits"
+          "text": "Time between failures versus repair time"
         },
         {
           "id": "d",
-          "text": "Both measure firewall ACL line counts"
+          "text": "Time to restore service versus total uptime"
+        },
+        {
+          "id": "c",
+          "text": "Repair time versus time between failures"
+        },
+        {
+          "id": "b",
+          "text": "Time to detect an outage versus time to acknowledge it"
         }
       ],
       "answer": {
@@ -83,25 +136,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "backupplan"
       ],
       "explanation": "Recovery Point Objective (`RPO`) sets max tolerable data loss age; Recovery Time Objective (`RTO`) sets max outage duration.",
       "options": [
-        {
-          "id": "a",
-          "text": "`RPO = 15 minutes` (data loss ceiling) and `RTO = 60 minutes` (downtime restoration target)"
-        },
         {
           "id": "b",
           "text": "`RTO = 15 min` and `RPO = 60 min`"
         },
         {
-          "id": "c",
-          "text": "`MTBF = 15 min` and `jitter = 60 min`"
+          "id": "a",
+          "text": "RPO 15 min, RTO 60 min"
         },
         {
           "id": "d",
-          "text": "`TTL = 15` and `MTU = 60`"
+          "text": "RPO 60 min, RTO 15 min"
+        },
+        {
+          "id": "c",
+          "text": "`MTBF = 15 min` and `jitter = 60 min`"
         }
       ],
       "answer": {
@@ -115,25 +168,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "change"
       ],
       "explanation": "Structured change windows paired with clear rollback triggers prevent unplanned business-hours outages.",
       "options": [
         {
-          "id": "a",
-          "text": "Peer review validates impact scope while a tested rollback procedure limits blast radius if bugs surface post-upgrade"
+          "id": "c",
+          "text": "Preserve changes even when acceptance tests fail"
         },
         {
           "id": "b",
-          "text": "CAB prevents backups from running"
-        },
-        {
-          "id": "c",
-          "text": "Rollbacks overwrite valid logs permanently"
+          "text": "Replace testing with a formal approval"
         },
         {
           "id": "d",
-          "text": "Maintenance windows break NTP synchronization"
+          "text": "Guarantee that the upgrade will cause no downtime"
+        },
+        {
+          "id": "a",
+          "text": "Identify likely problems and provide a tested recovery path"
         }
       ],
       "answer": {
@@ -147,7 +200,8 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "change",
+        "campus"
       ],
       "explanation": "Clear separation between logical routing views, physical rack maps, and procedural SOPs cuts MTTR.",
       "left": [
@@ -183,7 +237,7 @@
         },
         {
           "id": "r4",
-          "text": "Shows IP subnets, VLANs, routing peers, and ASN boundaries cleanly"
+          "text": "Shows IP subnets, VLANs, routing peers, and ASN boundaries"
         }
       ],
       "answer": {
@@ -214,21 +268,21 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "backupplan"
       ],
       "explanation": "Hot sites mirror data and live compute continuously for rapid cutover despite higher ongoing cost.",
       "options": [
+        {
+          "id": "b",
+          "text": "Warm site"
+        },
         {
           "id": "a",
           "text": "Cold Site"
         },
         {
-          "id": "b",
-          "text": "Warm Site"
-        },
-        {
           "id": "c",
-          "text": "Hot Site (Active-Active / Active-Passive standby replica)"
+          "text": "Hot site"
         },
         {
           "id": "d",
@@ -246,13 +300,13 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "monitor"
       ],
       "explanation": "Knowing what normal Tuesday morning traffic looks like exposes gradual degradation immediately.",
       "options": [
         {
           "id": "a",
-          "text": "Baselines let operators spot subtle 40% latency increases or anomalous 3 AM bandwidth spikes BEFORE total outages happen"
+          "text": "Compare current measurements against typical conditions"
         },
         {
           "id": "b",
@@ -260,7 +314,7 @@
         },
         {
           "id": "c",
-          "text": "Baselines replace SNMPv3 passwords"
+          "text": "Set the same threshold for every network"
         },
         {
           "id": "d",
@@ -278,25 +332,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "dhcp",
+        "change"
       ],
-      "explanation": "Central IPAM synchronizes DNS, DHCP scopes, and CIDR allocations across teams cleanly.",
+      "explanation": "Central IPAM synchronizes DNS, DHCP scopes, and CIDR allocations across teams.",
       "options": [
-        {
-          "id": "a",
-          "text": "Prevents duplicate subnet allocations, stale DNS records, and conflicting gateway IPs automatically when multiple engineers provision sites concurrently"
-        },
-        {
-          "id": "b",
-          "text": "Compresses fiber wavelength cleanly"
-        },
         {
           "id": "c",
           "text": "Forces DHCP leases down to 1 second"
         },
         {
+          "id": "b",
+          "text": "Compresses fiber wavelength"
+        },
+        {
           "id": "d",
-          "text": "Disables ARP cache timers"
+          "text": "Guarantee conflict-free addressing without updates"
+        },
+        {
+          "id": "a",
+          "text": "Coordinate address assignments"
         }
       ],
       "answer": {
@@ -310,7 +365,8 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc3414",
+        "rfc5425"
       ],
       "explanation": "SNMPv3 authPriv and TLS-wrapped Syslog keep operational telemetry authenticated and encrypted.",
       "selectCount": 2,
@@ -346,14 +402,10 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control"
       ],
       "explanation": "Running unsupported EoS gear leaves unpatched vulnerabilities and spare-parts outages.",
       "options": [
-        {
-          "id": "a",
-          "text": "No new security firmware patches issue for newly discovered CVEs, and failed power supplies lack hardware RMA replacement"
-        },
         {
           "id": "b",
           "text": "VLAN 1 ceases forwarding Ethernet packets"
@@ -363,8 +415,12 @@
           "text": "Switch RJ-45 copper oxidizes on fixed calendars"
         },
         {
+          "id": "a",
+          "text": "Loss of vendor fixes and support"
+        },
+        {
           "id": "d",
-          "text": "OSPF refuses adjacency with newer models"
+          "text": "Immediate expiration of every existing license"
         }
       ],
       "answer": {
@@ -374,29 +430,29 @@
     {
       "id": "np3-10",
       "type": "single",
-      "prompt": "When exporting flow records (`NetFlow / IPFIX / sFlow`) from core routers to a SIEM collector, what does Flow analysis capture cleanly that basic interface bit-rate SNMP counters miss?",
+      "prompt": "When exporting flow records (`NetFlow / IPFIX / sFlow`) from core routers to a SIEM collector, what does Flow analysis capture that basic interface bit-rate SNMP counters miss?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc7011"
       ],
       "explanation": "SNMP counts total bytes on a wire; NetFlow/IPFIX breaks down exact host-to-host application conversations.",
       "options": [
-        {
-          "id": "a",
-          "text": "Exact top-talker conversation tuples (Source IP, Dest IP, L4 Ports, Protocol, Byte/Packet volume) showing WHO and WHAT uses WAN circuits"
-        },
-        {
-          "id": "b",
-          "text": "Physical switch chassis fan RPMs"
-        },
         {
           "id": "c",
           "text": "Optical fiber bend radius measurements"
         },
         {
+          "id": "a",
+          "text": "Endpoints, ports and volumes"
+        },
+        {
           "id": "d",
-          "text": "Patch panel port sticker colors"
+          "text": "Complete contents of each application message"
+        },
+        {
+          "id": "b",
+          "text": "Physical switch chassis fan RPMs"
         }
       ],
       "answer": {
@@ -406,11 +462,11 @@
     {
       "id": "np3-11",
       "type": "input",
-      "prompt": "Under RFC 5424 Syslog severity numbering (`0\u20137`), enter the exact integer severity corresponding to `Errors` (`err`).",
+      "prompt": "Under RFC 5424 Syslog severity numbering (`0–7`), enter the exact integer severity corresponding to `Errors` (`err`).",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "rfc1918"
+        "rfc5424"
       ],
       "explanation": "`0=Emergency, 1=Alert, 2=Critical, 3=Error, 4=Warning, 5=Notice, 6=Info, 7=Debug`.",
       "answer": {
@@ -428,21 +484,22 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control",
+        "campus"
       ],
       "explanation": "Dedicated OOB management keeps access alive during in-band routing failures and tightens ACL isolation.",
       "options": [
-        {
-          "id": "a",
-          "text": "Allows emergency switch console/reboot recovery during core LAN/OSPF outages and shields management interfaces from end-user subnets"
-        },
         {
           "id": "b",
           "text": "Boosts campus Wi-Fi channel throughput"
         },
         {
+          "id": "a",
+          "text": "Access during a data network outage"
+        },
+        {
           "id": "c",
-          "text": "Disables port security checks"
+          "text": "Faster transit for normal application traffic"
         },
         {
           "id": "d",
@@ -460,25 +517,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "backupplan"
       ],
       "explanation": "3-2-1 (3 copies, 2 media types, 1 off-site/immutable) prevents single-site destruction or ransomware wipeout.",
       "options": [
-        {
-          "id": "a",
-          "text": "Protects critical configs and backups from building fires or ransomware encrypting all online NAS volumes simultaneously"
-        },
-        {
-          "id": "b",
-          "text": "Eliminates NTP clock drift"
-        },
         {
           "id": "c",
           "text": "Speeds up local Ethernet frames"
         },
         {
           "id": "d",
-          "text": "Replaces firewall ACLs"
+          "text": "Keep one writable copy on the production LAN"
+        },
+        {
+          "id": "a",
+          "text": "Protect independent recovery copies"
+        },
+        {
+          "id": "b",
+          "text": "Eliminates NTP clock drift"
         }
       ],
       "answer": {
@@ -492,25 +549,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "lacp"
       ],
       "explanation": "Active-Active LACP scales throughput and sustains seamless partial capacity if one cord fails.",
       "options": [
         {
           "id": "a",
-          "text": "Active-Active uses aggregate throughput across both uplinks during normal peaks and degrades gracefully on single-link failure"
-        },
-        {
-          "id": "b",
-          "text": "Active-Standby transmits twice as fast concurrently"
+          "text": "Use both links during normal service"
         },
         {
           "id": "c",
           "text": "Active-Active breaks STP completely"
         },
         {
+          "id": "b",
+          "text": "Active-Standby transmits twice as fast concurrently"
+        },
+        {
           "id": "d",
-          "text": "Both disable VLAN tags"
+          "text": "Reserve the second link exclusively for failure"
         }
       ],
       "answer": {
@@ -524,25 +581,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc3416"
       ],
       "explanation": "Event-driven Traps/Informs deliver immediate outage visibility (`Informs` add receipt confirmation).",
       "options": [
-        {
-          "id": "a",
-          "text": "Agents push Traps/Informs immediately when an interface fails (`linkDown`) rather than waiting minutes for the next scheduled NMS polling sweep; Informs require collector ACK"
-        },
-        {
-          "id": "b",
-          "text": "Polls push alerts automatically without NMS requests"
-        },
         {
           "id": "c",
           "text": "Traps transmit full binary OS firmware images"
         },
         {
           "id": "d",
-          "text": "GET requests bypass UDP ports"
+          "text": "Manager queries at a shorter interval"
+        },
+        {
+          "id": "a",
+          "text": "The agent reports an event as soon as it occurs"
+        },
+        {
+          "id": "b",
+          "text": "Polls push alerts automatically without NMS requests"
         }
       ],
       "answer": {
@@ -552,17 +609,21 @@
     {
       "id": "np3-16",
       "type": "single",
-      "prompt": "What architectural approach lets multi-campus engineers generate identical baseline switch configs cleanly from YAML templates without manual CLI copy-paste errors?",
+      "prompt": "What architectural approach lets multi-campus engineers generate identical baseline switch configs from YAML templates without manual CLI copy-paste errors?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "ansible"
       ],
       "explanation": "Version-controlled config templates eliminate typos, enable peer PR review, and enforce drift compliance.",
       "options": [
         {
           "id": "a",
-          "text": "Infrastructure as Code / Automated configuration templates (`Ansible / Python + Jinja2` stored in Git)"
+          "text": "Store reusable configuration templates under version control"
+        },
+        {
+          "id": "d",
+          "text": "Exporting configs to public pastes"
         },
         {
           "id": "b",
@@ -570,11 +631,7 @@
         },
         {
           "id": "c",
-          "text": "Disabling hostnames cleanly"
-        },
-        {
-          "id": "d",
-          "text": "Exporting configs to public pastes"
+          "text": "Untracked edits on individual devices"
         }
       ],
       "answer": {
@@ -588,25 +645,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "cloud"
       ],
       "explanation": "Cloud elasticity trades upfront hardware CapEx for pay-as-you-go operational spending (`OpEx`).",
       "options": [
         {
+          "id": "d",
+          "text": "Requires 5-year hardware depreciation strictly"
+        },
+        {
           "id": "a",
-          "text": "Replaces large upfront hardware CapEx purchases with variable monthly OpEx consumption scaling dynamically by bandwidth, compute, and egress"
+          "text": "Shift toward usage-based spending"
         },
         {
           "id": "b",
-          "text": "Eliminates IP routing completely"
+          "text": "Fix all costs at the initial purchase price"
         },
         {
           "id": "c",
           "text": "Converts software licenses into copper cables"
-        },
-        {
-          "id": "d",
-          "text": "Requires 5-year hardware depreciation strictly"
         }
       ],
       "answer": {
@@ -616,11 +673,11 @@
     {
       "id": "np3-18",
       "type": "ordering",
-      "prompt": "Order the structured Network Change Control lifecycle cleanly from initial feature request to completed verification.",
+      "prompt": "Order the structured Network Change Control lifecycle from initial feature request to completed verification.",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "change"
       ],
       "explanation": "Request -> CAB Approval -> Maintenance Implementation & Verification -> Post-change audit.",
       "options": [
@@ -657,25 +714,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc5905",
+        "rfc5424"
       ],
       "explanation": "Consistent UTC NTP time alignment makes forensic log timeline reconstruction reliable across timezones.",
       "options": [
         {
           "id": "a",
-          "text": "Mismatched switch/firewall clock timestamps prevent correlation of SSH login failures, DHCP leases, and NAT logs across devices (`off by hours/minutes`)"
+          "text": "Events from different devices appear in the wrong order"
         },
         {
           "id": "b",
-          "text": "NTP speeds up syslog packet speed cleanly"
+          "text": "NTP speeds up syslog packet speed"
+        },
+        {
+          "id": "d",
+          "text": "Consistent offsets across every log source"
         },
         {
           "id": "c",
           "text": "UTC disables daylight savings issues and OSPF"
-        },
-        {
-          "id": "d",
-          "text": "Logs drop completely without NTP"
         }
       ],
       "answer": {
@@ -689,13 +747,13 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control"
       ],
       "explanation": "Asset/CMDB inventories keep warranty coverage, firmware CVEs, and replacement timelines auditable.",
       "options": [
         {
-          "id": "a",
-          "text": "CMDB / Asset Inventory Database"
+          "id": "d",
+          "text": "Performance baseline"
         },
         {
           "id": "b",
@@ -706,8 +764,8 @@
           "text": "TFTP unencrypted file daemon"
         },
         {
-          "id": "d",
-          "text": "IPv4 subnet calculator"
+          "id": "a",
+          "text": "A maintained asset inventory or configuration database"
         }
       ],
       "answer": {
@@ -721,25 +779,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc2578"
       ],
       "explanation": "MIBs serve as the schema dictionary mapping numeric OIDs to human-readable counter definitions.",
       "options": [
         {
-          "id": "a",
-          "text": "Loaded vendor & standard MIB definition files (`ASN.1` OID schema translation)"
+          "id": "d",
+          "text": "Device configuration backups"
         },
         {
-          "id": "b",
-          "text": "OSPF Link-State Advertisements"
+          "id": "a",
+          "text": "MIB definitions that associate object names with numeric IDs"
         },
         {
           "id": "c",
           "text": "DNS AAAA records"
         },
         {
-          "id": "d",
-          "text": "TCP SYN flags"
+          "id": "b",
+          "text": "OSPF Link-State Advertisements"
         }
       ],
       "answer": {
@@ -753,25 +811,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "backupplan"
       ],
       "explanation": "Dual PSUs fed by redundant UPS/PDU circuits keep switches live across utility failover transients.",
       "options": [
         {
-          "id": "a",
-          "text": "Double-conversion online Uninterruptible Power Supply (`UPS`) paired with dual diverse PDUs/power supplies on switches"
+          "id": "d",
+          "text": "Two supplies on a common unprotected strip"
         },
         {
           "id": "b",
           "text": "Adding extra Cat 6 patch cords"
         },
         {
-          "id": "c",
-          "text": "Increasing Spanning Tree MaxAge"
+          "id": "a",
+          "text": "Online UPS and independent feeds"
         },
         {
-          "id": "d",
-          "text": "Enabling Telnet logins"
+          "id": "c",
+          "text": "Increasing Spanning Tree MaxAge"
         }
       ],
       "answer": {
@@ -785,25 +843,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "change"
       ],
       "explanation": "Explicit authorization warnings support incident prosecution without leaking sensitive OS versions pre-login.",
       "options": [
         {
-          "id": "a",
-          "text": "Notifies authorized admins of maintenance state and states clear legal notice prohibiting unauthorized access before login"
-        },
-        {
-          "id": "b",
-          "text": "Encrypts SSH RSA keys automatically"
+          "id": "d",
+          "text": "Disclose the device software and patch level"
         },
         {
           "id": "c",
           "text": "Disables port security traps"
         },
         {
-          "id": "d",
-          "text": "Doubles VLAN limits"
+          "id": "b",
+          "text": "Encrypts SSH RSA keys automatically"
+        },
+        {
+          "id": "a",
+          "text": "Communicate the conditions for authorized access"
         }
       ],
       "answer": {
@@ -817,25 +875,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control"
       ],
-      "explanation": "Keep MOTD notices strict and legal\u2014never expose hostnames/IOS builds prior to successful authentication.",
+      "explanation": "Keep MOTD notices strict and legal—never expose hostnames/IOS builds prior to successful authentication.",
       "options": [
-        {
-          "id": "a",
-          "text": "Avoids handing reconnaissance intel to unauthenticated attackers scanning edge SSH/VPN gateways"
-        },
-        {
-          "id": "b",
-          "text": "Crashes Telnet clients completely"
-        },
         {
           "id": "c",
           "text": "Resets loopback interfaces"
         },
         {
           "id": "d",
-          "text": "Breaks BGP peerings cleanly"
+          "text": "Increase authentication key length"
+        },
+        {
+          "id": "b",
+          "text": "Crashes Telnet clients completely"
+        },
+        {
+          "id": "a",
+          "text": "Limit unnecessary disclosures"
         }
       ],
       "answer": {

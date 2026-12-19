@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../../components/InlineCode.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import PracticeDisclaimer from '../../../components/practice/PracticeDisclaimer.astro';
@@ -42,6 +43,10 @@ const trackMeta = TRACK_META[entry.track];
 const bpLabel = entry.blueprint ? BLUEPRINTS[entry.blueprint].label : 'Independent / Course';
 const domainEntries = Object.entries(entry.domainDistribution).sort((a, b) => a[0].localeCompare(b[0]));
 const seo = buildPracticeSetSeo(entry);
+const { exercise } = seo.illustrativeExample;
+const exerciseLab = repo.labs.find((lab) => lab.id === exercise);
+const exerciseTool = ALL_TOOLS.find((tool) => tool.slug === exercise);
+if (!exerciseLab && !exerciseTool) throw new Error(`Missing exercise for ${entry.id}: ${exercise}`);
 const ccnaVersionHref =
   entry.blueprint === 'ccna-v1.1'
     ? url('/practice/ccna/v1-1/')
@@ -111,7 +116,7 @@ const setJsonLd = [
         </div>
         <h1 data-pagefind-ignore>{entry.title}</h1>
         <span data-pagefind-meta={`title:${entry.title}`} aria-hidden="true"></span>
-        <p class="prac-lead" data-pagefind-weight="0.1">{entry.description}</p>
+        <p class="prac-lead" data-pagefind-weight="0.1"><InlineCode text={entry.description} /></p>
       </div>
       <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;" data-pagefind-ignore>
         <button type="button" class="btn prac-btn-sm js-only" data-detail-bookmark aria-pressed="false">Bookmark set</button>
@@ -195,6 +200,10 @@ const setJsonLd = [
           <h2 id="sample-concept-title">{seo.illustrativeExample.heading}</h2>
           <p style="margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:600;">{seo.illustrativeExample.prompt}</p>
           <p style="margin:0;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.55;">{seo.illustrativeExample.walkthrough}</p>
+          <p style="margin:var(--sp-3) 0 0;font-size:var(--fs-sm);">
+            {exerciseLab && <a href={exerciseLab.route}>Open the lab · {exerciseLab.title}</a>}
+            {exerciseTool && <a href={url(`/tools/${exerciseTool.slug}/`)}>Try the tool · {exerciseTool.name}</a>}
+          </p>
         </section>
 
         {(relatedLabs.length > 0 || relatedTools.length > 0) && (

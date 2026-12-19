@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "itn-practice-2",
   "slug": "itn-practice-2",
@@ -176,7 +176,7 @@
         },
         {
           "id": "a",
-          "text": "The router discards the packet and sends an ICMP Time Exceeded reply to the source"
+          "text": "Drop it and return ICMP Time Exceeded"
         },
         {
           "id": "c",
@@ -200,7 +200,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Fixed 40-byte base header with no IP-layer header checksum to recompute at each hop"
+          "text": "Fixed 40-byte base header without a checksum"
         },
         {
           "id": "c",
@@ -317,23 +317,23 @@
       "sourceIds": [
         "rfc9293"
       ],
-      "explanation": "TCP Window Size advertises flow-control buffer capacity—how many unacknowledged bytes the receiver is currently willing to accept.",
+      "explanation": "The receive window tells the peer how much data the receiver can accept. The acknowledgment identifies the next expected byte. The congestion window belongs to the sender.",
       "options": [
         {
           "id": "d",
-          "text": "The number of router hops remaining"
+          "text": "Maximum segment payload in bytes"
         },
         {
           "id": "c",
-          "text": "The DNS TTL in seconds"
+          "text": "Next expected byte sequence number"
         },
         {
           "id": "a",
-          "text": "How many bytes the receiver can currently buffer before needing an acknowledgment"
+          "text": "Receive buffer space advertised in bytes"
         },
         {
           "id": "b",
-          "text": "The maximum cable distance in meters"
+          "text": "Current sender congestion window"
         }
       ],
       "answer": {
@@ -432,7 +432,7 @@
         },
         {
           "id": "a",
-          "text": "Distinct client ephemeral source ports paired with destination port 443"
+          "text": "Distinct client ports to TCP 443"
         }
       ],
       "answer": {
@@ -677,7 +677,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Temporarily blocks logins for 120 seconds after 3 failed attempts within 60 seconds"
+          "text": "Block for 120 s after three failures in 60 s"
         },
         {
           "id": "c",

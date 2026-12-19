@@ -190,7 +190,7 @@ Verify that both passwords authenticate successfully.
 ---
 
 ## References
-- Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Using the Command-Line Interface](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/cli.html) (Accessed 2026-10-26).
+- Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Cisco IOS command line basics](https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf) (Accessed 2026-10-26).
 - Cisco Systems, *Cisco 4000 Series ISR Software Configuration Guide*: [Basic Router Configuration](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/software/configuration/guide/isr4400swcfg.html) (Accessed 2026-10-26).
 
 ---

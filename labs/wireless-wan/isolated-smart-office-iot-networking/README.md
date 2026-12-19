@@ -10,7 +10,9 @@ Segment Smart Office IoT endpoints (`Smart LED`, wireless IoT gateway client, an
 - Verify intra-VLAN IoT reachability and strict cross-VLAN isolation from corporate servers
 
 ## Prerequisites
-- Completion of PTL-0009 (VLANs) and PTL-0050 (Guest Network Segmentation).
+
+- [PTL-0009 · VLAN Segmentation and Access Port Configuration](../../switching/vlan-segmentation-and-access-ports/README.md)
+- [PTL-0050 · Guest Network Segmentation with ACLs](../../network-security/guest-network-segmentation-with-acls/README.md)
 
 ## Topology
 ![Isolated Smart Office IoT Networking Topology](assets/topology.png)
@@ -37,11 +39,17 @@ Segment Smart Office IoT endpoints (`Smart LED`, wireless IoT gateway client, an
 | **IoT-Mobile** | `Wireless0` | `192.168.30.22` | `255.255.255.0` | `192.168.30.1` | VLAN 30 |
 
 ## Lab Tasks
+
+**Separate local membership from routed isolation.** Predict which conversations should stay inside the IoT segment and which must cross R1-Gate. Capture a local control test and an attempted database connection before modifying anything. A failed remote ping by itself could mean the whole segment is down.
+
 1. Observe in `starter.pkt` that `AP-IoT` (`Fa0/13`) is misplaced in VLAN 10 and `IoT-Ctrl` can ping `Corp-DB` (`192.168.10.50`).
 2. Assign `SW-Office Fa0/13` to VLAN 30 and bind `IOT_ISOLATION in` on `R1-Gate Gi0/0.30`.
 3. Confirm `IoT-Ctrl` reaches `IoT-LED`/`IoT-Mobile` inside VLAN 30 while `IoT-Ctrl -> Corp-DB` is blocked.
 
 ## Configuration Walkthrough
+
+Correct the AP access VLAN first and retest a local device. Applying the inbound policy on the IoT subinterface then limits traffic leaving that network. The router never sees ordinary same-subnet frames between local peers.
+
 ```ios
 SW-Office(config)# interface FastEthernet0/13
 SW-Office(config-if)# switchport access vlan 30
@@ -50,12 +58,20 @@ R1-Gate(config)# interface GigabitEthernet0/0.30
 R1-Gate(config-subif)# ip access-group IOT_ISOLATION in
 ```
 
+Start with AP-IoT's wired attachment. An access VLAN selects where untagged wireless traffic enters the wired network. Restore that membership and retry the two device addresses before judging whether the isolation rule blocks traffic to Corp-DB.
+
 ## Verification
+
+**Targets for your run**
+
 - `IoT-Ctrl> ping 192.168.30.21` & `.22` pass.
 - `IoT-Ctrl> ping 192.168.10.50` fails (`100% loss`).
 
+Test the same source against both sensors and the database. If all three fail, you have lost a control test. Recheck the controller's address and AP membership. If only the database answers unexpectedly, examine where the router receives IoT traffic.
+
 ## Troubleshooting
-- Smart devices placed on the wrong switch access VLAN cannot reach their local controller broadcast/IP domain even when configured with the right subnet IP.
+
+If local devices remain unreachable, compare their masks and AP attachment with Fa0/13. If they work but the database is still reachable, trace the router interface and inspect rule order. Verify the database from an authorized workstation to rule out a server failure.
 
 ## Key Takeaways
 - Placing IoT endpoints on an isolated VLAN enforces East-West containment if an IoT sensor is compromised.

@@ -48,7 +48,7 @@
   "references": [
     "https://datatracker.ietf.org/doc/html/rfc4291",
     "https://datatracker.ietf.org/doc/html/rfc2460",
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/15-mt/ip6-basics-15-mt-book.html"
+    "https://www.rfc-editor.org/rfc/rfc4291"
   ],
   "last_reviewed": "2026-10-31"
 }

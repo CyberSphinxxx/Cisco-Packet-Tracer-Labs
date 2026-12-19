@@ -2,11 +2,9 @@
 
 This matrix tracks the coverage of networking competencies across the active curriculum in [docs/lab-index.md](lab-index.md) and [learning-paths/](../learning-paths/).
 
-## Status Taxonomy
-- **Covered (Reviewed):** Canonical lab guide authored, evaluated against the 12-section rubric (>=18/20), statically verified against official Cisco documentation.
-- **Simulator Verified:** Executed and validated in a physical Packet Tracer environment with recorded evidence.
-- **Deferred (Simulator Blocked):** Binary `.pkt` authoring deferred until Packet Tracer execution runtime is available.
-- **Roadmap Expansion:** Planned for subsequent expansion phases.
+## How to use the matrix
+
+Choose a skill and a test you can repeat. **Covered** identifies a guide. **Simulator Verified** means the project includes a Packet Tracer test record. Consult the individual verification guide for observed results and limits.
 
 ---
 
@@ -89,3 +87,67 @@ This matrix tracks the coverage of networking competencies across the active cur
 | DMZ Services with Edge ACL Policy | `network-security` | `labs/network-security/dmz-services-with-edge-acl-policy` (`PTL-0051`) | Simulator Verified | Three-legged perimeter DMZ firewall design, outside inbound ACL filtering, and strict DMZ-to-Internal isolation |
 | Secure Management Network Design | `network-security` | `labs/network-security/secure-management-network-design` (`PTL-0053`) | Simulator Verified | Dedicated management VLAN segmentation, cryptographic SSHv2 access, VTY access-class filtering, and data-plane isolation |
 | Capstone multi-VLAN small office | `projects` | `projects/small-office-network/` | Simulator Verified | Integrated multi-VLAN, ROAS, DHCP, Port Security & ACLs |
+
+## Extended practice and help desk tickets
+
+| Activity | Focus | What to investigate |
+|---|---|---|
+| [PTL-0056](../labs/troubleshooting/icmp-ping-traceroute-ttl-investigation/README.md) | ICMP, Extended Ping, Traceroute and TTL Fault Investigation | Locate the last useful reply |
+| [PTL-0057](../labs/troubleshooting/physical-interface-duplex-link-diagnostics/README.md) | Physical Interface, Duplex and Link Diagnostics | Separate two independent faults |
+| [PTL-0058](../labs/network-fundamentals/lldp-neighbor-discovery-versus-cdp/README.md) | LLDP Neighbor Discovery versus CDP | Build a two-sided neighbor map |
+| [PTL-0059](../labs/network-services/dhcp-scope-exhaustion-and-lease-recovery/README.md) | DHCP Scope Exhaustion and Lease Recovery | Count the available leases |
+| [PTL-0060](../labs/network-services/email-dns-mx-smtp-pop3-services/README.md) | Email Services with DNS Address Records and SMTP/POP3 | Test the mail transaction in stages |
+| [PTL-0061](../labs/routing/multi-area-ospfv2-route-propagation-and-abr/README.md) | Multi-Area OSPFv2 Route Propagation and ABR | Map the area boundary |
+| [PTL-0062](../labs/network-security/ipv6-acl-policy-and-diagnostic-matrix/README.md) | IPv6 ACL Policy and Diagnostic Matrix | Write an IPv6 policy matrix |
+| [PTL-0063](../labs/network-security/network-device-aaa-with-radius-server/README.md) | Network Device AAA Authentication with RADIUS | Distinguish rejection from unavailability |
+| [PTL-0064](../labs/network-services/snmp-monitoring-and-event-observation/README.md) | SNMP Monitoring and Event Observation | Separate polling from notifications |
+| [PTL-0065](../labs/switching/ip-phone-and-voice-vlan-deployment/README.md) | IP Phone and Voice VLAN Deployment | Follow the phone through startup |
+| [PTL-0066](../labs/wireless-wan/wireless-lan-controller-and-managed-ap/README.md) | Wireless LAN Controller and Managed AP | Separate controller access from AP discovery |
+| [PTL-0067](../labs/wireless-wan/isolated-smart-office-iot-networking/README.md) | Isolated Smart Office IoT Networking | Separate local membership from routed isolation |
+| [PTL-0068](../labs/routing/ospfv2-cost-tuning-and-default-route-propagation/README.md) | OSPFv2 Cost Tuning and Default Route Propagation | Predict the next hop twice |
+| [PTL-0069](../labs/routing/ospfv2-multi-area-summarization-and-authentication/README.md) | OSPFv2 Multi-Area Summarization and Authentication | Prove adjacency before aggregation |
+| [PTL-0070](../labs/routing/eigrp-for-ipv4-configuration-and-summarization/README.md) | EIGRP for IPv4 Configuration and Summarization | Trace the summary toward the branch |
+| [PTL-0071](../labs/routing/eigrp-for-ipv6-dynamic-routing/README.md) | EIGRP for IPv6 Dynamic Routing | Read an IPv6 neighbor table |
+| [PTL-0072](../labs/troubleshooting/eigrp-neighbor-and-metric-troubleshooting/README.md) | EIGRP Neighbor and Metric Troubleshooting | Build a fault ledger |
+| [PTL-0073](../labs/routing/route-redistribution-static-ospf-eigrp/README.md) | Route Redistribution Between Static, OSPF, and EIGRP | Follow a prefix across protocol boundaries |
+| [PTL-0074](../labs/wireless-wan/gre-point-to-point-tunnel-over-wan/README.md) | GRE Point-to-Point Tunnel Over WAN | Trace the outer and inner packets |
+| [PTL-0075](../labs/routing/ospfv2-dynamic-routing-over-gre-tunnel/README.md) | OSPFv2 Dynamic Routing Over GRE Tunnel | Find the missing layer |
+| [PTL-0076](../labs/network-security/site-to-site-ipsec-vpn-with-ikev1/README.md) | Site-to-Site IPsec VPN with IKEv1 | Separate transport from tunnel protection |
+| [PTL-0077](../labs/routing/single-homed-ebgp-peering-and-prefix-advertisement/README.md) | Single-Homed eBGP Peering and Prefix Advertisement | Read the peer state before the prefixes |
+| [PTL-0078](../labs/switching/layer-3-routed-etherchannel-multilayer-switch/README.md) | Layer 3 Routed EtherChannel on Multilayer Switches | Distinguish the bundle from its members |
+| [PTL-0079](../labs/switching/pvst-per-vlan-root-bridge-load-balancing/README.md) | PVST+ Per-VLAN Root Bridge Load Balancing | Draw separate trees |
+| [PTL-0080](../labs/switching/vtp-modes-and-revision-number-recovery/README.md) | VTP Modes and Revision Number Recovery | Inspect before joining a domain |
+| [PTL-0081](../labs/network-security/stp-root-guard-and-loop-guard-defense/README.md) | STP Root Guard and Loop Guard Defense | Locate the trust boundary |
+| [PTL-0082](../labs/routing/hsrp-multi-group-load-balancing-and-tracking/README.md) | HSRP Multi-Group Load Balancing and Tracking | Compute the election margin |
+| [PTL-0083](../labs/network-services/dynamic-nat-address-pool-versus-pat/README.md) | Dynamic NAT Pool Versus Overload (PAT) | Measure how many flows fit |
+| [PTL-0084](../labs/network-services/static-pat-port-forwarding-internal-services/README.md) | Static PAT (Port Forwarding) for Internal Services | Trace two requests to one IP |
+| [PTL-0085](../labs/network-services/syslog-severity-ntp-auth-and-ftp-backup/README.md) | Syslog Severity, Authenticated NTP, and FTP Backup | Correlate three independent services |
+| [PTL-0086](../labs/network-security/cisco-asa-perimeter-firewall-and-dmz/README.md) | Cisco ASA 5505 Perimeter Firewall and 3-Zone DMZ | Separate outbound and inbound policy |
+| [PTL-0087](../labs/network-security/zone-based-policy-firewall-fundamentals/README.md) | Zone-Based Policy Firewall (ZBF) Fundamentals | Distinguish replies from new sessions |
+| [PTL-0088](../labs/wireless-wan/multi-ap-wifi-channel-planning-and-roaming/README.md) | Multi-AP Wi-Fi Channel Planning and Roaming | Separate association from airtime |
+| [PTL-0089](../labs/wireless-wan/wpa2-enterprise-8021x-with-radius/README.md) | WPA2-Enterprise (802.1X) with RADIUS Server | Identify the authentication participants |
+| [PTL-0090](../labs/wireless-wan/soho-wireless-router-nat-and-port-forwarding/README.md) | SOHO Wireless Router NAT and Port Forwarding | Evaluate each side of the home router |
+| [PTL-0091](../labs/network-services/stateless-dhcpv6-slaac-and-dhcpv6-relay/README.md) | Stateless DHCPv6, SLAAC, and DHCPv6 Relay | Identify the source of each setting |
+| [PTL-0092](../labs/routing/dual-stack-multi-area-ospfv2-and-ospfv3-core/README.md) | Dual-Stack Multi-Area OSPFv2 and OSPFv3 Core | Keep two parallel route maps |
+| [PTL-0093](../labs/troubleshooting/ipv6-ndp-link-local-and-ra-troubleshooting/README.md) | IPv6 NDP, Link-Local, and RA Troubleshooting | Track three IPv6 decisions |
+| [PTL-0094](../labs/troubleshooting/ticket-101-workstation-intranet-outage/README.md) | Troubleshooting Ticket 101: Workstation Intranet Outage | Locate the first failed boundary |
+| [PTL-0095](../labs/troubleshooting/ticket-102-floor-switch-stp-trunk-degradation/README.md) | Troubleshooting Ticket 102: Floor Switch STP and Trunk Degradation | Follow each floor VLAN |
+| [PTL-0096](../labs/troubleshooting/ticket-103-branch-nat-and-dns-outage/README.md) | Troubleshooting Ticket 103: Branch NAT and DNS Outage | Test numeric and named access |
+| [PTL-0097](../labs/troubleshooting/ticket-104-multi-vlan-dhcp-and-svi-outage/README.md) | Troubleshooting Ticket 104: Multi-VLAN DHCP and SVI Outage | Compare the two client segments |
+| [PTL-0098](../labs/troubleshooting/ticket-105-multi-site-ospf-convergence-failure/README.md) | Troubleshooting Ticket 105: Multi-Site OSPF Convergence Failure | Separate missing neighbors from missing LANs |
+| [PTL-0099](../labs/troubleshooting/ticket-106-security-policy-lockdown-outage/README.md) | Troubleshooting Ticket 106: Security Policy Lockdown Outage | Restore only approved access |
+| [PTL-0100](../labs/troubleshooting/ticket-107-dual-stack-ipv6-migration-failure/README.md) | Troubleshooting Ticket 107: Dual-Stack IPv6 Migration Failure | Use IPv4 as a control |
+| [PTL-0101](../labs/troubleshooting/ticket-108-enterprise-noc-multi-domain-outage/README.md) | Troubleshooting Ticket 108: Enterprise NOC Multi-Domain Outage | Isolate the partner outage |
+
+## Capstone practice
+
+- [Business HQ-to-Branch Routed WAN & NAT](../projects/business-hq-branch-network/README.md)
+- [Enterprise Campus & WAN Core Network](../projects/enterprise-campus-wan-capstone/README.md)
+- [Secure Healthcare Clinic VLAN, Wi-Fi & PAT Network](../projects/healthcare-clinic-secure-network/README.md)
+- [Hospitality Multi-Floor Wi-Fi, LACP & Multilayer SVI Network](../projects/hospitality-hotel-wifi-vlan-network/README.md)
+- [IPv6 Dual-Stack Enterprise Migration (HSRP & OSPFv2/v3)](../projects/ipv6-dual-stack-enterprise-migration/README.md)
+- [Multi-Branch Retail WAN over GRE, EIGRP & Syslog/NTP](../projects/multi-branch-retail-gre-eigrp/README.md)
+- [USTP IT222 Networking 1 Small Enterprise Network](../projects/networking-1-small-network/README.md)
+- [School Computer Lab Multi-VLAN Network](../projects/school-computer-lab-network/README.md)
+- [Secure Home & Small Office Network](../projects/secure-home-small-office-network/README.md)
+- [Small Office Multi-VLAN Network Design](../projects/small-office-network/README.md)

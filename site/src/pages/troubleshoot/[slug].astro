@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -59,8 +60,8 @@ const jsonLd = [
           { label: pb.title },
         ]}
       />
-      <h1>{pb.title}</h1>
-      <p class="intro"><strong>Observed symptom:</strong> {pb.symptom}</p>
+      <h1><InlineCode text={pb.title} /></h1>
+      <p class="intro"><strong>Observed symptom:</strong> <InlineCode text={pb.symptom} /></p>
       <p class="ts-layer-line">
         <span class="tag tag-orange">{pb.osiLayer}</span>
         <a class="btn" href={url('/troubleshoot/')}>All playbooks</a>
@@ -85,13 +86,13 @@ const jsonLd = [
           <li class="seo-card ts-step-card">
             <label class="ts-step-check-label">
               <input type="checkbox" class="js-only" data-ts-check={String(idx)} />
-              <strong>Step {idx + 1}: {step.title}</strong>
+              <strong>Step {idx + 1}: <InlineCode text={step.title} /></strong>
             </label>
-            <p class="ts-cmd-line">Run: <code>{step.command}</code></p>
+            <p class="ts-cmd-line">Check <code>{step.command}</code></p>
             <dl class="ts-step-details">
-              <div><dt>Healthy output</dt><dd>{step.healthySign}</dd></div>
-              <div><dt>Fault indicator</dt><dd>{step.faultIndicator}</dd></div>
-              <div><dt>Fix</dt><dd>{step.fixAction}</dd></div>
+              <div><dt>Healthy output</dt><dd><InlineCode text={step.healthySign} /></dd></div>
+              <div><dt>Fault indicator</dt><dd><InlineCode text={step.faultIndicator} /></dd></div>
+              <div><dt>Fix</dt><dd><InlineCode text={step.fixAction} /></dd></div>
             </dl>
           </li>
         ))}
@@ -103,7 +104,7 @@ const jsonLd = [
         <h2 id="ts-mistakes-heading">Common configuration mistakes</h2>
         <div class="seo-card">
           <ul style="margin:0;padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
-            {pb.commonMistakes.map((m) => <li>{m}</li>)}
+            {pb.commonMistakes.map((m) => <li><InlineCode text={m} /></li>)}
           </ul>
         </div>
       </section>
@@ -118,7 +119,7 @@ const jsonLd = [
               <a class="seo-related-card" href={url(`/commands/${cmd.slug}/`)}>
                 <span class="tag tag-blue">Command guide</span>
                 <strong><code>{cmd.command}</code></strong>
-                <span class="seo-related-meta">{cmd.summary}</span>
+                <span class="seo-related-meta"><InlineCode text={cmd.summary} /></span>
               </a>
             </li>
           ))}
@@ -152,6 +153,7 @@ const jsonLd = [
 </script>
 
 <style>
+  .ts-layer-line .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .ts-layer-line {
     display: flex;
     flex-wrap: wrap;

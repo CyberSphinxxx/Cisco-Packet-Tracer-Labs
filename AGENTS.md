@@ -9,7 +9,7 @@ This repository hosts **NetWaypoint** (`https://netwaypoint.com`, formerly `itne
   - `projects/<slug>/` — Integration capstone project(s).
   - `learning-paths/*.md` — Curated multi-lab sequences.
   - `docs/*.md` — Public reference guides rendered directly onto the website (`/docs/<slug>/`). **Never place internal operational notes under `docs/`.**
-  - `site/src/content/practice/sets/*.json` — Practice Center assessment sets (49 sets / 950 items).
+  - `site/src/content/practice/sets/*.json` — Practice Center assessment sets (67 sets / 1,480 items).
 - **Website (`site/`):** Astro + TypeScript static site generated directly from the canonical roots above. Never copy lab Markdown or `.pkt` binaries into `site/`. See [site/README.md](site/README.md).
 - **Simulator verification evidence (`verification/simulator/`):** Authentic Packet Tracer execution logs (`PTL-XXXX-SIMULATOR-RESULTS.md`), linked via GitHub `blob` URLs and excluded from `site/dist/`.
 - **Maintainer documentation (`maintenance/`):** Internal operational guides ([maintenance/README.md](maintenance/README.md), [deployment](maintenance/deployment.md), [release-checklist](maintenance/release-checklist.md), [adsense](maintenance/adsense.md), [content-review](maintenance/content-review.md)) and AdSense placement inventory ([maintenance/policies/advertising-inventory.json](maintenance/policies/advertising-inventory.json)). Never published into `site/dist/`.

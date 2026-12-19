@@ -48,7 +48,11 @@ Review these modular labs before attempting or grading this capstone:
 
 1. Fix `HQ-Router Tunnel0` destination from `192.0.2.99` to `192.0.2.2`.
 2. Migrate `Store2-Rtr` from mismatched EIGRP AS `200` to matching `router eigrp 100`.
-3. Verify both GRE tunnels show FULL EIGRP neighbors and Store POS endpoints reach `ERP-Server` (`10.50.10.50`).
+3. Verify both GRE tunnels show established EIGRP neighbors and Store POS endpoints reach `ERP-Server` (`10.50.10.50`).
+
+### Independent acceptance exercise
+
+Compare the two stores independently. For each POS terminal trace the path to ERP-Server and match the next hop to its HQ tunnel. A working outer address with no EIGRP peer points to the tunnel or routing process. Check the ERP subnet and the return route to each store after both peers appear.
 
 ---
 

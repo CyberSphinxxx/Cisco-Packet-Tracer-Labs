@@ -47,7 +47,7 @@
     "simulator_evidence": "verification/simulator/PTL-0089-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/70333-wpa2-radius.html"
+    "https://www.cisco.com/c/en/us/support/docs/wireless/4400-series-wireless-lan-controllers/100708-wpa-uwn-config.html"
   ],
   "last_reviewed": "2026-12-18"
 }

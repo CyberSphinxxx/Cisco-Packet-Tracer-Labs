@@ -145,7 +145,7 @@ For detailed test logs, see [verification.md](verification.md).
 - The DHCP Unique Identifier (DUID) identifies the client host uniquely across restarts, while the Identity Association for Non-Temporary Addresses (IA_NA) tracks individual leased addresses.
 
 ## References
-- [Cisco IOS IPv6 Configuration Guide: Implementing DHCP for IPv6](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-server.html)
+- [RFC 8415 — DHCPv6](https://www.rfc-editor.org/rfc/rfc8415)
 - [RFC 8415: Dynamic Host Configuration Protocol for IPv6 (DHCPv6)](https://tools.ietf.org/html/rfc8415)
 - [Cisco CCNA Exam Topics (Topic 4.4: Configure and verify DHCP client and relay)](https://learningnetwork.cisco.com/s/ccna-exam-topics)
 

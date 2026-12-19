@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-domain-5",
   "slug": "ccna-v1-1-domain-5",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v1.1",
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from Cisco IOS Security Configuration Guides and CCNA v1.1 Domain 5 exam topics.",
   "sources": {
     "bp-v1-1": {
@@ -36,7 +36,7 @@
     },
     "ieee8021x": {
       "title": "IEEE 802.1X Port-Based Network Access Control",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1X/7345/"
     },
     "rfc2865": {
       "title": "RFC 2865 Remote Authentication Dial In User Service (RADIUS)",
@@ -233,7 +233,7 @@
         },
         {
           "id": "a",
-          "text": "TCP port 443 is not permitted and hits the deny ip any any statement"
+          "text": "TCP 443 reaches the blanket deny"
         },
         {
           "id": "b",
@@ -365,7 +365,7 @@
         },
         {
           "id": "a",
-          "text": "Change trunk native VLAN to an unused VLAN and keep user ports out of it"
+          "text": "Use an unused native VLAN without access clients"
         },
         {
           "id": "b",
@@ -737,7 +737,7 @@
         },
         {
           "id": "a",
-          "text": "To require independent verification factors so a stolen password alone fails"
+          "text": "Require a second, independent factor"
         },
         {
           "id": "d",
@@ -910,7 +910,7 @@
         },
         {
           "id": "a",
-          "text": "Learns connected MACs dynamically and adds them to running-config"
+          "text": "Add learned MACs to running-config"
         },
         {
           "id": "c",

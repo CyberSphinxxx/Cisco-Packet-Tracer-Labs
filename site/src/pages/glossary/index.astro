@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { GLOSSARY_TERMS } from '../../lib/seo/glossary-data';
@@ -70,10 +71,10 @@ const jsonLd = [
         >
           <dt>
             <span class="tag tag-blue">{item.category}</span>
-            <strong>{item.term}</strong>
+            <strong><InlineCode text={item.term} /></strong>
           </dt>
           <dd>
-            <p>{item.definition}</p>
+            <p><InlineCode text={item.definition} /></p>
             <a href={url(item.linkHref)}>{item.linkLabel} →</a>
           </dd>
         </div>

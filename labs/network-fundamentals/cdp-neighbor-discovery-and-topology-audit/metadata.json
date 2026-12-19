@@ -48,7 +48,7 @@
   },
   "references": [
     "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book.html",
-    "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13783-cdp.html"
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-lldp.html"
   ],
   "last_reviewed": "2026-10-31"
 }

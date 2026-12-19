@@ -44,7 +44,7 @@
     "simulator_evidence": "verification/simulator/PTL-0076-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/15-mt/sec-ike-for-ipsec-vpn-15-mt-book.html"
+    "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios/218432-configure-a-site-to-site-ipsec-ikev1-tun.html"
   ],
   "last_reviewed": "2026-12-18"
 }

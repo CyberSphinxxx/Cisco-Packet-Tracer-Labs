@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-mock-1",
   "slug": "ccna-v1-1-mock-1",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v1.1",
   "difficulty": "intermediate",
   "estimatedMinutes": 120,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored 80-item mock examination aligned with Cisco CCNA 200-301 v1.1 exam topic weights, public IETF RFCs, IEEE standards, and Cisco public IOS configuration references.",
   "sources": {
     "bp-v1-1": {
@@ -44,7 +44,7 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q VLAN Bridging",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "cisco-ios": {
       "title": "Cisco IOS XE Configuration Guides",
@@ -68,7 +68,7 @@
     },
     "ieee8021x": {
       "title": "IEEE 802.1X Port-Based Network Access Control",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1X/7345/"
     },
     "ieee8023": {
       "title": "IEEE 802.3 Ethernet Working Group",
@@ -482,7 +482,7 @@
         },
         {
           "id": "a",
-          "text": "Internet backbones filter RFC 1918 prefixes so enterprises must translate them via NAT or VPN"
+          "text": "Private routes have no global reachability"
         },
         {
           "id": "b",
@@ -626,7 +626,7 @@
         },
         {
           "id": "a",
-          "text": "It sends an ARP Request (or IPv6 Neighbor Solicitation) for the default gateway IP"
+          "text": "Resolve the default gateway’s link-layer address"
         },
         {
           "id": "d",
@@ -700,11 +700,11 @@
       "options": [
         {
           "id": "b",
-          "text": "Drops the frame silently and increments security violations"
+          "text": "Forward only to the uplink"
         },
         {
           "id": "a",
-          "text": "Unknown unicast floods the frame out all active ports in that VLAN except the ingress port"
+          "text": "Flood the VLAN except the ingress port"
         },
         {
           "id": "d",
@@ -770,7 +770,7 @@
       "options": [
         {
           "id": "a",
-          "text": "SW-EDGE floods it only inside VLAN 20 (not onto Fa0/7, which is in VLAN 30)"
+          "text": "Flood VLAN 20 but exclude Fa0/7"
         },
         {
           "id": "b",
@@ -778,7 +778,7 @@
         },
         {
           "id": "c",
-          "text": "SW-EDGE rewrites the VLAN tag from 20 to 30 and delivers it"
+          "text": "Send it to the gateway"
         },
         {
           "id": "d",
@@ -817,11 +817,11 @@
         },
         {
           "id": "a",
-          "text": "Phone voice frames use an 802.1Q tag for VLAN 42 while PC data frames travel untagged in VLAN 12"
+          "text": "Tag voice in VLAN 42 and send data untagged"
         },
         {
           "id": "b",
-          "text": "Both voice and PC frames are untagged in VLAN 42"
+          "text": "Tag both voice and PC frames"
         }
       ],
       "answer": {
@@ -906,7 +906,7 @@
         },
         {
           "id": "a",
-          "text": "SW-A drops the frame on ingress because VLAN 30 is absent from SW-A's trunk allowed list"
+          "text": "SW-A excludes VLAN 30 on the receiving trunk"
         },
         {
           "id": "c",
@@ -981,7 +981,7 @@
       "options": [
         {
           "id": "b",
-          "text": "PAgP; yes, active + passive forms the EtherChannel"
+          "text": "PAgP, both ends must be active"
         },
         {
           "id": "d",
@@ -989,7 +989,7 @@
         },
         {
           "id": "a",
-          "text": "LACP (802.3ad); yes, active + passive forms the EtherChannel"
+          "text": "LACP, active and passive can form a bundle"
         },
         {
           "id": "c",
@@ -1029,7 +1029,7 @@
         },
         {
           "id": "a",
-          "text": "Po1 is a Layer 2 channel that is down, and both physical ports are suspended from bundling"
+          "text": "Layer 2 channel down, both ports suspended"
         },
         {
           "id": "d",
@@ -1037,7 +1037,7 @@
         },
         {
           "id": "b",
-          "text": "Po1 is a Layer 3 routed channel operating in standby hot-swap"
+          "text": "Routed bundle up, members idle"
         }
       ],
       "answer": {
@@ -1147,7 +1147,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It actively negotiates loop-free convergence across point-to-point links in sub-second time"
+          "text": "Negotiate rapid transitions on point-to-point links"
         },
         {
           "id": "b",
@@ -1236,11 +1236,11 @@
         },
         {
           "id": "b",
-          "text": "As an unpowered half-duplex hub port carrying untagged client VLAN traffic directly to the Internet"
+          "text": "Trunk for every client VLAN"
         },
         {
           "id": "a",
-          "text": "As a single-VLAN access port in the AP Management VLAN with PoE+ enabled so the AP forms a CAPWAP tunnel to the WLC"
+          "text": "Powered access port in the management VLAN"
         },
         {
           "id": "c",
@@ -1283,7 +1283,7 @@
         },
         {
           "id": "a",
-          "text": "Distribution system / trunk switch port carrying management and dynamic WLAN VLANs"
+          "text": "A trunk for management and client VLANs"
         }
       ],
       "answer": {
@@ -1310,7 +1310,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Mapping the guest WLAN profile to a dedicated guest VLAN / dynamic interface"
+          "text": "Map the guest WLAN to its own VLAN"
         },
         {
           "id": "d",
@@ -1605,7 +1605,7 @@
         },
         {
           "id": "a",
-          "text": "Only if OSPF stops advertising 10.50.0.0/16 and next-hop 198.51.100.6 remains reachable"
+          "text": "After OSPF withdrawal if 198.51.100.6 remains reachable"
         }
       ],
       "answer": {
@@ -1692,7 +1692,7 @@
         },
         {
           "id": "a",
-          "text": "R3 and R4 form a FULL adjacency even though Process IDs and interface costs differ"
+          "text": "R3 and R4 reach FULL despite different process IDs"
         }
       ],
       "answer": {
@@ -1787,7 +1787,7 @@
         },
         {
           "id": "a",
-          "text": "R-Primary reclaims the Active HSRP gateway role automatically because preempt is enabled and 120 > 100"
+          "text": "R-Primary preempts the current active router"
         },
         {
           "id": "d",
@@ -1795,7 +1795,7 @@
         },
         {
           "id": "b",
-          "text": "R-Backup stays Active permanently until manual reload"
+          "text": "R-Primary waits for a failure"
         }
       ],
       "answer": {
@@ -1861,7 +1861,7 @@
       "options": [
         {
           "id": "c",
-          "text": "Prefer dynamically learned OSPF routes over `/32` static host routes regardless of mask length"
+          "text": "Lowest metric across all routes"
         },
         {
           "id": "b",
@@ -1869,7 +1869,7 @@
         },
         {
           "id": "a",
-          "text": "Match the longest (most specific) subnet prefix first; only identical prefixes compare Administrative Distance and then metric"
+          "text": "Use the longest matching prefix among installed routes"
         },
         {
           "id": "d",
@@ -1994,7 +1994,7 @@
         },
         {
           "id": "a",
-          "text": "It forwards packets whose destination matches no more-specific entry in the routing table"
+          "text": "Forward traffic with no more specific match"
         }
       ],
       "answer": {
@@ -2126,7 +2126,7 @@
       "options": [
         {
           "id": "a",
-          "text": "R-EDGE withdraws the primary default route and installs the AD 50 backup route via Gi0/1"
+          "text": "Install the distance-50 backup default"
         },
         {
           "id": "d",
@@ -2138,7 +2138,7 @@
         },
         {
           "id": "b",
-          "text": "R-EDGE drops all outbound packets because both routes have identical /0 prefixes"
+          "text": "Retain the failed primary route"
         }
       ],
       "answer": {
@@ -2169,7 +2169,7 @@
         },
         {
           "id": "a",
-          "text": "It pre-builds a hardware/fast-path Forwarding Information Base (FIB) and Layer 2 adjacency table"
+          "text": "Precompute a FIB and adjacency table"
         },
         {
           "id": "c",
@@ -2243,7 +2243,7 @@
       "options": [
         {
           "id": "a",
-          "text": "One prefix header listing multiple `via <next-hop>` equal-cost paths"
+          "text": "One prefix with multiple equal-cost next hops"
         },
         {
           "id": "b",
@@ -2502,7 +2502,7 @@
       "options": [
         {
           "id": "a",
-          "text": "SNMPv3 provides cryptographic authentication and AES encryption of management PDUs rather than plaintext community strings"
+          "text": "Authenticated and encrypted management with authPriv"
         },
         {
           "id": "b",
@@ -2824,7 +2824,7 @@
         },
         {
           "id": "a",
-          "text": "The implicit deny at the bottom of LAN_EDGE drops the ICMP Echo Request"
+          "text": "LAN_EDGE drops the echo by implicit deny"
         },
         {
           "id": "c",
@@ -2898,7 +2898,7 @@
       "options": [
         {
           "id": "d",
-          "text": "DAI disables MAC address aging unless DHCP Snooping is active"
+          "text": "Compare with the MAC table alone"
         },
         {
           "id": "c",
@@ -2906,7 +2906,7 @@
         },
         {
           "id": "a",
-          "text": "DAI checks incoming ARP packets against the IP-to-MAC bindings recorded by DHCP Snooping"
+          "text": "Validate ARP against DHCP snooping bindings"
         },
         {
           "id": "b",
@@ -2949,7 +2949,7 @@
         },
         {
           "id": "a",
-          "text": "The port enters err-disabled (default violation mode `shutdown`) and stops forwarding"
+          "text": "Shut down the port into err-disabled state"
         }
       ],
       "answer": {
@@ -2980,7 +2980,7 @@
         },
         {
           "id": "a",
-          "text": "Tunnel mode encrypts the entire original internal IP packet and attaches a new outer public IP header"
+          "text": "Encrypt the original IP packet under a new IP header"
         },
         {
           "id": "b",
@@ -3104,11 +3104,11 @@
         },
         {
           "id": "b",
-          "text": "It eliminates the need for IP addresses across branch routers"
+          "text": "Apply commands in arbitrary order"
         },
         {
           "id": "a",
-          "text": "It enforces idempotent, version-controlled templates that eliminate configuration drift and human typos"
+          "text": "Reapply versioned desired state to correct drift"
         }
       ],
       "answer": {
@@ -3147,7 +3147,7 @@
         },
         {
           "id": "a",
-          "text": "To a centralized software controller managing distributed forwarding nodes"
+          "text": "A logically centralized controller"
         }
       ],
       "answer": {
@@ -3223,7 +3223,7 @@
         },
         {
           "id": "a",
-          "text": "REST uses stateless HTTP/HTTPS verbs and machine-readable JSON payloads without scraping unstructured CLI text"
+          "text": "Stateless resource operations using HTTP methods"
         },
         {
           "id": "c",
@@ -3259,7 +3259,7 @@
         },
         {
           "id": "a",
-          "text": "Terraform focuses on declarative infrastructure provisioning tracked in state files, whereas Ansible excels at agentless procedural/YAML configuration over SSH/APIs"
+          "text": "Provision infrastructure declaratively with tracked state"
         },
         {
           "id": "b",

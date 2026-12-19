@@ -22,8 +22,8 @@ Helpdesk Ticket 103 multi-fault NAT/DNS outage verified live in PT 9.0.1.
 
 | ID | Device / Command | Actual Output / Observation | Expected | Result |
 |---|---|---|---|---|
-| POS-01 | `PC-Branch> ping 198.51.100.53` | ping 198.51.100.53 /  / Pinging 198.51.100.53 with 32 bytes of data: /  / Request timed out. / Request timed out. / Reply from 198.51.100.53: bytes=32 time<1ms TTL=126 | 4/4 replies through PAT | PASS |
-| POS-02 | `PC-Branch> nslookup portal.netwaypoint.com` | nslookup portal.netwaypoint.com /  / Server: [198.51.100.53] / Address:  198.51.100.53 /  / Non-authoritative answer: / Name:   portal.netwaypoint.com / Address:   198.51.100 | Resolves to 198.51.100.53 | PASS |
+| POS-01 | `PC-Branch> ping 198.51.100.53` | Retest on 2026-12-18 · 2/4 → 4/4 replies on successive runs | 4/4 replies through PAT | PASS on repeat |
+| POS-02 | `PC-Branch> nslookup portal.netwaypoint.com` | Retest on 2026-12-18 · `portal.netwaypoint.com` returned `198.51.100.53` after 2 DNS timeouts | Resolves to 198.51.100.53 | PASS |
 | POS-03 | `R1-Branch# show ip nat translations` | Pro  Inside global     Inside local       Outside local      Outside global / icmp 203.0.113.2:1     192.168.40.10:1    198.51.100.53:1    198.51.100.53:1 / icmp 20 | PAT sessions active on 203.0.113.2 | PASS |
 
 ## Negative / Fault Tests and Recovery (`starter.pkt`)
@@ -41,3 +41,87 @@ Helpdesk Ticket 103 multi-fault NAT/DNS outage verified live in PT 9.0.1.
 ## Limits and Unsupported Features
 
 Simulated in Cisco Packet Tracer 9.0.1 over localhost IPC; only CLI outputs, ICMP probes, and device states actually executed in PT are reported.
+
+## POS-01 · Repeated reachability check
+
+The original truncated excerpt did not establish four replies. It is retained here for comparison.
+
+```text
+ping 198.51.100.53 /  / Pinging 198.51.100.53 with 32 bytes of data: /  / Request timed out. / Request timed out. / Reply from 198.51.100.53: bytes=32 time<1ms TTL=126
+```
+
+Cisco Packet Tracer 9.0.1 · 2026-12-18T10:20:20+00:00 · `PC-Branch` · completed activity SHA-256 `3b098c5c8cc910b6a9a4c9f1b25051e41b9086e7b21443a5aab94291e9c7a654`.
+
+The retest used a byte-identical working copy. Simulation time was advanced before testing and between attempts. The pass applies to the final attempt only. The packet summaries do not establish the cause of any earlier loss.
+
+### Attempt 1
+
+```text
+ping 198.51.100.53
+
+Pinging 198.51.100.53 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Reply from 198.51.100.53: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.53: bytes=32 time=10ms TTL=126
+
+Ping statistics for 198.51.100.53:
+    Packets: Sent = 4, Received = 2, Lost = 2 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 10ms, Average = 5ms
+
+C:\>
+```
+
+### Attempt 2
+
+```text
+ping 198.51.100.53
+
+Pinging 198.51.100.53 with 32 bytes of data:
+
+Reply from 198.51.100.53: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.53: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.53: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.53: bytes=32 time<1ms TTL=126
+
+Ping statistics for 198.51.100.53:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+## POS-02 · DNS lookup retest
+
+Packet Tracer 9.0.1 on PC-Branch, started 2026-12-18T10:35:44+00:00. The completed file matched the SHA-256 above.
+
+Previous excerpt for comparison, superseded by the capture below.
+
+```text
+nslookup portal.netwaypoint.com /  / Server: [198.51.100.53] / Address:  198.51.100.53 /  / Non-authoritative answer: / Name:   portal.netwaypoint.com / Address:   198.51.100
+```
+
+Lookup 1
+
+```text
+nslookup portal.netwaypoint.com
+
+Server: [198.51.100.53]
+Address:  198.51.100.53
+DNS request timed out.
+	timeout was 15000 milli seconds.
+DNS request timed out.
+	timeout was 15000 milli seconds.
+
+Server: [198.51.100.53]
+Address:  198.51.100.53
+
+Non-authoritative answer:
+Name:   portal.netwaypoint.com
+Address:   198.51.100.53
+
+C:\>
+```

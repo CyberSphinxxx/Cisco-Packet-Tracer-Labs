@@ -232,7 +232,7 @@ Notice `Po1(SU)` remains in use with `Fa0/2(P)` carrying all traffic without dro
 
 ## References
 - Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Configuring EtherChannels](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swethchl.html) (Accessed 2026-10-26).
-- IEEE, *IEEE Standard for Local and Metropolitan Area Networks--Link Aggregation*: [IEEE 802.1AX-2020](https://standards.ieee.org/ieee/802.1AX/7257/).
+- IEEE, *IEEE Standard for Local and Metropolitan Area Networks--Link Aggregation*: [IEEE 802.1AX-2020](https://standards.ieee.org/ieee/802.1AX/6768/).
 
 ---
 

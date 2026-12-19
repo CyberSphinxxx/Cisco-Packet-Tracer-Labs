@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-mock-2",
   "slug": "ccna-v2-0-mock-2",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v2.0",
   "difficulty": "intermediate",
   "estimatedMinutes": 120,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored second-form 80-item mock exam verified against CCNA 200-301 v2.0 objectives, IETF RFCs, IEEE standards, and Cisco public guides.",
   "sources": {
     "rfc8110": {
@@ -48,7 +48,7 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "cisco-ios": {
       "title": "Cisco IOS XE Configuration Guides",
@@ -67,8 +67,8 @@
       "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"
     },
     "tia568": {
-      "title": "TIA-568 Commercial Building Telecommunications Cabling Standard",
-      "url": "https://tiaonline.org/what-we-do/standards/"
+      "title": "Fiber Optic Association cable jacket color codes",
+      "url": "https://www.thefoa.org/tech/ColCodes.htm"
     },
     "rfc4862": {
       "title": "RFC 4862 IPv6 Stateless Address Autoconfiguration",
@@ -213,11 +213,11 @@
         },
         {
           "id": "a",
-          "text": "To power high-draw smart-building fixtures, thin-client displays, and multi-radio Wi-Fi 6E/7 APs over all four UTP wire pairs"
+          "text": "Power high-draw end devices over Ethernet"
         },
         {
           "id": "b",
-          "text": "To cap access ports at 15.4 W PSE limits over only two twisted pairs for 10BASE-T devices"
+          "text": "Extend the maximum copper span"
         }
       ],
       "answer": {
@@ -239,7 +239,7 @@
       "options": [
         {
           "id": "b",
-          "text": "Carrier-guaranteed private MPLS CoS queues across an isolated single-provider backbone without overlays"
+          "text": "Bond all paths for every packet"
         },
         {
           "id": "c",
@@ -251,7 +251,7 @@
         },
         {
           "id": "a",
-          "text": "Application-aware dynamic path selection across encrypted overlays spanning heterogeneous ISP transports"
+          "text": "Select overlay paths according to application needs"
         }
       ],
       "answer": {
@@ -291,7 +291,7 @@
         },
         {
           "id": "a",
-          "text": "Aqua (or Erika violet for OM4) vs Yellow for single-mode"
+          "text": "Aqua or violet for OM4 and yellow for single-mode"
         }
       ],
       "answer": {
@@ -330,7 +330,7 @@
         },
         {
           "id": "a",
-          "text": "The server is sending jumbo Ethernet frames exceeding the switch port's configured MTU (typically 1518 bytes untagged / 1522 tagged)"
+          "text": "Frames exceed the configured port MTU"
         }
       ],
       "answer": {
@@ -506,11 +506,11 @@
       "options": [
         {
           "id": "b",
-          "text": "Sends an ICMPv6 Router Advertisement to `ff02::2` requesting all routers to rewrite their prefix leases"
+          "text": "Send an echo to the default router"
         },
         {
           "id": "a",
-          "text": "Sends a Neighbor Solicitation from `::` to its own solicited-node multicast address to confirm no peer owns that IPv6 address"
+          "text": "Send a solicitation from :: to the solicited-node group"
         },
         {
           "id": "c",
@@ -654,7 +654,7 @@
         },
         {
           "id": "a",
-          "text": "Only one port (Fa0/9) receives the hardware-switched unicast frame"
+          "text": "Fa0/9 only"
         },
         {
           "id": "d",
@@ -868,11 +868,11 @@
       "options": [
         {
           "id": "b",
-          "text": "VMs share one single guest OS kernel across hypervisors, whereas containers boot a separate hypervisor BIOS for each microservice"
+          "text": "Each instance boots a guest kernel"
         },
         {
           "id": "a",
-          "text": "Containers share the host OS kernel via isolated user-space namespaces for rapid startup, whereas VMs emulate virtual hardware and run full independent guest kernels"
+          "text": "Separate user spaces share a kernel"
         },
         {
           "id": "d",
@@ -1069,11 +1069,11 @@
       "options": [
         {
           "id": "a",
-          "text": "LACP keeps Po1 up/up across the surviving 1 Gbps link with no STP topology reconvergence outage needed"
+          "text": "Po1 can continue over its remaining member"
         },
         {
           "id": "b",
-          "text": "Both ports drop and Po1 enters err-disabled immediately"
+          "text": "Po1 immediately goes down"
         },
         {
           "id": "d",
@@ -1174,7 +1174,7 @@
         },
         {
           "id": "b",
-          "text": "Every single workstation DHCP reboot on a PortFast port"
+          "text": "A new edge PC connects"
         },
         {
           "id": "c",
@@ -1182,7 +1182,7 @@
         },
         {
           "id": "a",
-          "text": "Only a non-edge port transitioning to the Forwarding state (unlike edge/PortFast client plug-ins)"
+          "text": "A non-edge port begins forwarding"
         }
       ],
       "answer": {
@@ -1217,7 +1217,7 @@
         },
         {
           "id": "a",
-          "text": "When a non-designated port (Alternate, Backup, or Root port) stops receiving BPDUs (e.g., broken fiber RX strand), Loop Guard puts it into `loop-inconsistent` (blocked) instead of letting it become Designated Forwarding and create a loop"
+          "text": "Expected BPDUs stop arriving on a protected port"
         },
         {
           "id": "c",
@@ -1291,11 +1291,11 @@
         },
         {
           "id": "a",
-          "text": "Multigigabit Ethernet (IEEE 802.3bz 2.5G/5GBASE-T) paired with IEEE 802.3bt (PoE++/UPOE)"
+          "text": "Multigigabit Ethernet with high-power PoE"
         },
         {
           "id": "c",
-          "text": "Half-duplex 1000BASE-T access ports configured with `spanning-tree bpdufilter enable`"
+          "text": "A 100 Mb/s port with legacy PoE"
         },
         {
           "id": "d",
@@ -1341,7 +1341,7 @@
         },
         {
           "id": "a",
-          "text": "Locally switched corporate clients keep working onto branch VLANs, while centrally switched guest traffic pauses until CAPWAP recovers"
+          "text": "Corporate forwarding survives locally, central guest traffic stops"
         },
         {
           "id": "d",
@@ -1374,7 +1374,7 @@
         },
         {
           "id": "a",
-          "text": "Encrypts each client's wireless traffic silently over Diffie-Hellman key exchange without requiring a shared password"
+          "text": "Per-client encryption without authenticating the network"
         },
         {
           "id": "d",
@@ -1405,11 +1405,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Set the exact same `switchport trunk native vlan` ID on both ends of GigabitEthernet0/1"
+          "text": "Match the native VLAN on both ends"
         },
         {
           "id": "b",
-          "text": "Enable PortFast on the inter-switch trunk link"
+          "text": "Disable CDP on the trunk"
         },
         {
           "id": "d",
@@ -1448,11 +1448,11 @@
         },
         {
           "id": "d",
-          "text": "Router subinterfaces operate only at 10 Mbps"
+          "text": "The router learns the VLAN by DTP"
         },
         {
           "id": "a",
-          "text": "The switch access port sends untagged frames, whereas `Gi0/0.10` (`encapsulation dot1Q 10`) expects 802.1Q VLAN-10 tagged frames"
+          "text": "The router expects a tag but receives none"
         },
         {
           "id": "c",
@@ -1596,7 +1596,7 @@
       "options": [
         {
           "id": "a",
-          "text": "To isolate CAPWAP control-plane & controller management traffic away from untrusted client broadcast domains and ACLs"
+          "text": "Separate management and client traffic"
         },
         {
           "id": "b",
@@ -1714,7 +1714,7 @@
       "options": [
         {
           "id": "a",
-          "text": "End-host NICs do not bridge Layer 2 loops, so skipping Listening and Learning waits avoids DHCP/PXE boot timeouts"
+          "text": "Reduce host startup delay on true edge links"
         },
         {
           "id": "b",
@@ -1726,7 +1726,7 @@
         },
         {
           "id": "d",
-          "text": "PortFast promotes the access interface into an STP Root Port without waiting for Root Bridge election"
+          "text": "Disable spanning tree for the VLAN"
         }
       ],
       "answer": {
@@ -1837,11 +1837,11 @@
         },
         {
           "id": "a",
-          "text": "To verify active IGP process IDs, Router IDs, advertised network ranges, passive interfaces, and Administrative Distance values in one summary"
+          "text": "Inspect active protocols and advertised networks"
         },
         {
           "id": "b",
-          "text": "To inspect individual CEF hardware adjacency next-hop MAC rewrite entries"
+          "text": "Inspect the ARP cache"
         },
         {
           "id": "d",
@@ -1880,11 +1880,11 @@
         },
         {
           "id": "c",
-          "text": "Because OSPF suppresses host routes below /24"
+          "text": "Static routes always beat OSPF"
         },
         {
           "id": "a",
-          "text": "/32 is a longer (more specific) prefix match than /24 in routing table forwarding lookups"
+          "text": "A /32 matches more bits than a /24"
         }
       ],
       "answer": {
@@ -1941,7 +1941,7 @@
         },
         {
           "id": "a",
-          "text": "A dedicated Loopback or explicit `router-id` remains stable even if physical interfaces bounce, preventing unnecessary OSPF process resets and LSA churn"
+          "text": "Keep the router ID independent of physical links"
         },
         {
           "id": "b",
@@ -1949,7 +1949,7 @@
         },
         {
           "id": "c",
-          "text": "Explicit `router-id` automatically drops Administrative Distance to 10"
+          "text": "Increase the interface bandwidth"
         }
       ],
       "answer": {
@@ -1984,7 +1984,7 @@
         },
         {
           "id": "a",
-          "text": "Subnet mask mismatch (/24 vs /29) inside received OSPF Hello packets causes peers to drop Hellos on broadcast multi-access links"
+          "text": "Incompatible masks in the broadcast network hellos"
         },
         {
           "id": "d",
@@ -2098,7 +2098,7 @@
       "options": [
         {
           "id": "a",
-          "text": "R1 needs PC2's Layer 2 Ethernet MAC address to build the outgoing Ethernet frame toward PC2"
+          "text": "Resolve the destination MAC for the local Ethernet hop"
         },
         {
           "id": "d",
@@ -2138,7 +2138,7 @@
       "options": [
         {
           "id": "b",
-          "text": "R1 immediately returns `ICMP Network Unreachable` before forwarding the request onto `192.0.2.2`"
+          "text": "R1 never forwards the request"
         },
         {
           "id": "d",
@@ -2146,7 +2146,7 @@
         },
         {
           "id": "a",
-          "text": "Forward packets arrive at the destination (verified via capture/counters), yet ICMP Echo Replies or TCP SYN-ACKs drop at the remote router"
+          "text": "The forward path works but the return path fails"
         },
         {
           "id": "c",
@@ -2216,11 +2216,11 @@
       "options": [
         {
           "id": "a",
-          "text": "VRRP is an open multi-vendor IETF standard whose Master defaults to preemption enabled and uses virtual MAC 0000.5e00.01xx"
+          "text": "Standards-based with preemption enabled by default"
         },
         {
           "id": "b",
-          "text": "VRRP is Cisco-proprietary and disables preemption forever"
+          "text": "Cisco proprietary with no preemption"
         },
         {
           "id": "d",
@@ -2294,7 +2294,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Point-to-point OSPF links only have two endpoints, so no Type-2 Network LSA or DR/BDR election is necessary"
+          "text": "No shared segment needs a designated router"
         },
         {
           "id": "d",
@@ -2306,7 +2306,7 @@
         },
         {
           "id": "c",
-          "text": "It disables IPv4 routing on the neighbor router"
+          "text": "The router ID is omitted"
         }
       ],
       "answer": {
@@ -2337,7 +2337,7 @@
         },
         {
           "id": "a",
-          "text": "Drops the packet and transmits an ICMP Destination Unreachable (Network Unreachable) back to the sender"
+          "text": "Drop it and normally report ICMP unreachability"
         },
         {
           "id": "d",
@@ -2390,7 +2390,7 @@
       "sourceIds": [
         "cisco-ios"
       ],
-      "prompt": "Why does an internal corporate DNS server mapped statically (`ip nat inside source static 10.5.0.50 203.0.113.50`) still fail to answer external queries when `Gi0/1` (`ip nat outside`) lacks an ISP return route back to `203.0.113.50`?",
+      "prompt": "Why can a correctly configured static NAT mapping fail to receive inbound connections when the provider has no route to its global address?",
       "options": [
         {
           "id": "b",
@@ -2402,11 +2402,11 @@
         },
         {
           "id": "c",
-          "text": "Static NAT forbids private 10.0.0.0/8 Inside Local addresses"
+          "text": "The ISP must learn the private LAN"
         },
         {
           "id": "a",
-          "text": "External clients cannot deliver packets to 203.0.113.50 unless the ISP routes that Inside Global IP to the company's WAN router"
+          "text": "Packets never reach the mapping without an ISP route"
         }
       ],
       "answer": {
@@ -2428,11 +2428,11 @@
       "options": [
         {
           "id": "a",
-          "text": "SCP and SFTP tunnel file transfers inside an encrypted, authenticated SSHv2 TCP/22 session, whereas TFTP sends unauthenticated UDP/69 datagrams in cleartext"
+          "text": "Both use SSH to protect file transfers"
         },
         {
           "id": "d",
-          "text": "TFTP requires mutual TACACS+ certificate chains before transferring any read-only configuration file"
+          "text": "Both use TCP port 21"
         },
         {
           "id": "b",
@@ -2531,7 +2531,7 @@
       "options": [
         {
           "id": "a",
-          "text": "IPv6 RA Guard (`ipv6 nd raguard` host policy on access ports)"
+          "text": "RA Guard on host-facing ports"
         },
         {
           "id": "b",
@@ -2539,7 +2539,7 @@
         },
         {
           "id": "d",
-          "text": "802.1Q native VLAN pruning on Layer 3 interfaces"
+          "text": "DHCPv6 relay"
         },
         {
           "id": "c",
@@ -2654,7 +2654,7 @@
       "options": [
         {
           "id": "b",
-          "text": "DAI blocks all static IPv4 subnets ending in `.25`"
+          "text": "Static addresses use proxy ARP"
         },
         {
           "id": "c",
@@ -2662,7 +2662,7 @@
         },
         {
           "id": "a",
-          "text": "Static hosts never trigger DHCPv4 DORA, so DHCP Snooping holds zero binding entry for them—requiring a static `arp access-list` (`ip arp inspection filter`) or port trust"
+          "text": "Static hosts lack DHCP snooping bindings"
         },
         {
           "id": "d",
@@ -2745,7 +2745,7 @@
         },
         {
           "id": "a",
-          "text": "Locks out new VTY login attempts for 180 seconds if 4 consecutive failures occur within 60 seconds"
+          "text": "Enter quiet mode for 180 seconds after the failure threshold"
         }
       ],
       "answer": {
@@ -2780,7 +2780,7 @@
         },
         {
           "id": "a",
-          "text": "The trailing `local` method list entry falls back to local IOS username/secret accounts when TACACS+ fails to respond (`UNREACHABLE`)"
+          "text": "Use local credentials if the remote method is unavailable"
         },
         {
           "id": "b",
@@ -2851,7 +2851,7 @@
         },
         {
           "id": "a",
-          "text": "The switch puts the access port into err-disabled state and sends an SNMP trap/syslog notification"
+          "text": "The port enters the err-disabled state"
         },
         {
           "id": "b",
@@ -2859,7 +2859,7 @@
         },
         {
           "id": "c",
-          "text": "The switch pauses only IPv6 Router Solicitations while allowing unlimited broadcast storms"
+          "text": "Drop all unicast"
         }
       ],
       "answer": {
@@ -2896,11 +2896,11 @@
         },
         {
           "id": "a",
-          "text": "One ACL per protocol, per direction, per interface (e.g., one IPv4 inbound + one IPv4 outbound)"
+          "text": "One ACL per protocol per direction on that interface"
         },
         {
           "id": "d",
-          "text": "Four Standard ACLs plus four Extended ACLs outbound per port"
+          "text": "One per physical interface"
         },
         {
           "id": "b",
@@ -2974,7 +2974,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Inspects the destination TCP/UDP port number mapped in the NAT translation table to find each internal host's Inside Local IP and original port"
+          "text": "Match protocol and destination port to a translation"
         },
         {
           "id": "d",
@@ -2986,7 +2986,7 @@
         },
         {
           "id": "c",
-          "text": "Broadcasts every incoming web packet to all hosts inside `ip nat inside`"
+          "text": "Forward to the default inside host"
         }
       ],
       "answer": {
@@ -3017,7 +3017,7 @@
         },
         {
           "id": "b",
-          "text": "Triggers passive SNMP alerts strictly after hard static interface thresholds have already breached 100%"
+          "text": "Alert only after link failure"
         },
         {
           "id": "c",
@@ -3025,7 +3025,7 @@
         },
         {
           "id": "a",
-          "text": "Identifies rising WAN utilization or AP channel saturation trends days or weeks before threshold exhaustion causes outages"
+          "text": "Detect capacity trends before saturation"
         }
       ],
       "answer": {
@@ -3052,7 +3052,7 @@
       "options": [
         {
           "id": "b",
-          "text": "Paste `show tech-support` including Type-7 passwords and RSA blocks verbatim into public consumer prompts"
+          "text": "Keep all raw identifiers"
         },
         {
           "id": "c",
@@ -3060,7 +3060,7 @@
         },
         {
           "id": "a",
-          "text": "Sanitize/redact secrets, SNMP communities, private keys, topology IPs, and PII according to corporate data classification policy"
+          "text": "Redact sensitive data before submitting it"
         },
         {
           "id": "d",
@@ -3092,7 +3092,7 @@
       "options": [
         {
           "id": "c",
-          "text": "Streaming telemetry disables interface statistics during high CPU"
+          "text": "Poll each device from the collector"
         },
         {
           "id": "d",
@@ -3104,7 +3104,7 @@
         },
         {
           "id": "a",
-          "text": "Devices push high-frequency, structured YANG counters continuously via streaming subscriptions rather than forcing NMS pollers to scrape MIB tables slowly"
+          "text": "Push subscribed measurements at regular intervals"
         }
       ],
       "answer": {
@@ -3132,7 +3132,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Obtains an IP via DHCP plus controller coordinates via DHCP Option 43, DNS (`pnpserver`), or Cisco cloud redirect before pulling its golden config"
+          "text": "Discover the controller after obtaining an IP address"
         },
         {
           "id": "c",
@@ -3249,11 +3249,11 @@
         },
         {
           "id": "d",
-          "text": "Peer approval -> skip staging lab and schema lint checks -> apply non-idempotent raw CLI scripts without rollback"
+          "text": "Deploy first and review on failure"
         },
         {
           "id": "a",
-          "text": "Git commit/PR -> automated syntax/schema lint & digital-twin lab test -> peer approval -> idempotent API/Ansible push -> post-check verification"
+          "text": "Propose, validate, review, then deploy"
         },
         {
           "id": "b",
@@ -3284,11 +3284,11 @@
       "options": [
         {
           "id": "d",
-          "text": "Read-only access guarantees that every proposed command matches the target platform's IOS XE release syntax"
+          "text": "A valid parser guarantees safe operation"
         },
         {
           "id": "a",
-          "text": "LLMs can hallucinate plausible-looking CLI syntax, deprecated flags, or subtly wrong wildcard masks if unverified"
+          "text": "Generated commands can be plausible but invalid"
         },
         {
           "id": "c",

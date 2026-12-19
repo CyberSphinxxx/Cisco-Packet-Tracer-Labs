@@ -228,7 +228,7 @@ Notice the packet traveled up to R1 on VLAN 10 and was forwarded back down the s
 ---
 
 ## References
-- Cisco Systems, *Configuring InterVLAN Routing and ISL/802.1Q Trunking on a Catalyst 2900XL/3500XL/2950 Switch Using an External Router*: [Cisco Inter-VLAN Guide](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-interVLANrouting.html) (Accessed 2026-10-26).
+- Cisco Systems, *Configuring InterVLAN Routing and ISL/802.1Q Trunking on a Catalyst 2900XL/3500XL/2950 Switch Using an External Router*: [Cisco inter-VLAN routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html) (Accessed 2026-10-26).
 - Cisco Systems, *Cisco 4000 Series ISR Software Configuration Guide*: [Subinterface Configuration](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/software/configuration/guide/isr4400swcfg.html) (Accessed 2026-10-26).
 
 ---

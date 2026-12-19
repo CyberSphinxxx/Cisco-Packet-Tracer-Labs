@@ -49,3 +49,7 @@
 - **Starter PKT Reload:** Reopening `starter.pkt` from a fresh workspace confirms `Branch-SW1` trunk blocks VLAN 20, `Staff-PC1` receives no DHCP lease, `HQ-R1` has invalid return route `10.1.12.6`, and `Branch-R2` ACL drops ICMP to `10.0.1.100`.
 - **Completed PKT Reload:** Reopening `completed.pkt` from a fresh workspace confirms dynamic DHCP address assignment on `Staff-PC1`, 0% packet loss across all intra-VLAN, inter-VLAN, and WAN paths to `HQ-Server`, and active bidirectional routing.
 - **Reload Status:** **ALL PASS (100% Reliability)**.
+
+## Artifact reconciliation · 18 December 2026
+
+The published reference file was restored from c980698. Its 120,594 bytes and SHA-256 match the completed entry above. The 121,356-byte version introduced in eb92399 has a different digest and is outside the scope of this report. The starter, device configs and test evidence were unchanged. This is a file identity check against the original run.

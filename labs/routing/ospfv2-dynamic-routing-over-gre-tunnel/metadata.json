@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0075-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/25885-recursive-routing.html"
+    "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/22327-gre-flap.html"
   ],
   "last_reviewed": "2026-12-18"
 }

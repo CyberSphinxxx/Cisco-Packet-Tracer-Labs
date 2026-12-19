@@ -7,7 +7,7 @@
  *  1. every lab folder, the capstone, each learning path and doc has a page;
  *  2. every internal href/src in every HTML page resolves to a built file,
  *     and every #fragment exists as an id in the target page;
- *  3. every lab page links its starter and completed .pkt, and those files
+ *  3. every lab and project page links its starter and completed .pkt, and those files
  *     are byte-identical to the canonical source (and to the baseline hashes
  *     when site/tests/fixtures/baseline-checksums.json is present);
  *  4. the output contains nothing private or unexpected (agent state,
@@ -61,8 +61,11 @@ for (const category of dirs(path.join(repoRoot, 'labs'))) {
     expected.push(`labs/${category}/${slug}/index.html`);
   }
 }
-for (const p of dirs(path.join(repoRoot, 'projects'))) {
-  if (fs.existsSync(path.join(repoRoot, 'projects', p, 'README.md'))) expected.push(`projects/${p}/index.html`);
+const projects = dirs(path.join(repoRoot, 'projects')).filter(
+  slug => fs.existsSync(path.join(repoRoot, 'projects', slug, 'README.md')),
+);
+for (const p of projects) {
+  expected.push(`projects/${p}/index.html`);
 }
 expected.push('projects/index.html', 'rss.xml');
 for (const f of fs.readdirSync(path.join(repoRoot, 'learning-paths')).filter((f) => f.endsWith('.md'))) {
@@ -143,6 +146,29 @@ const targetFile = (urlPath) => {
   return p;
 };
 
+const github = (process.env.PTL_REPO_URL ?? 'https://github.com/CyberSphinxxx/Cisco-Packet-Tracer-Labs').replace(/\/+$/, '');
+const ref = process.env.PTL_SOURCE_REF ?? process.env.CF_PAGES_COMMIT_SHA ?? process.env.GITHUB_SHA ?? 'main';
+const sourceFiles = new Set();
+
+// A successful HTML build can still point readers to missing evidence on a different revision.
+function verifySource(raw, page) {
+  const key = decodeURIComponent(raw.split(/[?#]/)[0].slice(github.length + 1));
+  if (sourceFiles.has(key)) return;
+  sourceFiles.add(key);
+  const [kind] = key.split('/');
+  const prefix = kind + '/' + ref + '/';
+  if (!key.startsWith(prefix)) {
+    fail(page + ': unexpected GitHub revision in ' + raw + ' (expected ' + ref + ')');
+    return;
+  }
+  const name = key.slice(prefix.length);
+  const target = path.resolve(repoRoot, name);
+  if (!target.startsWith(repoRoot + path.sep) || !fs.existsSync(target) ||
+      (kind === 'blob' && !fs.statSync(target).isFile())) {
+    fail(page + ': GitHub source is missing from this checkout: ' + name);
+  }
+}
+
 let linkCount = 0;
 let fragmentCount = 0;
 for (const file of htmlFiles) {
@@ -150,6 +176,7 @@ for (const file of htmlFiles) {
   const page = rel(file);
   for (const m of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
     const raw = m[2].replace(/&#x26;|&amp;/g, '&');
+    if (raw.startsWith(github + '/blob/') || raw.startsWith(github + '/tree/')) verifySource(raw, page);
     if (/^(https?:|mailto:|data:image\/svg\+xml)/.test(raw)) continue;
     if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
       fail(`${page}: disallowed URL scheme in ${m[1]}="${raw}"`);
@@ -185,14 +212,21 @@ for (const file of htmlFiles) {
 const baselinePath = path.join(siteRoot, 'tests/fixtures/baseline-checksums.json');
 const baseline = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath, 'utf8')).files : {};
 let downloadCount = 0;
-for (const { category, slug, meta } of labs) {
-  const page = inDist(`labs/${category}/${slug}/index.html`);
+const activities = [
+  ...labs.map(({ category, slug, meta }) => ({ folder: `labs/${category}/${slug}`, assets: meta.assets })),
+  ...projects.map(slug => ({
+    folder: `projects/${slug}`,
+    assets: { starter: 'assets/starter.pkt', completed: 'assets/completed.pkt', topology: 'assets/topology.png' },
+  })),
+];
+for (const { folder, assets } of activities) {
+  const page = inDist(`${folder}/index.html`);
   if (!fs.existsSync(page)) continue;
   const html = fs.readFileSync(page, 'utf8');
   for (const role of ['starter', 'completed', 'topology']) {
-    const asset = meta.assets?.[role];
+    const asset = assets?.[role];
     if (!asset) continue;
-    const repoRel = `labs/${category}/${slug}/${asset}`;
+    const repoRel = `${folder}/${asset}`;
     const url = `${base}${repoRel}`;
     if (role !== 'topology' && !html.includes(`href="${url}"`)) fail(`${rel(page)}: no link to ${role} ${url}`);
     const built = inDist(repoRel);
@@ -249,6 +283,7 @@ const summary = {
   files: files.length,
   expectedCanonicalPages: expected.length,
   internalLinksChecked: linkCount,
+  sourcePathsChecked: sourceFiles.size,
   fragmentsChecked: fragmentCount,
   downloadsVerified: downloadCount,
   baselineEntries: Object.keys(baseline).length,

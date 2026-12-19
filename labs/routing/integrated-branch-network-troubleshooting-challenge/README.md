@@ -195,7 +195,7 @@ Execute the following verification commands to confirm all faults have been reso
 - Point-to-point `/30` transit links have only two usable host IP addresses; static route next-hops must strictly reference the peer's assigned interface address.
 
 ## References
-- Cisco Systems, *IP Addressing: DHCP Configuration Guide, Cisco IOS XE Release 16*: [Cisco DHCP Relay Agent Guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book/dhcp-relay-agent.html).
+- Cisco Systems, *IP Addressing: DHCP Configuration Guide, Cisco IOS XE Release 16*: [Cisco DHCP troubleshooting](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/27470-100.html).
 - Cisco Systems, *Security Configuration Guide: Access Control Lists, Cisco IOS XE Release 16*: [Cisco IOS ACL Configuration Guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book.html).
 - Cisco Systems, *Layer 2 Configuration Guide, Catalyst 2960 Series Switches*: [Catalyst 2960 Trunking Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swvlan.html).
 

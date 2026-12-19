@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-static-routing",
   "slug": "topic-static-routing",
@@ -134,7 +134,7 @@
         },
         {
           "id": "a",
-          "text": "The router ARPs for every destination IP and fails unless Proxy ARP is enabled on upstream peers"
+          "text": "Per-destination ARP depends on proxy ARP"
         },
         {
           "id": "c",
@@ -209,7 +209,7 @@
         },
         {
           "id": "a",
-          "text": "fe80::/10 addresses are interface-scoped and ambiguous without specifying the outgoing interface"
+          "text": "Link-local next hops need an interface"
         }
       ],
       "answer": {
@@ -360,7 +360,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Both routes are installed and CEF load-balances flows across both next hops"
+          "text": "Install both and balance flows with CEF"
         },
         {
           "id": "b",
@@ -400,7 +400,7 @@
         },
         {
           "id": "a",
-          "text": "Next-hop 172.16.1.2 must be reachable via an up/up interface or valid route"
+          "text": "The router must resolve 172.16.1.2"
         },
         {
           "id": "c",
@@ -424,7 +424,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It silently drops packets for unallocated subnets within the summary to prevent default-route loops"
+          "text": "Discard traffic to gaps in the aggregate"
         },
         {
           "id": "d",
@@ -464,7 +464,7 @@
         },
         {
           "id": "a",
-          "text": "Source/destination IPs stay constant; Layer 2 MAC addresses are rewritten and IP TTL decrements at each hop"
+          "text": "MACs change and TTL falls, IPs stay fixed"
         },
         {
           "id": "d",

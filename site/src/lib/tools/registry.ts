@@ -351,7 +351,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Outputs are educational IOS templates—always verify interface direction and management access before applying.',
     ],
     sources: [
-      { label: 'Cisco IOS Security Configuration Guide — IP Access Lists', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IP access lists', href: 'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-access-list-ov-0.html' },
     ],
     icon: 'acl',
     implemented: true,
@@ -371,7 +371,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Review switchport trunk allowed vlan behavior carefully because omitting add overwrites existing allowed VLANs.',
     ],
     sources: [
-      { label: 'Cisco Catalyst Switch VLAN Configuration Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco Catalyst VLAN configuration', href: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swvlan.pdf' },
     ],
     icon: 'vlan',
     implemented: true,
@@ -411,7 +411,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Supports optional administrative distance (1–255) for floating backup routes.',
     ],
     sources: [
-      { label: 'Cisco IOS IP Routing — Static Routing Configuration', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco administrative distance and route selection', href: 'https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html' },
     ],
     icon: 'route',
     implemented: true,
@@ -451,7 +451,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Switches compare the lowest effective priority first, then the lowest numeric MAC address to break ties.',
     ],
     sources: [
-      { label: 'IEEE 802.1D / Cisco Catalyst Spanning Tree Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco spanning tree protection', href: 'https://www.cisco.com/en/US/docs/switches/metro/me3600x_3800x/trash/swstpopt.html' },
     ],
     icon: 'stp',
     implemented: true,
@@ -471,7 +471,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Provides a matching switch trunk snippet and verification commands separately.',
     ],
     sources: [
-      { label: 'Cisco IOS Inter-VLAN Routing (Router-on-a-Stick)', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco inter-VLAN routing', href: 'https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html' },
     ],
     icon: 'roas',
     implemented: true,
@@ -549,7 +549,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'This is a theoretical wire-rate estimate, not a live network speed test or TCP window simulation.',
     ],
     sources: [
-      { label: 'IEC 80000-13 Binary Prefixes & SI Decimal Units', href: 'https://www.iec.ch/' },
+      { label: 'NIST guide to binary and decimal prefixes', href: 'https://physics.nist.gov/cuu/Units/binary.html' },
     ],
     icon: 'bandwidth',
     implemented: true,
@@ -650,7 +650,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     ],
     sources: [
       { label: 'RFC 4632 — CIDR Addressing', href: 'https://www.rfc-editor.org/info/rfc4632/' },
-      { label: 'OWASP CSV Injection Prevention', href: 'https://owasp.org/www-community/attacks/CSV_Injection' },
+      { label: 'OWASP CSV Injection Prevention', href: 'https://community.owasp.org/attacks/CSV_Injection' },
     ],
     icon: 'planner',
     implemented: true,
@@ -709,7 +709,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Flags any rule completely shadowed by an earlier broader rule in the ACL.',
     ],
     sources: [
-      { label: 'Cisco IOS Security Configuration Guide — IP Access Lists', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IP access lists', href: 'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-access-list-ov-0.html' },
     ],
     icon: 'acl',
     implemented: true,
@@ -920,7 +920,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Applies Port Security and BPDU Guard to active access ports while shutting down unused switchports in a parking VLAN.',
     ],
     sources: [
-      { label: 'Cisco Catalyst Switch Security Hardening Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco Catalyst Secure Shell configuration', href: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/b_consolidated_152ex_2960-X_cg_chapter_0100110.pdf' },
     ],
     icon: 'password',
     implemented: true,
@@ -996,7 +996,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Accepts canonical IOS syntax and explains why missing keywords (like trunk allowed vlan add) cause outages.',
     ],
     sources: [
-      { label: 'Cisco IOS Configuration Guides', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IOS command line basics', href: 'https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf' },
     ],
     icon: 'practice',
     implemented: true,
@@ -1034,7 +1034,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
       'Flags high-frequency lab outages alongside copyable Cisco IOS remediation snippets.',
     ],
     sources: [
-      { label: 'Cisco IOS Troubleshooting Overview', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+      { label: 'Cisco IOS command line basics', href: 'https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf' },
     ],
     icon: 'acl',
     implemented: true,

@@ -1,9 +1,10 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RelatedResources from '../../components/RelatedResources.astro';
-import { IOS_COMMAND_GUIDES, type CommandOutputLine, type IosCommandGuide } from '../../lib/seo/commands-data';
+import { IOS_COMMAND_GUIDES, segmentLine, type IosCommandGuide } from '../../lib/seo/commands-data';
 import { relatedForTopic } from '../../lib/seo/graph';
 import { getRepository } from '../../lib/content/repository';
 import { seoPolicy } from '../../lib/seo';
@@ -29,26 +30,6 @@ const relatedItems = [
 
 const allFields = cmd.sampleOutput.flatMap((line) => line.fields ?? []);
 const firstField = allFields[0];
-
-type Segment = { text: string; fieldId?: string; label?: string };
-function segmentLine(line: CommandOutputLine): Segment[] {
-  const fields = line.fields ?? [];
-  if (fields.length === 0) return [{ text: line.text }];
-  const sorted = [...fields]
-    .map((f) => ({ field: f, idx: line.text.indexOf(f.token) }))
-    .filter((x) => x.idx !== -1)
-    .sort((a, b) => a.idx - b.idx);
-  const segs: Segment[] = [];
-  let cursor = 0;
-  for (const { field, idx } of sorted) {
-    if (idx < cursor) continue;
-    if (idx > cursor) segs.push({ text: line.text.slice(cursor, idx) });
-    segs.push({ text: field.token, fieldId: field.id, label: field.label });
-    cursor = idx + field.token.length;
-  }
-  if (cursor < line.text.length) segs.push({ text: line.text.slice(cursor) });
-  return segs;
-}
 
 const policy = seoPolicy(process.env, Astro.site);
 const jsonLd = [
@@ -80,7 +61,7 @@ const jsonLd = [
         ]}
       />
       <h1><code>{cmd.command}</code></h1>
-      <p class="intro">{cmd.summary}</p>
+      <p class="intro"><InlineCode text={cmd.summary} /></p>
       <p class="cmd-meta-line">
         <span class="tag tag-blue">{cmd.category}</span>
         <span>CLI mode: <code>{cmd.mode}</code></span>
@@ -103,8 +84,8 @@ const jsonLd = [
 
     <section class="seo-section" aria-labelledby="output-heading">
       <h2 id="output-heading">Interactive sample output</h2>
-      <p class="cmd-hint js-only">Select any highlighted field inside the terminal block below to inspect what it indicates.</p>
-      <div class="cmd-terminal" role="region" aria-label="Annotated Cisco IOS CLI output">
+      <p class="cmd-hint js-only">Select a highlighted value to see what it means. Scroll the output sideways for more columns or read the field list below.</p>
+      <div class="cmd-terminal" role="region" tabindex="0" aria-label="Annotated Cisco IOS CLI output">
         <pre><code>{cmd.sampleOutput.map((line) => (
           <span class="cmd-line">{segmentLine(line).map((seg) =>
             seg.fieldId ? (
@@ -113,6 +94,7 @@ const jsonLd = [
                 class={`cli-token ${seg.fieldId === firstField?.id ? 'is-active' : ''}`}
                 data-field-id={seg.fieldId}
                 aria-pressed={seg.fieldId === firstField?.id ? 'true' : 'false'}
+                aria-label={`${seg.text} — ${seg.label}`}
                 title={seg.label}
               >{seg.text}</button>
             ) : (
@@ -148,26 +130,15 @@ const jsonLd = [
 
     <section class="seo-section" aria-labelledby="faults-heading">
       <h2 id="faults-heading">Common fault clues &amp; fixes</h2>
-      <div class="seo-table-wrap">
-        <table class="seo-table">
-          <thead>
-            <tr>
-              <th>Observed symptom</th>
-              <th>Diagnostic clue in output</th>
-              <th>Recommended fix</th>
-            </tr>
-          </thead>
-          <tbody>
-            {cmd.faultPatterns.map((fp) => (
-              <tr>
-                <td>{fp.symptom}</td>
-                <td>{fp.clue}</td>
-                <td>{fp.fix}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {cmd.faultPatterns.map((fp) => (
+        <article class="cmd-fault">
+          <h3><InlineCode text={fp.symptom} /></h3>
+          <dl>
+            <div><dt>Diagnostic clue</dt><dd><InlineCode text={fp.clue} /></dd></div>
+            <div><dt>Recommended fix</dt><dd><InlineCode text={fp.fix} /></dd></div>
+          </dl>
+        </article>
+      ))}
     </section>
 
     {relatedLabsList.length > 0 && (
@@ -196,6 +167,29 @@ const jsonLd = [
 </script>
 
 <style>
+  .cmd-fault {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    margin-block: var(--sp-3);
+    overflow-wrap: anywhere;
+  }
+  .cmd-fault h3 {
+    padding: var(--sp-3) var(--sp-4);
+    margin: 0;
+    font-size: 1rem;
+    background: var(--tag-green-bg);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+  .cmd-fault dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--sp-4);
+    margin: 0;
+    padding: var(--sp-4);
+  }
+  .cmd-fault dt { font-weight: 650; }
+  .cmd-fault dd { margin: var(--sp-1) 0 0; color: var(--ink-2); }
   .cmd-meta-line {
     display: flex;
     flex-wrap: wrap;
@@ -236,22 +230,30 @@ const jsonLd = [
     margin: 0;
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    line-height: 1.65;
+    line-height: 2.3;
+  }
+  .cmd-field-item, .cmd-callout, .cmd-syntax-list li {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .cli-token {
     font: inherit;
     color: #7ee787;
     background: rgba(126, 231, 135, 0.14);
-    border: 1px solid rgba(126, 231, 135, 0.4);
+    /* Offset padding so highlights never shift a later column. */
+    border: 0;
     border-radius: 4px;
-    padding: 0 0.3em;
+    box-shadow: inset 0 0 0 1px currentColor;
+    min-height: 1.75rem;
+    padding-inline: max(0px, calc((1.5rem - 1ch) / 2));
+    margin-inline: min(0px, calc((1ch - 1.5rem) / 2));
     cursor: pointer;
   }
   .cli-token.is-active,
   .cli-token:hover {
     background: #1f6feb;
     color: #ffffff;
-    border-color: #58a6ff;
+    box-shadow: inset 0 0 0 1px #58a6ff;
   }
   .cmd-callout {
     margin-top: var(--sp-3);

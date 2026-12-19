@@ -150,6 +150,6 @@ What is the distinction between network throughput and network goodput?
 
 ## 7. Official References
 
-- TIA/EIA-568: [Commercial Building Telecommunications Cabling Standard](https://global.ihs.com/)
-- Cisco Systems: [Ethernet Cable Pinouts and Specifications Guide](https://www.cisco.com/c/en/us/support/docs/interfaces-modules/network-modules/12211-14.html)
+- [FOA guide to UTP cable termination and wiring](https://www.thefoa.org/tech/ref/premises/term.html)
+- Cisco Systems: [Cisco physical network infrastructure](https://www.cisco.com/c/en/us/td/docs/sanity/suman/CPwE-Physical-Infrastructure_Feb2023.pdf)
 - IEEE 802.3: [Physical Layer Specifications for 1000BASE-T and 10GBASE-T](https://standards.ieee.org/)

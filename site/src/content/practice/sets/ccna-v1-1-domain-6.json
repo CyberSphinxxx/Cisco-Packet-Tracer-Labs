@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-domain-6",
   "slug": "ccna-v1-1-domain-6",
@@ -111,7 +111,7 @@
         },
         {
           "id": "a",
-          "text": "Provides physical IP connectivity between fabric switches for overlay tunnels"
+          "text": "Supply IP reachability for tunnel endpoints"
         }
       ],
       "answer": {
@@ -264,7 +264,7 @@
         },
         {
           "id": "a",
-          "text": "Strict JSON requires double-quoted strings/keys and no trailing commas"
+          "text": "Use double quotes and omit trailing commas"
         },
         {
           "id": "b",
@@ -389,7 +389,7 @@
         },
         {
           "id": "a",
-          "text": "Running the same automation repeatedly leaves the target in the same desired state without duplicate changes"
+          "text": "Repeated runs leave the desired state unchanged"
         }
       ],
       "answer": {
@@ -455,7 +455,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Centralized intent-based policy, automation templates, and assurance across devices"
+          "text": "Central policy, templates and assurance"
         },
         {
           "id": "d",
@@ -541,7 +541,7 @@
         },
         {
           "id": "a",
-          "text": "Drafting change proposals or summaries that engineers validate before production application"
+          "text": "Draft a change proposal for engineer review"
         },
         {
           "id": "d",
@@ -654,7 +654,7 @@
         },
         {
           "id": "a",
-          "text": "Reduces configuration drift and human typos by enforcing repeatable templates"
+          "text": "Reduce drift through repeatable templates"
         },
         {
           "id": "d",
@@ -851,7 +851,7 @@
         },
         {
           "id": "a",
-          "text": "Continuously models seasonal telemetry baselines to flag emerging anomalies and forecast capacity bottlenecks before outages occur"
+          "text": "Learn seasonal patterns to forecast capacity problems"
         },
         {
           "id": "b",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "ccst-networking-domain-1",
   "slug": "ccst-networking-domain-1",
@@ -11,24 +11,60 @@
   "blueprint": null,
   "difficulty": "beginner",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
   "sources": {
-    "cisco-ccst": {
-      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
-      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
-    },
     "rfc1122": {
-      "title": "RFC 1122 Requirements for Internet Hosts",
-      "url": "https://www.rfc-editor.org/info/rfc1122"
+      "title": "RFC 1122",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122"
     },
-    "rfc1918": {
-      "title": "RFC 1918 Address Allocation for Private Internets",
-      "url": "https://www.rfc-editor.org/info/rfc1918"
+    "campus": {
+      "title": "Cisco campus LAN and WLAN design",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
     },
-    "rfc4291": {
-      "title": "RFC 4291 IP Version 6 Addressing Architecture",
-      "url": "https://www.rfc-editor.org/info/rfc4291"
+    "rfc768": {
+      "title": "RFC 768",
+      "url": "https://www.rfc-editor.org/rfc/rfc768"
+    },
+    "cloud": {
+      "title": "NIST definition of cloud computing",
+      "url": "https://doi.org/10.6028/NIST.SP.800-145"
+    },
+    "rfc9293": {
+      "title": "RFC 9293",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    "ports": {
+      "title": "IANA service names and port numbers",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    "ether": {
+      "title": "IEEE Ethernet standards",
+      "url": "https://www.ieee802.org/3/"
+    },
+    "rfc5136": {
+      "title": "RFC 5136",
+      "url": "https://www.rfc-editor.org/rfc/rfc5136"
+    },
+    "duplex": {
+      "title": "Cisco Ethernet link troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/17053-46.html"
+    },
+    "rfc1878": {
+      "title": "RFC 1878",
+      "url": "https://www.rfc-editor.org/rfc/rfc1878"
+    },
+    "backupplan": {
+      "title": "NIST contingency planning guide",
+      "url": "https://doi.org/10.6028/NIST.SP.800-34r1"
+    },
+    "rfc1034": {
+      "title": "RFC 1034",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034"
+    },
+    "rfc3393": {
+      "title": "RFC 3393",
+      "url": "https://www.rfc-editor.org/rfc/rfc3393"
     }
   },
   "relatedLabIds": [
@@ -49,7 +85,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1122"
       ],
       "explanation": "Layer 2 switches learn source MAC addresses and forward Ethernet frames within a broadcast domain.",
       "options": [
@@ -58,16 +94,16 @@
           "text": "Layer 1 Physical"
         },
         {
+          "id": "d",
+          "text": "Layer 4 Transport"
+        },
+        {
           "id": "b",
           "text": "Layer 2 Data Link"
         },
         {
           "id": "c",
           "text": "Layer 3 Network"
-        },
-        {
-          "id": "d",
-          "text": "Layer 4 Transport"
         }
       ],
       "answer": {
@@ -84,13 +120,17 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "campus"
       ],
-      "explanation": "Connecting every endpoint directly to a central switch hub is a physical star topology.",
+      "explanation": "Each workstation has a separate physical link to the same switch. A full mesh would require direct links between the workstations themselves.",
       "options": [
         {
           "id": "a",
           "text": "Full mesh"
+        },
+        {
+          "id": "d",
+          "text": "Dual bus"
         },
         {
           "id": "b",
@@ -99,10 +139,6 @@
         {
           "id": "c",
           "text": "Star"
-        },
-        {
-          "id": "d",
-          "text": "Dual bus"
         }
       ],
       "answer": {
@@ -116,25 +152,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc768"
       ],
       "explanation": "UDP is connectionless and avoids retransmission delay, fitting real-time voice and video.",
       "options": [
-        {
-          "id": "a",
-          "text": "Guarantees ordered delivery via three-way handshakes"
-        },
-        {
-          "id": "b",
-          "text": "Forwards datagrams with low overhead and no connection state"
-        },
         {
           "id": "c",
           "text": "Pauses voice transmission whenever one datagram is lost"
         },
         {
+          "id": "a",
+          "text": "A negotiated transport session"
+        },
+        {
           "id": "d",
           "text": "Assigns sequence numbers to retransmit every silent gap"
+        },
+        {
+          "id": "b",
+          "text": "Send independent datagrams without connection setup"
         }
       ],
       "answer": {
@@ -148,7 +184,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "cloud"
       ],
       "explanation": "Public cloud resources sit across WAN links outside local enterprise LANs.",
       "options": [
@@ -157,16 +193,16 @@
           "text": "Campus PAN"
         },
         {
+          "id": "d",
+          "text": "Loopback Management Plane"
+        },
+        {
           "id": "b",
           "text": "SOHO Personal Area"
         },
         {
           "id": "c",
           "text": "Public Cloud WAN"
-        },
-        {
-          "id": "d",
-          "text": "Loopback Management Plane"
         }
       ],
       "answer": {
@@ -180,25 +216,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc9293"
       ],
       "explanation": "TCP/UDP Transport header encapsulation forms a segment (or datagram), later placed in a Network packet.",
       "options": [
         {
-          "id": "a",
-          "text": "Bit stream"
+          "id": "c",
+          "text": "Frame"
         },
         {
           "id": "b",
           "text": "Segment"
         },
         {
-          "id": "c",
-          "text": "Frame"
-        },
-        {
           "id": "d",
           "text": "Packet"
+        },
+        {
+          "id": "a",
+          "text": "Bit stream"
         }
       ],
       "answer": {
@@ -212,7 +248,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1122"
       ],
       "explanation": "Data encapsulates from Segment (L4) -> Packet (L3) -> Frame (L2) -> Bits (L1).",
       "options": [
@@ -249,7 +285,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ports"
       ],
       "explanation": "SSH uses TCP 22, DNS queries default to UDP 53, HTTPS runs over TCP 443, and DHCP servers listen on UDP 67.",
       "left": [
@@ -316,7 +352,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ether"
       ],
       "explanation": "1 Gbps (Gigabit per second) represents 10^9 bits per second.",
       "options": [
@@ -348,25 +384,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc5136"
       ],
       "explanation": "50 MB equals 400 Megabits; 400 Mb / 100 Mbps = 4 seconds.",
       "options": [
-        {
-          "id": "a",
-          "text": "0.5 seconds"
-        },
         {
           "id": "b",
           "text": "4 seconds"
         },
         {
-          "id": "c",
-          "text": "40 seconds"
+          "id": "a",
+          "text": "0.5 seconds"
         },
         {
           "id": "d",
           "text": "50 seconds"
+        },
+        {
+          "id": "c",
+          "text": "40 seconds"
         }
       ],
       "answer": {
@@ -383,9 +419,10 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc9293",
+        "rfc768"
       ],
-      "explanation": "TCP establishes stateful sessions using SYN handshakes and recovers dropped segments cleanly.",
+      "explanation": "TCP establishes stateful sessions using SYN handshakes and recovers dropped segments.",
       "selectCount": 2,
       "options": [
         {
@@ -419,7 +456,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "campus"
       ],
       "explanation": "Personal Area Networks (PANs), such as Bluetooth links, connect personal peripherals within short reach.",
       "options": [
@@ -451,21 +488,21 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ether"
       ],
       "explanation": "The 4-byte FCS runs CRC verification so damaged Ethernet frames are silently dropped.",
       "options": [
         {
+          "id": "c",
+          "text": "To increment packet Hop Limit counters"
+        },
+        {
           "id": "a",
-          "text": "To store the destination IPv4 gateway"
+          "text": "Correct errors in a received frame"
         },
         {
           "id": "b",
-          "text": "To allow the receiving NIC to detect transmission bit corruption"
-        },
-        {
-          "id": "c",
-          "text": "To increment packet Hop Limit counters"
+          "text": "Detect frame corruption by comparing checksum values"
         },
         {
           "id": "d",
@@ -483,25 +520,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ports"
       ],
       "explanation": "IANA coordinates top-level protocol numbers, ports, and global IP address allocations.",
       "options": [
         {
-          "id": "a",
-          "text": "IEEE"
-        },
-        {
           "id": "b",
           "text": "IANA"
+        },
+        {
+          "id": "d",
+          "text": "ISO"
         },
         {
           "id": "c",
           "text": "TIA/EIA"
         },
         {
-          "id": "d",
-          "text": "ISO"
+          "id": "a",
+          "text": "IEEE"
         }
       ],
       "answer": {
@@ -515,13 +552,13 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "duplex"
       ],
       "explanation": "Shared half-duplex collision domains suffer repeated contention and CSMA/CD backoffs under load.",
       "options": [
         {
           "id": "a",
-          "text": "Collisions increase and effective throughput drops sharply"
+          "text": "More collisions, less throughput"
         },
         {
           "id": "b",
@@ -533,7 +570,7 @@
         },
         {
           "id": "d",
-          "text": "Frames bypass CSMA/CD completely"
+          "text": "Fewer collisions as offered load rises"
         }
       ],
       "answer": {
@@ -547,7 +584,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "ports"
       ],
       "explanation": "Telnet listens on TCP port 23 (superseded by encrypted SSH on TCP 22).",
       "answer": {
@@ -561,13 +598,13 @@
     {
       "id": "ccst1-16",
       "type": "input",
-      "prompt": "What is the decimal value of the binary octet `11000000` found at the start of `192.168.x.x` addresses?",
+      "prompt": "Convert the binary octet 11000000 to decimal.",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1878"
       ],
-      "explanation": "Bit weights 128 + 64 = 192.",
+      "explanation": "Only the two highest bits are set. Their place values are 128 and 64, giving 192.",
       "answer": {
         "format": "integer",
         "value": "192"
@@ -583,25 +620,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "backupplan"
       ],
       "explanation": "Dedicated file servers centralize authentication, storage backups, and permission control.",
       "options": [
         {
-          "id": "a",
-          "text": "Dedicated servers accept centralized backup schedules and user access ACLs"
-        },
-        {
-          "id": "b",
-          "text": "Client-server apps require zero IP addressing"
+          "id": "d",
+          "text": "Dedicated servers broadcast every file continuously to all hosts"
         },
         {
           "id": "c",
-          "text": "Peer-to-peer always runs faster than local gigabit NAS appliances"
+          "text": "Each client manages its own user list"
         },
         {
-          "id": "d",
-          "text": "Dedicated servers broadcast every file continuously to all hosts"
+          "id": "b",
+          "text": "Independent accounts on every workstation"
+        },
+        {
+          "id": "a",
+          "text": "Central administration of backups and permissions"
         }
       ],
       "answer": {
@@ -615,7 +652,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1122"
       ],
       "explanation": "MAC belongs to L2, TTL/Hop Limit to L3, Window Size/SYN to L4, and physical line coding to L1.",
       "left": [
@@ -682,21 +719,21 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1034"
       ],
       "explanation": "DNS resolves hostnames into IP addresses so IP packets can address the target server.",
       "options": [
         {
-          "id": "a",
-          "text": "Browsers need the remote servers IP address resolved from its hostname"
+          "id": "c",
+          "text": "Discover the router MAC across the internet"
         },
         {
           "id": "b",
           "text": "DNS encrypts every HTTPS web form automatically"
         },
         {
-          "id": "c",
-          "text": "HTTPS only runs on top of UDP port 53"
+          "id": "a",
+          "text": "Resolve the server name to an IP"
         },
         {
           "id": "d",
@@ -714,21 +751,21 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc3393"
       ],
       "explanation": "Jitter is variation in packet inter-arrival latency; excessive jitter degrades voice quality.",
       "options": [
         {
-          "id": "a",
-          "text": "Throughput"
+          "id": "c",
+          "text": "MTU"
         },
         {
           "id": "b",
           "text": "Jitter"
         },
         {
-          "id": "c",
-          "text": "MTU"
+          "id": "a",
+          "text": "Throughput"
         },
         {
           "id": "d",

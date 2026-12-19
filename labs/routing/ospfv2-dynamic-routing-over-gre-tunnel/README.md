@@ -10,7 +10,8 @@ Form an OSPFv2 Area 0 adjacency across a point-to-point GRE `Tunnel0` overlay wh
 - Diagnose missing OSPF adjacency over GRE caused by an omitted `network 10.255.1.0 0.0.0.3 area 0` statement
 
 ## Prerequisites
-- Completion of PTL-0074 (GRE Point-to-Point Tunnel Over WAN).
+
+- [PTL-0074 · GRE Point-to-Point Tunnel Over WAN](../../wireless-wan/gre-point-to-point-tunnel-over-wan/README.md)
 
 ## Topology
 ![OSPFv2 Dynamic Routing Over GRE Tunnel Topology](assets/topology.png)
@@ -37,28 +38,42 @@ Only `10.11.0.0/24`, `10.22.0.0/24`, and `10.255.1.0/30` are advertised into OSP
 | **PC-SiteB** | `Fa0` | `10.22.0.10` | `255.255.255.0` | Site B Host |
 
 ## Lab Tasks
+
+**Find the missing layer.** Test the remote WAN endpoint, remote tunnel address and remote LAN in that order. Record the first failure. A functioning tunnel can carry a direct probe even when there is no routing adjacency inside it.
+
 1. Examine `R2-SiteB# show ip ospf neighbor` and `show running-config` in `starter.pkt` (`1.1.1.1` missing because `10.255.1.0/30` is absent from OSPF).
 2. Add `network 10.255.1.0 0.0.0.3 area 0` under `R2-SiteB router ospf 1`.
 3. Confirm `O 10.22.0.0/24 via 10.255.1.2, Tunnel0` installs cleanly and `PC-SiteA` pings `10.22.0.10`.
 
 ## Configuration Walkthrough
+
+The /30 wildcard selects the tunnel interface for OSPF participation. Compare the local address on each end with the selected range. Keep reachability to both outer endpoints independent of routes exchanged through the overlay.
+
 ```ios
 R2-SiteB(config)# router ospf 1
 R2-SiteB(config-router)# network 10.255.1.0 0.0.0.3 area 0
 ```
 
+Test the tunnel addresses before adding the OSPF network statement. The wildcard selects the tunnel interface for area 0. It does not by itself originate the remote site's workstation subnet. That subnet must enter OSPF at its own end.
+
 ## Verification
+
+**Targets for your run**
+
 - `R1-SiteA# show ip ospf neighbor` lists `2.2.2.2` `FULL/ -` on `Tunnel0`.
 - `R1-SiteA# show ip route ospf` shows `O 10.22.0.0/24` via `Tunnel0`.
 
+Find the tunnel peer and trace the learned LAN route to its next hop. If the inner peer responds but no neighbor forms, compare the area and passive state on the two tunnel interfaces. Keep the outer transport route independent.
+
 ## Troubleshooting
-- If the WAN underlay subnet were advertised into OSPF over the tunnel, OSPF's lower cost or longest match could point the tunnel destination back through `Tunnel0` itself.
+
+If both tunnel addresses communicate but no neighbor appears, compare area, passive state and interface selection. If the neighbor forms and the tunnel starts flapping, look up the outer destination again. Its next hop must remain on the physical path.
 
 ## Key Takeaways
 - Keep underlay reachability (static or separate VRF/IGP) strictly decoupled from overlay dynamic routing.
 
 ## References
-- https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/25885-recursive-routing.html
+- https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/22327-gre-flap.html
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

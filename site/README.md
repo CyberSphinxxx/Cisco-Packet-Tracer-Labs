@@ -12,7 +12,7 @@ Every curriculum page is generated at build time from the canonical repository r
 | `projects/<slug>/README.md` (+ `verification.md`, `configs/`, `assets/`) | `/projects/<slug>/` (+ `/verification/`) |
 | `learning-paths/<slug>.md` | `/learning-paths/<slug>/` |
 | `docs/<slug>.md` | `/docs/<slug>/` |
-| `src/lib/tools/registry.ts` + tool modules (`src/lib/tools/*.ts`) | `/tools/` & `/tools/<slug>/` (`T01`–`T30`) |
+| `src/lib/tools/registry.ts` + tool modules (`src/lib/tools/*.ts`) | `/tools/` & `/tools/<slug>/` (`T01`–`T51`) |
 | `src/content/practice/sets/*.json` + `src/lib/practice/` | `/practice/` (+ `/ccna/`, `/courses/`, `/topics/`, `/skills/`, `/troubleshooting/`, `/sets/<slug>/`, `/session/`, `/results/`, `/progress/`, `catalog.json`, `data/<slug>.json`, `sw.js`) |
 | `src/lib/network-explorer.ts` + `src/lib/network-conversations.ts` | `/network-explorer/` |
 | `src/lib/seo/topics-data.ts` & `src/lib/seo/references-data.ts` | `/topics/<slug>/` (12 hubs) & `/references/<slug>/` (12 cheat sheets) |
@@ -93,16 +93,16 @@ python tools/scan_public_release_hygiene.py --root .
 ### Content Graph & Instant Search
 
 - [`src/lib/content/repository.ts`](src/lib/content/repository.ts) discovers labs, projects, learning paths, and docs read-only, validates `metadata.json` with Zod (`schema.ts`), resolves relative links and fragments (`resolver.ts`), and determines curated learning order from the order learning paths appear in the root [`README.md`](../README.md).
-- [`src/pages/search-index.json.ts`](src/pages/search-index.json.ts) compiles a unified client search index across labs, capstone project, learning paths, guides, Network Explorer, all 30 tools, all 49 Practice Center sets, 12 topic hubs, and 12 printable cheat sheets, paired with full-text Pagefind search at `/search/`.
+- [`src/pages/search-index.json.ts`](src/pages/search-index.json.ts) compiles a unified client search index across labs, 10 capstone projects, learning paths, guides, Network Explorer, 51 tools, 67 Practice Center sets, 24 topic hubs and 24 printable cheat sheets, paired with full-text Pagefind search at `/search/`.
 
-### Interactive Networking Tools Suite (`T01`–`T30`)
+### Interactive Networking Tools Suite (`T01`–`T51`)
 
-- Defined in [`src/lib/tools/registry.ts`](src/lib/tools/registry.ts) across 6 categories: **IPv4 & subnetting** (10), **IPv6** (4), **Cisco configuration** (7), **Utilities** (5), **Practice** (3), and **Planning** (1).
+- Defined in [`src/lib/tools/registry.ts`](src/lib/tools/registry.ts) across 6 categories: **IPv4 & subnetting** (12), **IPv6** (4), **Cisco configuration** (17), **Utilities** (10), **Practice** (7), and **Planning** (1).
 - All calculations run locally in the browser: `BigInt` 128-bit IPv6 arithmetic and 256-bit base conversion, RFC 5952 compression, RFC 3021 `/31` handling, `crypto.getRandomValues()` unbiased CSPRNG password generation (never persisted), and OWASP CSV-injection-safe export / schema-checked JSON import in the IP Addressing Planner.
 
 ### Networking Practice Center (`/practice/`)
 
-- **49 assessment sets / 950 original items** stored as self-contained JSON files under `src/content/practice/sets/` across 5 tracks: `ccna` (15 sets / 540 items), `course` (6 sets / 150 items), `topic` (12 sets / 180 items), `skills` (8 sets / 40 items), and `troubleshooting` (8 sets / 40 items).
+- **67 assessment sets / 1,480 original items** in `src/content/practice/sets/` cover seven tracks. The catalog includes CCNA (17 sets, 700 items), course (6, 150), topic (14, 210), skills (9, 45), troubleshooting (9, 45), CCST (6, 150) and Network+ (6, 180).
 - Client-side grading (`src/lib/practice/grade.ts`), attempt history, review queues, bookmarks, and preferences persist locally using `localStorage` (`ptl-practice:prefs:v1`, `ptl-practice:offline-sets:v1`) and `IndexedDB` (`ptl-practice` v1), with portable JSON backup export/import (including legacy `itnetworking` backup migration support).
 - [`src/pages/practice/sw.js.ts`](src/pages/practice/sw.js.ts) serves a scoped offline Service Worker restricted strictly to `/practice/` and required static assets (`ptl-practice-offline-v1`).
 

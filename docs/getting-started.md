@@ -21,7 +21,19 @@ Before beginning:
 ---
 
 ## 3. How to Use a Lab
-Each lab in this repository follows a standard, predictable format designed for active learning:
+For your first session, open [Cisco IOS navigation](../labs/network-fundamentals/ios-navigation-and-initial-config/README.md). Check the Packet Tracer version on the lab page. Install a compatible version before opening the files.
+
+### Start with the supplied network
+
+Download **starter.pkt** and open it in Packet Tracer. Use **File → Save As** to create a working copy named after the lab ID. Some networks have faults on purpose. Before editing, write down what fails and what still works.
+
+For example, in the first lab, select the switch and open **CLI**. Record the prompt. Type `enable` and check how the prompt changes. If a configuration command fails, compare your prompt with the prompt in the guide. Enter only the command after the prompt.
+
+After each change, repeat the same check from the same device. Save the working copy. Open **completed.pkt** separately when you want to compare results. Check an interface, route or test outcome before comparing entire configurations. An equivalent configuration can use different descriptions or command order.
+
+### Build the network yourself
+
+If you want cabling practice, start with a blank workspace and use the diagram and addressing table. Keep the supplied starter for fault investigations because building from scratch can omit the fault you need to find.
 
 1. **Read the Learning Objectives:** Understand what concept you are demonstrating.
 2. **Examine the Topology and Addressing Table:** Review the devices, interfaces, and subnets before opening the simulator.

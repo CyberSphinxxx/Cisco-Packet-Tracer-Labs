@@ -11,7 +11,7 @@ Wireshark separates two completely different filter engines—confusing their sy
 | Filter Type | When Applied | Syntax Style | Common Examples |
 |---|---|---|---|
 | **Capture Filter** | **Before** writing packets to disk (reduces capture volume) | Berkeley Packet Filter (**BPF**, same as `tcpdump`) | `host 192.168.10.25`, `tcp port 443`, `udp port 53`, `not port 22` |
-| **Display Filter** | **After** capture inside the GUI (non-destructive view) | Wireshark dot-expression syntax (`==`, `&&`, `\|\|`, `!`) | `ip.addr == 192.168.10.25`, `tcp.port == 443 && tls`, `icmp || arp`, `dns.flags.rcode != 0` |
+| **Display Filter** | **After** capture inside the GUI (non-destructive view) | Wireshark dot-expression syntax (`==`, `&&`, `\|\|`, `!`) | `ip.addr == 192.168.10.25`, `tcp.port == 443 && tls`, `icmp \|\| arp`, `dns.flags.rcode != 0` |
 
 **Never use `=` in a Display Filter!** Use **`==`** (`ip.src == 10.0.1.5`) or `!=` (`!(arp || stp)`).
 

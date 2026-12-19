@@ -719,6 +719,64 @@ a.chip:hover {
   border-bottom: 0;
 }
 
+.prose .project-field { display: none; }
+
+@media (max-width: 40rem) {
+  .prose .table-scroll:has([data-project-rows]) {
+    /* Contain the outgoing full-width table during a landscape resize. */
+    max-height: none;
+    overflow: auto;
+    background: none;
+    padding: 0;
+    border: 0;
+  }
+  .prose .table-scroll table[data-project-rows] {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    position: relative;
+  }
+  .prose [data-project-rows] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .prose [data-project-rows] tbody {
+    display: grid;
+    gap: var(--sp-3);
+  }
+  .prose [data-project-rows] tbody tr {
+    min-width: 0;
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-code);
+    overflow: hidden;
+  }
+  .prose [data-project-rows] tbody td {
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--sp-3);
+    border: 0;
+    padding: .48rem .875rem;
+    overflow-wrap: anywhere;
+  }
+  .prose [data-project-rows] tbody td:first-child {
+    display: block;
+    padding-block: .7rem;
+    background: var(--tag-green-bg);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .prose [data-project-rows] tbody td + td + td { border-top: 1px solid var(--line-subtle); }
+  .prose .project-field { display: inline; font-weight: 600; font-size: .8125rem; color: var(--ink-2); }
+  .prose .project-value { min-width: 0; }
+}
+
 /* figures (topology diagrams) */
 .prose .md-figure {
   margin-inline: 0;
@@ -772,6 +830,23 @@ a.chip:hover {
   .prose pre {
     border: 1px solid CanvasText;
   }
+}
+
+.ticket-help {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  padding: 0 1rem;
+  margin-block: 1rem;
+}
+.ticket-help > summary {
+  cursor: pointer;
+  padding-block: 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.ticket-help[open] > summary { border-bottom: 1px solid var(--line); }
+@media print {
+  .ticket-help::details-content { content-visibility: visible; }
 }
 
 /* ---- Study UX: local lab progress, verification checklist & print polish ------- */
@@ -900,4 +975,17 @@ a.chip:hover {
     white-space: pre-wrap;
     border-color: #cbd5e1;
   }
+}
+
+/* Keep small-screen form text legible when a touch keyboard opens. */
+@media (max-width: 48rem) {
+  body :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+    font-size: max(1rem, 16px);
+  }
+}
+
+.inline-term {
+  font-family: var(--font-mono);
+  font-size: .92em;
+  overflow-wrap: anywhere;
 }

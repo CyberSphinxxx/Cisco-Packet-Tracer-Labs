@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../InlineCode.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../AdSlot.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
@@ -65,7 +66,7 @@ const toolJsonLd = [
         </p>
         <h1 data-pagefind-ignore>{tool.name}</h1>
         <span data-pagefind-meta={`title:${tool.name}`} aria-hidden="true"></span>
-        <p class="tool-lead" data-pagefind-weight="0.1">{tool.shortDescription}</p>
+        <p class="tool-lead" data-pagefind-weight="0.1"><InlineCode text={tool.shortDescription} /></p>
       </div>
       <div class="tool-head-actions" data-pagefind-ignore>
         <a class="btn" href={url('/tools/')}>All tools</a>
@@ -93,9 +94,9 @@ const toolJsonLd = [
         {seo && (
           <section class="tool-explain" aria-labelledby="when-to-use-title">
             <h2 id="when-to-use-title">When to use &amp; steps</h2>
-            <p class="tool-edu-prose">{seo.whenToUse}</p>
+            <p class="tool-edu-prose"><InlineCode text={seo.whenToUse} /></p>
             <ol class="tool-steps-list">
-              {seo.howToSteps.map((step) => <li>{step}</li>)}
+              {seo.howToSteps.map((step) => <li><InlineCode text={step} /></li>)}
             </ol>
           </section>
         )}
@@ -103,7 +104,7 @@ const toolJsonLd = [
         {seo && (
           <section class="tool-worked-card" aria-labelledby="worked-example-title">
             <h2 id="worked-example-title">Worked example</h2>
-            <p class="tool-edu-prose"><strong>Scenario:</strong> {seo.workedExample.scenario}</p>
+            <p class="tool-edu-prose"><strong>Scenario:</strong> <InlineCode text={seo.workedExample.scenario} /></p>
             <dl class="tool-worked-dl">
               {seo.workedExample.inputs.map((inp) => (
                 <div>
@@ -113,7 +114,7 @@ const toolJsonLd = [
               ))}
             </dl>
             <ol class="tool-steps-list">
-              {seo.workedExample.steps.map((s) => <li>{s}</li>)}
+              {seo.workedExample.steps.map((s) => <li><InlineCode text={s} /></li>)}
             </ol>
             <dl class="tool-worked-dl tool-worked-out">
               {seo.workedExample.expectedOutputs.map((out) => (
@@ -139,7 +140,7 @@ const toolJsonLd = [
                 <tbody>
                   {seo.referenceTable.rows.map((row) => (
                     <tr>
-                      {row.map((cell, ci) => <td class={ci === 0 ? 'mono' : undefined}>{cell}</td>)}
+                      {row.map((cell, ci) => <td class={ci === 0 ? 'mono' : undefined}><InlineCode text={cell} /></td>)}
                     </tr>
                   ))}
                 </tbody>
@@ -151,8 +152,8 @@ const toolJsonLd = [
         <section class="tool-explain" aria-labelledby="how-it-works-title">
           <h2 id="how-it-works-title">How it works &amp; edge cases</h2>
           <ul class="tool-explain-list">
-            {tool.howItWorks.map((point) => <li>{point}</li>)}
-            {seo?.assumptionsAndEdgeCases.map((note) => <li>{note}</li>)}
+            {tool.howItWorks.map((point) => <li><InlineCode text={point} /></li>)}
+            {seo?.assumptionsAndEdgeCases.map((note) => <li><InlineCode text={note} /></li>)}
           </ul>
           {tool.sources.length > 0 && (
             <div class="tool-sources">
@@ -174,8 +175,8 @@ const toolJsonLd = [
             <div class="tool-faq-list">
               {seo.faqs.map((faq) => (
                 <details class="tool-faq-item">
-                  <summary>{faq.q}</summary>
-                  <p>{faq.a}</p>
+                  <summary><InlineCode text={faq.q} /></summary>
+                  <p><InlineCode text={faq.a} /></p>
                 </details>
               ))}
             </div>

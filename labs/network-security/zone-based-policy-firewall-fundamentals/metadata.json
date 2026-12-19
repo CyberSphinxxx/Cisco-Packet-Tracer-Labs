@@ -43,7 +43,7 @@
     "simulator_evidence": "verification/simulator/PTL-0087-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/15-mt/sec-data-zbf-15-mt-book.html"
+    "https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/98628-zone-design-guide.html"
   ],
   "last_reviewed": "2026-12-18"
 }

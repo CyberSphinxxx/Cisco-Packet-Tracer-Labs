@@ -313,9 +313,9 @@ Notice that TTL is `127` (decremented once by `DLS-1` hardware routing engine), 
 - **Trunk Allowed-List Pruning**: Explicitly pruning allowed VLANs enhances campus security and reduces broadcast radiation, but requires disciplined change management to avoid accidental service outages.
 
 ## References
-- [Cisco Catalyst 3560 Software Configuration Guide: Configuring Inter-VLAN Routing](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/software/release/12-2_55_se/configuration/guide/3560_scg/swintvlan.html)
-- [Cisco Technical Support: How to Configure Inter-VLAN Routing on Catalyst 3560/3750 Series Switches](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html)
-- [Cisco Validated Design: Campus Network for High Availability Design Guide](https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/camp30BR/campus30SWDG.html)
+- [Cisco inter-VLAN routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html)
+- [Cisco inter-VLAN routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html)
+- [Cisco campus LAN and WLAN design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
 
 ## Files and Validation Status
 - `assets/starter.pkt`: Initial topology with disabled IP routing on DLS-1, misassigned access port on ALS-1, and pruned VLAN 30 on ALS-2 trunk.

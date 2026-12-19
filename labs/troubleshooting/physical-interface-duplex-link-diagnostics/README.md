@@ -10,7 +10,8 @@ Diagnose Layer 1/Layer 2 interface faults including speed/duplex downgrades (`Ha
 - Re-enable administratively shutdown interfaces and standardize FastEthernet ports to 100Mb/s Full-duplex
 
 ## Prerequisites
-- Completion of PTL-0008 (Cisco IOS Navigation).
+
+- [PTL-0008 · Cisco IOS Navigation and Initial Device Configuration](../../network-fundamentals/ios-navigation-and-initial-config/README.md)
 
 ## Topology
 ![Physical Interface, Duplex and Link Diagnostics Topology](assets/topology.png)
@@ -30,12 +31,18 @@ Diagnose Layer 1/Layer 2 interface faults including speed/duplex downgrades (`Ha
 | **PC-B** | `Fa0` | `172.16.20.10` | `255.255.255.0` | `172.16.20.1` |
 
 ## Lab Tasks
+
+**Separate two independent faults.** Read the first line of each interface report and record the administrative state separately from speed and duplex. A configured shutdown and a negotiated link problem need different repairs. Decide which observation would prevent every packet from crossing the router.
+
 1. Inspect `SW-Access# show interfaces FastEthernet0/1` and observe `Half-duplex, 10Mb/s`.
 2. Inspect `R1# show ip interface brief` and identify `GigabitEthernet0/1` in `administratively down` state.
 3. Remediate both ports (`speed 100`, `duplex full` on `SW-Access Fa0/1`; `no shutdown` on `R1 Gi0/1`).
 4. Verify `Full-duplex, 100Mb/s`, `up/up`, and `PC-A -> 172.16.20.10` reachability.
 
 ## Configuration Walkthrough
+
+Match speed and duplex to the peer in this activity. Bringing the routed port up restores a path, but a successful ping alone cannot certify the Ethernet settings.
+
 ```ios
 SW-Access(config)# interface FastEthernet0/1
 SW-Access(config-if)# speed 100
@@ -47,12 +54,20 @@ R1(config-if)# no shutdown
 R1(config-if)# end
 ```
 
+Compare the operational speed and duplex on Fa0/1 with the attached endpoint. Match both ends before inspecting errors again. The second symptom is independent. An administratively down Gi0/1 needs an interface state change even if the switch now shows a healthy local link.
+
 ## Verification
+
+**Targets for your run**
+
 - `SW-Access# show interfaces FastEthernet0/1` reports `Full-duplex, 100Mb/s`.
 - `PC-A> ping 172.16.20.10` passes 4/4.
 
+Try a local gateway probe after the first repair. Which destination still requires Gi0/1? Retry that one after the second repair. Use the change in error counts during the test, since old errors can survive a speed change.
+
 ## Troubleshooting
-- Always isolate Layer 1 before routing: a port showing `administratively down` will never pass ARP or ICMP traffic.
+
+If the router still shows down/down after enabling its port, inspect the cable and peer. If it is up/up, return to Fa0/1 and check operational speed and duplex on both ends. Compare counters before and after traffic without assuming the simulator reproduces all collision behavior.
 
 ## Key Takeaways
 - Interface speed/duplex mismatches or legacy forced 10/Half configurations degrade throughput; `show interfaces` reveals physical negotiation settings directly.

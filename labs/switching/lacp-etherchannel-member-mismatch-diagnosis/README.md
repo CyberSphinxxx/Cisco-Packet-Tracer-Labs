@@ -303,7 +303,7 @@ Ping statistics for 192.168.20.10:
 - **Active vs. Passive Modes**: LACP negotiation requires at least one endpoint in `active` mode. Using `mode active` on both switches guarantees immediate, deterministic negotiation.
 
 ## References
-- [IEEE 802.3ad-2000 Link Aggregation Standard](https://standards.ieee.org/ieee/802.3ad/1190/)
+- [IEEE 802.1AX-2020 Link Aggregation](https://standards.ieee.org/ieee/802.1AX/6768/)
 - [Cisco Catalyst 2960 Switch Software Configuration Guide — Configuring EtherChannels](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swethchl.html)
 - [Cisco Technical Support: Understanding EtherChannel Inconsistency Detection](https://www.cisco.com/c/en/us/support/docs/lan-switching/etherchannel/12023-4.html)
 

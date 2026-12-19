@@ -25,11 +25,11 @@ The perimeter topology features a Cisco 2911 Integrated Services Router (`R1-Edg
                             [ SW-Outside ]
                          (Catalyst 2960-24TT)
                                  |
-                             (Gi0/0/1)
+                             (Gi0/1)
                           [ R1-Edge ]
                          (Cisco 2911)
                         /            \
-                   (Gi0/0/0)        (Gi0/0/2)
+                   (Gi0/0)        (Gi0/2)
                    /                    \
             [ SW-Inside ]            [ SW-DMZ ]
         (Catalyst 2960-24TT)    (Catalyst 2960-24TT)
@@ -39,7 +39,9 @@ The perimeter topology features a Cisco 2911 Integrated Services Router (`R1-Edg
         /24             /24              /24
 ```
 
-![DMZ Services with Edge ACL Policy Topology Diagram](assets/topology.png)
+The switch view below shows the outside client and the three links at the router. Use the diagram above for the inside and DMZ hosts beyond the bottom edge.
+
+![Partial Packet Tracer view of R1-Edge and the outside client](assets/topology.png)
 
 ## Addressing Table
 

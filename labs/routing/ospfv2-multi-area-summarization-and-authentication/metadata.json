@@ -43,7 +43,7 @@
     "simulator_evidence": "verification/simulator/PTL-0069-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-auth.html"
+    "https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13697-25.html"
   ],
   "last_reviewed": "2026-12-18"
 }

@@ -395,7 +395,7 @@ Because both workstations possess valid dynamic entries in the DHCP snooping bin
 - [RFC 826 — An Ethernet Address Resolution Protocol](https://datatracker.ietf.org/doc/html/rfc826)
 - [RFC 5227 — IPv4 Address Conflict Detection](https://datatracker.ietf.org/doc/html/rfc5227)
 - [Cisco Catalyst 2960 Switch Software Configuration Guide — Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swdynarp.html)
-- [Cisco Security White Paper: Understanding and Preventing ARP Poisoning](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/26253-38.html)
+- [Cisco Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/configuration_guide/sec/b_26x_sec_9400_cg/configuring_dynamic_arp_inspection.pdf)
 
 ---
 

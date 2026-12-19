@@ -3,7 +3,7 @@
   "title": "Troubleshooting Ticket 108: Enterprise NOC Multi-Domain Outage",
   "slug": "ticket-108-enterprise-noc-multi-domain-outage",
   "category": "troubleshooting",
-  "summary": "Triage and restore full external partner connectivity (`Ticket 108`) across four protocol layers: a pruned trunk missing `VLAN 10` on `SW-HQ Gi0/1`, `passive-interface Gi0/1` dropping `R1-HQ <-> R2-Edge` OSPF adjacency, and missing `ip nat outside` breaking PAT egress on `R2-Edge`.",
+  "summary": "PC-HQ cannot contact the partner at 198.51.100.80 or resolve partner.netwaypoint.org. Restore both services and show which observations justified each change.",
   "difficulty": "advanced",
   "topics": [
     "troubleshooting",
@@ -15,9 +15,9 @@
     "dns"
   ],
   "learning_objectives": [
-    "Restore `VLAN 10` (`switchport trunk allowed vlan 10,99`) on `SW-HQ Gi0/1`",
-    "Remove `passive-interface Gi0/1` on `R1-HQ` to re-establish OSPF `FULL` adjacency and `O*E2` default route",
-    "Re-apply `ip nat outside` on `R2-Edge Gi0/1` and verify `nslookup partner.netwaypoint.org`"
+    "Find the last reachable hop from PC-HQ",
+    "Distinguish an absent route from an untranslated flow",
+    "Verify the partner by address and by name"
   ],
   "estimated_minutes": 40,
   "activity_reference": null,

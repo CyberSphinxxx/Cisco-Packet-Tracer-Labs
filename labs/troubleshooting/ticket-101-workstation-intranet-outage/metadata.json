@@ -3,7 +3,7 @@
   "title": "Troubleshooting Ticket 101: Workstation Intranet Outage",
   "slug": "ticket-101-workstation-intranet-outage",
   "category": "troubleshooting",
-  "summary": "Resolve a helpdesk intranet escalation (`Ticket 101`) where `PC-User` fails HTTP and DNS access to `intranet.netwaypoint.local` (`172.16.50.10`) due to a blackhole VLAN assignment on `SW1 Fa0/1` (`VLAN 99`) and an outbound ACL block on `R2-Core Gi0/1`.",
+  "summary": "PC-User cannot open intranet.netwaypoint.local. A colleague reports that the server should be at 172.16.50.10. Find out whether the fault follows the workstation, the routed path or the name.",
   "difficulty": "intermediate",
   "topics": [
     "troubleshooting",
@@ -14,9 +14,9 @@
     "cisco-ios"
   ],
   "learning_objectives": [
-    "Trace L2-to-L3 connectivity systematically from `PC-User` toward `192.168.10.1` and `172.16.50.10`",
-    "Reassign `SW1 Fa0/1` back from VLAN `99` to VLAN `10` (`USERS`)",
-    "Remove the stale `INTRANET_BLOCK` outbound ACL on `R2-Core Gi0/1` and verify `nslookup intranet.netwaypoint.local`"
+    "Check the first hop from PC-User",
+    "Trace access to the web server by address",
+    "Verify the intranet name and load its page"
   ],
   "estimated_minutes": 25,
   "activity_reference": null,
@@ -45,7 +45,7 @@
     "simulator_evidence": "verification/simulator/PTL-0094-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2960-series-switches/212232-troubleshoot-vlan-and-trunk-issues.html"
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swvlan.pdf"
   ],
   "last_reviewed": "2026-12-18"
 }

@@ -207,7 +207,7 @@ Trace complete.
 ## References
 
 - Cisco Systems: *OSPF Passive Interface Feature Guide* ([cisco.com](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13689-17.html))
-- Cisco IOS IP Routing: *OSPF Configuration Guide, Cisco IOS Release 15M&T* ([cisco.com](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-mt/iro-15-mt-book.html))
+- Cisco IOS IP Routing: *OSPF Configuration Guide, Cisco IOS Release 15M&T* ([RFC 2328 — OSPFv2](https://www.rfc-editor.org/rfc/rfc2328))
 - Cisco CCNA 200-301 Official Cert Guide: *Configuring OSPFv2 Passive Interfaces*
 
 ## Files and Validation Status

@@ -68,4 +68,17 @@ const { starter, completed, ptVersion, installUrl, label } = Astro.props;
   .dl-checksums dl { margin: var(--sp-2) 0 0; display: grid; gap: var(--sp-1); }
   .dl-checksums dd { margin: 0 0 var(--sp-2); overflow-wrap: anywhere; }
   .dl-checksums code { color: var(--panel-ink); background: none; padding: 0; }
+  @media (max-width: 40rem) {
+    .downloads { padding: 1rem; gap: .75rem; }
+    .dl-starter, .dl-solution-body { min-width: 0; }
+    .dl-starter .dl-btn, .dl-solution-body .btn {
+      justify-self: stretch;
+      white-space: normal;
+      padding-inline: .625rem;
+      min-height: 3rem;
+    }
+    .dl-solution summary, .dl-checksums summary { min-height: 2.75rem; padding-block: .5rem; }
+    .dl-solution { padding-top: .25rem; }
+    .dl-solution-body { padding: .75rem; }
+  }
 </style>

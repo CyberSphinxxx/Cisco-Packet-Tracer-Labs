@@ -4,18 +4,22 @@
 Live Packet Tracer 9.0.1 verification matrix for **PTL-0080: VTP Modes and Revision Number Recovery**.
 
 ## Positive Verification (`completed.pkt`)
-| Test ID | Command / Action | Observed Output | Expected | Result |
+Compare your output with the target. In either table, an archived excerpt summarizes only the visible portion of a past run. A starter PASS means the planned fault was observed.
+
+| Test ID | Command / Action | Observation | Target | Evidence |
 |---|---|---|---|---|
-| **POS-01** | `SW-Client# show vtp status` | VTP Version                     : 2 / Configuration Revision          : 6 / Maximum VLANs supported locally : 255 / Number of existing VLANs        : 8 / VTP Op | Client mode, domain NETWAY | PASS |
-| **POS-02** | `SW-Client# show vlan brief` | VLAN Name                             Status    Ports / ---- -------------------------------- --------- ------------------------------- / 1    default           | VLANs 10 ENG, 20 HR, 30 FIN synced | PASS |
-| **POS-03** | `PC-Eng1> ping 10.30.10.12` | ping 10.30.10.12 /  / Pinging 10.30.10.12 with 32 bytes of data: /  / Reply from 10.30.10.12: bytes=32 time<1ms TTL=128 / Reply from 10.30.10.12: bytes=32 time< | 4/4 replies over VLAN 10 | PASS |
+| **POS-01** | `SW-Client# show vtp status` | Eight VLANs appear in the count. Confirm the VTP mode and revision separately. | Client mode, domain NETWAY | Archived excerpt |
+| **POS-02** | `SW-Client# show vlan brief` | The table starts with the default VLAN. Check the learned VLAN IDs below it. | VLANs 10 ENG, 20 HR, 30 FIN synced | Archived excerpt |
+| **POS-03** | `PC-Eng1> ping 10.30.10.12` | The excerpt shows a reply from 10.30.10.12. Check the final packet totals. | 4/4 replies over VLAN 10 | Archived excerpt |
 
 ## Negative / Starter Fault Verification (`starter.pkt`)
-| Test ID | Fault / Initial State | Observed Behavior | Remediation | Result |
+| Test ID | Fault / Initial State | Observation | Remediation | Evidence |
 |---|---|---|---|---|
-| **NEG-01** | Starter SW-Client missing synced VLAN 30 FIN | VLAN Name                             Status    Ports / ---- -------------------------------- --------- ------------------------------- / 1    default     | Align VTP domain to NETWAY | PASS |
-| **NEG-02** | Starter SW-Client domain mismatch (WRONGNET) | VTP Version                     : 2 / Configuration Revision          : 0 / Maximum VLANs supported locally : 255 / Number of existing VLANs        : 5 / VTP  | Run vtp domain NETWAY | PASS |
+| **NEG-01** | Starter SW-Client missing synced VLAN 30 FIN | The capture begins with VLAN 1. Inspect the full list for VLAN 30 and its name. | Align VTP domain to NETWAY | Archived excerpt |
+| **NEG-02** | Starter SW-Client domain mismatch (WRONGNET) | VTP version 2 and revision zero are visible. Check the actual domain on the running client. | Run vtp domain NETWAY | Archived excerpt |
 
 ## Reload Verification
 - **Completed Reload:** Reopened completed.pkt; VTP synced VLANs and PC-Eng1 -> 10.30.10.12 passed.
 - **Starter Reload:** Reopened starter.pkt; WRONGNET persisted.
+
+[View the original simulator record](../../../verification/simulator/PTL-0080-SIMULATOR-RESULTS.md).

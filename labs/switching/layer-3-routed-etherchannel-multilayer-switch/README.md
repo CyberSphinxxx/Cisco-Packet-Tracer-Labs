@@ -10,7 +10,9 @@ Bundle parallel Catalyst 3560-24PS uplinks (`Fa0/1`–`Fa0/2`) into an LACP Laye
 - Establish OSPFv2 adjacency across `Port-channel1` between `SW1-MLS` and `SW2-MLS`
 
 ## Prerequisites
-- Completion of PTL-0017 (EtherChannel LACP) and PTL-0019 (Layer 3 Switch SVIs).
+
+- [PTL-0006 · Configuring Layer 2 EtherChannel with LACP](../etherchannel-lacp/README.md)
+- [PTL-0019 · Layer 3 Switch SVIs and Routed Ports](../../routing/layer-3-switch-svis-and-routed-ports/README.md)
 
 ## Topology
 ![Layer 3 Routed EtherChannel on Multilayer Switches Topology](assets/topology.png)
@@ -32,11 +34,17 @@ Both Catalyst 3560 switches run `ip routing` and bundle `Fa0/1`–`Fa0/2` into r
 | **PC2** | `Fa0` | `10.20.20.10` | `255.255.255.0` | VLAN 20 Host |
 
 ## Lab Tasks
+
+**Distinguish the bundle from its members.** Inventory the two physical members and the logical interface. Decide where the routed address belongs. A working cable can carry link pulses while still being ineligible for a routed aggregate because its interface mode differs.
+
 1. Observe in `starter.pkt` that `SW1-MLS Fa0/1–2` are left in Layer 2 `switchport` mode and `Port-channel1` is shut down.
 2. Convert `Fa0/1–2` to `no switchport`, assign `channel-group 1 mode active`, and `no shutdown` `Port-channel1`.
 3. Verify `Po1(RU)` in `show etherchannel summary`, `O 10.20.20.0/24` in `show ip route ospf`, and `PC1 -> 10.20.20.10`.
 
 ## Configuration Walkthrough
+
+Keep the physical ports consistent and make the logical interface available. In the summary, R describes a Layer 3 bundle, U means in use and P identifies each bundled member. Verify all three observations before investigating OSPF.
+
 ```ios
 SW1-MLS(config)# interface Port-channel1
 SW1-MLS(config-if)# no shutdown
@@ -45,12 +53,20 @@ SW1-MLS(config-if-range)# no switchport
 SW1-MLS(config-if-range)# channel-group 1 mode active
 ```
 
+Compare each physical member's mode with the logical bundle. A routed channel has its IP address on the logical interface. Fix inconsistent switchport settings before waiting for LACP or OSPF. A routing change cannot enroll an incompatible member.
+
 ## Verification
+
+**Targets for your run**
+
 - `SW1-MLS# show etherchannel summary` displays `1 Po1(RU) LACP Fa0/1(P) Fa0/2(P)`.
 - `PC1> ping 10.20.20.10` succeeds 4/4.
 
+Decode the flags before the ping. R identifies a routed interface, U means in use and P marks a bundled member. Compare that with SU on a switched channel. If only one P appears, identify which member is carrying the successful test.
+
 ## Troubleshooting
-- Always issue `no switchport` on both the physical member ports and the `Port-channel` logical interface before bundling; mixing L2 and L3 attributes fails.
+
+If one member stays independent, compare its mode and negotiation settings to the working member. If both join but the route is missing, examine the port-channel address, subnet and OSPF participation. Verify reachability from PC1 after the route returns.
 
 ## Key Takeaways
 - Layer 3 EtherChannels eliminate Spanning Tree blocking on distribution/core switch links while providing ECMP-free bandwidth aggregation.

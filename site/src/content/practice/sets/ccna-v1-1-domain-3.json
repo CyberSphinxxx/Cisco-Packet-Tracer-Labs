@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-domain-3",
   "slug": "ccna-v1-1-domain-3",
@@ -268,7 +268,7 @@
         },
         {
           "id": "a",
-          "text": "An exit interface must be included alongside the link-local next hop"
+          "text": "Specify the outgoing interface too"
         },
         {
           "id": "c",
@@ -311,7 +311,7 @@
         },
         {
           "id": "b",
-          "text": "Highest up/up loopback IPv4, then highest up/up physical interface IPv4"
+          "text": "Highest active loopback IP, then highest active physical IP"
         },
         {
           "id": "d",
@@ -424,7 +424,7 @@
         },
         {
           "id": "b",
-          "text": "Normal operation between two DROTHER routers on a broadcast segment"
+          "text": "Normal between two DROTHERs"
         },
         {
           "id": "a",
@@ -518,7 +518,7 @@
         },
         {
           "id": "a",
-          "text": "To provide a redundant virtual default gateway IP and MAC across multiple routers"
+          "text": "Provide a redundant virtual gateway"
         }
       ],
       "answer": {
@@ -565,7 +565,7 @@
         },
         {
           "id": "b",
-          "text": "A /32 local host route for the router interface's own IPv4 address"
+          "text": "A local /32 for the interface address"
         }
       ],
       "answer": {
@@ -603,7 +603,7 @@
         },
         {
           "id": "a",
-          "text": "Longest prefix match chooses /24 over /16 before Administrative Distance or metric is ever compared"
+          "text": "The /24 is the longest matching prefix"
         },
         {
           "id": "c",

@@ -301,7 +301,7 @@ export const extraConversations: NetworkScenario[] = [
     id: 'dhcp-snooping', label: 'Block a rogue DHCP server', title: 'Trusted uplinks answer. Untrusted servers drop.', category: 'Security', sceneId: 'office', concept: 'DHCP Snooping', difficulty: 'Build on it',
     summary: 'See how Switch DHCP Snooping inspects UDP 67/68 server replies and drops Offers arriving on untrusted ports.',
     assumptions: 'SW-01 trusts only the uplink toward R-01; access port facing rogue DHCP node stays untrusted.',
-    result: 'Clients accept leases strictly from legitimate authorized servers, protecting DNS and default-gateway settings.', labSlug: 'dhcp-snooping-and-rogue-dhcp-detection', command: 'show ip dhcp snooping binding', source: { label: 'Catalyst DHCP Snooping', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+    result: 'Clients accept leases strictly from legitimate authorized servers, protecting DNS and default-gateway settings.', labSlug: 'dhcp-snooping-and-rogue-dhcp-detection', command: 'show ip dhcp snooping binding', source: { label: 'Cisco Catalyst DHCP snooping and trusted ports', href: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-17/configuration_guide/ip/b_1717_ip_9400_cg.pdf#page=45' },
     check: { question: 'Which port state MUST be configured on legitimate DHCP uplinks?', choices: ['ip dhcp snooping trust', 'spanning-tree bpduguard', 'shutdown'], answer: 0, explanation: 'All switchports default to untrusted once snooping is enabled; uplinks leading to real DHCP servers require trust.' },
     steps: [
       { title: 'Client broadcasts DHCP Discover', protocol: 'DHCP Discover', description: 'PC-01 seeks an IPv4 lease via UDP port 67 broadcast.', packet: '0.0.0.0:68 → 255.255.255.255:67 · Discover', routes: [['client', 'switch', 'router']] },
@@ -313,7 +313,7 @@ export const extraConversations: NetworkScenario[] = [
     id: 'dai-defense', label: 'Stop ARP spoofing with DAI', title: 'Untrusted ARP replies checked against DHCP table.', category: 'Security', sceneId: 'office', concept: 'Dynamic ARP Inspection', difficulty: 'Build on it',
     summary: 'Verify how Dynamic ARP Inspection discards forged IP-to-MAC ARP packets that contradict the snooping binding database.',
     assumptions: 'DHCP Snooping has recorded PC-01 -> 192.0.2.10 on its access port; gateway uplink toward R-01 is trusted.',
-    result: 'Gratuitous ARP poisoning packets from untrusted hosts are blocked before poisoning local caches.', labSlug: 'dynamic-arp-inspection-and-spoofing-defense', command: 'show ip arp inspection statistics', source: { label: 'Catalyst DAI Guide', href: 'https://www.cisco.com/c/en/us/support/index.html' },
+    result: 'Gratuitous ARP poisoning packets from untrusted hosts are blocked before poisoning local caches.', labSlug: 'dynamic-arp-inspection-and-spoofing-defense', command: 'show ip arp inspection statistics', source: { label: 'Cisco Dynamic ARP Inspection', href: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/configuration_guide/sec/b_26x_sec_9400_cg/configuring_dynamic_arp_inspection.pdf' },
     check: { question: 'Which dynamic table feeds Dynamic ARP Inspection validation?', choices: ['OSPF LSDB', 'DHCP Snooping Binding Table', 'CDP Neighbor Table'], answer: 1, explanation: 'DAI compares untrusted ARP sender IP and MAC pairs against active DHCP Snooping leases (or static ARP ACLs).' },
     steps: [
       { title: 'Trusted gateway resolves normally', protocol: 'ARP Reply (Trusted)', description: 'Gateway uplink carries trusted port configuration, forwarding legitimate router ARP updates.', packet: '192.0.2.1 MAC valid · Trusted uplink pass', routes: [['router', 'switch', 'client']] },
@@ -323,7 +323,7 @@ export const extraConversations: NetworkScenario[] = [
   {
     id: 'aaa-radius', label: 'Authenticate logins centrally via AAA', title: 'Switch delegates SSH credentials to RADIUS.', category: 'Security', sceneId: 'management', concept: 'AAA / RADIUS / TACACS+', difficulty: 'Build on it',
     summary: 'Watch an SSH admin login trigger AAA authentication against the operations server before falling back to local.',
-    assumptions: 'OPS-01 runs RADIUS/AAA authentication service on 198.51.100.123; switch configures `aaa new-model`.',
+    assumptions: 'OPS-01 provides RADIUS authentication at 198.51.100.123. The switch uses the aaa new-model command.',
     result: 'Operators manage user accounts and lockouts centrally rather than editing passwords on dozens of switches.', labSlug: 'secure-management-network-design', command: 'show aaa servers', source: { label: 'RADIUS · RFC 2865', href: 'https://www.rfc-editor.org/rfc/rfc2865' },
     check: { question: 'Why include `local` after the RADIUS server group in an AAA login method list?', choices: ['To disable SSH encryption', 'So console/VTY login falls back if the AAA server becomes unreachable', 'To broadcast plaintext passwords'], answer: 1, explanation: 'Including `local` prevents total management lockout during WAN or AAA server outages.' },
     steps: [

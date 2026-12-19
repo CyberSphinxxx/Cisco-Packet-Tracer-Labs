@@ -116,3 +116,10 @@ export function markStale(panel: HTMLElement, statusEl: HTMLElement | null, mess
 export function clearStale(panel: HTMLElement): void {
   panel.classList.remove('tool-stale');
 }
+
+/** Keep long configuration lines intact, with a keyboard-accessible scroll area. */
+export function toolCode(text: string): HTMLPreElement {
+  const pre = el('pre', 'tool-code', text);
+  pre.tabIndex = 0;
+  return pre;
+}

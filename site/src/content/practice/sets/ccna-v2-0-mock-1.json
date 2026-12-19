@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-mock-1",
   "slug": "ccna-v2-0-mock-1",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v2.0",
   "difficulty": "intermediate",
   "estimatedMinutes": 120,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored 80-item mock exam aligned with Cisco CCNA 200-301 v2.0 exam topic weights, public IETF RFCs, IEEE standards, and Cisco public documentation.",
   "sources": {
     "bp-v2-0": {
@@ -44,7 +44,7 @@
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     },
     "cisco-ios": {
       "title": "Cisco IOS XE Configuration Guides",
@@ -67,8 +67,8 @@
       "url": "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/tsd-products-support-series-home.html"
     },
     "ansible-net": {
-      "title": "Red Hat Ansible Network Automation Documentation",
-      "url": "https://docs.ansible.com/ansible/latest/network/index.html"
+      "title": "Ansible network automation guide",
+      "url": "https://docs.ansible.com/projects/ansible/latest/network/getting_started/"
     },
     "owasp-llm": {
       "title": "OWASP Top 10 for LLM Applications — LLM01 Prompt Injection",
@@ -115,16 +115,16 @@
       "url": "https://www.rfc-editor.org/info/rfc9293"
     },
     "tia568": {
-      "title": "TIA-568 Commercial Building Telecommunications Cabling Standard",
-      "url": "https://tiaonline.org/what-we-do/standards/"
+      "title": "Fluke Networks guide to 10 Gigabit twisted-pair cabling",
+      "url": "https://www.flukenetworks.com/expertise/learn-about/twisted-pair-cabling-and-10-gigabit-cabling"
     },
     "yaml12": {
       "title": "YAML 1.2.2 Specification",
       "url": "https://yaml.org/spec/1.2.2/"
     },
     "ieee8021w": {
-      "title": "IEEE 802.1w / 802.1Q Rapid Spanning Tree Protocol",
-      "url": "https://www.ieee802.org/1/"
+      "title": "IEEE 802.1Q bridges and spanning tree protocols",
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     }
   },
   "relatedLabIds": [
@@ -153,25 +153,25 @@
       "options": [
         {
           "id": "a",
-          "text": "To power higher-draw multi-radio Wi-Fi 6/6E access points, pan-tilt-zoom cameras, and video phones over Cat5e/Cat6 cabling"
+          "text": "Supply more power to multi-radio APs"
         },
         {
           "id": "c",
-          "text": "To raise copper Ethernet frame speed from 1 Gbps to 100 Gbps automatically"
+          "text": "Offset voltage loss on longer cable runs"
         },
         {
           "id": "b",
-          "text": "To bypass Ethernet CSMA/CD collision detection on fiber optics"
+          "text": "Increase the data rate of the AP uplink"
         },
         {
           "id": "d",
-          "text": "To inject DC voltage directly into single-mode OS2 fiber strands"
+          "text": "Reserve power for a second Ethernet link"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "IEEE 802.3at PoE+ increases PSE port power up to 30 W (25.5 W guaranteed at the powered device) for modern APs and PTZ cameras."
+      "explanation": "The 30 W rating is the switch-side budget. A multi-radio AP can need more power than the earlier standard supplies. Cable loss reduces the power available at the device, even on a PoE+ port."
     },
     {
       "id": "m20a-02",
@@ -182,29 +182,29 @@
       "sourceIds": [
         "bp-v2-0"
       ],
-      "prompt": "What architectural drawback led enterprise data centers to replace classic 3-tier Spanning-Tree campus/DC designs with leaf-spine clos topologies?",
+      "prompt": "Which limitation of a traditional switched aggregation layer can a routed leaf-spine fabric address with equal-cost multipath forwarding?",
       "options": [
         {
           "id": "d",
-          "text": "Core routers forbid ECMP routing across parallel links"
+          "text": "A separate VLAN for every physical uplink"
         },
         {
           "id": "c",
-          "text": "Leaf switches lack ASIC hardware forwarding tables"
+          "text": "A required routing peer on each access port"
         },
         {
           "id": "b",
-          "text": "Classic 3-tier networks cannot encapsulate IPv4 headers inside Ethernet frames"
+          "text": "Equal costs on all paths through the core"
         },
         {
           "id": "a",
-          "text": "STP blocks half the redundant Layer 2 uplinks while east-west traffic must hairpin upward"
+          "text": "Idle redundant paths under spanning tree"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "Spine-and-leaf fabrics use Layer 3 ECMP across all uplinks simultaneously, avoiding STP blocked bandwidth and unpredictable hop counts."
+      "explanation": "STP breaks Layer 2 loops by blocking redundant paths for a given tree. Equal cost is useful in a routed fabric because ECMP can distribute flows across those paths."
     },
     {
       "id": "m20a-03",
@@ -226,7 +226,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Wide core diameter allows multiple light rays causing modal dispersion over multi-kilometer distances"
+          "text": "Modal dispersion in the wider fiber core"
         },
         {
           "id": "d",
@@ -238,7 +238,7 @@
         },
         {
           "id": "b",
-          "text": "Single-mode fiber carries zero photons beyond 100 meters"
+          "text": "Single-mode chromatic dispersion alone"
         }
       ],
       "answer": {
@@ -265,25 +265,25 @@
       "options": [
         {
           "id": "c",
-          "text": "Incorrect OSPF Hello interval on the neighbor router"
+          "text": "Congestion in the output queue"
         },
         {
           "id": "a",
-          "text": "Damaged copper cable, faulty transceiver, or corrupt frames truncated below 64 bytes"
+          "text": "Damaged cabling or a faulty transceiver"
         },
         {
           "id": "d",
-          "text": "Mismatched native VLAN across an 802.1Q trunk"
+          "text": "An unexpected tag on the native VLAN"
         },
         {
           "id": "b",
-          "text": "MTU mismatch sending jumbo frames larger than 1518 bytes"
+          "text": "Oversized frames on a smaller-MTU link"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "Runts are frames smaller than Ethernet's 64-byte minimum with bad FCS, typically caused by noisy/damaged cabling or failing PHYs when collisions remain zero."
+      "explanation": "A runt is shorter than the minimum Ethernet frame. With no collisions reported, compare receive errors and try a known-good cable or optic. Jumbo traffic would explain oversize counts instead."
     },
     {
       "id": "m20a-05",
@@ -300,25 +300,25 @@
       "options": [
         {
           "id": "b",
-          "text": "UDP encrypts SIP media automatically using TLS 1.3"
+          "text": "RTP replaces missing packets at the sender"
         },
         {
           "id": "c",
-          "text": "TCP cannot run over IPv4 or IPv6 wireless LANs"
+          "text": "UDP reserves bandwidth during call setup"
         },
         {
           "id": "a",
-          "text": "TCP retransmission delays stale audio frames and stalls playout buffers, whereas UDP avoids head-of-line blocking"
+          "text": "Retries can delay audio past its playback time"
         },
         {
           "id": "d",
-          "text": "UDP guarantees 100% lossless in-order delivery via sequence numbers"
+          "text": "TCP lacks sequence numbers for reordering"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "Late retransmitted voice packets are useless for live conversation; UDP minimizes header overhead and avoids TCP retransmission jitter."
+      "explanation": "Voice needs samples in time for playout. TCP can hold later bytes behind a missing segment. RTP sequence numbers help a receiver detect loss, but do not restore missing audio."
     },
     {
       "id": "m20a-06",
@@ -492,25 +492,25 @@
       "options": [
         {
           "id": "b",
-          "text": "All-nodes link-local multicast targeted by Duplicate Address Detection"
+          "text": "All nodes on this link"
         },
         {
           "id": "a",
-          "text": "All-routers link-local multicast targeted by Router Solicitation messages"
+          "text": "All routers on this link"
         },
         {
           "id": "c",
-          "text": "Anycast site DNS lookup address"
+          "text": "All DHCPv6 servers and relays on this link"
         },
         {
           "id": "d",
-          "text": "OSPFv3 DRother multicast address"
+          "text": "All OSPF routers on this link"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "Hosts send ICMPv6 Router Solicitations to `ff02::2` (All-Routers on link); `ff02::1` is All-Nodes."
+      "explanation": "A router solicitation can target ff02::2 to reach local routers. The similar ff02::1 group also includes hosts."
     },
     {
       "id": "m20a-12",
@@ -528,29 +528,29 @@
         "rfc1122",
         "rfc791"
       ],
-      "prompt": "In dual-stack Windows/Linux host configuration, what occurs when an administrator omits the IPv4 default gateway while leaving IP address and subnet mask intact?",
+      "prompt": "A dual-stack PC retains its IPv4 address and mask but loses its IPv4 default gateway. There are no other IPv4 routes beyond the connected subnet. Which IPv4 destinations remain reachable?",
       "options": [
         {
           "id": "b",
-          "text": "The host immediately loses local subnet ARP capability"
+          "text": "All IPv4 traffic uses the IPv6 router"
         },
         {
           "id": "c",
-          "text": "The host converts all IPv4 traffic into IPv6 SLAAC"
+          "text": "The host ARPs for every remote IPv4 target"
         },
         {
           "id": "d",
-          "text": "The switch shuts down the host access port with BPDU Guard"
+          "text": "Even same-subnet IPv4 traffic fails"
         },
         {
           "id": "a",
-          "text": "The host reaches peers inside its local subnet but cannot send IPv4 packets off-subnet"
+          "text": "Local communication only, assuming no other route"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "On-link communication uses the local subnet mask and ARP directly; a missing default gateway prevents reaching remote networks."
+      "explanation": "The IPv4 address and mask create a connected route. ARP still resolves local peers. Without a matching route the host has no IPv4 next hop for remote traffic, even when IPv6 works."
     },
     {
       "id": "m20a-13",
@@ -579,11 +579,11 @@
         },
         {
           "id": "c",
-          "text": "Type-1 cannot host Linux or Windows virtual machines simultaneously"
+          "text": "It needs a host OS scheduler"
         },
         {
           "id": "a",
-          "text": "Type-1 runs directly on physical server hardware with direct NIC/CPU scheduling and no underlying desktop OS"
+          "text": "The hypervisor runs directly on hardware"
         }
       ],
       "answer": {
@@ -637,7 +637,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Source MAC address of each incoming valid frame"
+          "text": "The incoming frame’s source MAC"
         },
         {
           "id": "c",
@@ -753,11 +753,11 @@
         },
         {
           "id": "a",
-          "text": "Internal host stack self-testing without placing frames onto physical network media"
+          "text": "Local TCP/IP stack testing"
         },
         {
           "id": "d",
-          "text": "OSPF Router ID propagation across Internet IXPs"
+          "text": "Gateway discovery"
         }
       ],
       "answer": {
@@ -786,11 +786,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Cat6 supports 10GBASE-T up to ~55 meters and 1000BASE-T up to 100 meters"
+          "text": "Cat6A supports 10GBASE-T on a compliant 100 m channel"
         },
         {
           "id": "b",
-          "text": "Auto-MDIX removes the strict requirement for manual crossover vs straight-through wiring on modern Gigabit ports"
+          "text": "Cat6 can support 10GBASE-T on shorter qualified channels"
         },
         {
           "id": "c",
@@ -807,7 +807,7 @@
           "b"
         ]
       },
-      "explanation": "Standard UTP copper maxes out at 100 m (55 m for 10G on Cat6), and modern Gigabit/100M NICs support Auto-MDIX."
+      "explanation": "Cat6A specifies 100 m channels for 10GBASE-T. Cat6 can qualify for shorter runs depending on alien crosstalk. UTP uses electrical signaling and cannot carry standard Ethernet several kilometers without an intermediate device."
     },
     {
       "id": "m20a-19",
@@ -822,11 +822,11 @@
       "options": [
         {
           "id": "a",
-          "text": "To purge stale MAC entries when workstations relocate or unplug without wasting CAM table capacity"
+          "text": "Remove stale port associations"
         },
         {
           "id": "c",
-          "text": "To trigger Rapid PVST+ Root Bridge re-elections every 300 seconds"
+          "text": "Refresh ARP caches"
         },
         {
           "id": "b",
@@ -896,15 +896,15 @@
       "sourceIds": [
         "cisco-ios"
       ],
-      "prompt": "How does a router-on-a-stick subinterface (`Gi0/0.15`) recognize incoming untagged native VLAN 99 management frames on a trunk from SW1?",
+      "prompt": "A router subinterface must handle untagged management traffic from a trunk whose native VLAN is 99. Which encapsulation should it use?",
       "options": [
         {
           "id": "a",
-          "text": "Configure a dedicated subinterface with `encapsulation dot1Q 99 native`"
+          "text": "Configure encapsulation dot1Q 99 native on the subinterface"
         },
         {
           "id": "b",
-          "text": "Configure `switchport trunk native vlan 99` on the router subinterface"
+          "text": "Tag all frames for VLAN 99"
         },
         {
           "id": "d",
@@ -947,11 +947,11 @@
         },
         {
           "id": "a",
-          "text": "Mismatch: Switch A runs as a static trunk while Switch B settles as an access port, breaking tagged VLAN connectivity"
+          "text": "A trunks while B remains in access mode"
         },
         {
           "id": "c",
-          "text": "Both ports automatically default to access VLAN 999"
+          "text": "Both ports become access ports"
         }
       ],
       "answer": {
@@ -990,7 +990,7 @@
         },
         {
           "id": "a",
-          "text": "PCP (Priority Code Point / 802.1p CoS)"
+          "text": "Priority Code Point (PCP)"
         }
       ],
       "answer": {
@@ -1187,11 +1187,11 @@
         },
         {
           "id": "a",
-          "text": "SW3's side of the 100 Mbps link (SW2 wins Designated because MAC ...2222 < ...3333)"
+          "text": "SW3 on Fa0/5"
         },
         {
           "id": "b",
-          "text": "SW2's side of the 100 Mbps link"
+          "text": "SW2 on Fa0/5"
         }
       ],
       "answer": {
@@ -1215,29 +1215,29 @@
         "cisco-ios"
       ],
       "scenarioId": "scen-stp-elect",
-      "prompt": "In the same triangle topology, why are BOTH ports on SW1 (Root Bridge) guaranteed to hold the Designated Forwarding role?",
+      "prompt": "In this triangle, why do both SW1 links win the designated role when SW1 is the root bridge?",
       "options": [
         {
           "id": "a",
-          "text": "Every active port on the elected Root Bridge advertises cost 0 and always becomes Designated Forwarding"
+          "text": "SW1 advertises a root path cost of zero"
         },
         {
           "id": "b",
-          "text": "Root Bridges disable STP timers on Gigabit ports"
+          "text": "SW1 has the lowest cost physical links"
         },
         {
           "id": "d",
-          "text": "SW2 lowers its priority below SW1 during startup"
+          "text": "Both neighbors elect themselves as root"
         },
         {
           "id": "c",
-          "text": "SW1 uses PortFast globally across trunk ports"
+          "text": "Every segment uses the same port priority"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "By definition in 802.1D/802.1w, the Root Bridge has path cost 0 to itself, so all of its non-loopback switch links win Designated status."
+      "explanation": "SW1 has zero path cost to itself. Its neighbors advertise a higher cost on each of these separate links. Port priority breaks ties later in the comparison."
     },
     {
       "id": "m20a-29",
@@ -1266,11 +1266,11 @@
         },
         {
           "id": "a",
-          "text": "Root Guard (spanning-tree guard root)"
+          "text": "Root Guard"
         },
         {
           "id": "c",
-          "text": "PortFast default"
+          "text": "PortFast alone"
         }
       ],
       "answer": {
@@ -1298,7 +1298,7 @@
       "options": [
         {
           "id": "d",
-          "text": "As a static access port with PoE explicitly disabled so CAPWAP handles power delivery"
+          "text": "Access mode in one client VLAN"
         },
         {
           "id": "c",
@@ -1310,7 +1310,7 @@
         },
         {
           "id": "a",
-          "text": "As an 802.1Q trunk port with the AP management VLAN set as native and the locally switched client VLANs permitted"
+          "text": "Trunk with native management and tagged client VLANs"
         }
       ],
       "answer": {
@@ -1332,11 +1332,11 @@
       "options": [
         {
           "id": "c",
-          "text": "Set `switchport trunk allowed vlan none` so PoE power negotiation uses native VLAN 1 only"
+          "text": "Rely on the Ethernet link speed"
         },
         {
           "id": "a",
-          "text": "Verify IEEE 802.3at (PoE+, 30 W PSE) or 802.3bt negotiation (`show power inline`) rather than legacy 802.3af 15.4 W capping"
+          "text": "Provide PoE+ and verify the negotiated power and budget"
         },
         {
           "id": "d",
@@ -1375,7 +1375,7 @@
         },
         {
           "id": "a",
-          "text": "The management IPv4 address(es) of the Wireless LAN Controller(s) to join"
+          "text": "Controller management addresses"
         },
         {
           "id": "d",
@@ -1415,11 +1415,11 @@
         },
         {
           "id": "a",
-          "text": "Untagged frames cross from VLAN 10 into VLAN 99 (VLAN leakage), creating unintended L2 reachability and STP anomalies"
+          "text": "Untagged traffic crosses VLAN boundaries"
         },
         {
           "id": "b",
-          "text": "Tagged VLAN 20 frames are automatically rewritten to VLAN 99 inside the 802.1Q header"
+          "text": "Frames acquire a second tag"
         },
         {
           "id": "d",
@@ -1563,7 +1563,7 @@
         },
         {
           "id": "a",
-          "text": "To prevent leaking internal hardware models, IOS software versions, and management IPs to untrusted neighbors"
+          "text": "Reduce disclosure of device and software details"
         }
       ],
       "answer": {
@@ -1590,11 +1590,11 @@
       "options": [
         {
           "id": "b",
-          "text": "The port shifts automatically to Designated Forwarding in VLAN 1"
+          "text": "The port becomes a trunk"
         },
         {
           "id": "a",
-          "text": "All traffic on the port drops immediately until recovered (manual shut/no shut or errdisable recovery)"
+          "text": "Forwarding stops until port recovery"
         },
         {
           "id": "d",
@@ -1620,7 +1620,7 @@
         "cisco-l2",
         "ieee8021w"
       ],
-      "prompt": "Why should `spanning-tree portfast` ONLY be enabled on end-host edge access ports and NEVER on inter-switch links?",
+      "prompt": "Why can enabling PortFast on an ordinary link between switches be risky?",
       "options": [
         {
           "id": "c",
@@ -1628,11 +1628,11 @@
         },
         {
           "id": "a",
-          "text": "PortFast skips Listening and Learning states straight to Forwarding, which can cause a transient bridging loop if connected to another switch"
+          "text": "Early forwarding could create a temporary loop"
         },
         {
           "id": "d",
-          "text": "PortFast forces the remote neighbor switch to reload its CAM table every 2 seconds"
+          "text": "It disables link negotiation"
         },
         {
           "id": "b",
@@ -1681,7 +1681,7 @@
         },
         {
           "id": "a",
-          "text": "On `interface Port-channel2` so IOS propagates the change consistently across bundled members"
+          "text": "Apply it to Port-channel2"
         }
       ],
       "answer": {
@@ -1813,11 +1813,11 @@
       "options": [
         {
           "id": "d",
-          "text": "192.168.77.0/24 requires a wildcard mask instead of dotted-decimal subnet mask"
+          "text": "The prefix lacks a DNS entry"
         },
         {
           "id": "a",
-          "text": "Next-hop 10.10.10.2 is currently unreachable (interface down or no recursive route exists to 10.10.10.2)"
+          "text": "The next hop 10.10.10.2 cannot be resolved"
         },
         {
           "id": "c",
@@ -1852,7 +1852,7 @@
       "options": [
         {
           "id": "b",
-          "text": "Both ::/0 routes perform round-robin ECMP"
+          "text": "Both routes share traffic"
         },
         {
           "id": "d",
@@ -1864,7 +1864,7 @@
         },
         {
           "id": "a",
-          "text": "OSPFv3's ::/0 route remains installed; the AD 210 static route activates only if OSPFv3 stops advertising ::/0"
+          "text": "OSPFv3 wins while the static route waits"
         }
       ],
       "answer": {
@@ -1892,7 +1892,7 @@
       "options": [
         {
           "id": "b",
-          "text": "Interface-level OSPF automatically encrypts every LSA using AES-256"
+          "text": "It changes the process ID"
         },
         {
           "id": "c",
@@ -1900,7 +1900,7 @@
         },
         {
           "id": "a",
-          "text": "Interface-level activation prevents typos in inverse wildcard masks and avoids accidentally matching unintended subnets"
+          "text": "Select exact interfaces without wildcard matching"
         },
         {
           "id": "d",
@@ -1966,7 +1966,7 @@
       "sourceIds": [
         "rfc2328"
       ],
-      "prompt": "Four routers on a single-area broadcast segment all share the default `ip ospf priority 1` and initialize simultaneously. Why is Router C (`RID 10.200.1.1`) elected DR over Router A (`RID 10.10.1.1`)?",
+      "prompt": "All routers on a new broadcast segment have OSPF priority 1 and participate in the initial election. Router C has the highest router ID. Why does C become DR?",
       "options": [
         {
           "id": "b",
@@ -1978,11 +1978,11 @@
         },
         {
           "id": "a",
-          "text": "Equal OSPF priority ties break in favor of the highest Router ID (`10.200.1.1 > 10.10.1.1`)"
+          "text": "The higher router ID wins the tie"
         },
         {
           "id": "c",
-          "text": "Router C was configured with the lowest Process ID"
+          "text": "Lowest router ID wins"
         }
       ],
       "answer": {
@@ -2010,11 +2010,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Area 2 only connects to non-backbone Area 1 rather than directly to Area 0, violating OSPF's hub-and-spoke backbone ABR rule"
+          "text": "Area 2 lacks a logical attachment to area 0"
         },
         {
           "id": "d",
-          "text": "R2 requires identical Process ID numbers on all three routers"
+          "text": "R1 requires an AS number"
         },
         {
           "id": "b",
@@ -2049,7 +2049,7 @@
       "options": [
         {
           "id": "d",
-          "text": "Eliminates Hello timers between Active and Standby gateways"
+          "text": "A lower default hello timer"
         },
         {
           "id": "c",
@@ -2057,7 +2057,7 @@
         },
         {
           "id": "a",
-          "text": "Supports group numbers 0–4095, IPv6 redundancy, and uses multicast 224.0.0.102"
+          "text": "A larger group range and support for IPv6"
         },
         {
           "id": "b",
@@ -2090,7 +2090,7 @@
         },
         {
           "id": "a",
-          "text": "To ensure packets caught in a temporary routing loop expire instead of circulating forever"
+          "text": "Bound the lifetime of looping traffic"
         },
         {
           "id": "b",
@@ -2121,7 +2121,7 @@
       "options": [
         {
           "id": "a",
-          "text": "With `always`, the router advertises 0.0.0.0/0 into OSPF even when its own local RIB lacks a default route"
+          "text": "Originate a default even without a local default"
         },
         {
           "id": "b",
@@ -2133,7 +2133,7 @@
         },
         {
           "id": "d",
-          "text": "Without `always`, the router advertises /32 loopbacks only"
+          "text": "Advertise only a static default"
         }
       ],
       "answer": {
@@ -2168,7 +2168,7 @@
         },
         {
           "id": "a",
-          "text": "Local /128 host route representing the router's own configured IPv6 interface address"
+          "text": "A local address of this router"
         },
         {
           "id": "d",
@@ -2250,7 +2250,7 @@
         },
         {
           "id": "a",
-          "text": "HSRP interface object tracking (`standby {grp} track {obj} decrement 25`)"
+          "text": "Track WAN reachability and reduce HSRP priority"
         },
         {
           "id": "c",
@@ -2281,7 +2281,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Source MAC = R1's egress interface MAC; Destination MAC = R2's ingress interface MAC"
+          "text": "R1 egress MAC to R2 ingress MAC"
         },
         {
           "id": "d",
@@ -2293,7 +2293,7 @@
         },
         {
           "id": "b",
-          "text": "Source MAC = original PC MAC; Destination MAC = remote web server's MAC"
+          "text": "Keep the original host MACs"
         }
       ],
       "answer": {
@@ -2392,7 +2392,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Configure `ip helper-address 10.10.99.5` on both VLAN 10 and VLAN 20 router/SVI interfaces"
+          "text": "Relay to 10.10.99.5 on both client SVIs"
         },
         {
           "id": "d",
@@ -2459,11 +2459,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Buffers excess packets in a queue and smooths transmission rates over time"
+          "text": "Queue excess traffic for later transmission"
         },
         {
           "id": "d",
-          "text": "Doubles interface speed beyond carrier physical line rate"
+          "text": "Discard the entire burst"
         },
         {
           "id": "b",
@@ -2510,7 +2510,7 @@
         },
         {
           "id": "a",
-          "text": "ip dhcp snooping limit rate <pps> on untrusted access interfaces"
+          "text": "Apply a DHCP snooping rate limit at the edge"
         }
       ],
       "answer": {
@@ -2537,7 +2537,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Extended ACL with `permit tcp 172.16.40.0 0.0.0.255 host 198.51.100.12 eq 80` and `443`, relying on implicit deny at the end"
+          "text": "Two TCP permits for that source and host, then implicit deny"
         },
         {
           "id": "d",
@@ -2549,7 +2549,7 @@
         },
         {
           "id": "c",
-          "text": "Extended ACL starting with `deny ip any any` at sequence 10 followed by `permit` at sequence 20"
+          "text": "Deny all IP before permitting either port"
         }
       ],
       "answer": {
@@ -2692,7 +2692,7 @@
       "options": [
         {
           "id": "d",
-          "text": "RADIUS supports per-command Cisco privilege-level auditing natively while TACACS+ does not"
+          "text": "Use one exchange for all AAA functions"
         },
         {
           "id": "c",
@@ -2704,7 +2704,7 @@
         },
         {
           "id": "a",
-          "text": "TACACS+ separates Authentication/Authorization/Accounting cleanly, encrypts the full TCP 49 packet, and supports per-CLI command authorization"
+          "text": "Separate AAA services and per-command authorization"
         }
       ],
       "answer": {
@@ -2731,7 +2731,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It assigns the endpoint an internal routable address governed by corporate firewall policies and internal DNS routing"
+          "text": "Give the client a reachable internal tunnel address"
         },
         {
           "id": "c",
@@ -2739,7 +2739,7 @@
         },
         {
           "id": "d",
-          "text": "It exposes internal database servers directly onto public ISP BGP routes"
+          "text": "Select an Internet DNS server"
         },
         {
           "id": "b",
@@ -2778,7 +2778,7 @@
         },
         {
           "id": "a",
-          "text": "Removes dynamic secure MAC addresses after 10 minutes of zero frame activity from that host"
+          "text": "Age out addresses after ten idle minutes"
         },
         {
           "id": "c",
@@ -2803,25 +2803,25 @@
       "options": [
         {
           "id": "b",
-          "text": "Disables IPv6 Neighbor Discovery entirely on the VLAN"
+          "text": "Announce DNS options alone via the O flag"
         },
         {
           "id": "d",
-          "text": "Advertises the link as an OSPFv3 stub area"
+          "text": "Supply the default router via DHCPv6"
         },
         {
           "id": "a",
-          "text": "Instructs IPv6 hosts in Router Advertisements to request both IPv6 addresses and DNS info from a stateful DHCPv6 server"
+          "text": "Signal stateful DHCPv6 address assignment"
         },
         {
           "id": "c",
-          "text": "Enables NAT64 translation onto IPv4 pools"
+          "text": "Disable SLAAC on all advertised prefixes"
         }
       ],
       "answer": {
         "optionId": "a"
       },
-      "explanation": "Setting `M=1` (`ipv6 nd managed-config-flag`) notifies hosts via RA that addresses are managed centrally via stateful DHCPv6."
+      "explanation": "The M flag indicates that addresses are available through DHCPv6. The O flag alone signals other configuration. SLAAC separately depends on the advertised prefix flags."
     },
     {
       "id": "m20a-71",
@@ -2846,7 +2846,7 @@
         },
         {
           "id": "a",
-          "text": "Enter `ip access-list extended WEB_EDGE` mode and issue `no 20`"
+          "text": "In the named extended ACL, enter no 20"
         },
         {
           "id": "c",
@@ -2854,7 +2854,7 @@
         },
         {
           "id": "d",
-          "text": "Delete interface `ip access-group WEB_EDGE in` only"
+          "text": "Delete the ACL by name"
         }
       ],
       "answer": {
@@ -2883,11 +2883,11 @@
         },
         {
           "id": "a",
-          "text": "SNMP Traps / InformRequests (or Syslog messages)"
+          "text": "A trap or inform"
         },
         {
           "id": "d",
-          "text": "STP TCN BPDU flooding to workstations"
+          "text": "A GetBulk poll"
         }
       ],
       "answer": {
@@ -2915,11 +2915,11 @@
       "options": [
         {
           "id": "b",
-          "text": "Replacing time-series baselines with manual one-time CLI snapshots after an outage"
+          "text": "Apply one static threshold to all links"
         },
         {
           "id": "a",
-          "text": "Correlating multi-layer symptoms and spotting subtle congestion/RF degradation earlier than static threshold traps"
+          "text": "Correlate weak signals across several layers"
         },
         {
           "id": "c",
@@ -2958,7 +2958,7 @@
         },
         {
           "id": "d",
-          "text": "Pasting full production SNMPv3 keys and customer PII into external public chat prompts"
+          "text": "Trust a successful syntax parse"
         },
         {
           "id": "b",
@@ -2966,7 +2966,7 @@
         },
         {
           "id": "a",
-          "text": "Human-in-the-loop peer review plus automated pre-deployment validation in a lab/staging sandbox before pushing"
+          "text": "Review and validate the proposed changes first"
         }
       ],
       "answer": {
@@ -2997,7 +2997,7 @@
         },
         {
           "id": "a",
-          "text": "RAG retrieves current organization-specific topologies, IP plans, and SOPs at query time, reducing hallucinations and citing verifiable sources"
+          "text": "Retrieve current internal records for each query"
         },
         {
           "id": "c",
@@ -3005,7 +3005,7 @@
         },
         {
           "id": "b",
-          "text": "RAG retrains all underlying foundation model weights automatically after every syslog message"
+          "text": "Permanently retrain on every new query"
         }
       ],
       "answer": {
@@ -3041,11 +3041,11 @@
         },
         {
           "id": "b",
-          "text": "Device-by-device manual SSH provisioning with per-switch local template copies and no centralized drift audit"
+          "text": "Disable local packet forwarding"
         },
         {
           "id": "a",
-          "text": "Zero-touch provisioning, uniform golden templates, compliance drift checks, and unified Assurance telemetry from one control pane"
+          "text": "Centralized templates and automated provisioning"
         }
       ],
       "answer": {
@@ -3086,11 +3086,11 @@
         },
         {
           "id": "b",
-          "text": "Every line must end with a semicolon and closing curly brace"
+          "text": "Separate levels with tabs"
         },
         {
           "id": "a",
-          "text": "Consistent space-based indentation (never tabs) defines list items and nested hierarchy"
+          "text": "Use spaces consistently for nesting"
         }
       ],
       "answer": {
@@ -3163,11 +3163,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Re-running the same playbook against an already-compliant switch makes zero unintended changes or outages"
+          "text": "A second run should leave compliant hosts unchanged"
         },
         {
           "id": "b",
-          "text": "Idempotency reloads every switch cleanly after each SSH module run"
+          "text": "A second run should rebuild each VLAN"
         },
         {
           "id": "d",

@@ -396,7 +396,7 @@ The ping times out as expected. Without an active Layer 3 router or multilayer s
 - [IEEE Standard for Local and Metropolitan Area Networks: 802.1Q Bridges and Bridged Networks](https://standards.ieee.org/ieee/802.1Q/6844/)
 - [Cisco Support Document 17056: Understanding and Configuring VLAN Trunk Protocol (VTP) and 802.1Q Trunking](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html)
 - [Cisco Catalyst 2960 Switch Software Configuration Guide: Configuring VLANs](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swvlan.html)
-- [Cisco Catalyst 2960 Switch Software Configuration Guide: Configuring VLAN Trunks](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swtrunk.html)
+- [Cisco Catalyst VLAN configuration](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swvlan.pdf)
 
 ---
 

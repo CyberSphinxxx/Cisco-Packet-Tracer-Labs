@@ -110,6 +110,7 @@
 }
 
 .seo-card {
+  overflow-wrap: anywhere;
   padding: var(--sp-5);
   background: var(--surface);
   border: 1px solid var(--line);

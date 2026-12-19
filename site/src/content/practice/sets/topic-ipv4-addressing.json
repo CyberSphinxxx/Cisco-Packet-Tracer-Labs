@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-ipv4-addressing",
   "slug": "topic-ipv4-addressing",
@@ -171,7 +171,7 @@
         },
         {
           "id": "a",
-          "text": "Point-to-point links have only two endpoints and need no directed broadcast reservation"
+          "text": "Two peers need no directed broadcast"
         },
         {
           "id": "c",
@@ -322,7 +322,7 @@
       "options": [
         {
           "id": "a",
-          "text": "192.168.4.63 is the directed broadcast address of 192.168.4.0/26"
+          "text": "The directed broadcast for 192.168.4.0/26"
         },
         {
           "id": "d",

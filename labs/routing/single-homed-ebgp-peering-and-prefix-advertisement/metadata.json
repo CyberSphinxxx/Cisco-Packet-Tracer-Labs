@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0077-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/xe-16/irg-xe-16-book/irg-basic-bgp.html"
+    "https://www.rfc-editor.org/rfc/rfc4271"
   ],
   "last_reviewed": "2026-12-18"
 }

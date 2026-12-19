@@ -51,10 +51,8 @@
     "simulator_evidence": "verification/simulator/PTL-0049-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/software/release/12-2_55_se/configuration/guide/3560_scg/swintvlan.html",
-    "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html",
-    "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/camp30BR/campus30SWDG.html"
+    "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html",
+    "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html"
   ],
   "last_reviewed": "2026-11-01"
 }
-

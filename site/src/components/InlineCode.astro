@@ -1,0 +1,7 @@
+---
+/** Only paired backticks affect presentation. Astro escapes both kinds of text. */
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/`([^`\r\n]+)`/g);
+---
+{parts.map((part, i) => i % 2 ? <code class="inline-term">{part}</code> : part)}

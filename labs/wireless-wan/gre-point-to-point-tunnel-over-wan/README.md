@@ -10,7 +10,8 @@ Encapsulate private LAN subnets (`192.168.10.0/24` and `192.168.20.0/24`) across
 - Troubleshoot a misconfigured `tunnel destination` breaking cross-site reachability
 
 ## Prerequisites
-- Completion of PTL-0009 (Static and Default Routing).
+
+- [PTL-0001 · Dual-Stack IPv4 and IPv6 Static Routing](../../routing/dual-stack-static-routing/README.md)
 
 ## Topology
 ![GRE Point-to-Point Tunnel Over WAN Topology](assets/topology.png)
@@ -37,28 +38,42 @@ Encapsulate private LAN subnets (`192.168.10.0/24` and `192.168.20.0/24`) across
 | **PC-Branch** | `Fa0` | `192.168.20.10` | `255.255.255.0` | Branch LAN |
 
 ## Lab Tasks
+
+**Trace the outer and inner packets.** Draw an outer path between WAN addresses and an inner path between private subnets. Look up the far WAN address before checking the tunnel. The provider needs a route for the outer packet and can forward it without learning either private LAN.
+
 1. Verify `ISP-Core` holds zero `192.168.x.x` routes via `show ip route`.
 2. Inspect `R1-HQ interface Tunnel0` in `starter.pkt` to spot the invalid `tunnel destination 198.51.100.99`.
 3. Update `R1-HQ Tunnel0` to `tunnel destination 198.51.100.2` and verify `PC-HQ -> 192.168.20.10`.
 
 ## Configuration Walkthrough
+
+Compare each tunnel destination with the opposite source. An apparently active tunnel interface alone cannot establish two-way forwarding. Test the peer tunnel address and only then the far LAN.
+
 ```ios
 R1-HQ(config)# interface Tunnel0
 R1-HQ(config-if)# tunnel destination 198.51.100.2
 ```
 
+On R1-HQ look up 198.51.100.2 in the ordinary routing table before editing the tunnel. It must remain reachable through the WAN independently of the tunnel. Compare the configured destination with the far router's source interface.
+
 ## Verification
+
+**Targets for your run**
+
 - `R1-HQ# show interfaces Tunnel0` reports `Tunnel0 is up, line protocol is up`.
 - `PC-HQ> ping 192.168.20.10` succeeds 4/4 without exposing private LAN prefixes on `ISP-Core`.
 
+Probe the outer endpoint, then the inner peer, then the remote LAN. If only the last fails, check routes and the remote workstation gateway. Reaching the tunnel address proves neither complete LAN routing nor confidentiality.
+
 ## Troubleshooting
-- Never advertise a tunnel's public destination IP inside the GRE overlay route table, or recursive routing instability (`%TUN-5-RECURDOWN`) occurs.
+
+If the outer address fails, inspect the WAN next hop. If it works and the inner peer fails, compare the endpoint pair in both directions. If the peer works but the workstation fails, look for a private route via the tunnel and a corresponding reverse route.
 
 ## Key Takeaways
 - GRE tunnels provide a simple unencrypted IP-in-IP transport supporting multicast and dynamic routing protocols over WAN links.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/xe-16/ir-xe-16-book/ir-gre-tunnel.html
+- https://www.rfc-editor.org/rfc/rfc2784
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

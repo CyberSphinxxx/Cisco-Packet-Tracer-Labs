@@ -43,7 +43,7 @@
     "simulator_evidence": "verification/simulator/PTL-0091-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-e/dhcp-15-e-book/ip6-dhcp-stateless.html"
+    "https://www.rfc-editor.org/rfc/rfc8415"
   ],
   "last_reviewed": "2026-12-18"
 }

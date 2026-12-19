@@ -221,8 +221,8 @@ C:\> ping 2001:db8:acad:20::10
 - Hub-and-spoke transit networks achieve symmetric reachability when spokes deploy default routes and the core hub router maintains explicit static routes to each branch prefix.
 
 ## References
-- Cisco IOS IPv6 Configuration Guide: Static Routing: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/configuration/xe-16/ipv6-xe-16-book/ip6-stat-routes.html
-- Cisco Dual-Stack Architecture Design Guide: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_nman/configuration/15-mt/ip6n-15-mt-book/ip6-dual-stack.html
+- Cisco IOS IPv6 Configuration Guide: Static Routing: https://www.cisco.com/c/en/us/support/docs/ip/ip-version-6-ipv6/113361-ipv6-static-routes.html
+- Cisco Dual-Stack Architecture Design Guide: https://www.rfc-editor.org/rfc/rfc4213
 
 ## Files and Validation Status
 

@@ -13,7 +13,7 @@ import {
   splitSubnetNode,
   type SubnetTreeNode,
 } from '../../lib/tools/subnet-tree';
-import { clearEl, copyTextWithFeedback, el, renderKvGrid } from './ui-helpers';
+import { clearEl, copyTextWithFeedback, el, renderKvGrid, toolCode } from './ui-helpers';
 import { attachShareButton, readShareParam } from './share-preset';
 
 export function mountPhase17Tool(root: HTMLElement, slug: string): void {
@@ -371,9 +371,7 @@ function mountT50IosLinter(root: HTMLElement): void {
       title.style.marginTop = 'var(--sp-2)';
       const desc = el('p', 'tool-help', f.explanation);
       desc.style.marginTop = 'var(--sp-1)';
-      const pre = el('pre', 'tool-code');
-      pre.style.marginTop = 'var(--sp-2)';
-      pre.textContent = f.fixCli;
+      const pre = toolCode(f.fixCli);
       card.append(head, title, desc, pre);
       list.appendChild(card);
     }

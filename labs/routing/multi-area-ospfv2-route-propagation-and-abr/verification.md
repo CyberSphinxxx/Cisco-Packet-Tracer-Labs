@@ -4,18 +4,26 @@
 Live Packet Tracer 9.0.1 verification matrix for **PTL-0061: Multi-Area OSPFv2 Route Propagation and ABR**.
 
 ## Positive Verification (`completed.pkt`)
-| Test ID | Command / Action | Observed Output | Expected | Result |
+Compare your output with the target. In either table, an archived excerpt summarizes only the visible portion of a past run. A starter PASS means the planned fault was observed.
+
+| Test ID | Command / Action | Observation | Target | Evidence |
 |---|---|---|---|---|
-| **POS-01** | `R2-ABR# show ip ospf neighbor` | Neighbor ID     Pri   State           Dead Time   Address         Interface / 1.1.1.1           1   FULL/BDR        00:00:34    10.0.12.1       GigabitEthernet0 | FULL neighbors 1.1.1.1 and 3.3.3.3 | PASS |
-| **POS-02** | `R1-Area1# show ip route ospf` | 10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks / O IA    10.2.0.0 [110/3] via 10.0.12.2, 00:03:22, GigabitEthernet0/1 / O IA    10.2.23.0 [110/2] via 10.0 | O IA routes to 10.2.0.0/24 & 10.2.23.0/30 | PASS |
-| **POS-03** | `PC-Area1> ping 10.2.0.10` | ping 10.2.0.10 /  / Pinging 10.2.0.10 with 32 bytes of data: /  / Request timed out. / Reply from 10.2.0.10: bytes=32 time<1ms TTL=125 / Reply from 10.2.0.10: b | 4/4 replies, 0% loss | PASS |
+| **POS-01** | `R2-ABR# show ip ospf neighbor` | The capture shows 1.1.1.1 in FULL/BDR. Check the second area for its other peer. | FULL neighbors 1.1.1.1 and 3.3.3.3 | Archived excerpt |
+| **POS-02** | `R1-Area1# show ip route ospf` | The excerpt includes an O IA entry for 10.2.23.0. Check both remote prefixes. | O IA routes to 10.2.0.0/24 & 10.2.23.0/30 | Archived excerpt |
+| **POS-03** | `PC-Area1> ping 10.2.0.10` | Retest on 2026-12-18 · 3/4 → 4/4 replies on successive runs | 4/4 replies, 0% loss | PASS on repeat |
 
 ## Negative / Starter Fault Verification (`starter.pkt`)
-| Test ID | Fault / Initial State | Observed Behavior | Remediation | Result |
+| Test ID | Fault / Initial State | Observation | Remediation | Evidence |
 |---|---|---|---|---|
-| **NEG-01** | R3-Area2 Gi0/0 mismatch (Area 0 vs Area 2) | Neighbor ID     Pri   State           Dead Time   Address         Interface / 1.1.1.1           1   FULL/BDR        00:00:31    10.0.12.1       GigabitEthernet0 | Move 10.2.23.0/30 back to Area 2 | PASS |
-| **NEG-02** | PC-Area1 -> 10.2.0.10 unreachable | ping 10.2.0.10 /  / Pinging 10.2.0.10 with 32 bytes of data: /  / Reply from 10.1.0.1: Destination host unreachable. / Reply from 10.1.0.1: Destination host unr | Verify OSPF adjacency and retry ping | PASS |
+| **NEG-01** | R3-Area2 Gi0/0 mismatch (Area 0 vs Area 2) | Peer 1.1.1.1 appears as FULL/BDR. Check for a second peer on the area 2 link. | Move 10.2.23.0/30 back to Area 2 | Archived excerpt |
+| **NEG-02** | PC-Area1 -> 10.2.0.10 unreachable | 10.1.0.1 reports 10.2.0.10 unreachable. | Verify OSPF adjacency and retry ping | Archived excerpt |
 
 ## Reload Verification
 - **Completed Reload:** Reopened completed.pkt; PC-Area1 -> 10.2.0.10 passed 4/4.
 - **Starter Reload:** Reopened starter.pkt; PC-Area1 -> 10.2.0.10 failed as expected.
+
+## POS-03 · Reading the ping results
+
+From `PC-Area1`, run `ping 10.2.0.10` in the completed network. Record the **Received** count before repeating the same command. The recorded series was **3/4 → 4/4**. Only the final run met the four-reply target. If loss continues, inspect the first hop and return route before marking the check complete.
+
+[Compare the per-attempt packet summaries](../../../verification/simulator/PTL-0061-SIMULATOR-RESULTS.md) in the simulator record.

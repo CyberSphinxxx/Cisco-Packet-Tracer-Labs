@@ -10,7 +10,9 @@ Integrate a Cisco `WLC-PT` wireless controller and `LAP-PT` access point with an
 - Verify CAPWAP Option 43 DHCP lease and inter-VLAN reachability between `WLC1` and `RADIUS-Srv`
 
 ## Prerequisites
-- Completion of PTL-0066 (Wireless LAN Controller) and PTL-0063 (AAA TACACS+/RADIUS).
+
+- [PTL-0066 · Wireless LAN Controller and Managed AP](../wireless-lan-controller-and-managed-ap/README.md)
+- [PTL-0063 · Network Device AAA Authentication with RADIUS](../../network-security/network-device-aaa-with-radius-server/README.md)
 
 ## Topology
 ![WPA2-Enterprise (802.1X) with RADIUS Server Topology](assets/topology.png)
@@ -38,28 +40,42 @@ Integrate a Cisco `WLC-PT` wireless controller and `LAP-PT` access point with an
 | **Admin-PC** | `Fa0` | `192.168.20.20` | `255.255.255.0` | Mgmt Host |
 
 ## Lab Tasks
+
+**Identify the authentication participants.** Draw the wireless client, the controller acting as authenticator and the AAA server. Label the management path separately from the path to the authentication service. Which address will the server recognize as its registered client?
+
 1. Verify `Admin-PC -> 192.168.20.50` fails in `starter.pkt` (`SW-PoE Fa0/10` shut down) and `WLC1` lacks a configured RADIUS server.
 2. Execute `no shutdown` on `SW-PoE Fa0/10`.
 3. In `WLC1` **Controller -> Security -> RADIUS Authentication**, add `192.168.20.50` with secret `RadSharedSecret1` and create the `802.1X` WLAN profile via WLC GUI.
 
 ## Configuration Walkthrough
+
+Restore the wired server path before changing the WLAN. Select the correct RADIUS entry for the enterprise WLAN. The shared secret belongs to the controller and server relationship. The learner account supplies a different credential.
+
 ```ios
 SW-PoE(config)# interface FastEthernet0/10
 SW-PoE(config-if)# no shutdown
 ```
 
+Start at the RADIUS server's access port and prove the path from the management network. On the controller check the server entry against the address on the device. The server must also recognize the controller as an authorized client.
+
 ## Verification
+
+**Targets for your run**
+
 - `Admin-PC> ping 192.168.100.5` (`WLC1`) and `192.168.20.50` (`RADIUS-Srv`) pass.
 - `WLC1 RadiusClientProcess` stores 1 active RADIUS server entry and `LAP-Corp` receives CAPWAP lease `192.168.100.21`.
 
+Try an authorized simulated account and compare with an incorrect password on the same SSID. A rejection implies a response from the authentication service. A timeout suggests the path or server relationship needs attention. Record controller reachability separately from user authentication.
+
 ## Troubleshooting
-- Ensure RADIUS shared secrets match character-for-character on both the WLC RADIUS server table and the ACS/AAA server client database.
+
+If controller management works but the server is unreachable, check the switch port and return route. If a client associates without authenticating, compare the registered client address and server selection. Confirm which tests the simulator actually supports before reporting an end-to-end login.
 
 ## Key Takeaways
 - WPA2-Enterprise centralizes user credentials on RADIUS so stolen devices or departed staff can be revoked without rotating a shared site-wide PSK.
 
 ## References
-- https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/70333-wpa2-radius.html
+- https://www.cisco.com/c/en/us/support/docs/wireless/4400-series-wireless-lan-controllers/100708-wpa-uwn-config.html
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

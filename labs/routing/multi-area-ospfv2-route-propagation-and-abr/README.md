@@ -2,7 +2,7 @@
 
 > **Category:** routing · **Difficulty:** intermediate · **Lab ID:** PTL-0061 · **Document:** reviewed · **Simulator:** tested pass
 
-Build a multi-area OSPFv2 backbone (Area 0) with Area Border Router `R2-ABR` linking stub Area 1 and Area 2, observe `O IA` inter-area Type 3 LSA routes, and troubleshoot an Area ID adjacency mismatch.
+Build a multi-area OSPFv2 backbone (Area 0) with Area Border Router `R2-ABR` linking the backbone to Area 2, observe `O IA` inter-area Type 3 LSA routes, and troubleshoot an Area ID adjacency mismatch.
 
 ## Learning Objectives
 - Design a multi-area OSPFv2 topology anchored by Area 0 (`R1-Area1 -- R2-ABR -- R3-Area2`)
@@ -10,7 +10,9 @@ Build a multi-area OSPFv2 backbone (Area 0) with Area Border Router `R2-ABR` lin
 - Resolve an Area ID mismatch preventing Area 2 neighbor adjacency formation
 
 ## Prerequisites
-- Completion of PTL-0011 (Single-Area OSPFv2) and PTL-0031 (OSPFv2 Neighbor Adjacency Troubleshooting).
+
+- [PTL-0011 · Single-Area OSPFv2 Configuration and Verification](../single-area-ospfv2/README.md)
+- [PTL-0031 · OSPFv2 Neighbor Adjacency Troubleshooting](../ospfv2-neighbor-adjacency-troubleshooting/README.md)
 
 ## Topology
 ![Multi-Area OSPFv2 Route Propagation and ABR Topology](assets/topology.png)
@@ -24,7 +26,7 @@ Build a multi-area OSPFv2 backbone (Area 0) with Area Border Router `R2-ABR` lin
 ## Addressing Table
 | Device | Interface | IPv4 Address | Subnet Mask | Area |
 |---|---|---|---|---|
-| **PC-Area1** | `Fa0` | `10.1.0.10` | `255.255.255.0` | Stub (Area 1) |
+| **PC-Area1** | `Fa0` | `10.1.0.10` | `255.255.255.0` | Area 1 LAN |
 | **R1-Area1** | `Gi0/0` | `10.1.0.1` | `255.255.255.0` | Area 1 |
 | **R1-Area1** | `Gi0/1` | `10.0.12.1` | `255.255.255.252` | Area 0 |
 | **R2-ABR** | `Gi0/0` | `10.0.12.2` | `255.255.255.252` | Area 0 |
@@ -32,14 +34,20 @@ Build a multi-area OSPFv2 backbone (Area 0) with Area Border Router `R2-ABR` lin
 | **R2-ABR** | `Gi0/1` | `10.2.23.1` | `255.255.255.252` | Area 2 |
 | **R3-Area2** | `Gi0/0` | `10.2.23.2` | `255.255.255.252` | Area 2 |
 | **R3-Area2** | `Gi0/1` | `10.2.0.1` | `255.255.255.0` | Area 2 |
-| **PC-Area2** | `Fa0` | `10.2.0.10` | `255.255.255.0` | Stub (Area 2) |
+| **PC-Area2** | `Fa0` | `10.2.0.10` | `255.255.255.0` | Area 2 LAN |
 
 ## Lab Tasks
+
+**Map the area boundary.** Label both ends of 10.2.23.0/30 with the area each router actually uses. Compare this transit link with the Area 0 link. Predict which neighbor should disappear when the area differs and which neighbor should survive.
+
 1. Run `R2-ABR# show ip ospf neighbor` in `starter.pkt` and note `3.3.3.3` is absent.
 2. Inspect `R3-Area2` OSPF network statements and change `10.2.23.0 0.0.0.3` from Area 0 to Area 2.
 3. Verify `O IA` routes appear on `R1-Area1` and `PC-Area1 -> 10.2.0.10` pings succeed.
 
 ## Configuration Walkthrough
+
+The wildcard 0.0.0.3 selects four addresses, including both numbered transit interfaces. Remove the conflicting selector before adding its replacement. R2 can advertise the remote prefix across the backbone only after learning it on the Area 2 side.
+
 ```ios
 R3-Area2(config)# router ospf 1
 R3-Area2(config-router)# no network 10.2.23.0 0.0.0.3 area 0
@@ -47,12 +55,20 @@ R3-Area2(config-router)# network 10.2.23.0 0.0.0.3 area 2
 R3-Area2(config-router)# end
 ```
 
+Mark the inter-router links on the diagram with their area IDs. Both interfaces on one link must agree. Move only the 10.2.23.0/30 attachment into area 2 and leave the other ABR link alone. A process number is local to a router.
+
 ## Verification
+
+**Targets for your run**
+
 - `R2-ABR# show ip ospf neighbor` shows FULL neighbors `1.1.1.1` and `3.3.3.3`.
 - `R1-Area1# show ip route ospf` shows `O IA 10.2.0.0/24`.
 
+Locate the inter-area route on R1-Area1, then look for the return LAN on the far router. If both peers reach FULL but one LAN is absent, check whether its connected interface participates in the intended area before changing adjacency timers.
+
 ## Troubleshooting
-- Adjacent OSPF interfaces MUST match Area IDs; Area 2 on `R2-ABR Gi0/1` cannot peer with Area 0 on `R3-Area2 Gi0/0`.
+
+If 3.3.3.3 appears but the far LAN is missing, verify that R3 includes the LAN in its process. If R1 has the inter-area route, inspect R3's return route to 10.1.0.0/24 and the two PC gateways before editing the transit area again.
 
 ## Key Takeaways
 - All non-backbone OSPF areas exchange Type-3 summary LSAs (`O IA`) through Area Border Routers connected to Area 0.

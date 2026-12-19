@@ -10,7 +10,8 @@ Activate Cisco `securityk9` technology licensing on Cisco 2911 routers, establis
 - Verify Phase 1 (`QM_IDLE`) and Phase 2 encapsulation (`show crypto ipsec sa`) across `ISP`
 
 ## Prerequisites
-- Completion of PTL-0074 (GRE Point-to-Point Tunnel Over WAN).
+
+- [PTL-0074 · GRE Point-to-Point Tunnel Over WAN](../../wireless-wan/gre-point-to-point-tunnel-over-wan/README.md)
 
 ## Topology
 ![Site-to-Site IPsec VPN with IKEv1 Topology](assets/topology.png)
@@ -35,11 +36,17 @@ Activate Cisco `securityk9` technology licensing on Cisco 2911 routers, establis
 | **PC-Remote** | `Fa0` | `192.168.200.10` | `255.255.255.0` | Remote Host |
 
 ## Lab Tasks
+
+**Separate transport from tunnel protection.** Use the isolated activity to compare the peer address, protected subnet pair and interface carrying the policy at each site. Record the association state before generating workstation traffic. A router's own WAN probe may never match the protected LAN pair.
+
 1. Observe `PC-HQ -> 192.168.200.10` failing in `starter.pkt` while `R2-Remote` holds a mismatched pre-shared key (`WRONGKEY99`) and lacks `crypto map CMAP-VPN` on `Gi0/0`.
 2. Restore `crypto isakmp key VPNSharedKey1 address 203.0.113.10` and bind `crypto map CMAP-VPN` to `R2-Remote Gi0/0`.
 3. Trigger traffic from `PC-HQ` and inspect `show crypto isakmp sa` (`QM_IDLE`) and `show crypto ipsec sa`.
 
 ## Configuration Walkthrough
+
+Correct the peer agreement and bind the existing map to the intended outside interface. Generate a matching flow and inspect the association and packet counters again. This legacy simulator exercise is for interpreting state, not a deployment recommendation.
+
 ```ios
 R2-Remote(config)# no crypto isakmp key WRONGKEY99 address 203.0.113.10
 R2-Remote(config)# crypto isakmp key VPNSharedKey1 address 203.0.113.10
@@ -47,18 +54,32 @@ R2-Remote(config)# interface GigabitEthernet0/0
 R2-Remote(config-if)# crypto map CMAP-VPN
 ```
 
+Use the WAN addresses as a control. Record reachability to the peer, then match the two LAN selectors in opposite directions. After fixing the key and attaching the existing map, take a counter reading before sending any new workstation probes. An idle IKE association by itself says nothing about how many protected packets moved.
+
+| Sample | What to write down | Question |
+|---|---|---|
+| Before the LAN probe | Peer, local and remote selectors, encapsulated and decapsulated totals | Are you reading the association for these two LANs? |
+| Immediately after the probe | Both new totals and reply count | Did the outbound counter rise? Did the return counter rise too? |
+| After a WAN-only control | Difference from the previous totals | Should a packet sourced outside the selected LANs have matched? |
+
 ## Verification
+
+**Targets for your run**
+
 - `R1-Edge# show crypto isakmp sa` displays `QM_IDLE` `ACTIVE`.
 - `R1-Edge# show crypto ipsec sa` increments `#pkts encaps` and `#pkts decaps`.
 
+The archived ping sequence was 0/4, then 2/4, then 4/4. The saved IPsec excerpt ends before the counters. Keep the initial losses and collect your own before-and-after values. If encapsulation rises without decapsulation, check the remote selector and the route back to the originating LAN.
+
 ## Troubleshooting
-- Crypto ACLs (`access-list 110`) must be exact mirror images between peers; asymmetric subnet masks drop IKEv1 Phase 2 Quick Mode negotiation.
+
+If no association appears, check reachability to the peer and whether the test source is covered. If negotiation succeeds but replies fail, compare the mirrored traffic selectors and routing. Repeat the same test and look for counter changes in both directions.
 
 ## Key Takeaways
 - Cisco 2911 routers require `securityk9` license activation and a reload before IOS accepts `crypto isakmp` and `crypto ipsec` commands.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/15-mt/sec-ike-for-ipsec-vpn-15-mt-book.html
+- https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios/218432-configure-a-site-to-site-ipsec-ikev1-tun.html
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

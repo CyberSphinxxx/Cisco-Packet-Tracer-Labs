@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-ospf",
   "slug": "topic-ospf",
@@ -190,7 +190,7 @@
         },
         {
           "id": "a",
-          "text": "Nothing changes; R1 remains DR because OSPF DR election is non-preemptive"
+          "text": "R1 stays DR without preemption"
         }
       ],
       "answer": {
@@ -356,7 +356,7 @@
         },
         {
           "id": "a",
-          "text": "It skips DR/BDR election and wait delays while forming a direct FULL adjacency"
+          "text": "Direct FULL adjacency without DR election"
         },
         {
           "id": "c",

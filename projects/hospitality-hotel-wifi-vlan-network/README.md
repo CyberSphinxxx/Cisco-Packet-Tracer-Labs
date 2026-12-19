@@ -50,6 +50,10 @@ Review these modular labs before attempting or grading this capstone:
 2. Restore `ip helper-address 172.16.255.2` under `Core-MLS interface Vlan30` so Guest clients receive DHCP leases from `GW-Router`.
 3. Confirm `FrontDesk-PC -> PMS-Server` passes, `Guest-Wired-PC -> Public-DNS` passes via PAT, and `Guest -> PMS-Server` stays blocked.
 
+### Independent acceptance exercise
+
+Compare a fresh lease on the guest floor with connectivity from FrontDesk-PC to PMS-Server. Check the lease's default router and test the public resolver by address. If the desk works and only a new guest fails, trace that VLAN's relay request to 172.16.255.2 before rebuilding the shared channel.
+
 ---
 
 ## 5. Configuration Reference & Deliverables

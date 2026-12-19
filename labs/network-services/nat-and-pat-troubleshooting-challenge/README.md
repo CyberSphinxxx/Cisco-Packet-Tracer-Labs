@@ -401,7 +401,7 @@ Outbound NAT/PAT Translation Fails?
 |---|---|---|---|
 | No translations in table, 0 outside interfaces | WAN interface missing `ip nat outside` or configured as inside | `show ip nat statistics` | Configure `no ip nat inside` and `ip nat outside` on WAN interface. |
 | One subnet works, another subnet fails | LAN interface missing `ip nat inside` or subnet absent from ACL | `show access-lists 1`, `show ip nat statistics` | Add `ip nat inside` to interface; append subnet permit to standard ACL. |
-| Single host works, all subsequent hosts fail | Omitted `overload` keyword in NAT statement | `show running-config | include ip nat` | Re-enter NAT command with `overload` keyword appended. |
+| Single host works, all subsequent hosts fail | Omitted `overload` keyword in NAT statement | `show running-config \| include ip nat` | Re-enter NAT command with `overload` keyword appended. |
 | Pings fail, translations exist in table | Missing return routing on upstream provider or server gateway | `show ip nat translations`, ping tests | Ensure default gateway on endpoints and server point to their respective routers. |
 
 ---

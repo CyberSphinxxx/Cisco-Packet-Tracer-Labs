@@ -221,7 +221,7 @@ Click on **LogServer**, navigate to **Services > SYSLOG**. You will observe entr
 - [IETF RFC 5905 — Network Time Protocol Version 4: Protocol and Algorithms Specification](https://datatracker.ietf.org/doc/html/rfc5905)
 - [IETF RFC 5424 — The Syslog Protocol](https://datatracker.ietf.org/doc/html/rfc5424)
 - [Cisco IOS Basic System Management Command Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bsm/command/bsm-cr-book.html)
-- [Cisco Network Management and Monitoring Best Practices Guide](https://www.cisco.com/c/en/us/support/docs/ip/network-management/13768-5.html)
+- [RFC 5905 — NTPv4](https://www.rfc-editor.org/rfc/rfc5905)
 
 ---
 

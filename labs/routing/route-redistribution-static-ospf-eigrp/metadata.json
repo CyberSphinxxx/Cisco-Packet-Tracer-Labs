@@ -43,7 +43,7 @@
     "simulator_evidence": "verification/simulator/PTL-0073-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-redistribution.html"
+    "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8606-redist.html"
   ],
   "last_reviewed": "2026-12-18"
 }

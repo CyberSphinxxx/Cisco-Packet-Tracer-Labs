@@ -316,7 +316,7 @@ Trace complete.
 
 - [IETF RFC 4291 - IP Version 6 Addressing Architecture](https://datatracker.ietf.org/doc/html/rfc4291)
 - [IETF RFC 2460 - Internet Protocol, Version 6 (IPv6) Specification](https://datatracker.ietf.org/doc/html/rfc2460)
-- [Cisco IOS IPv6 Configuration Guide - Implementing IPv6 Addressing and Basic Connectivity](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/15-mt/ip6-basics-15-mt-book.html)
+- [RFC 4291 — IPv6 addressing](https://www.rfc-editor.org/rfc/rfc4291)
 - [Cisco CCNA Exam Topic 3.4 - Configure and verify IPv4 and IPv6 static routing](https://learningnetwork.cisco.com/s/ccna-exam-topics)
 
 ---

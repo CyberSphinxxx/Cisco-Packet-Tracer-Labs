@@ -1,0 +1,404 @@
+{
+  "ccna-v1-1-domain-1": {
+    "heading": "Reading a MAC table",
+    "prompt": "A switch learns A on port 3. A sends to an unknown B on the same VLAN. Where does the first frame go?",
+    "walkthrough": "It floods out the other forwarding ports in that VLAN. A reply teaches the switch where B lives, so the next unicast can take one port. Look for source addresses when tracing learning.",
+    "exercise": "PTL-0016"
+  },
+  "ccna-v1-1-domain-2": {
+    "heading": "Choosing the root port",
+    "prompt": "Two uplinks reach the same root with total costs of 8 and 12. Does the lower port number win?",
+    "walkthrough": "The path costing 8 wins. Port identifiers break later ties. Include the local receiving port cost before comparing the two paths.",
+    "exercise": "stp-topology-simulator"
+  },
+  "ccna-v1-1-domain-3": {
+    "heading": "Choosing a route",
+    "prompt": "The table contains 10.8.0.0/16 via A and 10.8.4.0/24 via B. Where does 10.8.4.29 go?",
+    "walkthrough": "Both routes cover the destination. The /24 fixes eight more bits, so B wins. Try 10.8.5.29 and only A remains.",
+    "exercise": "routing-table-lpm-simulator"
+  },
+  "ccna-v1-1-domain-4": {
+    "heading": "Time and logs",
+    "prompt": "The client shows the right local time. Does that prove it is synchronized to the campus clock?",
+    "walkthrough": "A manually set clock can look correct. Check the selected NTP peer and synchronization status, then compare timestamps for one event across the devices.",
+    "exercise": "PTL-0023"
+  },
+  "ccna-v1-1-domain-5": {
+    "heading": "Filtering by direction",
+    "prompt": "Guests may browse the portal but cannot manage its router. Which side of a guest SVI sees the original request first?",
+    "walkthrough": "The request enters the router from the guest VLAN. Trace it inbound there and match the guest source and management destination before a broader web permit.",
+    "exercise": "PTL-0050"
+  },
+  "ccna-v1-1-domain-6": {
+    "heading": "Reading interface data",
+    "prompt": "An API returns {\"name\":\"Gi0/1\",\"adminStatus\":\"up\",\"operStatus\":\"down\"}. Should you enable the port first?",
+    "walkthrough": "The operator already enabled it. Check the peer and physical link, then read both ends again. This response alone cannot distinguish a disconnected cable from a disabled peer.",
+    "exercise": "json-yaml-rest-inspector"
+  },
+  "ccna-v1-1-mock-1": {
+    "heading": "Finding the first failed hop",
+    "prompt": "A laptop can ping its gateway and a remote server by address. Only the server name fails. Where should you look first?",
+    "walkthrough": "Ask the configured resolver for the name. If it replies with an outdated address, investigate the record and cache. A timeout instead calls for checking the resolver path.",
+    "exercise": "PTL-0056"
+  },
+  "ccna-v1-1-mock-2": {
+    "heading": "Tracing a new workstation",
+    "prompt": "Two desks share a switch. One newly moved PC receives an address from a different subnet. What would you compare?",
+    "walkthrough": "Compare the access VLAN on each port with the intended network. A valid lease from the wrong pool points toward segment placement. Renew after correcting the assignment.",
+    "exercise": "PTL-0009"
+  },
+  "ccna-v2-0-domain-1": {
+    "heading": "Sizing an uplink",
+    "prompt": "Six cameras send 12 Mb/s each toward one recorder. What load reaches the aggregation link?",
+    "walkthrough": "The streams converge, so add them to get 72 Mb/s before overhead. A 100 Mb/s port has only 28 Mb/s of nominal headroom for bursts and other traffic.",
+    "exercise": "bandwidth-transfer-calculator"
+  },
+  "ccna-v2-0-domain-2": {
+    "heading": "Finding the missing VLAN",
+    "prompt": "A trunk carries VLAN 8 but hosts in VLAN 18 cannot cross. Is an active link enough evidence?",
+    "walkthrough": "Read the allowed, active and forwarding lists on both ends. VLAN 18 must survive each check. A working VLAN 8 rules out a complete link outage.",
+    "exercise": "PTL-0044"
+  },
+  "ccna-v2-0-domain-3": {
+    "heading": "Comparing route sources",
+    "prompt": "Two routing protocols propose the identical prefix, one at distance 90 and one at 110. Which route normally enters the table?",
+    "walkthrough": "With both next hops reachable, the lower administrative distance wins. Metrics from different protocols use different scales. Check the installed route before predicting forwarding.",
+    "exercise": "route-lookup-practice"
+  },
+  "ccna-v2-0-domain-4": {
+    "heading": "Separating translation and policy",
+    "prompt": "A client appears in the translation table but its web request times out. What does the entry establish?",
+    "walkthrough": "The router assigned a mapping. It does not establish a successful reply. Trace the return route and compare the policy counters for that exact connection.",
+    "exercise": "PTL-0086"
+  },
+  "ccna-v2-0-domain-5": {
+    "heading": "Checking an AI suggestion",
+    "prompt": "An assistant attributes a CPU spike to a routing loop. Which evidence would you seek before changing routes?",
+    "walkthrough": "Align the spike with route changes and interface rates. Compare forwarding paths in both directions. A busy process alone cannot identify a loop, so test the explanation against a competing cause.",
+    "exercise": "PTL-0064"
+  },
+  "ccna-v2-0-mock-1": {
+    "heading": "Checking redundant gateways",
+    "prompt": "Clients use a virtual IP. They lose service even though the active router still answers locally. What could have failed?",
+    "walkthrough": "Probe beyond the active router. A failed upstream path can leave gateway hellos intact. Inspect route availability and the effective priority after tracking.",
+    "exercise": "PTL-0032"
+  },
+  "ccna-v2-0-mock-2": {
+    "heading": "Planning for growth",
+    "prompt": "A team needs 40 hosts now and 20 more next term. Can one /26 hold both groups?",
+    "walkthrough": "A /26 has 64 addresses and 62 conventional host slots. Sixty clients plus a gateway fit with one spare. Include printers and infrastructure before committing.",
+    "exercise": "vlsm-practice"
+  },
+  "ccna-v2-0-mock-3": {
+    "heading": "Spotting an MTU symptom",
+    "prompt": "Small packets traverse a tunnel. Larger ones with fragmentation prohibited fail. Which measurement helps?",
+    "walkthrough": "Vary one payload size at a time and record the largest success. Include the headers when comparing that size with tunnel MTU. Small probes verify only a small packet path.",
+    "exercise": "mtu-mss-overhead-calculator"
+  },
+  "ccna-v2-0-mock-4": {
+    "heading": "Evaluating change evidence",
+    "prompt": "After a trunk edit, voice calls work but PCs cannot reach the server. Should you roll back routing first?",
+    "walkthrough": "Compare the data VLAN against the voice VLAN across the changed trunk. One surviving service narrows the fault to the affected path. Test both again after the smallest correction.",
+    "exercise": "PTL-0095"
+  },
+  "ccst-networking-domain-1": {
+    "heading": "Units on the wire",
+    "prompt": "A link carries 80 megabits per second. How long would 100 megabytes take at that rate?",
+    "walkthrough": "Eight bits make a byte. Divide 800 megabits by 80 to get 10 seconds in ideal conditions. Protocol overhead and contention can increase the elapsed time.",
+    "exercise": "bandwidth-transfer-calculator"
+  },
+  "ccst-networking-domain-2": {
+    "heading": "Reading a prefix",
+    "prompt": "Do 192.0.2.65 and 192.0.2.94 share a /27?",
+    "walkthrough": "The block beginning at 64 ends at 95. Both addresses fall inside its usable range of 65 through 94. The next network starts at 96.",
+    "exercise": "ipv4-subnetting-practice"
+  },
+  "ccst-networking-domain-3": {
+    "heading": "Matching the media",
+    "prompt": "An office link crosses 170 metres between buildings. What should you compare before ordering the cable?",
+    "walkthrough": "Check the distance and electrical isolation requirements. A single conventional copper Ethernet channel is too short. Match fiber type, optical reach and connectors at both ends.",
+    "exercise": "PTL-0057"
+  },
+  "ccst-networking-domain-4": {
+    "heading": "Finding the gateway",
+    "prompt": "A PC and printer share a subnet, while the print server sits elsewhere. When does the PC use its gateway?",
+    "walkthrough": "A local printer is reached directly after neighbor resolution. For the remote server the PC resolves the gateway MAC while keeping the server IP as the destination.",
+    "exercise": "PTL-0014"
+  },
+  "ccst-networking-domain-5": {
+    "heading": "Documenting a fault",
+    "prompt": "Only one user reports a broken connection after a desk move. What should go in the ticket before a reset?",
+    "walkthrough": "Record the room, port, link indication, current addressing and whether nearby devices work. That baseline separates a local cable fault from a shared outage and lets you verify recovery.",
+    "exercise": "PTL-0094"
+  },
+  "ccst-networking-mock-1": {
+    "heading": "Explaining a self-assigned address",
+    "prompt": "A wired laptop chooses 169.254.8.3. A second laptop on the same cable gets a normal lease. What did the swap establish?",
+    "walkthrough": "The cable and port can carry a lease for another endpoint. Compare the first adapter settings and its lease request before treating the whole DHCP service as unavailable.",
+    "exercise": "PTL-0059"
+  },
+  "ensa-practice-1": {
+    "heading": "Mapping an OSPF adjacency",
+    "prompt": "Two routers on a shared segment see one another in 2-WAY. Is there always an outage?",
+    "walkthrough": "Check their roles. Two ordinary routers on a broadcast segment can stay at 2-WAY while forming full adjacencies with the designated routers. Compare the route table with the intended topology.",
+    "exercise": "PTL-0031"
+  },
+  "ensa-practice-2": {
+    "heading": "Correlating monitoring data",
+    "prompt": "A switch logs an uplink failure at 10:02. The collector plots a spike at 10:07. Did the failure come first?",
+    "walkthrough": "Compare clock offsets, time zones and polling intervals. A five-minute average can describe traffic from before the event. Align the clocks and use the original sample window to reconstruct the sequence.",
+    "exercise": "PTL-0085"
+  },
+  "itn-practice-1": {
+    "heading": "Following a frame",
+    "prompt": "A host sends to a remote network. Which address belongs in the first Ethernet destination field?",
+    "walkthrough": "The local router interface receives the first frame. Resolve its MAC using ARP. The IP destination stays set to the remote host across that first link.",
+    "exercise": "PTL-0016"
+  },
+  "itn-practice-2": {
+    "heading": "Testing a subnet edge",
+    "prompt": "A lab PC uses 198.51.100.126/26. Can it use 198.51.100.129 as an ordinary on-link gateway?",
+    "walkthrough": "The PC belongs to the block from 64 to 127. The proposed router is in the next block. Choose an assigned router interface inside the local usable range.",
+    "exercise": "ipv4-subnet-calculator"
+  },
+  "network-plus-domain-1": {
+    "heading": "Understanding a transport choice",
+    "prompt": "A sensor tolerates an occasional missing sample but needs low delay. What does UDP leave to the application?",
+    "walkthrough": "UDP sends independent datagrams. Sequence numbers in the payload can expose gaps. The application decides whether a late replacement would still be useful.",
+    "exercise": "packet-header-explorer"
+  },
+  "network-plus-domain-2": {
+    "heading": "Budgeting switch power",
+    "prompt": "Eight access points each require 24 W. The switch has a 180 W budget. Can every port receive its full allocation?",
+    "walkthrough": "Eight times 24 is 192 W. Even when every port supports 24 W individually, the shared budget falls short by 12 W. Check the power supply and simultaneous demand.",
+    "exercise": "PTL-0066"
+  },
+  "network-plus-domain-3": {
+    "heading": "Establishing a baseline",
+    "prompt": "A graph shows 70% utilization at noon. Is that enough to call a capacity incident?",
+    "walkthrough": "Compare the same interval on similar days and look for queue drops and rising delay. Averages can hide brief bursts. Record the sampling interval with your conclusion.",
+    "exercise": "PTL-0064"
+  },
+  "network-plus-domain-4": {
+    "heading": "Segmenting a visitor network",
+    "prompt": "A visitor can resolve names and reach an internal printer. Which two tests should follow a guest policy change?",
+    "walkthrough": "Confirm that the intended resolver still works and the printer is unreachable from guest space. Check the printer separately from a trusted host so an outage cannot masquerade as isolation.",
+    "exercise": "PTL-0050"
+  },
+  "network-plus-domain-5": {
+    "heading": "Narrowing a wireless fault",
+    "prompt": "A video session breaks in one room only. What would a useful comparison hold constant?",
+    "walkthrough": "Use the same client and service in both rooms. Compare signal, noise and retries, then check a wired session. Changing several variables together hides which change mattered.",
+    "exercise": "wifi-channel-planner"
+  },
+  "network-plus-mock-1": {
+    "heading": "Interpreting availability",
+    "prompt": "Two server links use different switches but both switches use one UPS. Which failure remains shared?",
+    "walkthrough": "A UPS outage can remove both paths at once. Draw power dependencies alongside cable paths before counting an extra link as independent redundancy.",
+    "exercise": "PTL-0049"
+  },
+  "skills-acl-l2": {
+    "heading": "Checking port policy",
+    "prompt": "An approved phone and a PC share one access port. Why might a one-address limit interrupt service?",
+    "walkthrough": "The switch may learn both source MACs. Confirm the permitted device inventory and violation counter before choosing a limit. Retest each device with the intended voice and data VLANs.",
+    "exercise": "PTL-0004"
+  },
+  "skills-device-ssh": {
+    "heading": "Validating remote management",
+    "prompt": "The management SVI answers ping. What still needs testing before you mark SSH ready?",
+    "walkthrough": "Use the designated management client to open an SSH session and verify the authorized privilege level. IP reachability alone says nothing about the VTY transport or authentication settings.",
+    "exercise": "PTL-0003"
+  },
+  "skills-dhcp-nat": {
+    "heading": "Separating lease and translation",
+    "prompt": "A workstation has a valid DHCP lease but produces no NAT entry. Which traffic should you generate?",
+    "walkthrough": "Use the workstation to contact an approved outside destination. A ping to the local router need not cross the translation boundary. Match the inside local address to the lease.",
+    "exercise": "PTL-0020"
+  },
+  "skills-dual-stack": {
+    "heading": "Tracing two address families",
+    "prompt": "A server has A and AAAA records. Its browser page loads. How do you prove both paths work?",
+    "walkthrough": "Test the two addresses individually and inspect the chosen route for each family. A browser can recover from one failed attempt by using the other address.",
+    "exercise": "PTL-0100"
+  },
+  "skills-inter-vlan": {
+    "heading": "Checking tagged gateways",
+    "prompt": "Hosts on VLAN 40 can reach each other but cannot reach their router subinterface. Where should tag 40 appear?",
+    "walkthrough": "Verify VLAN 40 on the switch trunk and the router encapsulation statement. The subinterface number is just a label. The configured tag must match the VLAN on the wire.",
+    "exercise": "PTL-0010"
+  },
+  "skills-ospf-fhrp": {
+    "heading": "Separating routing and gateway roles",
+    "prompt": "A router wins an OSPF election. Must it also forward traffic for the virtual gateway?",
+    "walkthrough": "OSPF selects a designated router for adjacency and flooding. The gateway group selects its active forwarder separately. Read the two state tables before assigning either role.",
+    "exercise": "PTL-0082"
+  },
+  "skills-ospf": {
+    "heading": "Deciding where to send hellos",
+    "prompt": "A router has a user LAN and a transit link. How can the LAN appear in OSPF without forming peers there?",
+    "walkthrough": "Include the LAN in the process and make that interface passive. Leave the transit link active. Verify the LAN prefix on the neighboring router.",
+    "exercise": "PTL-0030"
+  },
+  "skills-static-routing": {
+    "heading": "Testing a backup route",
+    "prompt": "A primary static route has distance 1. A second route to the same prefix has distance 20. Why is only one visible?",
+    "walkthrough": "The lower distance wins while its next hop resolves. In a simulator copy remove that path and check that the backup becomes usable. Restore the primary and verify preference again.",
+    "exercise": "PTL-0028"
+  },
+  "skills-vlan-trunk": {
+    "heading": "Checking a native VLAN",
+    "prompt": "Two trunk peers accept VLANs 12 and 22. Untagged traffic enters different VLANs. Which field would explain it?",
+    "walkthrough": "Compare the native VLAN at each end. A frame sent untagged can be classified differently by its receiver. Align both ends and check the tagged VLANs separately.",
+    "exercise": "PTL-0018"
+  },
+  "srwe-practice-1": {
+    "heading": "Learning from a moved PC",
+    "prompt": "A PC moves from Fa0/2 to Fa0/8 in the same VLAN. How does the switch discover the move?",
+    "walkthrough": "Send a frame from the PC. The switch refreshes the source MAC association on the receiving port. Check the dynamic entry before and after the transmission.",
+    "exercise": "PTL-0040"
+  },
+  "srwe-practice-2": {
+    "heading": "Following a relayed lease",
+    "prompt": "A DHCP server serves two remote VLANs. How does it distinguish the correct address pool?",
+    "walkthrough": "The relay identifies the client network in the gateway address field. Compare it to the configured pools and check that the server can return traffic to the relay.",
+    "exercise": "PTL-0012"
+  },
+  "topic-acl-security": {
+    "heading": "Reading rule order",
+    "prompt": "An ACL permits a whole subnet before denying a single host in it. Which entry sees that host?",
+    "walkthrough": "Processing ends at the first match. The broad permit wins. Place a required exception earlier, then test the exception and a second host that should still pass.",
+    "exercise": "acl-packet-evaluator"
+  },
+  "topic-automation-wireless": {
+    "heading": "Checking a wireless inventory",
+    "prompt": "A controller reports radioEnabled true and clientCount zero. Does that prove users cannot authenticate?",
+    "walkthrough": "An enabled radio may have no nearby clients. Compare association attempts and failure reasons during a controlled join. Separate a lack of demand from rejected credentials.",
+    "exercise": "json-yaml-rest-inspector"
+  },
+  "topic-binary-hex": {
+    "heading": "Converting a byte",
+    "prompt": "How would you verify that hexadecimal B4 represents decimal 180?",
+    "walkthrough": "B contributes eleven groups of sixteen, or 176. Add the low digit 4. In binary, the two four-bit groups are 1011 and 0100, which gives the same total.",
+    "exercise": "binary-conversion-practice"
+  },
+  "topic-dhcp-dns": {
+    "heading": "Testing a resolver change",
+    "prompt": "A DHCP pool now supplies a new resolver. One laptop still queries the old one. What should you inspect?",
+    "walkthrough": "Read its current lease and any manual override. Renew the lease and inspect the assigned DNS server before repeating a lookup. Cached answers can hide the change.",
+    "exercise": "PTL-0037"
+  },
+  "topic-flsm-vlsm": {
+    "heading": "Packing address blocks",
+    "prompt": "A /24 must fit LANs of 90 and 28 hosts. Which subnet would you allocate first?",
+    "walkthrough": "Reserve an aligned /25 for 90 hosts. A /27 in the remaining half provides 30 usable addresses for the smaller LAN. Keep the unassigned space contiguous where possible.",
+    "exercise": "vlsm-calculator"
+  },
+  "topic-ipv4-addressing": {
+    "heading": "Recognizing a broadcast",
+    "prompt": "A laptop uses 203.0.113.142/28. Is 203.0.113.143 a valid peer on this LAN?",
+    "walkthrough": "The block starts at 128 and contains 16 addresses. Its last address, 143, is the directed broadcast. The last conventional host is 142.",
+    "exercise": "ipv4-subnetting-practice"
+  },
+  "topic-ipv6-addressing": {
+    "heading": "Compressing IPv6",
+    "prompt": "How can you shorten 2001:db8:0:0:5:0:0:9 without losing the group count?",
+    "walkthrough": "Both zero runs have equal length. Compress the first for canonical form, giving 2001:db8::5:0:0:9. A second double colon would make expansion ambiguous.",
+    "exercise": "ipv6-addressing-practice"
+  },
+  "topic-nat-pat": {
+    "heading": "Reading a PAT mapping",
+    "prompt": "Two clients use the same source port to reach one website through one public address. How are the replies separated?",
+    "walkthrough": "The translator can assign distinct public source ports. Compare the inside global tuples and map each back to its unique inside local address and port.",
+    "exercise": "PTL-0083"
+  },
+  "topic-ospf": {
+    "heading": "Comparing OSPF paths",
+    "prompt": "One route has interface costs 7 and 3. The other uses costs 4 and 8. Which equal-type intra-area path wins?",
+    "walkthrough": "Sum the outgoing costs along each route. The first costs 10 and the second 12. The number of hops alone cannot decide this comparison.",
+    "exercise": "ospf-cost-calculator"
+  },
+  "topic-static-routing": {
+    "heading": "Choosing an IPv6 next hop",
+    "prompt": "Why does a route through fe80::2 need an outgoing interface?",
+    "walkthrough": "A link-local address is meaningful only within one link. Two neighbors on separate links may use that same value. The exit interface tells the router where to resolve the neighbor.",
+    "exercise": "PTL-0093"
+  },
+  "topic-stp-etherchannel": {
+    "heading": "Reading a logical link",
+    "prompt": "Two cables form one Layer 2 bundle. How many links should spanning tree evaluate for that bundle?",
+    "walkthrough": "A healthy bundle appears as one logical port. Inspect the member flags first. A standalone cable may appear as a separate spanning-tree path and change the topology.",
+    "exercise": "PTL-0006"
+  },
+  "topic-vlan-trunk": {
+    "heading": "Preserving a trunk list",
+    "prompt": "A trunk currently carries 10 and 20. The new lab requires 30 as well. What should the final check show?",
+    "walkthrough": "The allowed set must contain all three. Verify that each VLAN also exists and forwards. A replacement list containing only 30 can silently remove the original services.",
+    "exercise": "PTL-0044"
+  },
+  "topic-wan-vpn-qos": {
+    "heading": "Understanding queue priority",
+    "prompt": "A voice stream and a file transfer share a congested WAN. Why might delay rise even at a constant voice rate?",
+    "walkthrough": "Large bursts of data can queue ahead of voice. Compare delay and drops per class during congestion. Priority scheduling can reduce waiting time within its configured budget.",
+    "exercise": "bandwidth-transfer-calculator"
+  },
+  "topic-wireless-rf": {
+    "heading": "Planning a classroom radio",
+    "prompt": "Two nearby 2.4 GHz access points use channels 1 and 2 at 20 MHz. Why can they interfere?",
+    "walkthrough": "The center frequencies are closer than the channel width. Select more widely separated channels allowed locally and measure retries in the overlap area before and after.",
+    "exercise": "wifi-channel-planner"
+  },
+  "troubleshoot-acl-port": {
+    "heading": "Distinguishing policy layers",
+    "prompt": "A PC has no link and the router ACL counter stays flat. Should you edit that ACL?",
+    "walkthrough": "A disabled access port prevents traffic from reaching the router. Check port state and violation history first. Once the link works, generate a single allowed flow and inspect counters again.",
+    "exercise": "PTL-0099"
+  },
+  "troubleshoot-dhcp": {
+    "heading": "Tracing a missing offer",
+    "prompt": "The client sends a discover. The server records an offer but the client gets no address. What path remains unproven?",
+    "walkthrough": "Follow the offer back to the relay and the client VLAN. Check the server return route and the trunk carrying that VLAN before increasing pool size.",
+    "exercise": "PTL-0052"
+  },
+  "troubleshoot-dns-nat": {
+    "heading": "Separating a name from a mapping",
+    "prompt": "A public name points at an old address. The service works at its new public IP. Which change is justified?",
+    "walkthrough": "Query the authoritative record and compare it with the translation. Correct a stale record and allow caches to expire. A working direct request already demonstrates a usable mapping.",
+    "exercise": "PTL-0096"
+  },
+  "troubleshoot-fhrp-wan": {
+    "heading": "Testing an upstream failure",
+    "prompt": "The active gateway lost its WAN but kept its LAN. Why might the backup stay idle?",
+    "walkthrough": "Hello messages still arrive. Check the tracked object and subtract its decrement from the active priority. The peer must outrank it and be allowed to take over.",
+    "exercise": "PTL-0032"
+  },
+  "troubleshoot-gateway": {
+    "heading": "Locating a gateway typo",
+    "prompt": "A host reaches its neighbor but sends no frame to the router during a remote test. Which address should you inspect?",
+    "walkthrough": "Compare the configured gateway with the router address on this LAN. Look for unresolved ARP requests for an unused address. A local test never exercises the gateway.",
+    "exercise": "PTL-0014"
+  },
+  "troubleshoot-ospf": {
+    "heading": "Investigating a missing peer",
+    "prompt": "One link is up and directly connected pings work. Why might the OSPF neighbor list be empty?",
+    "walkthrough": "Compare the active OSPF interfaces and passive settings. A passive link can carry unicast pings while suppressing hellos. Confirm area and timers once both ends send hellos.",
+    "exercise": "PTL-0098"
+  },
+  "troubleshoot-route": {
+    "heading": "Finding an asymmetric fault",
+    "prompt": "Echo requests arrive at the destination but no reply reaches the sender. Which lookup matters next?",
+    "walkthrough": "Start at the destination gateway and look up the original source. Follow the selected next hop at each router. A successful outbound route does not supply its own return route.",
+    "exercise": "PTL-0048"
+  },
+  "troubleshoot-stp-lacp": {
+    "heading": "Distinguishing blocked from suspended",
+    "prompt": "A switch shows one suspended member. Should you change the spanning-tree root?",
+    "walkthrough": "Check bundle membership first. Compare negotiation modes and port settings. A suspended member has failed to join the aggregate, which is distinct from a blocked logical port.",
+    "exercise": "PTL-0046"
+  },
+  "troubleshoot-vlan": {
+    "heading": "Finding one missing segment",
+    "prompt": "A new access VLAN works within one switch only. Which test narrows the fault to the uplink?",
+    "walkthrough": "Use two hosts in that same subnet on opposite switches. If a local peer works, compare VLAN presence, trunk permission and forwarding at both ends before investigating the gateway.",
+    "exercise": "PTL-0044"
+  }
+}

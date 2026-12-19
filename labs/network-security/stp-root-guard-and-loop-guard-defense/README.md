@@ -10,7 +10,8 @@ Protect core Spanning Tree topology stability against rogue priority-0 root brid
 - Harden user access ports with `spanning-tree portfast` and `spanning-tree bpduguard enable`
 
 ## Prerequisites
-- Completion of PTL-0079 (PVST+ Per-VLAN Root Bridge Load Balancing).
+
+- [PTL-0079 · PVST+ Per-VLAN Root Bridge Load Balancing](../../switching/pvst-per-vlan-root-bridge-load-balancing/README.md)
 
 ## Topology
 ![STP Root Guard and Loop Guard Defense Topology](assets/topology.png)
@@ -34,22 +35,36 @@ Protect core Spanning Tree topology stability against rogue priority-0 root brid
 | **PC-User** | `Fa0` | `10.81.0.20` | `255.255.255.0` | Access Host |
 
 ## Lab Tasks
+
+**Locate the trust boundary.** Mark the port where the design expects a downstream switch. Compare the root and bridge IDs and follow the root port toward the device sending the better advertisement. Decide whether that device should ever become the root.
+
 1. Check `SW-Core# show spanning-tree vlan 1` in `starter.pkt` and observe `SW-Rogue` (priority `0`) hijacking Root Bridge status.
 2. Enable `spanning-tree guard root` on `SW-Core Fa0/1`.
 3. Confirm `SW-Core` reclaims Root Bridge status and places `Fa0/1` into root-inconsistent (`BKN*` / `ROOT_Inc`) blocking while `PC-Core -> 10.81.0.20` continues working cleanly.
 
 ## Configuration Walkthrough
+
+Root Guard protects an intended designated port from a superior advertisement. Loop Guard addresses missing expected BPDUs on a different kind of path. Keep those failure conditions separate when reading this experiment.
+
 ```ios
 SW-Core(config)# interface FastEthernet0/1
 SW-Core(config-if)# spanning-tree guard root
 ```
 
+Locate the downstream segment on which a superior advertisement should never win. Apply the guard there and watch the role of Fa0/1. Blocking this segment is a deliberate protection action. Do not try to clear it by turning off spanning tree.
+
 ## Verification
+
+**Targets for your run**
+
 - `SW-Core# show spanning-tree vlan 1` displays `This bridge is the root` with `Fa0/1` held in `BKN*` / `ROOT_Inc`.
 - `PC-Core> ping 10.81.0.20` passes 4/4.
 
+On a copy, restore the downstream switch's ordinary priority. Observe whether the port recovers after superior advertisements stop. Explain why this experiment exercises Root Guard. A separate loss of expected BPDUs would be needed to demonstrate Loop Guard.
+
 ## Troubleshooting
-- Unlike `BPDU Guard` (`err-disabled` requiring manual or timer recovery), `Root Guard` auto-recovers once superior BPDUs stop arriving.
+
+A root-inconsistent port can be the intended result. Check for a superior sender, then verify that an unrelated path still carries traffic. In a separate copy remove the superior advertisement and watch whether forwarding resumes. An err-disabled interface requires a different diagnosis.
 
 ## Key Takeaways
 - Use Root Guard on distribution-to-access or customer-facing switch boundaries, BPDU Guard on PortFast access ports, and Loop Guard (on hardware/IOS-XE platforms) on non-designated redundant trunks against unidirectional fiber failures.

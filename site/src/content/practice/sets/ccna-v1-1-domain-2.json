@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v1-1-domain-2",
   "slug": "ccna-v1-1-domain-2",
@@ -11,7 +11,7 @@
   "blueprint": "ccna-v1.1",
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from IEEE 802.1Q/802.1w/802.3ad concepts and Cisco Catalyst/WLC documentation.",
   "sources": {
     "bp-v1-1": {
@@ -32,11 +32,11 @@
     },
     "ieee8021ab": {
       "title": "IEEE 802.1AB Link Layer Discovery Protocol (LLDP)",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1AB/6047/"
     },
     "ieee8021q": {
       "title": "IEEE 802.1Q Bridges and Bridged Networks",
-      "url": "https://www.ieee802.org/1/"
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/"
     }
   },
   "items": [
@@ -873,7 +873,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Neighbor device ID, management IP address, platform, and port IDs"
+          "text": "Device ID, management IP, platform and ports"
         },
         {
           "id": "c",

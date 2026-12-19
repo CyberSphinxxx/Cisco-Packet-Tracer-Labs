@@ -48,6 +48,10 @@ Review these modular labs before attempting or grading this capstone:
 2. Restore `standby 10 ip 10.90.10.1` on `Core-R1 Gi0/0` so `Core-R1` reclaims Active HSRP forwarding (`priority 110 preempt`).
 3. Confirm both `ping 10.90.50.50` and `ping 2001:db8:50::50` succeed from `PC-Eng1`.
 
+### Independent acceptance exercise
+
+Build a four-cell test sheet. Use the static and autoconfigured engineering PCs as rows and the two numeric App-Server addresses as columns. If only the autoconfigured PC fails over IPv6, compare its advertised prefix and default router. A successful HSRP change for IPv4 cannot establish IPv6 forwarding.
+
 ---
 
 ## 5. Configuration Reference & Deliverables

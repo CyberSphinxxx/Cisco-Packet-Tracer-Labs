@@ -4,18 +4,22 @@
 Live Packet Tracer 9.0.1 verification matrix for **PTL-0085: Syslog Severity, Authenticated NTP, and FTP Backup**.
 
 ## Positive Verification (`completed.pkt`)
-| Test ID | Command / Action | Observed Output | Expected | Result |
+Compare your output with the target. In either table, an archived excerpt summarizes only the visible portion of a past run. A starter PASS means the planned fault was observed.
+
+| Test ID | Command / Action | Observation | Target | Evidence |
 |---|---|---|---|---|
-| **POS-01** | `R1-Core# show ntp status` | Clock is synchronized, stratum 2, reference is 10.50.0.10 / nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24 / reference time is EEA1 | Clock is synchronized via MD5 key 1 | PASS |
-| **POS-02** | `R1-Core# show logging` |     Trap logging: level informational, 11 message lines logged /         Logging to 10.50.0.10  (udp port 514,  audit disabled, /              9 message lines l | Trap logging to 10.50.0.10 active | PASS |
+| **POS-01** | `R1-Core# show ntp status` | The clock reports stratum 2 and synchronization to 10.50.0.10. Check the configured key separately. | Clock is synchronized via MD5 key 1 | Archived excerpt |
+| **POS-02** | `R1-Core# show logging` | Informational traps are directed to 10.50.0.10 on UDP 514. | Trap logging to 10.50.0.10 active | Archived excerpt |
 | **POS-03** | `Ops-Srv SyslogServer IPC` | Captured entries count: 7 | >=1 live syslog entry | PASS |
 
 ## Negative / Starter Fault Verification (`starter.pkt`)
-| Test ID | Fault / Initial State | Observed Behavior | Remediation | Result |
+| Test ID | Fault / Initial State | Observation | Remediation | Evidence |
 |---|---|---|---|---|
-| **NEG-01** | Starter NTP missing trusted-key & server | Clock is unsynchronized, stratum 16, no reference clock / nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24 / reference time is  | Restore ntp trusted-key 1 & server | PASS |
+| **NEG-01** | Starter NTP missing trusted-key & server | The clock is unsynchronized at stratum 16. Verify the configured source and trust settings. | Restore ntp trusted-key 1 & server | Archived excerpt |
 | **NEG-02** | Starter Ops-Srv Syslog buffer empty | 0 entries on Ops-Srv | Restore logging host 10.50.0.10 | PASS |
 
 ## Reload Verification
 - **Completed Reload:** Reopened completed.pkt; authenticated NTP remained synchronized.
 - **Starter Reload:** Reopened starter.pkt; NTP remained unsynchronized.
+
+[View the original simulator record](../../../verification/simulator/PTL-0085-SIMULATOR-RESULTS.md).

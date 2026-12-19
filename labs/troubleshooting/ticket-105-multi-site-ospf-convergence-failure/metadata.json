@@ -3,7 +3,7 @@
   "title": "Troubleshooting Ticket 105: Multi-Site OSPF Convergence Failure",
   "slug": "ticket-105-multi-site-ospf-convergence-failure",
   "category": "troubleshooting",
-  "summary": "Resolve a 3-router Area 0 OSPF outage (`Ticket 105`) caused by an interface `hello-interval 15` mismatch (`R1-HQ Gi0/1`), an Area ID mismatch (`area 1` vs `area 0` on `R2-Core`), and an omitted branch LAN advertisement (`10.30.3.0/24` on `R3-Branch`).",
+  "summary": "HQ cannot reach the branch host at 10.30.3.10. Build a map of the routing relationships and locate the point where the branch prefix stops appearing.",
   "difficulty": "intermediate",
   "topics": [
     "troubleshooting",
@@ -14,9 +14,9 @@
     "cisco-ios"
   ],
   "learning_objectives": [
-    "Restore default `10`-second Hello intervals (`no ip ospf hello-interval 15`) on `R1-HQ Gi0/1`",
-    "Align `R2-Core` `10.0.23.0/30` transit network into `area 0`",
-    "Advertise `10.30.3.0/24` from `R3-Branch` and verify full end-to-end reachability"
+    "Map the expected peers across three sites",
+    "Trace propagation of the branch LAN",
+    "Confirm both directions of workstation traffic"
   ],
   "estimated_minutes": 30,
   "activity_reference": null,

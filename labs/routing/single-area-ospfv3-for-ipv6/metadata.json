@@ -52,7 +52,7 @@
     "simulator_evidence": "verification/simulator/PTL-0034-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-mt/iro-15-mt-book/ip6-route-ospfv3.html",
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html",
     "https://tools.ietf.org/html/rfc5340",
     "https://learningnetwork.cisco.com/s/ccna-exam-topics"
   ],

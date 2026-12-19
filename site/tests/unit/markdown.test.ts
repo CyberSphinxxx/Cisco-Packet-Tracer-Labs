@@ -202,3 +202,18 @@ describe('Cisco IOS prompts in console blocks', () => {
     expect(notes).toContain('PC1 is connected to S1');
   });
 });
+
+describe('responsive project tables', () => {
+  it('reuses sanitized headers for compact rows and keeps the table accessible', () => {
+    const md = '| Desk | Lab A | Lab B |\n|---|---|---|\n| DNS | `host.test` | [reference](guide.md) |';
+    const { html } = renderMarkdown(md, { resolve: tagging, projectTables: true });
+    expect(html).toContain('data-project-rows');
+    expect(html).toContain('role="rowheader"');
+    expect(html.match(/role="columnheader"/g)).toHaveLength(3);
+    expect(html.match(/class="project-field"/g)).toHaveLength(2);
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('<code>host.test</code>');
+    expect(html).toContain('href="/RESOLVED/guide.md"');
+    expect(render(md).html).not.toContain('project-field');
+  });
+});

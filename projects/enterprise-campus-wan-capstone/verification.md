@@ -11,21 +11,29 @@
 
 ## 2. Positive Verification Tests (`completed.pkt`)
 
-| ID | Command / Procedure | Actual Output / Observation | Expected | Result |
+Compare your output with the target. In either table, an archived excerpt summarizes only the visible portion of a past run. A starter PASS means the planned fault was observed.
+
+| ID | Command / Procedure | Observation | Target | Evidence |
 |---|---|---|---|---|
-| **POS-01** | `R1-DistA# show standby brief` | \| / Interface   Grp  Pri P State    Active          Standby         Virtual IP / Gig         10   110 P Active   local           10.100.10.3     10.100.10.1 | Group 10 Active (10.100.10.1) | PASS |
-| **POS-02** | `PC-Staff> ping 198.51.100.200` | ping 198.51.100.200 / Pinging 198.51.100.200 with 32 bytes of data: / Request timed out. / Request timed out. / Reply from 198.51.100.200: bytes=32 time<1ms TTL | 4/4 replies across HSRP/OSPF/PAT | PASS |
-| **POS-03** | `PC-Staff> nslookup campus.netwaypoint.com` | Request timed out. / Ping statistics for 198.51.100.200: / Packets: Sent = 4, Received = 1, Lost = 3 (75% loss), / Approximate round trip times in mill | Resolves 198.51.100.200 | PASS |
+| **POS-01** | `R1-DistA# show standby brief` | Group 10 shows local active, standby 10.100.10.3 and virtual address 10.100.10.1. | Group 10 Active (10.100.10.1) | Archived excerpt |
+| **POS-02** | `PC-Staff> ping 198.51.100.200` | Retest on 2026-12-18 · 1/4 → 4/4 replies on successive runs | 4/4 replies across HSRP/OSPF/PAT | PASS on repeat |
+| **POS-03** | `PC-Staff> nslookup campus.netwaypoint.com` | Retest on 2026-12-18 · `campus.netwaypoint.com` returned `198.51.100.200` after 2 DNS timeouts | Resolves 198.51.100.200 | PASS |
 
 ## 3. Starter Fault & Recovery Checks (`starter.pkt`)
 
-| ID | Fault Scenario | Actual Observed Behavior | Remediation | Outcome |
+| ID | Fault Scenario | Observation | Remediation | Evidence |
 |---|---|---|---|---|
-| **NEG-01** | Starter HSRP/OSPF/PAT faults break Cloud access | ping 198.51.100.200 / Pinging 198.51.100.200 with 32 bytes of data: / Request timed out. / Request timed out. | Restore HSRP VIP, default route & NAT | PASS |
-| **NEG-02** | R1-DistA# show standby brief | P indicates configured to preempt. / \| / Interface   Grp  Pri P State    Active          Standby         Virtual IP | Configure standby 10 ip 10.100.10.1 | PASS |
+| **NEG-01** | Starter HSRP/OSPF/PAT faults break Cloud access | The probe to 198.51.100.200 shows a timeout. The final packet totals are absent. | Restore HSRP VIP, default route & NAT | Archived excerpt |
+| **NEG-02** | R1-DistA# show standby brief | The standby headings are visible. Look for the group 10 address on both participants. | Configure standby 10 ip 10.100.10.1 | Archived excerpt |
 
 ## 4. Save / Reopen & Simulator Limits
 
 - **Completed PKT Reload:** Reopened completed.pkt; HSRP/OSPF/PAT end-to-end verified.
 - **Starter PKT Reload:** Reopened starter.pkt; enterprise WAN outage persisted.
 - **Limits Note:** Simulated and verified live in Cisco Packet Tracer 9.0.1 over localhost IPC.
+
+## POS-02 · Reading the ping results
+
+From `PC-Staff`, run `ping 198.51.100.200` in the completed network. Record the **Received** count before repeating the same command. The recorded series was **1/4 → 4/4**. Only the final run met the four-reply target. If loss continues, inspect the first hop and return route before marking the check complete.
+
+[Compare the per-attempt packet summaries](../../verification/simulator/PRJ-CAMPUS-SIMULATOR-RESULTS.md) in the simulator record.

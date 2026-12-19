@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "ccst-networking-domain-3",
   "slug": "ccst-networking-domain-3",
@@ -11,24 +11,52 @@
   "blueprint": null,
   "difficulty": "beginner",
   "estimatedMinutes": 25,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored original CCST Networking (100-150) study assessment aligned to official exam domains.",
   "sources": {
-    "cisco-ccst": {
-      "title": "Cisco Certified Support Technician (CCST) Networking Exam Topics",
-      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+    "media": {
+      "title": "Cisco physical network infrastructure",
+      "url": "https://www.cisco.com/c/en/us/td/docs/sanity/suman/CPwE-Physical-Infrastructure_Feb2023.pdf"
+    },
+    "ether": {
+      "title": "IEEE Ethernet standards",
+      "url": "https://www.ieee802.org/3/"
+    },
+    "poe": {
+      "title": "Cisco Power over Ethernet",
+      "url": "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-power-over-ethernet.html"
+    },
+    "ipaddr": {
+      "title": "Linux ip-address manual",
+      "url": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+    },
+    "ipconfig": {
+      "title": "Microsoft ipconfig",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+    },
+    "wifi": {
+      "title": "Cisco Wireless RF reference",
+      "url": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html"
+    },
+    "channels": {
+      "title": "Cisco RF channel selection",
+      "url": "https://www.cisco.com/c/en/us/support/docs/smb/wireless/CB-Wireless-Mesh/2069-tz-Changing-RF-Channels.html"
+    },
+    "duplex": {
+      "title": "Cisco Ethernet link troubleshooting",
+      "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/17053-46.html"
     },
     "rfc1122": {
-      "title": "RFC 1122 Requirements for Internet Hosts",
-      "url": "https://www.rfc-editor.org/info/rfc1122"
+      "title": "RFC 1122",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122"
     },
-    "rfc1918": {
-      "title": "RFC 1918 Address Allocation for Private Internets",
-      "url": "https://www.rfc-editor.org/info/rfc1918"
+    "rfc2131": {
+      "title": "RFC 2131",
+      "url": "https://www.rfc-editor.org/rfc/rfc2131"
     },
-    "rfc4291": {
-      "title": "RFC 4291 IP Version 6 Addressing Architecture",
-      "url": "https://www.rfc-editor.org/info/rfc4291"
+    "wifi-std": {
+      "title": "IEEE wireless LAN standards",
+      "url": "https://www.ieee802.org/11/"
     }
   },
   "relatedLabIds": [
@@ -42,29 +70,30 @@
     {
       "id": "ccst3-01",
       "type": "single",
-      "prompt": "A technician runs copper horizontal cabling inside a drop ceiling between an IDF closet and wall outlets 75 meters away. Which cable category meets 1000BASE-T Gigabit Ethernet cleanly within 100 meters?",
+      "prompt": "A technician runs copper horizontal cabling inside a drop ceiling between an IDF closet and wall outlets 75 meters away. Which cable category meets 1000BASE-T Gigabit Ethernet within 100 meters?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media",
+        "ether"
       ],
       "explanation": "Cat 5e/Cat 6 UTP supports Gigabit 1000BASE-T across the full 100-meter horizontal channel limit.",
       "options": [
         {
-          "id": "a",
-          "text": "Category 3 UTP"
+          "id": "d",
+          "text": "Single-mode fiber without transceivers"
         },
         {
           "id": "b",
           "text": "Category 5e or Category 6 UTP"
         },
         {
-          "id": "c",
-          "text": "RG-6 Coaxial"
+          "id": "a",
+          "text": "Category 3 UTP"
         },
         {
-          "id": "d",
-          "text": "Single-mode fiber without transceivers"
+          "id": "c",
+          "text": "RG-6 Coaxial"
         }
       ],
       "answer": {
@@ -78,21 +107,21 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
-      "explanation": "Single-mode fiber carries laser light cleanly over multi-kilometer distances beyond copper's 100m cap.",
+      "explanation": "Single-mode fiber carries laser light over multi-kilometer distances beyond copper's 100m cap.",
       "options": [
         {
-          "id": "a",
-          "text": "Cat 6A UTP"
-        },
-        {
           "id": "b",
-          "text": "Single-mode optical fiber (SMF)"
+          "text": "Single-mode fiber"
         },
         {
           "id": "c",
           "text": "Unshielded Cat 5e"
+        },
+        {
+          "id": "a",
+          "text": "Multimode fiber"
         },
         {
           "id": "d",
@@ -110,25 +139,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "poe"
       ],
       "explanation": "PoE powers APs, IP phones, and cameras over the data cable, avoiding separate electrical drops.",
       "options": [
         {
-          "id": "a",
-          "text": "Doubles maximum Ethernet cable length to 500 meters"
-        },
-        {
           "id": "b",
-          "text": "Delivers both data and DC electrical power over one Cat 5e/6 cable"
-        },
-        {
-          "id": "c",
-          "text": "Replaces wireless encryption keys automatically"
+          "text": "Power and data on one run"
         },
         {
           "id": "d",
-          "text": "Eliminates switch VLAN tagging"
+          "text": "Data on one run and a separate power lead"
+        },
+        {
+          "id": "c",
+          "text": "Supplies power over a separate fiber strand"
+        },
+        {
+          "id": "a",
+          "text": "Extends the cable distance without a repeater"
         }
       ],
       "answer": {
@@ -142,7 +171,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "RJ-45 terminates UTP Ethernet, LC connects fiber SFPs, F-type terminates coax, and RJ-11 carries voice lines.",
       "left": [
@@ -209,7 +238,8 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "ipaddr",
+        "ipconfig"
       ],
       "explanation": "`ping` sends ICMP Echo Requests and `tracert` probes intermediate hops via TTL expiration.",
       "selectCount": 2,
@@ -245,17 +275,17 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "Matching T568B at both ends builds a standard straight-through Ethernet patch cord.",
       "options": [
         {
-          "id": "a",
-          "text": "Applying T568B pinout identically at both plugs"
-        },
-        {
           "id": "b",
           "text": "Using T568A on one end and T568B on the opposite end"
+        },
+        {
+          "id": "a",
+          "text": "Applying T568B pinout identically at both plugs"
         },
         {
           "id": "c",
@@ -273,29 +303,29 @@
     {
       "id": "ccst3-07",
       "type": "single",
-      "prompt": "A laptop connects cleanly to corporate Wi-Fi at 5 GHz but drops frames whenever placed near concrete walls compared to 2.4 GHz. Why?",
+      "prompt": "A laptop connects to corporate Wi-Fi at 5 GHz but drops frames whenever placed near concrete walls compared to 2.4 GHz. Why?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "wifi"
       ],
       "explanation": "Higher radio frequencies deliver higher throughput/less crowding but shorter obstacle penetration.",
       "options": [
         {
-          "id": "a",
-          "text": "5 GHz higher frequencies attenuate faster through dense physical obstacles"
+          "id": "d",
+          "text": "Lower attenuation through dense walls"
         },
         {
           "id": "b",
           "text": "5 GHz only uses half-duplex hubs"
         },
         {
-          "id": "c",
-          "text": "2.4 GHz runs exclusively over fiber optics"
+          "id": "a",
+          "text": "Greater loss through obstacles"
         },
         {
-          "id": "d",
-          "text": "5 GHz disables DNS resolution"
+          "id": "c",
+          "text": "2.4 GHz runs exclusively over fiber optics"
         }
       ],
       "answer": {
@@ -309,25 +339,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "Shielded twisted pair (STP/FTP) drains induced EMI near high-voltage motors or fluorescent fixtures.",
       "options": [
         {
-          "id": "a",
-          "text": "Electromagnetic interference (EMI) and crosstalk noise"
+          "id": "c",
+          "text": "Duplicate IPv4 DHCP leases"
         },
         {
           "id": "b",
           "text": "Excessive optical modal dispersion"
         },
         {
-          "id": "c",
-          "text": "Duplicate IPv4 DHCP leases"
+          "id": "a",
+          "text": "Electrical interference"
         },
         {
           "id": "d",
-          "text": "OSPF Router ID collisions"
+          "text": "Unequal propagation delay in fiber"
         }
       ],
       "answer": {
@@ -341,10 +371,14 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ipconfig"
       ],
       "explanation": "`ipconfig /all` outputs full adapter addressing, MAC address, DNS, and DHCP lease details.",
       "options": [
+        {
+          "id": "d",
+          "text": "`hostname`"
+        },
         {
           "id": "a",
           "text": "`ipconfig /all`"
@@ -356,10 +390,6 @@
         {
           "id": "c",
           "text": "`route -f`"
-        },
-        {
-          "id": "d",
-          "text": "`hostname`"
         }
       ],
       "answer": {
@@ -373,25 +403,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "Signal attenuation and pair crosstalk reduce reliable symbol decoding past 100 meters.",
       "options": [
         {
-          "id": "a",
-          "text": "Signal attenuation and timing delays degrade SNR beyond 100m"
-        },
-        {
           "id": "b",
           "text": "Switch CAM tables overflow past 100m"
+        },
+        {
+          "id": "d",
+          "text": "More collisions on the full-duplex link"
         },
         {
           "id": "c",
           "text": "TCP window size drops to 0 bytes"
         },
         {
-          "id": "d",
-          "text": "Subnet masks shrink to /32"
+          "id": "a",
+          "text": "Signal loss over distance"
         }
       ],
       "answer": {
@@ -405,7 +435,7 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "channels"
       ],
       "explanation": "Channels 1, 6, and 11 provide 25 MHz center spacing so adjacent cells do not overlap.",
       "options": [
@@ -440,25 +470,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
-      "explanation": "Building fire codes require low-smoke fire-retardant CMP cabling in plenum air spaces.",
+      "explanation": "Plenum-rated cable must meet flame spread and smoke limits for its intended space. This rating does not imply that burning insulation releases no smoke.",
       "options": [
         {
           "id": "a",
-          "text": "CMP insulation resists flame spread and avoids emitting toxic smoke in ventilation ducts"
+          "text": "Limited flame spread and smoke"
         },
         {
-          "id": "b",
-          "text": "CMP doubles transmission frequency to 5 GHz"
+          "id": "d",
+          "text": "Higher pull strength at the termination"
         },
         {
           "id": "c",
           "text": "CMP jackets automatically ground shielded racks"
         },
         {
-          "id": "d",
-          "text": "CMR cables cannot carry Gigabit signals"
+          "id": "b",
+          "text": "CMP doubles transmission frequency to 5 GHz"
         }
       ],
       "answer": {
@@ -472,25 +502,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "duplex"
       ],
       "explanation": "When auto-negotiation fails on one fixed side, the auto side falls back to Half Duplex, causing duplex mismatch.",
       "options": [
         {
-          "id": "a",
-          "text": "A duplex mismatch causes late collisions/FCS errors and slow throughput"
+          "id": "d",
+          "text": "The switch negotiates full duplex by measuring link speed"
+        },
+        {
+          "id": "c",
+          "text": "A mismatch in access VLAN tagging"
         },
         {
           "id": "b",
           "text": "Both ends upgrade to 10 Gbps automatically"
         },
         {
-          "id": "c",
-          "text": "Auto-MDIX converts the link to fiber"
-        },
-        {
-          "id": "d",
-          "text": "The link stops forwarding ARP requests entirely"
+          "id": "a",
+          "text": "A duplex mismatch"
         }
       ],
       "answer": {
@@ -500,22 +530,14 @@
     {
       "id": "ccst3-14",
       "type": "single",
-      "prompt": "A Linux technician wants to check all local IP addresses, interfaces, and link states cleanly. Which modern command succeeds `ifconfig`?",
+      "prompt": "A Linux technician wants to check all local IP addresses, interfaces, and link states. Which modern command succeeds `ifconfig`?",
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "ipaddr"
       ],
       "explanation": "`ip addr show` (part of iproute2) lists interface state, MAC, and IPv4/IPv6 addresses.",
       "options": [
-        {
-          "id": "a",
-          "text": "`ip addr show`"
-        },
-        {
-          "id": "b",
-          "text": "`ping localhost`"
-        },
         {
           "id": "c",
           "text": "`chmod 755`"
@@ -523,6 +545,14 @@
         {
           "id": "d",
           "text": "`uname -r`"
+        },
+        {
+          "id": "b",
+          "text": "`ping localhost`"
+        },
+        {
+          "id": "a",
+          "text": "`ip addr show`"
         }
       ],
       "answer": {
@@ -536,7 +566,8 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "rfc1122",
+        "rfc2131"
       ],
       "explanation": "L1 link comes up first, then DHCP configures L3, ARP resolves L2 gateway MAC, and DNS/HTTP completes transfer.",
       "options": [
@@ -573,25 +604,25 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "Color convention (orange/aqua MMF, yellow SMF) matches larger-core multi-mode vs tiny-core long-distance SMF.",
       "options": [
         {
+          "id": "d",
+          "text": "MMF uses only yellow jackets while SMF uses aqua"
+        },
+        {
+          "id": "c",
+          "text": "A single light path in multimode"
+        },
+        {
           "id": "a",
-          "text": "MMF uses larger cores (50/62.5 um) for short-range LED/VCSEL optics; SMF uses 9 um cores for long laser links"
+          "text": "Multimode fiber has a wider core than single-mode fiber"
         },
         {
           "id": "b",
           "text": "MMF uses copper twists inside PVC"
-        },
-        {
-          "id": "c",
-          "text": "SMF cannot carry 10 Gbps speeds"
-        },
-        {
-          "id": "d",
-          "text": "MMF uses only yellow jackets while SMF uses aqua"
         }
       ],
       "answer": {
@@ -605,21 +636,21 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "media"
       ],
       "explanation": "Twisted geometry creates balanced differential signaling that rejects external electromagnetic noise.",
       "options": [
         {
-          "id": "a",
-          "text": "Cancels electromagnetic crosstalk between adjacent pairs and external EMI"
+          "id": "c",
+          "text": "Increase DC supply voltage"
         },
         {
           "id": "b",
           "text": "Increases DC battery voltage to the switch"
         },
         {
-          "id": "c",
-          "text": "Encrypts packets natively at Layer 1"
+          "id": "a",
+          "text": "Reduce induced noise"
         },
         {
           "id": "d",
@@ -633,11 +664,11 @@
     {
       "id": "ccst3-18",
       "type": "input",
-      "prompt": "Enter the IEEE standard designation commonly paired with Wi-Fi 6 high-efficiency wireless LANs (e.g., 802.11xx -> enter just `ax`, `ac`, or `n`? Wait\u2014enter full `802.11ax` or `ax` -> let's ask for the letter suffix: `n`, `ac`, or `ax`). Which two-letter suffix follows `802.11` for Wi-Fi 6?",
+      "prompt": "Which IEEE 802.11 amendment introduced Wi-Fi 6? Enter the two-letter suffix.",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "cisco-ccst"
+        "wifi-std"
       ],
       "explanation": "IEEE 802.11ax corresponds to Wi-Fi 6 across 2.4/5 GHz (and 6E with 6 GHz).",
       "answer": {
@@ -656,13 +687,13 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "duplex"
       ],
       "explanation": "Auto-MDIX electronically swaps TX/RX pairs when two like devices connect over modern Gigabit/FastEthernet PHYs.",
       "options": [
         {
-          "id": "a",
-          "text": "Auto-MDIX detects transmit/receive pin alignment automatically"
+          "id": "d",
+          "text": "Automatic speed selection alone"
         },
         {
           "id": "b",
@@ -673,8 +704,8 @@
           "text": "The laptop NIC turns off TX pairs"
         },
         {
-          "id": "d",
-          "text": "Switchports only use fiber"
+          "id": "a",
+          "text": "Automatic alignment of the transmit and receive pairs"
         }
       ],
       "answer": {
@@ -688,14 +719,10 @@
       "points": 1,
       "difficulty": "beginner",
       "sourceIds": [
-        "cisco-ccst"
+        "wifi"
       ],
       "explanation": "Both 2.4 GHz Wi-Fi and Bluetooth operate in the crowded 2.4 GHz ISM band.",
       "options": [
-        {
-          "id": "a",
-          "text": "900 MHz"
-        },
         {
           "id": "b",
           "text": "2.4 GHz"
@@ -707,6 +734,10 @@
         {
           "id": "d",
           "text": "60 GHz"
+        },
+        {
+          "id": "a",
+          "text": "900 MHz"
         }
       ],
       "answer": {

@@ -4,18 +4,26 @@
 Live Packet Tracer 9.0.1 verification matrix for **PTL-0076: Site-to-Site IPsec VPN with IKEv1**.
 
 ## Positive Verification (`completed.pkt`)
-| Test ID | Command / Action | Observed Output | Expected | Result |
+Compare your output with the target. In either table, an archived excerpt summarizes only the visible portion of a past run. A starter PASS means the planned fault was observed.
+
+| Test ID | Command / Action | Observation | Target | Evidence |
 |---|---|---|---|---|
-| **POS-01** | `PC-HQ> ping 192.168.200.10` | ping 192.168.200.10 /  / Pinging 192.168.200.10 with 32 bytes of data: /  / Request timed out. / Request timed out. / Reply from 192.168.200.10: bytes=32 time<1 | 4/4 encrypted VPN echo replies | PASS |
-| **POS-02** | `R1-Edge# show crypto isakmp sa` | IPv4 Crypto ISAKMP SA / dst             src             state          conn-id slot status / 198.51.100.10   203.0.113.10    QM_IDLE           1001    0 A | QM_IDLE IKEv1 SA active | PASS |
-| **POS-03** | `R1-Edge# show crypto ipsec sa` | interface: GigabitEthernet0/1 /     Crypto map tag: CMAP-VPN, local addr 203.0.113.10 /  /    protected vrf: (none) /    local  ident (addr/mask/prot/port): (19 | ESP encaps/decaps counters incrementing | PASS |
+| **POS-01** | `PC-HQ> ping 192.168.200.10` | Retest on 2026-12-18 · 0/4 → 2/4 → 4/4 replies on successive runs | 4/4 encrypted VPN echo replies | PASS on repeat |
+| **POS-02** | `R1-Edge# show crypto isakmp sa` | The security association shows QM_IDLE and connection ID 1001. | QM_IDLE IKEv1 SA active | Archived excerpt |
+| **POS-03** | `R1-Edge# show crypto ipsec sa` | The selector excerpt ends before the packet counts. Compare both counters before and after sending traffic. | ESP encaps/decaps counters incrementing | Archived excerpt |
 
 ## Negative / Starter Fault Verification (`starter.pkt`)
-| Test ID | Fault / Initial State | Observed Behavior | Remediation | Result |
+| Test ID | Fault / Initial State | Observation | Remediation | Evidence |
 |---|---|---|---|---|
-| **NEG-01** | Starter PSK mismatch & unbound crypto map | ping 192.168.200.10 /  / Pinging 192.168.200.10 with 32 bytes of data: /  / Request timed out. / Request timed out. | Restore VPNSharedKey1 & bind CMAP-VPN | PASS |
-| **NEG-02** | R1-Edge# show crypto isakmp sa | IPv4 Crypto ISAKMP SA / dst             src             state          conn-id slot status /  / IPv6 Crypto ISAKMP SA | Verify QM_IDLE peer active | PASS |
+| **NEG-01** | Starter PSK mismatch & unbound crypto map | The probe to 192.168.200.10 shows a timeout. The final packet totals are absent. | Restore VPNSharedKey1 & bind CMAP-VPN | Archived excerpt |
+| **NEG-02** | R1-Edge# show crypto isakmp sa | The ISAKMP table shows headings without an IPv4 peer entry. | Verify QM_IDLE peer active | Archived excerpt |
 
 ## Reload Verification
 - **Completed Reload:** Reopened completed.pkt; IKEv1 tunnel re-negotiated on traffic and passed 4/4.
 - **Starter Reload:** Reopened starter.pkt; PC-HQ -> PC-Remote blocked as expected.
+
+## POS-01 · Reading the ping results
+
+From `PC-HQ`, run `ping 192.168.200.10` in the completed network. Record the **Received** count before repeating the same command. The recorded series was **0/4 → 2/4 → 4/4**. Only the final run met the four-reply target. If loss continues, inspect the first hop and return route before marking the check complete.
+
+[Compare the per-attempt packet summaries](../../../verification/simulator/PTL-0076-SIMULATOR-RESULTS.md) in the simulator record.

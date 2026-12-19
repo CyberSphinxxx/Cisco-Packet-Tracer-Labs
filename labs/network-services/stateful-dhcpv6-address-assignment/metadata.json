@@ -50,7 +50,7 @@
     "simulator_evidence": "verification/simulator/PTL-0033-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-server.html",
+    "https://www.rfc-editor.org/rfc/rfc8415",
     "https://tools.ietf.org/html/rfc8415",
     "https://learningnetwork.cisco.com/s/ccna-exam-topics"
   ],

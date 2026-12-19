@@ -234,7 +234,7 @@ Vlan    Mac Address       Type        Ports
 
 ## References
 
-- [Cisco Catalyst 2960 Switch Software Configuration Guide: Configuring MAC Address Tables](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swmacad.html)
+- [Cisco LAN switching command reference](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_m1.html)
 - [RFC 826: An Ethernet Address Resolution Protocol (ARP)](https://datatracker.ietf.org/doc/html/rfc826)
 - [Repository Troubleshooting Guide](../../../docs/troubleshooting.md)
 

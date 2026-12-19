@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "troubleshoot-ospf",
   "slug": "troubleshoot-ospf",
@@ -59,7 +59,7 @@
         },
         {
           "id": "a",
-          "text": "OSPF Hello and Dead timer intervals mismatch between R1 (10/40) and R2 (5/20)"
+          "text": "Hello/dead timers differ (10/40 vs 5/20)"
         },
         {
           "id": "d",
@@ -103,7 +103,7 @@
         },
         {
           "id": "a",
-          "text": "R3 Gi0/1 is assigned to a different OSPF Area ID than R1 Gi0/1"
+          "text": "Gi0/1 area IDs differ"
         }
       ],
       "answer": {
@@ -131,7 +131,7 @@
         },
         {
           "id": "a",
-          "text": "Gi0/0 stops sending and processing Hellos until 'no passive-interface Gi0/0' is added"
+          "text": "Gi0/0 suppresses OSPF hellos"
         },
         {
           "id": "d",
@@ -168,7 +168,7 @@
         },
         {
           "id": "a",
-          "text": "Adjacency fails because both routers selected the identical Router ID 10.255.0.1"
+          "text": "Duplicate router ID 10.255.0.1"
         },
         {
           "id": "c",

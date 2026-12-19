@@ -118,6 +118,6 @@ After fixing a routing outage across three routers, why must you check `copy run
 ---
 
 ## 7. References
-- [Cisco IOS Configuration Fundamentals & Troubleshooting Commands](https://www.cisco.com/c/en/us/support/index.html)
+- [Cisco IOS command line basics](https://www.cisco.com/en/US/docs/ios-xml/ios/fundamentals/configuration/15-2s/cf-cli-basics.pdf)
 - [NetWaypoint Quick Diagnostic Checklist](troubleshooting.md)
 - [NetWaypoint Cisco IOS Cheatsheet](cisco-ios-cheatsheet.md)

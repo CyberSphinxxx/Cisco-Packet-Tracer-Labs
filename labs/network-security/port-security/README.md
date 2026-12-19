@@ -217,7 +217,7 @@ The port resets and returns to `Secure-up`.
 ---
 
 ## References
-- Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Configuring Port Security](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swportsec.html) (Accessed 2026-10-26).
+- Cisco Systems, *Catalyst 2960 Switch Software Configuration Guide, Rel. 12.2(55)SE*: [Cisco Catalyst port security and traffic controls](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/12-2_50_se/configuration/guide/scg/swtrafc.pdf) (Accessed 2026-10-26).
 - Cisco Systems, *Troubleshooting Errdisable Status on Cisco IOS Platforms*: [Errdisable Troubleshooting](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html) (Accessed 2026-10-26).
 
 ---

@@ -207,7 +207,7 @@ All ping operations should complete with a 0% packet loss rate.
 
 ## References
 - [IETF RFC 2131: Dynamic Host Configuration Protocol](https://datatracker.ietf.org/doc/html/rfc2131)
-- [Cisco IOS IP Addressing Services: Configuring DHCP Server and Relay Agent](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book/config-dhcp-server.html)
+- [Cisco IOS XE DHCP server](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html)
 
 ## Files and Validation Status
 - Starter Packet Tracer File: [`assets/starter.pkt`](assets/starter.pkt)

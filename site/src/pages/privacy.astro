@@ -34,7 +34,7 @@ const modeSummary =
       <strong>{SITE_MAINTAINER}</strong> operates {SITE_NAME} (formerly itnetworking), an independent networking education website at <code>https://netwaypoint.com</code>.
       For privacy questions or requests, email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a>.
     </p>
-    <p>Effective and revised <time datetime="2026-12-10">10 December 2026</time>. This revision adds the Privacy &amp; Cookie Settings overview and clarifies local educational storage versus future advertising preferences.</p>
+    <p>Effective and revised <time datetime="2026-12-18">18 December 2026</time>. This revision describes local lab and certification progress and the scope of study backups.</p>
 
     <h2 id="current-status">1. Current advertising status</h2>
     <p>{modeLabel}</p>
@@ -60,11 +60,11 @@ const modeSummary =
           <strong>Visual theme preference:</strong> Switch between light and dark themes at any time using the header theme toggle (stored locally under <code>ptl-theme</code>).
         </li>
         <li>
-          <strong>Browser-level storage controls:</strong> You can inspect or clear cookies, <code>localStorage</code>, <code>IndexedDB</code>, Cache Storage, and service workers for this origin in your browser&apos;s site data settings.
+          <strong>Browser-level storage controls:</strong> Clearing site data removes local records across all sections. Downloaded backups remain on your device until you delete them. You can inspect or clear cookies, <code>localStorage</code>, <code>IndexedDB</code>, Cache Storage, and service workers for this origin in your browser&apos;s site data settings.
         </li>
       </ul>
       <p class="privacy-settings-note">
-        When Google AdSense is approved and enabled in a future release, a Google-certified CMP will replace or attach to the single <em>Privacy &amp; Cookie Settings</em> control in the footer so regional consent and opt-out choices can be managed in one place.
+        If the site is approved and advertising is enabled in the future, a Google-certified CMP will use the single <em>Privacy &amp; Cookie Settings</em> control in the footer so regional consent and opt-out choices can be managed in one place.
       </p>
     </section>
 
@@ -85,6 +85,18 @@ const modeSummary =
             <td>Browser <code>localStorage</code></td>
             <td>Selected theme (<code>light</code> or <code>dark</code>)</td>
             <td>Preserves visual theme until changed or browser site data is cleared. The homepage animation preference uses <code>sessionStorage</code> for the browser tab.</td>
+          </tr>
+          <tr>
+            <td>Lab and learning path progress (<code>ptl-labs:progress:v1</code>)</td>
+            <td>Browser <code>localStorage</code></td>
+            <td>Lab IDs, completion status, checked verification steps and update times. Paths count completed labs.</td>
+            <td>Change a lab’s status or uncheck steps on its page. Records stay in this browser until cleared. Practice Center backups exclude this separate checklist.</td>
+          </tr>
+          <tr>
+            <td>Certification checklists (<code>ptl-cert-tracker:v1</code>)</td>
+            <td>Browser <code>localStorage</code></td>
+            <td>Checked objectives for each certification track.</td>
+            <td>Reset a track or export and import its own JSON file on the <a href={url('/certifications/')}>certification pages</a>. Progress stays until reset or cleared. Practice Center backups exclude these tracks.</td>
           </tr>
           <tr>
             <td>Practice Center preferences &amp; offline ledger (<code>ptl-practice:prefs:v1</code>, <code>ptl-practice:offline-sets:v1</code>)</td>
@@ -144,7 +156,7 @@ const modeSummary =
 
     <h2 id="future-advertising">4. Future Google AdSense &amp; certified consent disclosures</h2>
     <p>
-      The maintainer is preparing this site for a future Google AdSense application. <strong>Live advertisements, Auto ads, advertising cookies, and third-party tracking are not active today.</strong> Any future launch would use reviewed manual placements only after approval and consent integration:
+      <strong>Live advertisements, Auto ads, advertising cookies, and third-party tracking are not active today.</strong> Any future launch would use reviewed manual placements only after approval and consent integration:
     </p>
     <ul>
       <li>

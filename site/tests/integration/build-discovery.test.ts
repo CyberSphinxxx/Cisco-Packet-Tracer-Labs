@@ -21,7 +21,8 @@ const tmpBase = path.join(REAL_ROOT, 'tmp');
 fs.mkdirSync(tmpBase, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(tmpBase, 'ptl-build-'));
 const repo = path.join(tmp, 'repo');
-afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
+// Windows can take longer than the default 10 seconds to remove both generated trees.
+afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }), 90_000);
 
 function copyContent() {
   for (const d of ['labs', 'projects', 'learning-paths', 'docs']) fs.cpSync(path.join(REAL_ROOT, d), path.join(repo, d), { recursive: true });
@@ -81,5 +82,5 @@ describe('clean build auto-discovers a new lab folder', () => {
     expect(fs.existsSync(path.join(without, 'labs', FIXTURE.category, FIXTURE.slug))).toBe(false);
     expect(fs.existsSync(path.join(without, 'labs', 'routing', 'single-area-ospfv2', 'index.html'))).toBe(true);
     expect(fs.readFileSync(path.join(without, 'labs', 'index.html'), 'utf8')).not.toContain(FIXTURE.id);
-  }, 240_000);
+  }, 480_000); // Two full builds of the expanded library, including downloads and CSP headers.
 });

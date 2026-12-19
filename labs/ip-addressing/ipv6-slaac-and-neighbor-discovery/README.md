@@ -303,7 +303,7 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
 - [IETF RFC 4861 — Neighbor Discovery for IP version 6 (IPv6)](https://datatracker.ietf.org/doc/html/rfc4861)
 - [IETF RFC 4862 — IPv6 Stateless Address Autoconfiguration](https://datatracker.ietf.org/doc/html/rfc4862)
 - [IETF RFC 4291 — IP Version 6 Addressing Architecture](https://datatracker.ietf.org/doc/html/rfc4291)
-- [Cisco IOS IPv6 Configuration Guide: Implementing IPv6 Addressing and Basic Connectivity](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_basic/configuration/15-mt/ip6-basics-15-mt-book.html)
+- [RFC 4291 — IPv6 addressing](https://www.rfc-editor.org/rfc/rfc4291)
 
 ---
 

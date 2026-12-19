@@ -22,7 +22,7 @@ Stateful Cisco IOS Zone-Based Policy Firewall verified live in PT 9.0.1.
 
 | ID | Device / Command | Actual Output / Observation | Expected | Result |
 |---|---|---|---|---|
-| POS-01 | `PC-Inside> ping 198.51.100.10` | ping 198.51.100.10 /  / Pinging 198.51.100.10 with 32 bytes of data: /  / Request timed out. / Request timed out. / Reply from 198.51.100.10: bytes=32 time<1ms TTL=126 | 4/4 replies inspected statefully | PASS |
+| POS-01 | `PC-Inside> ping 198.51.100.10` | Retest on 2026-12-18 · 2/4 → 4/4 replies on successive runs | 4/4 replies inspected statefully | PASS on repeat |
 | POS-02 | `Ext-Srv> ping 10.1.0.10` | ping 10.1.0.10 /  / Pinging 10.1.0.10 with 32 bytes of data: /  / Request timed out. / Request timed out. | 100% dropped (no OUTSIDE->INSIDE zone-pair) | PASS |
 | POS-03 | `R1-ZBF# show zone-pair security` | Zone-pair name ZP-IN-OUT /     Source-Zone INSIDE  Destination-Zone OUTSIDE  /     service-policy PM-IN-OUT | ZP-IN-OUT -> PM-IN-OUT bound and active | PASS |
 
@@ -41,3 +41,55 @@ Stateful Cisco IOS Zone-Based Policy Firewall verified live in PT 9.0.1.
 ## Limits and Unsupported Features
 
 Simulated in Cisco Packet Tracer 9.0.1 over localhost IPC; only CLI outputs, ICMP probes, and device states actually executed in PT are reported.
+
+## POS-01 · Repeated reachability check
+
+The original truncated excerpt did not establish four replies. It is retained here for comparison.
+
+```text
+ping 198.51.100.10 /  / Pinging 198.51.100.10 with 32 bytes of data: /  / Request timed out. / Request timed out. / Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+```
+
+Cisco Packet Tracer 9.0.1 · 2026-12-18T10:07:09+00:00 · `PC-Inside` · completed activity SHA-256 `4732c7b15fb53824bbc78fcffa87b70c2df3ccf5558dc2bd52bf5904056a70b3`.
+
+The retest used a byte-identical working copy. Simulation time was advanced before testing and between attempts. The pass applies to the final attempt only. The packet summaries do not establish the cause of any earlier loss.
+
+### Attempt 1
+
+```text
+ping 198.51.100.10
+
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 4, Received = 2, Lost = 2 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```
+
+### Attempt 2
+
+```text
+ping 198.51.100.10
+
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=126
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+```

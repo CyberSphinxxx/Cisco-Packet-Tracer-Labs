@@ -10,7 +10,9 @@ Deploy a centralized `WLC-PT` controller and PoE-powered Lightweight AP (`LAP-PT
 - Verify `LAP-Floor1` DHCP lease assignment and reachability to `WLC1` (`192.168.100.5`) from `Admin-PC`
 
 ## Prerequisites
-- Completion of PTL-0036 (Wireless VLAN Separation) and PTL-0012 (DHCP).
+
+- [PTL-0036 · Wireless VLAN Separation and Guest Access](../wireless-vlan-separation-and-guest-access/README.md)
+- [PTL-0012 · Configuring Cisco IOS DHCPv4 Server and Relay Agent](../../network-services/dhcp-server-and-relay/README.md)
 
 ## Topology
 ![Wireless LAN Controller and Managed AP Topology](assets/topology.png)
@@ -33,11 +35,17 @@ Deploy a centralized `WLC-PT` controller and PoE-powered Lightweight AP (`LAP-PT
 | **LAP-Floor1** | `Gi0` | DHCP (`192.168.100.x`) | `255.255.255.0` | PoE Lightweight AP |
 
 ## Lab Tasks
+
+**Separate controller access from AP discovery.** Start with the management workstation and trace the path to 192.168.100.5. Then sketch a second path from the access point to the same destination. Which part of the first path could remain broken even if the AP received a valid lease?
+
 1. Diagnose why `WLC1` (`192.168.100.5`) is unreachable from `Admin-PC` in `starter.pkt` (`SW-PoE Fa0/1` shutdown) and why `CAPWAP_MGMT` lacks `option 43`.
 2. Re-enable `SW-PoE Fa0/1` and configure `option 43 ip 192.168.100.5` in `R1-Core` DHCP pool `CAPWAP_MGMT`.
 3. Open `WLC1` Config -> Wireless LANs GUI tab (or `http://192.168.100.5` Web GUI on `WLC-2504`) to bind SSID profiles once AP discovery succeeds.
 
 ## Configuration Walkthrough
+
+Restore the controller-facing link and test it before changing the pool. The controller address supplied in the management pool is a discovery hint for the AP. Record the AP lease and controller registration separately.
+
 ```ios
 SW-PoE(config)# interface FastEthernet0/1
 SW-PoE(config-if)# no shutdown
@@ -46,12 +54,20 @@ R1-Core(config)# ip dhcp pool CAPWAP_MGMT
 R1-Core(dhcp-config)# option 43 ip 192.168.100.5
 ```
 
+First test the controller from Admin-PC after bringing up Fa0/1. Check for a management lease on the lightweight AP. Option 43 belongs in the pool used by the AP, so changing a wireless client pool cannot repair AP discovery.
+
 ## Verification
+
+**Targets for your run**
+
 - `Admin-PC> ping 192.168.100.5` and `ping <LAP-IP>` pass.
 - `R1-Core# show ip dhcp binding` shows the `LAP-Floor1` lease.
 
+Renew the AP lease and look for its identity on the controller. Record the lease and the join as separate observations. If you can ping the controller but the AP remains absent, verify the address offered to the AP and its return path.
+
 ## Troubleshooting
-- If an AP joins the management subnet without registering, check UDP 5246/5247 reachability, Option 43 controller IP, and WLC interface port link status.
+
+If an administrator can open the controller but the AP is missing, inspect the AP port VLAN and lease. Renew after changing the pool and verify the controller address. If the AP appears but clients fail, move on to WLAN status and client VLAN mapping.
 
 ## Key Takeaways
 - Centralized WLC topologies separate management control (`Option 43` + CAPWAP) from wireless SSID distribution configured inside the controller GUI.

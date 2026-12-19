@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-domain-2",
   "slug": "ccna-v2-0-domain-2",
@@ -110,7 +110,7 @@
         },
         {
           "id": "a",
-          "text": "VLAN 40 does not exist or has zero up/up access or trunk ports carrying it"
+          "text": "VLAN 40 is absent or has no forwarding port"
         }
       ],
       "answer": {
@@ -149,7 +149,7 @@
         },
         {
           "id": "a",
-          "text": "VLAN 50 is missing from the allowed VLAN list on trunk Gi0/1"
+          "text": "Gi0/1 excludes VLAN 50"
         },
         {
           "id": "d",
@@ -317,7 +317,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The peer port connected to Gi0/2 is not participating in matching LACP negotiation"
+          "text": "The far end of Gi0/2 fails LACP negotiation"
         },
         {
           "id": "c",
@@ -578,7 +578,7 @@
         },
         {
           "id": "a",
-          "text": "Layer 2 access/trunk path to the host or host gateway configuration"
+          "text": "Host gateway or Layer 2 path"
         }
       ],
       "answer": {
@@ -655,7 +655,7 @@
         },
         {
           "id": "a",
-          "text": "CAPWAP encapsulates all SSID client traffic back to the WLC over the AP's single management VLAN"
+          "text": "CAPWAP tunnels client data over the management VLAN"
         },
         {
           "id": "b",
@@ -695,7 +695,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Untagged frames leak between VLAN 10 and VLAN 99, risking STP issues and cross-VLAN exposure"
+          "text": "Untagged traffic crosses between VLANs 10 and 99"
         },
         {
           "id": "d",
@@ -872,7 +872,7 @@
         },
         {
           "id": "a",
-          "text": "802.1Q-tagged with VLAN ID 60, while PC frames pass untagged into VLAN 15"
+          "text": "Tagged voice on 60, untagged data on 15"
         }
       ],
       "answer": {

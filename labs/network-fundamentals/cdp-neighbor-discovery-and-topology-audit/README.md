@@ -235,7 +235,7 @@ Neighbor `S1` is successfully restored following global protocol re-enablement.
 ## References
 
 - [Cisco Discovery Protocol Configuration Guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book.html)
-- [Cisco Discovery Protocol Technology Support Overview](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13783-cdp.html)
+- [Cisco link layer discovery](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-lldp.html)
 - [IEEE Standard 802.3 for Ethernet](https://standards.ieee.org/ieee/802.3/7071/)
 
 ---

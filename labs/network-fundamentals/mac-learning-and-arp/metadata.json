@@ -45,7 +45,7 @@
     "simulator_evidence": "verification/simulator/PTL-0016-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swmacad.html",
+    "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_m1.html",
     "https://datatracker.ietf.org/doc/html/rfc826"
   ],
   "last_reviewed": "2026-10-30"

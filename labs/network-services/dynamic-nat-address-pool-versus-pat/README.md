@@ -10,7 +10,8 @@ Compare 1:1 dynamic NAT address pools against many-to-one PAT overload using a s
 - Diagnose missing `ip nat outside` and missing NAT translation bindings blocking ISP return routing
 
 ## Prerequisites
-- Completion of PTL-0018 (NAT and PAT Fundamentals).
+
+- [PTL-0020 · IPv4 Dynamic PAT at the Edge](../ipv4-dynamic-pat-at-the-edge/README.md)
 
 ## Topology
 ![Dynamic NAT Pool Versus Overload (PAT) Topology](assets/topology.png)
@@ -35,11 +36,17 @@ Compare 1:1 dynamic NAT address pools against many-to-one PAT overload using a s
 | **Web-Ext** | `Fa0` | `198.51.100.50` | `255.255.255.0` | External Server |
 
 ## Lab Tasks
+
+**Measure how many flows fit.** List the two inside addresses beside the one-address pool. Start traffic from PC1 and inspect the table before starting PC2. Predict what a second user would experience if the first user held the only address and translation used addresses alone.
+
 1. Observe `PC1` and `PC2` fail to reach `198.51.100.50` in `starter.pkt`.
 2. Add `ip nat outside` on `R1-NAT Gi0/1` and bind `ip nat inside source list 10 pool PUBPOOL overload`.
 3. Ping `198.51.100.50` from both `PC1` and `PC2` and verify overloaded translations sharing `203.0.113.10`.
 
 ## Configuration Walkthrough
+
+The outside interface defines the boundary. Overload lets multiple flows share an address by keeping additional identifiers. For echo traffic, compare the ICMP identifiers alongside the inside local and inside global columns.
+
 ```ios
 R1-NAT(config)# interface GigabitEthernet0/1
 R1-NAT(config-if)# ip nat outside
@@ -47,12 +54,20 @@ R1-NAT(config-if)# exit
 R1-NAT(config)# ip nat inside source list 10 pool PUBPOOL overload
 ```
 
+Generate a probe from PC1, then add a second from PC2 before the first entry ages out. Read across each row from the private source to its mapped address. Compare the pool range with the number of currently allocated addresses.
+
 ## Verification
+
+**Targets for your run**
+
 - Both `PC1` and `PC2` ping `198.51.100.50` simultaneously.
 - `R1-NAT# show ip nat translations` maps both `192.168.10.10` and `192.168.10.11` onto `203.0.113.10` with distinct port/ID tokens.
 
+Predict what removing overload on an isolated copy would do once the pool is full. Test with fresh sessions. If identifiers happen to match in two snapshots, check whether the sessions actually overlapped before interpreting the result.
+
 ## Troubleshooting
-- Without `overload`, a 1-address pool only serves one inside host until that translation entry times out.
+
+If the table stays empty, confirm traffic crosses the boundary and that list 10 includes the actual source. If entries appear for one PC only, compare the second gateway and matching rule. Read the table while both flows are active because temporary entries age out.
 
 ## Key Takeaways
 - PAT (`overload`) multiplexes thousands of private sessions over one public IP via Layer 4 port/ICMP ID rewriting.

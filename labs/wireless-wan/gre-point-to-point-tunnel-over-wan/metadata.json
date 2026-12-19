@@ -42,7 +42,7 @@
     "simulator_evidence": "verification/simulator/PTL-0074-SIMULATOR-RESULTS.md"
   },
   "references": [
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/xe-16/ir-xe-16-book/ir-gre-tunnel.html"
+    "https://www.rfc-editor.org/rfc/rfc2784"
   ],
   "last_reviewed": "2026-12-18"
 }

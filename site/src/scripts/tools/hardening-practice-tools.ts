@@ -20,6 +20,7 @@ import {
   downloadTextFile,
   el,
   renderKvGrid,
+  toolCode,
 } from './ui-helpers';
 
 export function mountHardeningPracticeTool(root: HTMLElement, slug: string): void {
@@ -139,7 +140,7 @@ function mountT43SanitizerDiff(root: HTMLElement): void {
       ]),
     );
 
-    const pre = el('pre', 'tool-code', d.sanitizedRunning);
+    const pre = toolCode(d.sanitizedRunning);
     const copyBtn = el('button', 'btn tool-btn-sm', 'Copy sanitized config');
     copyBtn.type = 'button';
     copyBtn.addEventListener('click', () => copyTextWithFeedback(d.sanitizedRunning, copyBtn, status));
@@ -154,7 +155,7 @@ function mountT43SanitizerDiff(root: HTMLElement): void {
       const diffText = d.diffLines
         .map((x) => `${x.kind === 'add' ? '+ ' : x.kind === 'del' ? '- ' : '  '}${x.line}`)
         .join('\n');
-      results.append(el('h3', undefined, 'Line diff (sanitized running -> target)'), el('pre', 'tool-code', diffText));
+      results.append(el('h3', undefined, 'Line diff (sanitized running -> target)'), toolCode(diffText));
     }
   }
 
@@ -276,13 +277,13 @@ function mountT44SwitchHardening(root: HTMLElement): void {
     dlBtn.addEventListener('click', () => downloadTextFile(`${hostIn.value || 'switch'}-hardening.txt`, cliText));
     const bar = el('div', 'tool-actions');
     bar.append(copyBtn, dlBtn);
-    results.append(bar, el('pre', 'tool-code', cliText));
+    results.append(bar, toolCode(cliText));
     for (const w of res.data.warnings) {
       results.appendChild(el('p', 'tool-banner', w));
     }
     results.append(
       el('h3', undefined, 'Verification commands'),
-      el('pre', 'tool-code', res.data.verificationCommands.join('\n')),
+      toolCode(res.data.verificationCommands.join('\n')),
     );
   }
 
@@ -533,7 +534,7 @@ function mountT48CliRecallPractice(root: HTMLElement): void {
   nextBtn.addEventListener('click', nextQ);
   revealBtn.addEventListener('click', () => {
     clearEl(feedback);
-    feedback.appendChild(el('pre', 'tool-code', q.canonicalCommand));
+    feedback.appendChild(toolCode(q.canonicalCommand));
     feedback.appendChild(el('p', undefined, q.explanation));
   });
   checkBtn.addEventListener('click', () => {

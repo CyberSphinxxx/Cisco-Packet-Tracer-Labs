@@ -49,9 +49,7 @@
   },
   "references": [
     "https://datatracker.ietf.org/doc/html/rfc1350",
-    "https://www.cisco.com/c/en/us/support/docs/routers/2500-series-routers/15092-copy-config.html",
-    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/15-mt/fundamentals-15-mt-book.html"
+    "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-122-mainline/46741-backup-config.html"
   ],
   "last_reviewed": "2026-10-31"
 }
-

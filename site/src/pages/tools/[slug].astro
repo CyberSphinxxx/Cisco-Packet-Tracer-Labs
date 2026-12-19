@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
 import { IMPLEMENTED_TOOLS } from '../../lib/tools/registry';
 import type { ToolDefinition } from '../../lib/tools/types';
@@ -22,7 +23,7 @@ const { tool } = Astro.props;
       <section class="tool-panel" aria-label="Tool inputs loading">
         <h2>Inputs</h2>
         <p class="tool-status-line" role="status" aria-live="polite">Preparing {tool.name} controls…</p>
-        <p class="tool-help">{tool.shortDescription}</p>
+        <p class="tool-help"><InlineCode text={tool.shortDescription} /></p>
       </section>
       <section class="tool-panel" aria-label="Tool output loading">
         <h2>Output</h2>

@@ -10,7 +10,8 @@ Harden operations telemetry with MD5-authenticated NTP (`ntp authenticate`), sev
 - Configure non-interactive IOS FTP credentials (`ip ftp username/password`) matching `Ops-Srv`
 
 ## Prerequisites
-- Completion of PTL-0023 (NTP and Syslog Network Monitoring).
+
+- [PTL-0023 · NTP and Syslog Network Monitoring](../ntp-and-syslog-network-monitoring/README.md)
 
 ## Topology
 ![Syslog Severity, Authenticated NTP, and FTP Backup Topology](assets/topology.png)
@@ -31,23 +32,37 @@ Harden operations telemetry with MD5-authenticated NTP (`ntp authenticate`), sev
 | **Admin-PC** | `Fa0` | `10.50.0.20` | `255.255.255.0` | Admin Host |
 
 ## Lab Tasks
+
+**Correlate three independent services.** Record the router time, the selected time source and the last collector entry before changing anything. Plan one identifiable lab event and a unique backup filename. That gives you separate evidence for timing, log delivery and file transfer.
+
 1. Verify `R1-Core# show ntp status` displays `Clock is unsynchronized` in `starter.pkt`.
 2. Re-enable `logging host 10.50.0.10`, `ntp trusted-key 1`, and `ntp server 10.50.0.10 key 1` on `R1-Core`.
 3. Confirm `show ntp status` reports `Clock is synchronized` and `Ops-Srv` Syslog receives severity-5 event entries, plus verify `copy running-config ftp:` readiness.
 
 ## Configuration Walkthrough
+
+Match the trusted key ID with the selected time source and allow time to synchronize. Then compare the event time with the collector entry and inspect the backup directory. Use only the simulated lab account for the FTP exercise.
+
 ```ios
 R1-Core(config)# logging host 10.50.0.10
 R1-Core(config)# ntp trusted-key 1
 R1-Core(config)# ntp server 10.50.0.10 key 1
 ```
 
+Establish clock synchronization before generating an event. On the client compare the trusted key ID with the association and server settings. Once time is stable, choose an unused interface for a harmless state change and note the device clock.
+
 ## Verification
+
+**Targets for your run**
+
 - `R1-Core# show ntp status` reports `Clock is synchronized` to `10.50.0.10`.
 - `Ops-Srv` Syslog service captures router interface state changes.
 
+Locate the event by device and time on Ops-Srv. Then check the backup directory independently for a new file with the intended name. A log message about a transfer is insufficient if the stored configuration cannot be read back.
+
 ## Troubleshooting
-- If `ntp authenticate` is enabled without `ntp trusted-key <id>`, IOS rejects NTP server updates silently even when the MD5 string matches.
+
+If the clock stays unsynchronized, verify reachability and the authentication agreement. If time works but no event appears, inspect the logging destination and severity threshold. If the file is missing, inspect the transfer response and write permissions independently.
 
 ## Key Takeaways
 - Accurate authenticated timestamps correlate Syslog audit trails cleanly before configuration backups are archived via FTP.

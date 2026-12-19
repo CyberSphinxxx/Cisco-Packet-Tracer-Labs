@@ -10,7 +10,8 @@ Deploy EIGRP AS 100 with `no auto-summary`, passive LAN interfaces, and manual i
 - Aggregate `172.16.0.0/24`..`172.16.3.0/24` into `172.16.0.0/22` using `ip summary-address eigrp 100`
 
 ## Prerequisites
-- Familiarity with dynamic distance-vector/link-state routing (PTL-0011).
+
+- [PTL-0011 · Single-Area OSPFv2 Configuration and Verification](../single-area-ospfv2/README.md)
 
 ## Topology
 ![EIGRP for IPv4 Configuration and Summarization Topology](assets/topology.png)
@@ -36,11 +37,17 @@ EIGRP AS 100 interconnects HQ loopbacks (`172.16.0.0/22` summary) to the remote 
 | **PC-Branch** | `Fa0` | `192.168.30.10` | `255.255.255.0` | Branch Host |
 
 ## Lab Tasks
+
+**Trace the summary toward the branch.** Locate the first router that knows all contributing networks and mark its outgoing interface toward the branch. A /22 starting at 172.16.0.0 covers third octets 0 through 3. Test one destination from each populated component before reducing the advertisement.
+
 1. Diagnose why `R3-Branch` fails to form an EIGRP neighbor with `R2-Dist` (AS `200` vs `100`).
 2. Move `R3-Branch` into `router eigrp 100` with `no auto-summary`.
 3. Apply `ip summary-address eigrp 100 172.16.0.0 255.255.252.0` on `R1-HQ Gi0/0` and verify `172.16.0.0/22` on `R3-Branch`.
 
 ## Configuration Walkthrough
+
+Repair the adjacency first. The autonomous system identifies the participating process. The summary is applied toward the receiving routers, so the originating router can retain its more specific local networks.
+
 ```ios
 R3-Branch(config)# no router eigrp 200
 R3-Branch(config)# router eigrp 100
@@ -52,18 +59,26 @@ R1-HQ(config)# interface GigabitEthernet0/0
 R1-HQ(config-if)# ip summary-address eigrp 100 172.16.0.0 255.255.252.0
 ```
 
+Establish the common process number before testing summarization. On R2-Dist identify the direction toward the branch and apply the summary on that outgoing interface. An advertisement toward the source of the component routes solves a different problem.
+
 ## Verification
+
+**Targets for your run**
+
 - `R2-Dist# show ip eigrp neighbors` lists `10.1.12.1` and `10.1.23.2`.
 - `R3-Branch# show ip route eigrp` displays `D 172.16.0.0/22`.
 
+Expand 172.16.0.0/22 into four /24s on paper. Check that 172.16.3.255 falls inside and 172.16.4.0 falls outside. If a component is missing at the distributor, inspect the upstream routing table before expanding the aggregate.
+
 ## Troubleshooting
-- EIGRP neighbors must share the same Autonomous System (AS) number and K-values to establish an adjacency.
+
+If the branch learns nothing, inspect the neighboring AS and participating interfaces. If it learns individual networks, check which interface sends the summary. If only one destination inside the range fails, trace that specific component at HQ before changing the aggregate.
 
 ## Key Takeaways
 - Interface-level `ip summary-address eigrp` injects a Null0 discard route locally while advertising a single summary route upstream.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book/ire-classic-eigrp.html
+- https://www.rfc-editor.org/rfc/rfc7868
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

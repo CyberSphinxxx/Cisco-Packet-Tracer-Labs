@@ -1,34 +1,18 @@
-# Repository Migration Map
+# Find a lab from an older course reference
 
-This document records the relationship between legacy academic-year folders and the new topical categorization under `labs/`.
+Use the skill in your notes to pick a current lab. Older numbers are navigation clues. NetWaypoint exercises use independent topologies and instructions, so addresses, port numbers and device names can differ from your course.
 
-## Architectural Principle
-Per the [Provenance and Licensing Policy](provenance-and-licensing.md) and the repository history remediation:
-- Proprietary third-party coursework files (`.pka`, `.bak`, `.docx`, and answer keys) and institutional assessment materials were **quarantined, backed up to verified private archives, and permanently expunged** from active directories and Git history.
-- The active repository under `labs/` consists exclusively of **clean-room, independently authored educational guides** with clear provenance, official citations, and explicit verification statuses.
-- No historical activity number or context is lost: original activity references (such as `2.3.7`, `1.4.7`, `11.1.10`) are preserved in each lab's `metadata.json` under `activity_reference`.
+| Reference in your notes | Skill to practice | Open the lab | Check your result |
+|---|---|---|---|
+| 2.3.7 or 2.5.5 | Move between IOS modes | [First switch configuration](../labs/network-fundamentals/ios-navigation-and-initial-config/README.md) | Reopen the switch and check its saved hostname. |
+| 1.4.7 | Bring up a routed interface | [Router interfaces](../labs/ip-addressing/router-interface-configuration/README.md) | Check the address and both interface states. |
+| 2.7.6 | Read directly connected routes | [Connected networks](../labs/ip-addressing/verify-connected-networks/README.md) | Match each connected prefix to its outgoing interface. |
+| 11.1.10 | Limit learned addresses | [Port security](../labs/network-security/port-security/README.md) | Compare the learned address and violation counter before and after a device change. |
 
----
+## When the numbering differs
 
-## Migration Table
+If your worksheet asks you to configure access ports, begin with [VLAN membership](../labs/switching/vlan-segmentation-and-access-ports/README.md). If local pairs already communicate but two switches disagree about a VLAN, move to [trunk troubleshooting](../labs/switching/vlan-trunk-allowed-list-troubleshooting/README.md).
 
-| Legacy Path / Group | Legacy Type | Original Activity Ref | Canonical Category / Slug | Disposition Status |
-|---|---|---|---|---|
-| `2ndYear_Networking1/2.3.7 Packet Tracer - Navigate the IOS/` | PKA, BAK | 2.3.7 | `labs/network-fundamentals/ios-navigation-and-initial-config/` | Archived privately; original educational guide authored in `labs/` |
-| `2ndYear_Networking1/2.5.5 Packet Tracer - Configure Initial Switch Settings/` | PKA, BAK | 2.5.5 | `labs/network-fundamentals/ios-navigation-and-initial-config/` | Archived privately; initial switch config integrated into PTL-0008 |
-| `2ndYear_Networking1/2.7.6 Packet Tracer - Implement Basic Connectivity/` | PKA, BAK | 2.7.6 | `labs/ip-addressing/verify-connected-networks/` | Archived privately; basic connectivity integrated into PTL-0005 |
-| `2ndYear_Networking1/2.9.1 Packet Tracer - Basic Switch and End Device Configuration/` | PKA, BAK | 2.9.1 | `labs/network-fundamentals/ios-navigation-and-initial-config/` | Archived privately; basic end device config covered in curriculum |
-| `2ndYear_Networking1/3.5.5 Packet Tracer - Investigate the TCP IP and OSI Models in Action/` | PKA | 3.5.5 | `docs/troubleshooting.md` | Archived privately; conceptual OSI/TCP-IP models covered in documentation |
-| `2ndYear_Networking1/4.7.2 Packet Tracer - Connect the Physical Layer/` | PKA | 4.7.2 | `docs/getting-started.md` | Archived privately; physical cabling guide covered in getting-started |
-| `2ndYear_Networking1/Step by Step Laboratory Activity/` | PKT, MD | Custom | `labs/routing/dual-stack-static-routing/` | **MIGRATED (PTL-0001)**: Verified PKT moved to assets (SHA256 verified: `8d7f62a8b4e36ef0a6efb613b92e84dbed3f1c34cb5d268b9d2b7db487680b31`), canonical guide authored with IPv6 unicast-routing corrections |
-| `2ndYear_Networking1/Midterm Laboratory Exam/` | DOCX, MD | Exam | `(restricted)` | Archived privately; institutional exam material purged from repository |
-| `3rdYear_Networking2/[Student_Author] - WAN Technologies Activity.pkt` | PKT | Custom | `(restricted)` | Archived privately; student submission purged from repository |
-| `3rdYear_Networking2/Packet Tracer - Configure EtherChannel/` | PKA | Custom / Course | `labs/switching/etherchannel-lacp/` | Archived privately; original LACP guide authored in `labs/` (PTL-0006) |
-| `3rdYear_Networking2/Packet Tracer - Configure Router Interfaces/` | PKA, MD | 1.4.7 | `labs/ip-addressing/router-interface-configuration/` | Archived privately; clean original guide authored in `labs/` (PTL-0002) |
-| `3rdYear_Networking2/Packet Tracer - Configure SSH/` | PKA, MD | Custom / Course | `labs/network-security/secure-switch-ssh/` | Archived privately; modern SSH guide authored in `labs/` (PTL-0003) |
-| `3rdYear_Networking2/Packet Tracer - Implement Etherchannel/` | PKA | Custom / Course | `labs/switching/etherchannel-lacp/` | Archived privately; unified under PTL-0006 |
-| `3rdYear_Networking2/Packet Tracer - Implement Port Security/` | PKA, MD | 11.1.10 | `labs/network-security/port-security/` | Archived privately; clean original guide authored in `labs/` (PTL-0004) |
-| `3rdYear_Networking2/Packet Tracer - Implement a Small Network/` | PKA, MD | Custom / Course | `projects/small-office-network/` | Archived privately; clean original design authored in `projects/` |
-| `3rdYear_Networking2/Packet Tracer - Switch Security Configuration/` | PKA, MD | Custom / Course | `labs/network-security/switch-hardening/` | Archived privately; comprehensive hardening guide in `labs/` (PTL-0007) |
-| `3rdYear_Networking2/Packet Tracer - Troubleshoot EtherChannel/` | PKA | Custom / Course | `labs/switching/etherchannel-lacp/` | Archived privately; troubleshooting exercises integrated in PTL-0006 |
-| `3rdYear_Networking2/Packet Tracer - Verify Directly Connected Networks/` | PKA, MD | Custom / Course | `labs/ip-addressing/verify-connected-networks/` | Archived privately; clean verification guide authored in `labs/` (PTL-0005) |
+For a routing exercise, first decide whether the next hop is entered by hand or learned from a neighbor. Use [static routes](../labs/routing/dual-stack-static-routing/README.md) for the first case and [single-area OSPF](../labs/routing/single-area-ospfv2/README.md) for the second.
+
+Use the [coverage matrix](coverage-matrix.md) to find a skill by outcome or the [lab index](lab-index.md) to find an activity by its stable PTL number.

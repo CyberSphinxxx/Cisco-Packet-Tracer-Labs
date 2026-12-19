@@ -2,15 +2,17 @@
 
 > **Category:** troubleshooting · **Difficulty:** advanced · **Lab ID:** PTL-0099 · **Document:** reviewed · **Simulator:** tested pass
 
-Resolve a post-hardening security lockout (`Ticket 106`) where `PC-Admin` was left in `VLAN 99`, an extended ACL (`ADMIN_POLICY`) placed `deny ip any any` before its specific `permit` ACE, and `line vty 0 4` blocked SSH management via `transport input none`.
+An administrator loses access to a protected service and remote device management after a policy change. Recover the approved paths while preserving the restrictions on other users.
 
 ## Learning Objectives
-- Move `SW1 Fa0/1` out of quarantine VLAN `99` back into VLAN `10` (`ADMIN`)
-- Reorder `ADMIN_POLICY` so `permit ip 10.60.10.0 0.0.0.255 host 10.60.20.10` precedes `deny ip any any`
-- Re-enable `transport input ssh` under `line vty 0 4` on `R1-Sec`
+- Identify the source segment of an approved administrator
+- Check how the service policy handles allowed and denied flows
+- Confirm secure management access separately
 
 ## Prerequisites
-- Completion of PTL-0013 (Extended IPv4 ACLs) and PTL-0020 (Device Hardening and SSH).
+
+- [PTL-0013 · Configuring Standard and Extended IPv4 Access Control Lists](../../network-security/standard-and-extended-acls/README.md)
+- [PTL-0003 · Securing Switch Management with SSH](../../network-security/secure-switch-ssh/README.md)
 
 ## Topology
 ![Troubleshooting Ticket 106: Security Policy Lockdown Outage Topology](assets/topology.png)
@@ -30,11 +32,25 @@ Resolve a post-hardening security lockout (`Ticket 106`) where `PC-Admin` was le
 | **App-Srv** | `Fa0` | `10.60.20.10` | `255.255.255.0` | App Server |
 
 ## Lab Tasks
+
+Open [the starter activity](assets/starter.pkt) and save a working copy. Before reading the walkthrough, record the first failed check, a possible cause and a test that would rule it out.
+
+1. Identify the source segment of an approved administrator.
+2. Check how the service policy handles allowed and denied flows.
+3. Confirm secure management access separately.
+
+**First hint.** Verify the workstation's actual access segment before reading policy counters. Trace one permitted connection through the ordered rules, stopping at its first match. Then check the remote management transport separately from the data path.
+
+Stop here to try the repair. Keep a record of which test changed after each edit.
+
+## Configuration Walkthrough
+
+**Repair sequence**
+
 1. Inspect `SW1# show vlan brief` (`Fa0/1` stuck in `VLAN 99`) and `R1-Sec# show access-lists` (`10 deny ip any any` shadowing `20 permit`) in `starter.pkt`.
 2. Return `SW1 Fa0/1` to VLAN `10` (`ADMIN`).
 3. Rebuild `ADMIN_POLICY` in top-down specific-before-general order and restore `transport input ssh` on `R1-Sec line vty 0 4`.
 
-## Configuration Walkthrough
 ```ios
 SW1(config)# interface FastEthernet0/1
 SW1(config-if)# switchport access vlan 10
@@ -47,12 +63,20 @@ R1-Sec(config)# line vty 0 4
 R1-Sec(config-line)# transport input ssh
 ```
 
+Retain a simulated console session while repairing remote access. Confirm the admin station's local path first. For each intended packet, trace the rules from top to bottom and stop on the first match. Restore only the required management transport.
+
 ## Verification
+
+**Targets for your run**
+
 - `PC-Admin> ping 10.60.20.10` passes 4/4.
 - `R1-Sec# show ip ssh` reports `SSH Enabled - version 2.0`.
 
+Verify an authorized login in a new session while keeping a denied source as a control. A banner or enabled SSH process alone cannot establish that the intended user can sign in. Record the policy result separately from the login.
+
 ## Troubleshooting
-- IOS evaluates ACL ACEs strictly top-to-bottom on first match; placing `deny ip any any` at sequence 10 shadows every rule beneath it.
+
+If the intended rule never counts a packet, check whether an earlier entry matches first. If the server becomes reachable but management still fails, inspect the VTY transport. Repeat a prohibited connection from the restricted segment and keep that negative result in the handoff.
 
 ## Key Takeaways
 - Validate both Layer 2 quarantine assignments and ACL rule ordering after emergency security lockdown edits.

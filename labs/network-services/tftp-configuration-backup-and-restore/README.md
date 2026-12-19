@@ -296,8 +296,8 @@ hostname R1
 ## References
 
 - [IETF RFC 1350 — The TFTP Protocol (Revision 2)](https://datatracker.ietf.org/doc/html/rfc1350)
-- [Cisco Technical Support Guide: Copying Configurations Between Devices and a TFTP Server](https://www.cisco.com/c/en/us/support/docs/routers/2500-series-routers/15092-copy-config.html)
-- [Cisco IOS Configuration Fundamentals Command Reference: copy](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/15-mt/fundamentals-15-mt-book.html)
+- [Cisco configuration backup and restore](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-122-mainline/46741-backup-config.html)
+- [Cisco configuration backup and restore](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-122-mainline/46741-backup-config.html)
 - [IETF RFC 2347 — TFTP Option Extension](https://datatracker.ietf.org/doc/html/rfc2347)
 
 ---

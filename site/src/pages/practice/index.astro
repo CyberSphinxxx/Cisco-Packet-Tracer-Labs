@@ -31,7 +31,7 @@ const tracks = (['ccna', 'ccst', 'network-plus', 'course', 'topic', 'skills', 't
   };
 });
 
-const description = `Free browser-graded Networking Practice Center with ${totalSets} assessment sets (${totalItems} items): CCNA 200-301 v1.1 & v2.0 mocks, ITN/SRWE/ENSA course tests, topic drills, skills, and troubleshooting cases.`;
+const description = `Free browser-graded Networking Practice Center with ${totalSets} assessment sets (${totalItems} items): CCNA, CCST Networking, Network+, course tests and troubleshooting.`;
 const policy = seoPolicy(process.env, Astro.site);
 const jsonLd = [
   collectionPageSchema({
@@ -62,7 +62,7 @@ const jsonLd = [
         <span class="tag tag-orange">Practice Center</span>
         <h1>Networking Practice Center</h1>
         <p class="prac-lead">
-          Original CCNA 200-301 v1.1 &amp; v2.0 mocks, course-aligned exams, topic drills, structured skills tasks, and troubleshooting cases. Graded locally in your browser with automatic saving.
+          Practice CCNA, CCST Networking and Network+ with original mock exams, topic drills and troubleshooting cases. Your browser grades each attempt and saves your progress locally.
         </p>
       </div>
       <a class="btn" href={url('/practice/progress/')}>Progress &amp; backup</a>

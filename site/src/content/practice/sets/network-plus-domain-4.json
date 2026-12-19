@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 1,
+  "setVersion": 3,
   "status": "published",
   "id": "network-plus-domain-4",
   "slug": "network-plus-domain-4",
@@ -11,28 +11,92 @@
   "blueprint": null,
   "difficulty": "intermediate",
   "estimatedMinutes": 30,
-  "sourceAccessDate": "2026-12-17",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored vendor-neutral CompTIA Network+ (N10-009) study set aligned with public standards.",
   "sources": {
-    "iana-ports": {
-      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+    "zero": {
+      "title": "NIST zero trust architecture",
+      "url": "https://doi.org/10.6028/NIST.SP.800-207"
+    },
+    "ids": {
+      "title": "NIST intrusion detection and prevention systems",
+      "url": "https://doi.org/10.6028/NIST.SP.800-94"
+    },
+    "firewall": {
+      "title": "NIST firewall guidance",
+      "url": "https://doi.org/10.6028/NIST.SP.800-41r1"
+    },
+    "vlan": {
+      "title": "Cisco Catalyst VLAN configuration",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swvlan.pdf"
+    },
+    "arp": {
+      "title": "Cisco Dynamic ARP Inspection",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/configuration_guide/sec/b_26x_sec_9400_cg/configuring_dynamic_arp_inspection.pdf"
+    },
+    "auth": {
+      "title": "NIST authentication and authenticator management",
+      "url": "https://doi.org/10.6028/NIST.SP.800-63B-4"
+    },
+    "rfc4252": {
+      "title": "RFC 4252",
+      "url": "https://www.rfc-editor.org/rfc/rfc4252"
+    },
+    "rfc8446": {
+      "title": "RFC 8446",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446"
+    },
+    "rfc1035": {
+      "title": "RFC 1035",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035"
+    },
+    "rfc4732": {
+      "title": "RFC 4732",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732"
+    },
+    "monitor": {
+      "title": "NIST continuous monitoring",
+      "url": "https://doi.org/10.6028/NIST.SP.800-137"
+    },
+    "control": {
+      "title": "NIST security and privacy controls",
+      "url": "https://doi.org/10.6028/NIST.SP.800-53r5"
+    },
+    "rfc5280": {
+      "title": "RFC 5280",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280"
+    },
+    "security": {
+      "title": "Cisco Catalyst port security and traffic controls",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/12-2_50_se/configuration/guide/scg/swtrafc.pdf"
+    },
+    "aaa": {
+      "title": "Cisco authentication configuration",
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-cfg-authentifcn-0.html"
+    },
+    "ports": {
+      "title": "IANA service names and port numbers",
       "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
     },
-    "rfc1918": {
-      "title": "RFC 1918 Private Internets",
-      "url": "https://www.rfc-editor.org/info/rfc1918"
+    "keys": {
+      "title": "NIST key management",
+      "url": "https://doi.org/10.6028/NIST.SP.800-57pt1r5"
     },
-    "rfc4291": {
-      "title": "RFC 4291 IPv6 Addressing Architecture",
-      "url": "https://www.rfc-editor.org/info/rfc4291"
+    "response": {
+      "title": "NIST incident response recommendations",
+      "url": "https://doi.org/10.6028/NIST.SP.800-61r3"
     },
-    "ieee8021": {
-      "title": "IEEE 802.1 Bridging and Virtual LAN Standards",
-      "url": "https://www.ieee802.org/1/"
+    "wiresec": {
+      "title": "NIST wireless LAN security",
+      "url": "https://doi.org/10.6028/NIST.SP.800-153"
     },
-    "nist-zt": {
-      "title": "NIST SP 800-207 Zero Trust Architecture",
-      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    "wifi-std": {
+      "title": "IEEE wireless LAN standards",
+      "url": "https://www.ieee802.org/11/"
+    },
+    "change": {
+      "title": "NIST configuration management",
+      "url": "https://doi.org/10.6028/NIST.SP.800-128"
     }
   },
   "relatedLabIds": [
@@ -53,13 +117,17 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "zero"
       ],
       "explanation": "Zero Trust enforces `never trust, always verify` least-privilege checks even inside internal LANs.",
       "options": [
         {
           "id": "a",
-          "text": "Every user, device posture check, and micro-segmented app request is authenticated and authorized explicitly per session regardless of network location"
+          "text": "Evaluate identity and device context for each access decision"
+        },
+        {
+          "id": "d",
+          "text": "Trust all requests from the office network"
         },
         {
           "id": "b",
@@ -68,10 +136,6 @@
         {
           "id": "c",
           "text": "Grants every employee domain admin rights inside LANs"
-        },
-        {
-          "id": "d",
-          "text": "Requires HTTP without TLS everywhere"
         }
       ],
       "answer": {
@@ -85,13 +149,17 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "ids"
       ],
-      "explanation": "Inline IPS can actively drop/reset exploit traffic; passive IDS strictly logs alerts cleanly.",
+      "explanation": "Inline IPS can actively drop/reset exploit traffic; passive IDS strictly logs alerts.",
       "options": [
         {
+          "id": "d",
+          "text": "IDS blocks inline, IPS monitors a copy"
+        },
+        {
           "id": "a",
-          "text": "IDS listens out-of-band via SPAN/TAP copies and alerts SOC; IPS sits inline so malicious exploits are dropped immediately before hitting targets"
+          "text": "IDS monitors, IPS can block inline"
         },
         {
           "id": "b",
@@ -100,10 +168,6 @@
         {
           "id": "c",
           "text": "Both encrypt VPN traffic directly"
-        },
-        {
-          "id": "d",
-          "text": "IPS disables firewall ACLs"
         }
       ],
       "answer": {
@@ -117,25 +181,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "firewall",
+        "vlan"
       ],
       "explanation": "NAC policy servers gate corporate VLAN admission until identity and posture pass checks.",
       "options": [
         {
-          "id": "a",
-          "text": "Verifies identity/certificate plus endpoint patch/antivirus posture compliance cleanly via RADIUS COA before moving ports into production VLANs"
+          "id": "c",
+          "text": "Converts Wi-Fi to wired Cat 3"
         },
         {
           "id": "b",
           "text": "Gives BYOD laptops domain controller admin access"
         },
         {
-          "id": "c",
-          "text": "Converts Wi-Fi to wired Cat 3"
+          "id": "a",
+          "text": "Check identity and device posture"
         },
         {
           "id": "d",
-          "text": "Bypasses DHCP timeouts"
+          "text": "Check only the switch port description"
         }
       ],
       "answer": {
@@ -149,25 +214,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "arp"
       ],
-      "explanation": "DAI verifies untrusted ARP sender-IP/MAC tuples cleanly against legitimate DHCP Snooping leases.",
+      "explanation": "DAI verifies untrusted ARP sender-IP/MAC tuples against legitimate DHCP Snooping leases.",
       "options": [
         {
-          "id": "a",
-          "text": "Enabling `Dynamic ARP Inspection (DAI)` backed by DHCP Snooping binding databases across untrusted access ports"
+          "id": "d",
+          "text": "Disabling switch MAC aging"
         },
         {
-          "id": "b",
-          "text": "Changing router hostnames"
+          "id": "a",
+          "text": "Dynamic ARP Inspection using the DHCP snooping bindings"
         },
         {
           "id": "c",
           "text": "Enabling OSPF Point-to-Point links"
         },
         {
-          "id": "d",
-          "text": "Disabling switch MAC aging"
+          "id": "b",
+          "text": "DHCP server authorization alone"
         }
       ],
       "answer": {
@@ -184,7 +249,8 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "auth",
+        "rfc4252"
       ],
       "explanation": "Phishing-resistant MFA and asymmetric SSH keys/lockout policies stop stolen-credential replay.",
       "selectCount": 2,
@@ -220,17 +286,13 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc8446"
       ],
       "explanation": "802.1X EAP-TLS mutual server certificate validation defeats Evil Twin SSID impersonation.",
       "options": [
         {
           "id": "a",
-          "text": "An Evil Twin broadcasts a spoofed lookalike corporate SSID at high power to lure Wi-Fi stations into connecting, acting as an On-Path interceptor"
-        },
-        {
-          "id": "b",
-          "text": "Evil Twins strictly flood OSPF Type 5 LSAs"
+          "text": "A lookalike access point using the organization’s SSID"
         },
         {
           "id": "c",
@@ -239,6 +301,10 @@
         {
           "id": "d",
           "text": "Both apply exclusively to Bluetooth earbuds"
+        },
+        {
+          "id": "b",
+          "text": "An authorized secondary radio"
         }
       ],
       "answer": {
@@ -252,25 +318,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "ids",
+        "rfc1035"
       ],
       "explanation": "Protective DNS intercepts compromised endpoints before payload/C2 TCP sockets even open.",
       "options": [
         {
-          "id": "a",
-          "text": "Flags/blocks malware command-and-control callbacks, DGA beacons, and malicious phishing domains even over encrypted HTTPS port 443"
+          "id": "d",
+          "text": "Eliminates IPv6 Link-Local scopes"
         },
         {
           "id": "b",
           "text": "Accelerates PoE wattage delivery"
         },
         {
-          "id": "c",
-          "text": "Replaces firewall NAT pools"
+          "id": "a",
+          "text": "Reject DNS queries for domains known to be malicious"
         },
         {
-          "id": "d",
-          "text": "Eliminates IPv6 Link-Local scopes"
+          "id": "c",
+          "text": "Validate every file after it downloads"
         }
       ],
       "answer": {
@@ -284,25 +351,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc4732"
       ],
       "explanation": "Volumetric saturation must be absorbed/scrubbed upstream across distributed Anycast providers.",
       "options": [
         {
-          "id": "a",
-          "text": "Even a 10 Gbps local firewall drops packets once a 100 Gbps volumetric flood saturates the ISP WAN pipe BEFORE reaching the firewall"
+          "id": "c",
+          "text": "Local CPU upgrades expand the provider link"
         },
         {
           "id": "b",
           "text": "On-prem firewalls lack power supplies"
         },
         {
-          "id": "c",
-          "text": "DDoS packets skip IP headers cleanly"
-        },
-        {
           "id": "d",
           "text": "Cloud CDNs disable TLS ports"
+        },
+        {
+          "id": "a",
+          "text": "The upstream link saturates first"
         }
       ],
       "answer": {
@@ -316,25 +383,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "monitor",
+        "ids"
       ],
       "explanation": "SIEM correlation connects single anomalies (failed VPN + privilege change + large transfer) into actionable alerts.",
       "options": [
-        {
-          "id": "a",
-          "text": "SIEM aggregates, normalizes, and correlates cross-device firewall, switch, IAM, and endpoint logs in real time to flag multi-stage attacks"
-        },
-        {
-          "id": "b",
-          "text": "SIEM replaces Catalyst switches at Layer 2"
-        },
         {
           "id": "c",
           "text": "Local logs auto-quarantine PCs globally"
         },
         {
+          "id": "a",
+          "text": "Correlate events across sources"
+        },
+        {
           "id": "d",
-          "text": "SIEM disables NTP clock sync"
+          "text": "Inspect only a single application log"
+        },
+        {
+          "id": "b",
+          "text": "SIEM replaces Catalyst switches at Layer 2"
         }
       ],
       "answer": {
@@ -348,7 +416,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control"
       ],
       "explanation": "Layer 2/wireless hardening pairs each known threat vector with an exact protocol countermeasure.",
       "left": [
@@ -415,25 +483,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "rfc5280"
       ],
       "explanation": "Strict TLS certificate validation checks signature trust chain, validity dates, revocation (`CRL/OCSP`), AND matching DNS SAN.",
       "options": [
         {
-          "id": "a",
-          "text": "Hostname mismatch fails TLS server identity authentication, preventing trust against potential On-Path certificate substitution"
-        },
-        {
-          "id": "b",
-          "text": "TLS ignores DNS hostnames cleanly"
+          "id": "d",
+          "text": "SAN lists port 22 SSH fingerprints only"
         },
         {
           "id": "c",
           "text": "Browsers only read IPv4 loopback certificates"
         },
         {
-          "id": "d",
-          "text": "SAN lists port 22 SSH fingerprints only"
+          "id": "a",
+          "text": "The hostname fails identity checks"
+        },
+        {
+          "id": "b",
+          "text": "The certificate automatically changes names"
         }
       ],
       "answer": {
@@ -447,25 +515,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "zero"
       ],
       "explanation": "Containing east-west lateral traffic stops single-host compromise from encrypting every neighbor server.",
       "options": [
         {
-          "id": "a",
-          "text": "Blocks unauthorized east-west SMB/RDP lateral movement between neighbor VMs inside the exact same data center tier"
+          "id": "d",
+          "text": "Allows any-to-any UDP broadcasts"
         },
         {
           "id": "b",
-          "text": "Merges DMZ and internal HR VLANs"
+          "text": "Permit all traffic within the same subnet"
+        },
+        {
+          "id": "a",
+          "text": "Restrict traffic between workloads"
         },
         {
           "id": "c",
           "text": "Turns off HTTPS port 443 everywhere"
-        },
-        {
-          "id": "d",
-          "text": "Allows any-to-any UDP broadcasts"
         }
       ],
       "answer": {
@@ -479,25 +547,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "arp",
+        "vlan"
       ],
-      "explanation": "No single control covers L2 flooding, spanning-tree stability, and DHCP integrity at once\u2014defense-in-depth layers them.",
+      "explanation": "No single control covers L2 flooding, spanning-tree stability, and DHCP integrity at once—defense-in-depth layers them.",
       "options": [
-        {
-          "id": "a",
-          "text": "Defense-in-depth stops MAC floods, accidental mini-switch loops, AND rogue DHCP servers simultaneously on user jacks"
-        },
         {
           "id": "b",
           "text": "Replaces OSPF dynamic routing"
+        },
+        {
+          "id": "d",
+          "text": "Replace every edge control with one VLAN"
         },
         {
           "id": "c",
           "text": "Doubles copper length past 100m"
         },
         {
-          "id": "d",
-          "text": "Disables PoE+ on IP phones"
+          "id": "a",
+          "text": "Cover distinct access-layer risks"
         }
       ],
       "answer": {
@@ -511,25 +580,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "security"
       ],
       "explanation": "Always segregate BMC/OOB hardware interfaces inside hardened jump-host-only management VLANs.",
       "options": [
         {
-          "id": "a",
-          "text": "Attackers reaching hardware out-of-band BMCs can mount virtual ISOs, power off hosts, or bypass OS-level EDR/firewalls cleanly"
-        },
-        {
           "id": "b",
           "text": "BMCs block Spanning Tree BPDUs"
+        },
+        {
+          "id": "d",
+          "text": "Read-only access to interface statistics"
         },
         {
           "id": "c",
           "text": "Workstations convert to BGP peers"
         },
         {
-          "id": "d",
-          "text": "Switch PoE drops to zero"
+          "id": "a",
+          "text": "Remote power and console control"
         }
       ],
       "answer": {
@@ -543,25 +612,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control",
+        "aaa"
       ],
       "explanation": "Least-privilege RBAC limits accidental configuration blunders and compromised-account blast radius.",
       "options": [
         {
-          "id": "a",
-          "text": "Enforces Least Privilege so junior admins verify faults safely without accidentally wiping BGP/ACL configs or exposing secrets"
+          "id": "d",
+          "text": "Share one privileged account across shifts"
         },
         {
           "id": "b",
           "text": "Level 5 disables SSH connections"
         },
         {
-          "id": "c",
-          "text": "Level 15 blocks `show ip interface brief`"
+          "id": "a",
+          "text": "Limit commands to assigned duties"
         },
         {
-          "id": "d",
-          "text": "RBAC allows shared guest logins"
+          "id": "c",
+          "text": "Level 15 blocks `show ip interface brief`"
         }
       ],
       "answer": {
@@ -575,7 +645,7 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "rfc1918"
+        "ports"
       ],
       "explanation": "Plain LDAP uses TCP/UDP 389; encrypted LDAPS uses TCP port 636.",
       "answer": {
@@ -590,25 +660,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "control"
       ],
       "explanation": "Physical control compromises bypass remote management plane security directly.",
       "options": [
-        {
-          "id": "a",
-          "text": "Unrestricted physical console/USB access lets an insider/visitor reboot switches directly into ROMMON to reset passwords or tap inline copper links"
-        },
         {
           "id": "b",
           "text": "Rack locks amplify Wi-Fi SNR by 20 dB"
         },
         {
-          "id": "c",
-          "text": "CCTV syncs switch NTP clocks"
-        },
-        {
           "id": "d",
           "text": "Locked doors remove the need for ACLs"
+        },
+        {
+          "id": "c",
+          "text": "Increased demand on the Internet circuit"
+        },
+        {
+          "id": "a",
+          "text": "Physical access can expose local console and recovery controls"
         }
       ],
       "answer": {
@@ -622,25 +692,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "keys"
       ],
       "explanation": "Hybrid cryptography combines asymmetric trust/key-exchange with high-speed symmetric encryption.",
       "options": [
         {
+          "id": "c",
+          "text": "Symmetric crypto uses public certificates only"
+        },
+        {
           "id": "a",
-          "text": "Asymmetric crypto authenticates identities and safely negotiates ephemeral session keys; fast symmetric AES encrypts the bulk data stream"
+          "text": "Public-key authentication and symmetric bulk encryption"
         },
         {
           "id": "b",
           "text": "Asymmetric AES encrypts bulk gigabits faster than symmetric"
         },
         {
-          "id": "c",
-          "text": "Symmetric crypto uses public certificates only"
-        },
-        {
           "id": "d",
-          "text": "Both transmit plaintext passwords"
+          "text": "Symmetric setup, asymmetric bulk encryption"
         }
       ],
       "answer": {
@@ -654,13 +724,13 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "auth"
       ],
       "explanation": "Native VLAN alignment (`tag native vlan` or unused non-1 native) defeats double-tag hopping.",
       "options": [
         {
-          "id": "a",
-          "text": "Stops attackers inside VLAN 1 from wrapping double 802.1Q tags so the switch strips the outer VLAN 1 tag and forwards the inner tag into another VLAN"
+          "id": "d",
+          "text": "Use the busiest user VLAN as the native VLAN"
         },
         {
           "id": "b",
@@ -671,8 +741,8 @@
           "text": "Forces PCs onto IPv6 link-local"
         },
         {
-          "id": "d",
-          "text": "Disables DHCP snooping"
+          "id": "a",
+          "text": "Separate users from untagged transit"
         }
       ],
       "answer": {
@@ -686,9 +756,9 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "response"
       ],
-      "explanation": "Detect -> Contain blast radius fast -> Eradicate/Recover cleanly -> Document & harden.",
+      "explanation": "Detect -> Contain blast radius fast -> Eradicate/Recover -> Document & harden.",
       "options": [
         {
           "id": "s2",
@@ -723,25 +793,25 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "wiresec"
       ],
       "explanation": "Legacy WEP RC4 IV weaknesses break effortlessly; enforce WPA2/WPA3-Enterprise or IPsec overlays.",
       "options": [
         {
+          "id": "d",
+          "text": "Open Wi-Fi forces IPv6 DAD failures"
+        },
+        {
           "id": "a",
-          "text": "Passive eavesdroppers within radio range recover WEP keys in seconds and read inventory/API tokens directly out of the air"
+          "text": "Weak protection against disclosure"
+        },
+        {
+          "id": "c",
+          "text": "Lack of compatibility with IPv4 addressing"
         },
         {
           "id": "b",
           "text": "Barcode scanners double battery usage"
-        },
-        {
-          "id": "c",
-          "text": "Switches drop IEEE 802.1Q trunks"
-        },
-        {
-          "id": "d",
-          "text": "Open Wi-Fi forces IPv6 DAD failures"
         }
       ],
       "answer": {
@@ -751,29 +821,29 @@
     {
       "id": "np4-22",
       "type": "single",
-      "prompt": "Why do enterprise firewalls log `implicit deny` hits at the perimeter (`deny ip any any log` or policy log) sparingly cleanly (`rate-limited`), rather than logging 100% of external internet background scans at high syslog verbosity?",
+      "prompt": "Why do enterprise firewalls log `implicit deny` hits at the perimeter (`deny ip any any log` or policy log) sparingly (`rate-limited`), rather than logging 100% of external internet background scans at high syslog verbosity?",
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "firewall"
       ],
       "explanation": "Log targeted rules and internal policy denies clearly while rate-limiting internet noise.",
       "options": [
         {
           "id": "a",
-          "text": "Unbounded logging of constant internet port scanners can flood firewall CPU/SIEM storage (`log exhaustion`) and hide real internal alerts"
+          "text": "Excessive CPU and storage demand"
         },
         {
           "id": "b",
           "text": "Implicit denies permit packets when logged"
         },
         {
-          "id": "c",
-          "text": "Syslog ports block TCP 443"
-        },
-        {
           "id": "d",
           "text": "Logging deletes NAT tables"
+        },
+        {
+          "id": "c",
+          "text": "Reduced access to the forwarding table"
         }
       ],
       "answer": {
@@ -787,13 +857,14 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "wifi-std",
+        "wiresec"
       ],
       "explanation": "PMF stops unauthenticated attackers from forging spoofed disconnect frames against WPA3 stations.",
       "options": [
         {
           "id": "a",
-          "text": "Protected Management Frames (PMF, mandatory in WPA3) cryptographically sign deauth/disassoc control frames"
+          "text": "Protected management frames"
         },
         {
           "id": "b",
@@ -805,7 +876,7 @@
         },
         {
           "id": "d",
-          "text": "Disabling DHCP Option 43"
+          "text": "Ordinary encryption of user data only"
         }
       ],
       "answer": {
@@ -819,25 +890,26 @@
       "points": 1,
       "difficulty": "intermediate",
       "sourceIds": [
-        "iana-ports"
+        "firewall",
+        "change"
       ],
       "explanation": "Periodic rule reviews with expiration dates stop temporary testing exceptions from remaining exposed permanently.",
       "options": [
         {
           "id": "a",
-          "text": "Quarterly firewall rule recertification + hit-count audits removing unused/over-permissive temporary rules cleanly"
+          "text": "Periodic rule and usage review"
         },
         {
           "id": "b",
           "text": "Removing Syslog monitoring completely"
         },
         {
-          "id": "c",
-          "text": "Changing SQL port to 80"
-        },
-        {
           "id": "d",
           "text": "Disabling IPS inspection"
+        },
+        {
+          "id": "c",
+          "text": "Permanent retention of temporary exceptions"
         }
       ],
       "answer": {

@@ -1,4 +1,5 @@
 ---
+import InlineCode from './InlineCode.astro';
 /** One lab in a list: a row, not a tile. Data attributes feed the catalog filter script. */
 import type { Lab } from '../lib/content/repository';
 import { categoryLabel, difficultyLabel, minutesLabel } from '../lib/site';
@@ -15,7 +16,7 @@ const H = headingLevel;
       {showCategory && <span class="cat">{categoryLabel(lab.category)}</span>}
     </p>
     <H class="lab-card-title"><a href={lab.route}>{lab.title}</a></H>
-    <p class="lab-card-summary">{lab.summary}</p>
+    <p class="lab-card-summary"><InlineCode text={lab.summary} /></p>
     <ul class="lab-card-topics" aria-label="Topics">
       {lab.topics.slice(0, 5).map((t) => <li class="tag">{labelFromSlug(t)}</li>)}
     </ul>

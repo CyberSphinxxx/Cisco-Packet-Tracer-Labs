@@ -10,7 +10,8 @@ Enable EIGRP for IPv6 (`ipv6 router eigrp 100`), configure explicit 32-bit route
 - Resolve EIGRPv6 adjacency failure caused by default process `shutdown` state
 
 ## Prerequisites
-- Completion of PTL-0034 (OSPFv3 for IPv6).
+
+- [PTL-0034 · Single-Area OSPFv3 for IPv6](../single-area-ospfv3-for-ipv6/README.md)
 
 ## Topology
 ![EIGRP for IPv6 Dynamic Routing Topology](assets/topology.png)
@@ -34,29 +35,43 @@ EIGRPv6 neighbors form strictly over `FE80::` link-local addresses on `Gi0/0` an
 | **PC2** | `Fa0` | `2001:DB8:3::10/64` (GW `2001:DB8:3::1`) | Dest Host |
 
 ## Lab Tasks
+
+**Read an IPv6 neighbor table.** Pair each transit interface on R2 with its expected peer link-local address. Link-local addresses only identify neighbors on a particular link. Record the interface alongside each address so the table remains meaningful.
+
 1. Inspect `R2# show ipv6 protocols` / `show ipv6 eigrp neighbors` in `starter.pkt`.
 2. Enter `ipv6 router eigrp 100` on `R2` and execute `no shutdown`.
 3. Verify `FE80::1` and `FE80::3` adjacencies and end-to-end `PC1 -> 2001:DB8:3::10` ping.
 
 ## Configuration Walkthrough
+
+Check the router ID, process state and interface participation separately. Enabling the process allows its participating links to exchange updates. A neighbor entry proves the link exchange, while the far LAN route requires an advertisement as well.
+
 ```ios
 R2(config)# ipv6 router eigrp 100
 R2(config-rtr)# eigrp router-id 2.2.2.2
 R2(config-rtr)# no shutdown
 ```
 
+Inspect the middle router's process state as well as its physical ports. Bringing up an interface does not start an administratively disabled IPv6 routing process. Enable the process, then associate each neighbor's link-local address with an interface.
+
 ## Verification
+
+**Targets for your run**
+
 - `R2# show ipv6 eigrp neighbors` displays `FE80::1` and `FE80::3`.
 - `PC1> ping 2001:DB8:3::10` achieves 4/4.
 
+Hide the global addresses and reconstruct the next hop to the far LAN from the neighbor table. If both neighbors appear but PC2 remains unreachable, check that the far LAN interface participates and that PC2 has a default router.
+
 ## Troubleshooting
-- Unlike EIGRP for IPv4, classic `ipv6 router eigrp <AS>` begins administratively shut down and uses `ipv6 eigrp <AS>` per interface rather than `network` statements.
+
+If both neighbors are absent, inspect process state and IPv6 forwarding on R2. If one is missing, compare the AS on that link and test its directly attached neighbor. When both exist, check the return prefix and each workstation's IPv6 gateway.
 
 ## Key Takeaways
 - Both `no shutdown` on `ipv6 router eigrp` and a unique 32-bit `eigrp router-id` are mandatory before EIGRPv6 sends Hellos.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book/ire-eigrp-for-ipv6.html
+- https://www.rfc-editor.org/rfc/rfc7868
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

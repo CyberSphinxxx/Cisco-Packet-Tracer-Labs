@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "itn-practice-1",
   "slug": "itn-practice-1",
@@ -12,7 +12,7 @@
   "blueprint": null,
   "difficulty": "beginner",
   "estimatedMinutes": 40,
-  "sourceAccessDate": "2026-12-09",
+  "sourceAccessDate": "2026-12-18",
   "provenance": "Independently authored from public RFCs, IEEE 802.3 Ethernet standards, and Cisco IOS fundamentals documentation (unofficial ITN alignment).",
   "sources": {
     "rfc1122": {
@@ -36,12 +36,16 @@
       "url": "https://www.ieee802.org/3/"
     },
     "iso7498": {
-      "title": "ISO/IEC 7498-1 OSI Reference Model",
-      "url": "https://www.iso.org/standard/20269.html"
+      "title": "Cloudflare guide to OSI network layers",
+      "url": "https://developers.cloudflare.com/fundamentals/reference/network-layers/"
     },
     "tia568": {
-      "title": "TIA-568 Commercial Building Telecommunications Cabling Standard",
-      "url": "https://tiaonline.org/what-we-do/standards/"
+      "title": "FOA guide to twisted-pair cabling and termination",
+      "url": "https://www.thefoa.org/tech/ref/premises/term.html"
+    },
+    "foa-fiber": {
+      "url": "https://www.thefoa.org/tech/ref/basic/fiber.html",
+      "title": "Fiber Optic Association optical fiber guide"
     }
   },
   "relatedLabIds": [
@@ -374,7 +378,7 @@
         },
         {
           "id": "a",
-          "text": "To cancel electromagnetic interference and reduce crosstalk between pairs"
+          "text": "Reduce interference and crosstalk"
         },
         {
           "id": "d",
@@ -397,7 +401,7 @@
       "difficulty": "beginner",
       "sourceIds": [
         "ieee8023",
-        "tia568"
+        "foa-fiber"
       ],
       "explanation": "Single-mode fiber (SMF) has a narrow ~9 µm core carrying one light path for long distances; multimode (MMF) has a larger 50/62.5 µm core for shorter campus links.",
       "options": [
@@ -471,7 +475,7 @@
         },
         {
           "id": "a",
-          "text": "Layer 2 source and destination MAC addresses (and IPv4 TTL decrements)"
+          "text": "Both MAC addresses and IPv4 TTL"
         },
         {
           "id": "d",
@@ -502,7 +506,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Syslog messages interrupt typed commands without reprinting the current line"
+          "text": "Log messages interrupt the input line"
         },
         {
           "id": "d",
@@ -577,7 +581,7 @@
         },
         {
           "id": "a",
-          "text": "Full-duplex point-to-point links have separate transmit and receive paths with no shared collisions"
+          "text": "Independent send and receive paths"
         },
         {
           "id": "d",
@@ -688,7 +692,7 @@
         },
         {
           "id": "a",
-          "text": "Displays a legal warning banner before login on console and VTY sessions"
+          "text": "Show a warning before login"
         }
       ],
       "answer": {
@@ -708,7 +712,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Terminate both ends using the same standard (e.g., T568B on both ends)"
+          "text": "Use the same pinout at both ends"
         },
         {
           "id": "b",

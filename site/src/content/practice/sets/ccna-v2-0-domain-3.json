@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-domain-3",
   "slug": "ccna-v2-0-domain-3",
@@ -118,7 +118,7 @@
         },
         {
           "id": "a",
-          "text": "The OSPFv3 process fails to form adjacencies until a 32-bit router-id is manually set"
+          "text": "Adjacencies need a manually assigned 32-bit router ID"
         }
       ],
       "answer": {
@@ -575,7 +575,7 @@
         },
         {
           "id": "a",
-          "text": "R2 lacks a return route to 10.1.1.0/24 so ICMP replies cannot return to Host A"
+          "text": "R2 has no route back to 10.1.1.0/24"
         }
       ],
       "answer": {
@@ -744,7 +744,7 @@
         },
         {
           "id": "a",
-          "text": "OSPF DR/BDR election is non-preemptive to maintain routing stability"
+          "text": "DR elections are nonpreemptive"
         },
         {
           "id": "c",
@@ -808,7 +808,7 @@
         },
         {
           "id": "a",
-          "text": "Excessive ARP requests and reliance on upstream Proxy ARP for every destination IP"
+          "text": "Per-destination ARP and dependence on proxy ARP"
         },
         {
           "id": "c",
@@ -884,7 +884,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Loopbacks stay up regardless of physical link flaps, providing stable Router IDs and management reachability"
+          "text": "A stable router ID independent of a physical link"
         },
         {
           "id": "d",

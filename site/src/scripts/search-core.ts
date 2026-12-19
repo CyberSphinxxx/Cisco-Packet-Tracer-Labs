@@ -19,6 +19,11 @@ interface PagefindApi {
   debouncedSearch?: unknown;
 }
 
+const startingPoints = new Map([
+  ['ospf', { path: '/labs/routing/single-area-ospfv2/', keywords: 'OSPFv2' }],
+  ['ipv6', { path: '/docs/ipv6-address-types/', keywords: 'IPv6 address types compression rules' }],
+]);
+
 let api: Promise<PagefindApi | null> | null = null;
 
 export function base(): string {
@@ -94,6 +99,24 @@ export function bindSearch(view: SearchView) {
     const res = await pf.search(query);
     if (mine !== seq || !res) return;
     const datas = await Promise.all(res.results.slice(0, limit).map((r) => r.data()));
+    // Keep fault-specific searches in Pagefind order. For broad terms, lead with
+    // a relevant starting point only if Pagefind can supply a real result for it.
+    const guide = startingPoints.get(query.toLowerCase());
+    if (guide && datas.length) {
+      const isGuide = (d: PagefindResultData) => d.url.endsWith(guide.path);
+      const position = datas.findIndex(isGuide);
+      if (position > 0) datas.unshift(...datas.splice(position, 1));
+      if (position === -1) {
+        const matches = await pf.search(guide.keywords);
+        if (mine !== seq) return;
+        const candidates = await Promise.all((matches?.results ?? []).slice(0, 10).map((hit) => hit.data()));
+        const first = candidates.find(isGuide);
+        if (first) {
+          datas.unshift(first);
+          datas.pop();
+        }
+      }
+    }
     if (mine !== seq) return;
     for (const d of datas) list.appendChild(resultItem(d));
     const total = res.results.length;

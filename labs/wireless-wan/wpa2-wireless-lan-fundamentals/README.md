@@ -213,7 +213,7 @@ For complete automated test evidence, see [verification.md](verification.md).
 | `ipconfig` / `ipconfig /renew` | Windows/PC Command Line | Inspects or requests renewal of dynamic IP interface parameters |
 
 ## References
-- [Cisco Aironet Access Point WPA2 Configuration Guide](https://www.cisco.com/c/en/us/support/docs/wireless/aironet-1200-series/29494-wpa2-psk-config.html)
+- [Cisco WPA2 configuration](https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/67134-wpa2-config.html)
 - [Cisco Catalyst 2960 Switch PortFast Configuration Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstp.html)
 - [Cisco CCNA Exam Topics (Topic 2.6: Configure and verify wireless LAN using WPA2 PSK GUI)](https://learningnetwork.cisco.com/s/ccna-exam-topics)
 

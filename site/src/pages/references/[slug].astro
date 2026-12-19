@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -48,7 +49,7 @@ const jsonLd = [
         ]}
       />
       <h1>{sheet.title}</h1>
-      <p class="intro">{sheet.summary}</p>
+      <p class="intro"><InlineCode text={sheet.summary} /></p>
       <p style="margin:var(--sp-2) 0 0;font-size:var(--fs-xs);color:var(--muted);">
         Audience: {sheet.audience} · Reviewed <time datetime={sheet.lastReviewed}>{sheet.lastReviewed}</time>
       </p>
@@ -62,7 +63,7 @@ const jsonLd = [
       <h2 id="takeaways-title">Key rules</h2>
       <div class="seo-card">
         <ul style="margin:0;padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
-          {sheet.keyTakeaways.map((k) => <li>{k}</li>)}
+          {sheet.keyTakeaways.map((k) => <li><InlineCode text={k} /></li>)}
         </ul>
       </div>
     </section>
@@ -77,7 +78,7 @@ const jsonLd = [
             </thead>
             <tbody>
               {tbl.rows.map((row) => (
-                <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+                <tr>{row.map((cell) => <td><InlineCode text={cell} /></td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -102,7 +103,7 @@ const jsonLd = [
         <h2 id="checklist-title">Diagnostic checklist</h2>
         <div class="seo-card">
           <ol style="margin:0;padding-left:1.35rem;display:grid;gap:var(--sp-2);color:var(--ink-2);">
-            {sheet.checklist.map((item) => <li>{item}</li>)}
+            {sheet.checklist.map((item) => <li><InlineCode text={item} /></li>)}
           </ol>
         </div>
       </section>
@@ -115,7 +116,7 @@ const jsonLd = [
         <h2 id="ref-sources-title">Authoritative references</h2>
         <ul>
           {sheet.sources.map((s) => (
-            <li><a href={s.href} rel="noopener noreferrer">{s.label}</a></li>
+            <li><a href={s.href.startsWith('/') ? url(s.href) : s.href} rel="noopener noreferrer">{s.label}</a></li>
           ))}
         </ul>
       </section>

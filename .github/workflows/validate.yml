@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'refactor/**'
+      - 'feature/**'
       - 'codex/**'
   pull_request:
     branches:
@@ -92,6 +93,7 @@ jobs:
           PTL_SITE_URL: 'https://netwaypoint.com'
           PTL_REQUIRE_PRODUCTION_SEO: 'true'
           CF_PAGES_BRANCH: 'main'
+          PTL_SOURCE_REF: ${{ github.sha }}
         run: |
           npm run build
           npm run verify:dist

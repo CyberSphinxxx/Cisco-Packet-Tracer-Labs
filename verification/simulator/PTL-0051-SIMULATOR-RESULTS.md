@@ -54,3 +54,8 @@
 - Verified opening `completed.pkt` from clean state: fast-forwarded time, confirmed POS-01 through POS-06 and NEG-01 through NEG-03 all pass without manual intervention.
 - Reload Verification Result: **ALL PASS**.
 
+## File comparison on 18 December 2026
+
+Both activity files match their original digests. The partial canvas image in the repository differs from the image listed above. The first committed image at `eafbab6` and the current download have the same bytes. The image below is identified by file inspection only. The original simulator record remains unchanged.
+
+- Current illustration `assets/topology.png` (47,111 bytes, SHA256: `04cf9ac58b92c712b031938a2a8f5dc102d9abcfaded2834eb530694b1dbc3d1`)

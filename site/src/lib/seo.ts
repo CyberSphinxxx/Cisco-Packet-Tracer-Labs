@@ -235,7 +235,7 @@ export function resolvePageMetadata(input: ResolveMetadataInput): ResolvedMetada
   return {
     fullTitle,
     ogTitle,
-    description: input.description?.trim() || undefined,
+    description: input.description?.replaceAll('`', '').trim() || undefined,
     robots,
     indexable,
     canonical,

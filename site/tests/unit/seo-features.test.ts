@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getRepository } from '../../src/lib/content/repository';
 import { getPracticeRepository } from '../../src/lib/practice/loader';
 import { IMPLEMENTED_TOOLS } from '../../src/lib/tools/registry';
-import { IOS_COMMAND_GUIDES } from '../../src/lib/seo/commands-data';
+import { IOS_COMMAND_GUIDES, segmentLine } from '../../src/lib/seo/commands-data';
 import { TROUBLESHOOT_PLAYBOOKS } from '../../src/lib/seo/troubleshoot-data';
 import { CERTIFICATION_TRACKS } from '../../src/lib/seo/certifications-data';
 import { GLOSSARY_TERMS } from '../../src/lib/seo/glossary-data';
@@ -36,6 +36,9 @@ describe('SEO command explorer and troubleshooting playbooks', () => {
         expect(labIds.has(lid), `${cmd.slug} lab ${lid}`).toBe(true);
       }
       for (const line of cmd.sampleOutput) {
+        const parts = segmentLine(line);
+        expect(parts.map((part) => part.text).join('')).toBe(line.text);
+        expect(parts.filter((part) => part.fieldId)).toHaveLength(line.fields?.length ?? 0);
         for (const f of line.fields ?? []) {
           expect(line.text.includes(f.token), `${cmd.slug} token "${f.token}"`).toBe(true);
         }
@@ -88,5 +91,21 @@ describe('SEO command explorer and troubleshooting playbooks', () => {
       expect(g.definition.length).toBeGreaterThan(20);
       expect(g.linkHref.startsWith('/')).toBe(true);
     }
+  });
+});
+
+describe('command annotation boundaries', () => {
+  it('marks the EIGRP Hold and Q columns without splitting the neighbor address', () => {
+    const line = IOS_COMMAND_GUIDES.find((guide) => guide.slug === 'show-ip-eigrp-neighbors')!.sampleOutput[1];
+    const marked = segmentLine(line).map((part) => part.fieldId ? '[' + part.text + ']' : part.text).join('');
+    expect(marked.replace(/ +/g, ' ')).toBe('0 10.1.12.2 Gi0/0 [12] 00:08:14 14 200 [0] 15');
+  });
+
+  it('rejects missing, ambiguous, misaligned and overlapping annotations', () => {
+    const field = { id: 'counter', token: '1', label: 'Count', meaning: 'packets' };
+    expect(() => segmentLine({ text: '0', fields: [field] })).toThrow(/Invalid/);
+    expect(() => segmentLine({ text: '11', fields: [field] })).toThrow(/Ambiguous/);
+    expect(() => segmentLine({ text: '10', fields: [{ ...field, start: 1 }] })).toThrow(/Invalid/);
+    expect(() => segmentLine({ text: '1', fields: [field, field] })).toThrow(/Overlapping/);
   });
 });

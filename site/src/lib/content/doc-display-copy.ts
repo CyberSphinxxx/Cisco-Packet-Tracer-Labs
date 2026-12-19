@@ -153,7 +153,7 @@ export const DOC_DISPLAY_META: Record<string, DocDisplayMeta> = {
     label: 'Library index',
   },
   'migration-map': {
-    summary: 'Maps legacy academic-year activity numbers to the current clean-room topical lab structure.',
+    summary: 'Use familiar course numbers and practice goals to choose an independent exercise.',
     label: 'Provenance',
   },
   'provenance-and-licensing': {

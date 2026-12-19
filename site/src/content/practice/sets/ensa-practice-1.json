@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "ensa-practice-1",
   "slug": "ensa-practice-1",
@@ -183,7 +183,7 @@
         },
         {
           "id": "a",
-          "text": "Explicit 'ip ospf cost 50' overrides the auto-cost formula on Gi0/1"
+          "text": "Manual cost 50 overrides auto-cost"
         }
       ],
       "answer": {
@@ -248,7 +248,7 @@
         },
         {
           "id": "a",
-          "text": "TCP packets from any source to 203.0.113.5 with destination port 80 or 81"
+          "text": "TCP from any host to 203.0.113.5 ports 80 or 81"
         }
       ],
       "answer": {
@@ -314,7 +314,7 @@
         },
         {
           "id": "a",
-          "text": "All IPv4 traffic entering Gi0/0 is dropped due to the implicit deny any"
+          "text": "Implicit deny drops all inbound IPv4 on Gi0/0"
         },
         {
           "id": "c",
@@ -378,7 +378,7 @@
         },
         {
           "id": "a",
-          "text": "The public IP address assigned to a remote host on the outside network"
+          "text": "The remote host's actual public IP"
         },
         {
           "id": "c",
@@ -435,7 +435,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Eliminates single-provider outage risk by maintaining connectivity if one ISP fails"
+          "text": "Retain service during a single ISP outage"
         },
         {
           "id": "b",
@@ -500,7 +500,7 @@
       "options": [
         {
           "id": "a",
-          "text": "GRE encapsulates multicast/routing traffic but provides no encryption without IPsec"
+          "text": "GRE carries multicast without encryption"
         },
         {
           "id": "c",
@@ -535,7 +535,7 @@
       "options": [
         {
           "id": "a",
-          "text": "To prevent a compromised internet-facing DMZ server from pivoting into internal corporate networks"
+          "text": "Limit access from the DMZ to internal hosts"
         },
         {
           "id": "d",
@@ -575,7 +575,7 @@
         },
         {
           "id": "a",
-          "text": "Recursive routing instability when the tunnel endpoint IP routes through Tunnel0 itself"
+          "text": "Tunnel0 recursively routes to its own endpoint"
         },
         {
           "id": "d",
@@ -670,7 +670,7 @@
         },
         {
           "id": "a",
-          "text": "Enables many-to-one port multiplexing so multiple internal hosts share Gi0/1's single public IP"
+          "text": "Share Gi0/1's address by translating ports"
         },
         {
           "id": "b",
@@ -710,7 +710,7 @@
         },
         {
           "id": "a",
-          "text": "Active-active path steering based on real-time packet loss, latency, and jitter SLA policies"
+          "text": "Steer traffic by loss, latency and jitter"
         }
       ],
       "answer": {

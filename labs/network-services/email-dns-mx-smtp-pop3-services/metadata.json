@@ -1,6 +1,6 @@
 {
   "id": "PTL-0060",
-  "title": "Email Services, DNS MX Records and SMTP/POP3",
+  "title": "Email Services with DNS Address Records and SMTP/POP3",
   "slug": "email-dns-mx-smtp-pop3-services",
   "category": "network-services",
   "summary": "Deploy enterprise email infrastructure combining DNS host/domain records, SMTP domain service, POP3 retrieval, and client mailbox accounts across routed user and server VLANs.",

@@ -10,7 +10,9 @@ Configure named IPv6 Access Control Lists (`ipv6 access-list`) with `ipv6 traffi
 - Verify positive, negative, and `show ipv6 access-list` outcomes after removing/reapplying `ipv6 traffic-filter`
 
 ## Prerequisites
-- Completion of PTL-0013 (IPv4 ACLs) and PTL-0026 (IPv6 SLAAC/NDP).
+
+- [PTL-0013 · Configuring Standard and Extended IPv4 Access Control Lists](../standard-and-extended-acls/README.md)
+- [PTL-0026 · IPv6 SLAAC and Neighbor Discovery](../../ip-addressing/ipv6-slaac-and-neighbor-discovery/README.md)
 
 ## Topology
 ![IPv6 ACL Policy and Diagnostic Matrix Topology](assets/topology.png)
@@ -34,30 +36,44 @@ Configure named IPv6 Access Control Lists (`ipv6 access-list`) with `ipv6 traffi
 | **Srv-IPv6** | `Fa0` | `2001:DB8:30::100/64` | `2001:DB8:30::1` | Protected Server |
 
 ## Lab Tasks
+
+**Write an IPv6 policy matrix.** Make a grid with guest and corporate sources down the side and the protected server and ordinary peers across the top. Predict each outcome. Changing one source at a time separates a policy denial from a server outage.
+
 1. Observe in `starter.pkt` that `Guest-PC` can unexpectedly ping `2001:DB8:30::100`.
 2. Apply `ipv6 traffic-filter GUEST_V6_POLICY in` on `R1-Edge` `Gi0/0.20`.
 3. Verify `Guest-PC -> Srv-IPv6` is blocked while `Corp-PC -> Srv-IPv6` and `Guest-PC -> Corp-PC` succeed.
 
 ## Configuration Walkthrough
+
+Follow a guest request to its first routed interface. Binding the named list there evaluates the original guest source. Review rule order and keep required IPv6 neighbor discovery working when reasoning about broad denies.
+
 ```ios
 R1-Edge(config)# interface GigabitEthernet0/0.20
 R1-Edge(config-subif)# ipv6 traffic-filter GUEST_V6_POLICY in
 R1-Edge(config-subif)# end
 ```
 
+Make a three-row grid before attaching the filter. Two probes use the same server from different sources and two use the same guest source with different destinations. Attach the policy where guest packets enter the router so each row changes for a predictable reason.
+
 ## Verification
+
+**Targets for your run**
+
 - `Corp-PC> ping 2001:DB8:30::100` succeeds.
 - `Guest-PC> ping 2001:DB8:30::100` times out.
 - `Guest-PC> ping 2001:DB8:10::10` succeeds.
 
+Repeat the allowed guest probe immediately after the denied one. If both fail, check IPv6 addressing and neighbor discovery before crediting the ACL. Where counters are available, compare only the change attributable to the denied test.
+
 ## Troubleshooting
-- Named IPv6 ACLs use `ipv6 traffic-filter <NAME> in|out`, not `ip access-group`.
+
+If both client groups lose the server, inspect the server gateway and its neighbor table before widening a permit. If guests still succeed, confirm the IPv6 filter name, direction and subinterface. Repeat the allowed guest-to-peer test after any correction.
 
 ## Key Takeaways
 - IPv6 ACLs implicitly append `permit icmp any any nd-ns`, `permit icmp any any nd-na`, and `deny ipv6 any any` on IOS.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/xe-16/sec-data-acl-xe-16-book/ip6-acls.html
+- https://www.rfc-editor.org/rfc/rfc4890
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

@@ -243,7 +243,7 @@ Trace complete.
 ## References
 
 - Cisco Systems: *Troubleshooting Common OSPF Neighbor Issues* ([cisco.com](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13699-29.html))
-- Cisco IOS IP Routing: *OSPF Configuration Guide, Cisco IOS Release 15M&T* ([cisco.com](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-mt/iro-15-mt-book.html))
+- Cisco IOS IP Routing: *OSPF Configuration Guide, Cisco IOS Release 15M&T* ([RFC 2328 — OSPFv2](https://www.rfc-editor.org/rfc/rfc2328))
 - Cisco CCNA 200-301 Official Cert Guide: *OSPF Neighbor Troubleshooting*
 
 ## Files and Validation Status

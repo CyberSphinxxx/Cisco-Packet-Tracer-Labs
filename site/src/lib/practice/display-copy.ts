@@ -113,7 +113,7 @@ export function groupCatalogSets(sets: CatalogEntry[]): PracticeCatalogGroup[] {
     {
       id: 'ccst',
       title: 'CCST Networking (100-150)',
-      subtitle: 'Entry-level five-domain certification drills and a 50-item mock exam.',
+      subtitle: 'Five drills covering six domains and a 50-item mock exam.',
       sets: sets.filter((s) => s.track === 'ccst'),
     },
     {

@@ -51,7 +51,7 @@
   "references": [
     "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/software/configuration/guide/isr4400swcfg.html",
     "https://datatracker.ietf.org/doc/html/rfc1812",
-    "https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/8651-31.html"
+    "https://www.rfc-editor.org/rfc/rfc1812"
   ],
   "last_reviewed": "2026-11-01"
 }

@@ -10,7 +10,8 @@ Deploy centralized AAA login authentication (`aaa new-model`) backed by a RADIUS
 - Bind `login authentication VTY_RADIUS` under VTY lines while retaining local administrative fallback
 
 ## Prerequisites
-- Completion of PTL-0003 (Securing Switch Management with SSH).
+
+- [PTL-0003 · Securing Switch Management with SSH](../secure-switch-ssh/README.md)
 
 ## Topology
 ![Network Device AAA Authentication with RADIUS Topology](assets/topology.png)
@@ -32,11 +33,17 @@ Deploy centralized AAA login authentication (`aaa new-model`) backed by a RADIUS
 | **RADIUS-Srv** | `Fa0` | `192.168.10.50` | `255.255.255.0` | `192.168.10.1` |
 
 ## Lab Tasks
+
+**Distinguish rejection from unavailability.** Keep a working console session open in the simulator. Identify the router address the AAA server expects as its client, then trace a remote login from the workstation to the router and on to the authentication service. The workstation itself is not the RADIUS client here.
+
 1. On `RADIUS-Srv` -> `Services -> AAA`, turn Service **ON**, add Network Client `R1-Edge` (`192.168.10.1`, secret `RadSecret123`, Server Type `Radius`), and add User `netadmin` (`RadiusPass123`).
 2. On `R1-Edge`, configure `aaa new-model`, RADIUS host `192.168.10.50`, and `aaa authentication login VTY_RADIUS group radius local`.
 3. Verify SSH from `Admin-PC` (`ssh -l netadmin 192.168.10.1`).
 
 ## Configuration Walkthrough
+
+The named login list has to be selected on the VTY lines. Local fallback is for an unavailable method. An explicit rejection of invalid credentials should not silently grant another opportunity with the local database.
+
 ```ios
 R1-Edge(config)# aaa new-model
 R1-Edge(config)# radius-server host 192.168.10.50 key RadSecret123
@@ -46,18 +53,26 @@ R1-Edge(config-line)# login authentication VTY_RADIUS
 R1-Edge(config-line)# transport input ssh
 ```
 
+Keep a console session open in the simulated device. Check whether the server recognizes the router's source address, then confirm the named authentication list is actually applied to the VTY lines. Defining a list and selecting it for remote logins are separate operations.
+
 ## Verification
+
+**Targets for your run**
+
 - `show running-config` displays `aaa new-model` and `aaa authentication login VTY_RADIUS group radius local`.
 - `RADIUS-Srv` AAA daemon reports active with `192.168.10.1::R:R1-Edge`.
 
+Compare an incorrect lab password with an unavailable server on a disposable copy. An explicit rejection ends the method list. A server error can advance to local authentication. Restore the service and test a fresh authorized login before closing the console.
+
 ## Troubleshooting
-- Ensure the shared key matches verbatim between `RADIUS-Srv` and `R1-Edge`, and keep console `default local` or emergency `local` fallback enabled.
+
+If the SSH connection never opens, investigate the router address and SSH service. If it opens and waits, verify the server return path and client registration. If a valid session works, try a deliberately incorrect password once in the isolated file and confirm rejection.
 
 ## Key Takeaways
 - Named AAA method lists prevent locking out console recovery while enforcing centralized RADIUS verification on VTY lines.
 
 ## References
-- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/xe-16/sec-usr-aaa-xe-16-book/sec-cfg-authent.html
+- https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-cfg-authentifcn-0.html
 
 ## Files and Validation Status
 - Starter Packet Tracer Activity: [assets/starter.pkt](assets/starter.pkt)

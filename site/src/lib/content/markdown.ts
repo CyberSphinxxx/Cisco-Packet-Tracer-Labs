@@ -64,6 +64,7 @@ export interface RenderOptions {
   resolve: HrefResolver;
   /** Remove the first H1 from the body (the page renders its own H1). */
   dropFirstH1?: boolean;
+  projectTables?: boolean;
 }
 
 const BR = /^<br\s*\/?>$/i;
@@ -265,8 +266,39 @@ function markPrompts(code: Element): string | null {
   return first;
 }
 
+/** Keep the real column headings available to assistive technology when
+ * compact project tables reflow into individual rows on narrow screens. */
+function labelProjectRows(table: Element, head: Element, firstRow: Element): void {
+  const headers = firstRow.children.filter((cell): cell is Element => cell.type === 'element' && cell.tagName === 'th');
+  const body = table.children.find((child): child is Element => child.type === 'element' && child.tagName === 'tbody');
+  if (!body || headers.length < 3 || headers.length > 5) return;
+  const rows = body.children.filter((item): item is Element => item.type === 'element' && item.tagName === 'tr');
+  const cells = rows.map((row) => row.children.filter((item): item is Element => item.type === 'element' && item.tagName === 'td'));
+  if (cells.some((row) => row.length !== headers.length)) return;
+  table.properties.dataProjectRows = '';
+  table.properties.role = 'table';
+  head.properties.role = body.properties.role = 'rowgroup';
+  firstRow.properties.role = 'row';
+  for (const th of headers) {
+    th.properties.scope = 'col';
+    th.properties.role = 'columnheader';
+  }
+  rows.forEach((row, index) => {
+    row.properties.role = 'row';
+    cells[index].forEach((cell, col) => {
+      cell.properties.role = col ? 'cell' : 'rowheader';
+      if (col === 0) return;
+      cell.children = [
+        el('span', { className: ['project-field'], ariaHidden: 'true', dataPagefindIgnore: '' },
+          [{ type: 'text', value: hastToString(headers[col]).trim() }]),
+        el('span', { className: ['project-value'] }, cell.children),
+      ];
+    });
+  });
+}
+
 /** Trusted, post-sanitize presentation: anchors, scrollable tables, code blocks, figures. */
-function enhance(tree: HastRoot): Map<string, string> {
+function enhance(tree: HastRoot, projectTables = false): Map<string, string> {
   let lastHeading = 'Content';
   let lastTocId: string | null = null;
   const prompts = new Map<string, string>();
@@ -311,6 +343,7 @@ function enhance(tree: HastRoot): Map<string, string> {
       const header = node.children.find((c): c is Element => c.type === 'element' && c.tagName === 'thead');
       const row = header?.children.find((c): c is Element => c.type === 'element' && c.tagName === 'tr');
       const columns = row?.children.filter((c) => c.type === 'element' && c.tagName === 'th').length ?? 0;
+      if (projectTables && header && row) labelProjectRows(node, header, row);
       const guideMatrix = columns === 5 && /lab.*(?:location|path)/i.test(hastToString(row!));
       const wrapper = el(
         'div',
@@ -362,6 +395,29 @@ function enhance(tree: HastRoot): Map<string, string> {
   return prompts;
 }
 
+/** Ticket authors mark a single hint paragraph and a repair block with bold labels.
+ * Keep headings outside the disclosures so deep links and the table of contents work. */
+function foldTicketHelp(tree: HastRoot): void {
+  const nodes = tree.children;
+  for (let index = 0; index < nodes.length; index++) {
+    const paragraph = nodes[index];
+    if (paragraph.type !== 'element' || paragraph.tagName !== 'p') continue;
+    const label = paragraph.children[0];
+    if (label?.type !== 'element' || label.tagName !== 'strong') continue;
+    const marker = hastToString(label);
+    if (marker !== 'First hint.' && marker !== 'Repair sequence') continue;
+
+    const hint = marker === 'First hint.';
+    const next = nodes.findIndex((node, i) => i > index && node.type === 'element' && /^h[12]$/.test(node.tagName));
+    if (!hint && next < 0) continue;
+    const contents = hint
+      ? [el('p', {}, paragraph.children.slice(1))]
+      : nodes.slice(index + 1, next).filter((node): node is Element => node.type === 'element');
+    const summary = el('summary', {}, [{ type: 'text', value: hint ? 'Show a diagnostic hint' : 'Show the repair sequence and commands' }]);
+    nodes.splice(index, hint ? 1 : next - index, el('details', { className: ['ticket-help'] }, [summary, ...contents]));
+  }
+}
+
 export function renderMarkdown(markdown: string, options: RenderOptions): RenderResult {
   const tree = parse(markdown);
   neutralizeHtml(tree);
@@ -382,7 +438,8 @@ export function renderMarkdown(markdown: string, options: RenderOptions): Render
 
   const hast = unified().use(remarkRehype).runSync(tree) as HastRoot;
   const sanitized = unified().use(rehypeSanitize, sanitizeSchema).runSync(hast) as HastRoot;
-  const prompts = enhance(sanitized);
+  const prompts = enhance(sanitized, options.projectTables);
+  foldTicketHelp(sanitized);
   const html = unified().use(rehypeStringify).stringify(sanitized);
   headings = headings.map((h) => (prompts.has(h.id) ? { ...h, prompt: prompts.get(h.id) } : h));
   return { html, headings, title, lead };

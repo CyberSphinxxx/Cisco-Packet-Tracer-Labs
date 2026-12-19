@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 3,
+  "setVersion": 4,
   "status": "published",
   "id": "ccna-v2-0-domain-4",
   "slug": "ccna-v2-0-domain-4",
@@ -143,7 +143,7 @@
         },
         {
           "id": "a",
-          "text": "Limits broadcast traffic above 10% of port bandwidth to contain broadcast storms"
+          "text": "Limit broadcasts above 10% of port bandwidth"
         }
       ],
       "answer": {
@@ -215,7 +215,7 @@
         },
         {
           "id": "a",
-          "text": "Authenticate via TACACS+ first, falling back to local database only if TACACS+ is unreachable"
+          "text": "TACACS+ first, local on server error"
         },
         {
           "id": "c",
@@ -254,7 +254,7 @@
       "options": [
         {
           "id": "a",
-          "text": "app.example.test is an alias that resolves through web-prod.example.test"
+          "text": "app is an alias for web-prod.example.test"
         },
         {
           "id": "c",
@@ -337,7 +337,7 @@
       "options": [
         {
           "id": "a",
-          "text": "By mapping each session to a distinct translated source TCP port in the NAT table"
+          "text": "Assign distinct translated TCP source ports"
         },
         {
           "id": "d",
@@ -388,7 +388,7 @@
         },
         {
           "id": "a",
-          "text": "The 'deny ip any any' line appears before the permit line and drops all traffic first"
+          "text": "A blanket deny precedes the permit"
         },
         {
           "id": "d",
@@ -560,7 +560,7 @@
         },
         {
           "id": "a",
-          "text": "Frames from the third MAC are dropped, the violation counter increments, and the port stays up"
+          "text": "Drop and count violations, leave the port up"
         },
         {
           "id": "d",
@@ -602,7 +602,7 @@
         },
         {
           "id": "a",
-          "text": "Mitigates DHCP starvation attacks by capping DHCP packets per second on the port"
+          "text": "Rate-limit DHCP to reduce pool exhaustion"
         },
         {
           "id": "d",
@@ -675,7 +675,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Drops unauthorized traffic early before it consumes core or WAN bandwidth"
+          "text": "Drop denied traffic before it crosses the core"
         },
         {
           "id": "b",
@@ -768,7 +768,7 @@
         },
         {
           "id": "a",
-          "text": "It stores a strong one-way salted hash instead of plaintext or reversible Type 7"
+          "text": "Store a salted one-way hash"
         }
       ],
       "answer": {
@@ -847,7 +847,7 @@
         },
         {
           "id": "a",
-          "text": "Outbound TCP 443 is commonly permitted through guest firewalls while ESP/UDP 500 may be blocked"
+          "text": "Guest firewalls often allow outbound TCP 443"
         },
         {
           "id": "d",
@@ -892,7 +892,7 @@
         },
         {
           "id": "a",
-          "text": "Deny internal 10.0.0.0/8 and 172.16.0.0/12 destinations first, then permit 172.16.40.0/24 to any"
+          "text": "Deny both internal ranges before permitting guest traffic"
         },
         {
           "id": "c",

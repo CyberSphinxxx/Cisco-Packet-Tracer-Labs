@@ -87,7 +87,7 @@ const jsonLd = [
           <section class="seo-card cert-domain-card" aria-labelledby={dom.id}>
             <div class="cert-domain-head">
               <div>
-                <span class="tag tag-blue">Weight {dom.weight}</span>
+                {dom.weight && <span class="tag tag-blue">Weight {dom.weight}</span>}
                 <h2 id={dom.id}>{dom.title}</h2>
               </div>
               <strong class="cert-dom-count js-only" data-domain-progress={dom.id}>0 / {dom.objectives.length}</strong>

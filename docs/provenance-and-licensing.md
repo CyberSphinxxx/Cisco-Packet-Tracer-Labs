@@ -48,6 +48,8 @@ This repository operates under a clear open-source dual-license model:
 
 ---
 
+The diagram for [Dual-Stack IPv4 and IPv6 Static Routing](../labs/routing/dual-stack-static-routing/README.md) is an original NetWaypoint schematic drawn from the lab’s cabling and addressing tables on 19 December 2026. It uses no simulator screenshot or vendor icons and shares the educational content license.
+
 ## 4. Simulator Verification Policy
 
 To maintain absolute academic and technical honesty:

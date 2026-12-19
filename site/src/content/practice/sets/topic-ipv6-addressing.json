@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "status": "published",
   "id": "topic-ipv6-addressing",
   "slug": "topic-ipv6-addressing",
@@ -85,7 +85,7 @@
       "options": [
         {
           "id": "a",
-          "text": "RFC 5952 requires at least two consecutive all-zero hextets to use '::'"
+          "text": "Compress runs of two or more zero groups"
         },
         {
           "id": "c",
@@ -331,7 +331,7 @@
         },
         {
           "id": "a",
-          "text": "No; IPv6 has no broadcast address and never subtracts 2 like IPv4"
+          "text": "No, IPv6 has no broadcast address"
         }
       ],
       "answer": {
@@ -459,7 +459,7 @@
       "options": [
         {
           "id": "a",
-          "text": "To prevent tracking a device's permanent hardware MAC address across networks"
+          "text": "Limit tracking through a fixed MAC-derived ID"
         },
         {
           "id": "b",

@@ -55,6 +55,10 @@ Review these modular labs before attempting or grading this capstone:
 2. Enable `ip nat outside` on `R1-HQ Gi0/1`.
 3. Verify OSPF convergence across `Tunnel0`, Branch-to-HQ ERP reachability, and HQ-to-Cloud PAT egress.
 
+### Independent acceptance exercise
+
+Prove that the two paths separate. From PC-Branch test HQ-App, then from PC-HQ test 198.51.100.100. Record the learned HQ route at the branch and the outside translation for the second probe. If cloud access returns while the app stays unreachable, inspect the tunnel's remote endpoint and neighbor before changing PAT again.
+
 ---
 
 ## 5. Configuration Reference & Deliverables

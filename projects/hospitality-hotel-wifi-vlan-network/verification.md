@@ -11,15 +11,17 @@
 
 ## 2. Positive Verification Tests (`completed.pkt`)
 
-| ID | Command / Procedure | Actual Output / Observation | Expected | Result |
+Compare your output with the target. In either table, an archived excerpt summarizes only the visible portion of a past run. A starter PASS means the planned fault was observed.
+
+| ID | Command / Procedure | Observation | Target | Evidence |
 |---|---|---|---|---|
 | **POS-01** | `Core-MLS# show etherchannel summary` | Ports / ------+-------------+-----------+---------------------------------------------- / 1      Po1(SU)           LACP   Fa0/1(P) Fa0/2(P) | Po1(SU) LACP bundled Fa0/1(P) Fa0/2(P) | PASS |
-| **POS-02** | `FrontDesk-PC> ping 172.16.20.50` | ping 172.16.20.50 / Pinging 172.16.20.50 with 32 bytes of data: / Request timed out. / Reply from 172.16.20.50: bytes=32 time<1ms TTL=127 / Reply from 172.16.20 | FrontDesk (172.16.10.11) reaches PMS | PASS |
-| **POS-03** | `Guest-Wired-PC> ping 198.51.100.53 (& blocked 172.16.20.50)` | ping 198.51.100.53 / Pinging 198.51.100.53 with 32 bytes of data: / \| ping 172.16.20.50 / Pinging 172.16.20.50 with 32 bytes of data: / R | Guest internet passes, PMS blocked | PASS |
+| **POS-02** | `FrontDesk-PC> ping 172.16.20.50` | A timeout preceded a reply from 172.16.20.50. Check the final packet totals. | FrontDesk (172.16.10.11) reaches PMS | Archived excerpt |
+| **POS-03** | `Guest-Wired-PC> ping 198.51.100.53 (& blocked 172.16.20.50)` | Test the cloud and PMS addresses separately. The archived fragment ends before either outcome. | Guest internet passes, PMS blocked | Archived excerpt |
 
 ## 3. Starter Fault & Recovery Checks (`starter.pkt`)
 
-| ID | Fault Scenario | Actual Observed Behavior | Remediation | Outcome |
+| ID | Fault Scenario | Observation | Remediation | Evidence |
 |---|---|---|---|---|
 | **NEG-01** | Starter missing Vlan30 helper drops Guest DHCP | Got 169.254.62.94 | Add ip helper-address 172.16.255.2 | PASS |
 | **NEG-02** | Starter Port-channel1 shutdown drops Po1 | Ports / ------+-------------+-----------+---------------------------------------------- / 1      Po1(SD)           LACP   Fa0/1(D) Fa0/2(D) | Run no shutdown on Core-MLS interface Port-channel1 | PASS |
@@ -29,3 +31,5 @@
 - **Completed PKT Reload:** Reopened completed.pkt; LACP Po1, Staff->PMS, Guest->Cloud PAT verified.
 - **Starter PKT Reload:** Reopened starter.pkt; Guest APIPA and Po1(SD) faults persisted.
 - **Limits Note:** Simulated in PT 9.0.1; AP-Floor1/AP-Floor2 broadcast Hotel-Guest on channels 1 and 11 while Guest-Wired-PC validates persistent VLAN 30 relay/ACL/PAT across reload.
+
+[View the original simulator record](../../verification/simulator/PRJ-HOTEL-SIMULATOR-RESULTS.md).

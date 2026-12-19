@@ -1,4 +1,5 @@
 ---
+import InlineCode from '../../components/InlineCode.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { TOPIC_HUBS } from '../../lib/seo/topics-data';
@@ -47,7 +48,7 @@ const jsonLd = [
           <div>
             <span class="seo-hub-eyebrow">Topic hub</span>
             <h2>{hub.title}</h2>
-            <p>{hub.summary}</p>
+            <p><InlineCode text={hub.summary} /></p>
           </div>
           <div class="seo-hub-meta">
             <span>{hub.toolSlugs.length} tools · {hub.labIds.length} labs</span>
