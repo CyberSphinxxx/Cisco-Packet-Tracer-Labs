@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getRepository } from '../lib/content/repository';
-import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+import ContactEmail from '../components/ContactEmail.astro';
+import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
 const repo = getRepository();
 const repoUrl = repo.config.repoUrl;
@@ -21,7 +22,7 @@ const contributingUrl = `${repoUrl}/blob/${repo.config.sourceRef}/CONTRIBUTING.m
   </div>
   <div class="wrap prose about">
     <p>
-      <strong>{SITE_MAINTAINER}</strong> maintains {SITE_NAME}. Email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a> for private requests. Use GitHub Issues for public technical feedback.
+      <strong>{SITE_MAINTAINER}</strong> maintains {SITE_NAME}. Email <ContactEmail /> for private requests. Use GitHub Issues for public technical feedback.
     </p>
 
     <h2 id="public-channels">1. Verified public feedback channels</h2>

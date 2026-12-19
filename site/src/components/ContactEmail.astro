@@ -1,0 +1,6 @@
+---
+import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL } from '../lib/site';
+
+// Preserve the public mailto link without requiring Cloudflare's email decoder.
+---
+<!--email_off--><a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a><!--/email_off-->

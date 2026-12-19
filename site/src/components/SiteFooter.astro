@@ -1,6 +1,7 @@
 ---
 import { getRepository } from '../lib/content/repository';
-import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+import ContactEmail from './ContactEmail.astro';
+import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
 const repo = getRepository();
 const currentYear = new Date().getFullYear();
@@ -18,7 +19,7 @@ const currentYear = new Date().getFullYear();
       <p class="footer-supporting">Independent. Open source. Free to learn.</p>
       <ul class="footer-channels" aria-label="Public channels">
         <li><a href={repo.config.repoUrl} rel="noopener noreferrer">GitHub</a></li>
-        <li><a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a></li>
+        <li><ContactEmail /></li>
       </ul>
     </div>
 

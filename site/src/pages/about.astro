@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getRepository } from '../lib/content/repository';
-import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+import ContactEmail from '../components/ContactEmail.astro';
+import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 const repo = getRepository();
 const licenseUrl = `${repo.config.repoUrl}/blob/${repo.config.sourceRef}/LICENSE`;
 const provenance = repo.docs.find((d) => d.slug === 'provenance-and-licensing');
@@ -119,7 +120,7 @@ const tested = repo.labs.filter((l) => l.simulatorStatus === 'tested_pass').leng
       <strong>Known limitations:</strong> Downloadable <code>.pkt</code> activity files require Cisco Packet Tracer, which is external desktop software outside this website&apos;s accessibility control. Complex network topology diagrams and interactive packet animations may still present barriers for some assistive technologies. While automated <code>axe-core</code> checks run in browser tests, automated testing alone does not establish complete WCAG conformance or formal certification.
     </p>
     <p>
-      If you encounter an accessibility barrier or need a guide in a clearer structure, please report it through <a href={url('/contact/')}>Contact &amp; Corrections</a> or email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a>.
+      If you encounter an accessibility barrier or need a guide in a clearer structure, please report it through <a href={url('/contact/')}>Contact &amp; Corrections</a> or email <ContactEmail />.
     </p>
 
     <h2 id="contribute">Report a problem or contribute</h2>

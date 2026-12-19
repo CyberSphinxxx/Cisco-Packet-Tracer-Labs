@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { resolveAdConfig } from '../lib/ads/config';
-import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+import ContactEmail from '../components/ContactEmail.astro';
+import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
 const adConfig = resolveAdConfig(process.env, Astro.site);
 
@@ -32,7 +33,7 @@ const modeSummary =
   <div class="wrap prose about">
     <p>
       <strong>{SITE_MAINTAINER}</strong> operates {SITE_NAME} (formerly itnetworking), an independent networking education website at <code>https://netwaypoint.com</code>.
-      For privacy questions or requests, email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a>.
+      For privacy questions or requests, email <ContactEmail />.
     </p>
     <p>Effective and revised <time datetime="2026-12-18">18 December 2026</time>. This revision describes local lab and certification progress and the scope of study backups.</p>
 
@@ -181,7 +182,7 @@ const modeSummary =
       Under the Philippine Data Privacy Act and where applicable, you may ask to be informed about processing, access or correct your personal data, object to processing, or request erasure, blocking or portability. You may also seek damages or <a href="https://privacy.gov.ph/filing-a-complaint/" rel="noopener noreferrer">file a complaint with the National Privacy Commission</a>. See the <a href="https://privacy.gov.ph/data-subject-rights/" rel="noopener noreferrer">Commission’s guide to data subject rights</a>.
     </p>
     <p>
-      Email <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a> with the request and enough information to locate the relevant data. The maintainer may ask for proportionate verification before releasing or correcting information. Please keep credentials and identity documents out of your initial message. For records stored only in your browser, use the local controls above. For other concerns, see <a href={url('/contact/')}>Contact &amp; Corrections</a>.
+      Email <ContactEmail /> with the request and enough information to locate the relevant data. The maintainer may ask for proportionate verification before releasing or correcting information. Please keep credentials and identity documents out of your initial message. For records stored only in your browser, use the local controls above. For other concerns, see <a href={url('/contact/')}>Contact &amp; Corrections</a>.
     </p>
   </div>
 </BaseLayout>

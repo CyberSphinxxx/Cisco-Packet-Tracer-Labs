@@ -26,7 +26,10 @@ async function checkUrl(url, opts = {}) {
     const res = await fetch(url, {
       redirect: opts.redirect ?? 'manual',
       signal: ctrl.signal,
-      headers: { Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' },
+      headers: {
+        Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+        'Accept-Encoding': 'br, gzip',
+      },
     });
     const body = await res.text();
     return { ok: true, status: res.status, headers: res.headers, body };
@@ -39,6 +42,7 @@ async function checkUrl(url, opts = {}) {
 
 const checks = [
   { path: '/', expectStatus: 200, expectIndexable: true },
+  { path: '/contact/', expectStatus: 200, expectIndexable: true },
   { path: '/tools/', expectStatus: 200, expectIndexable: true },
   { path: '/tools/ipv4-subnet-calculator/', expectStatus: 200, expectIndexable: true },
   { path: '/practice/', expectStatus: 200, expectIndexable: true },
@@ -63,12 +67,19 @@ for (const c of checks) {
     continue;
   }
   const cache = (r.headers.get('cache-control') ?? '').toLowerCase().split(',').map((v) => v.trim());
-  const expectedDirective = c.expectStatus === 404 ? 'no-store' : 'no-transform';
+  const expectedDirective = c.expectStatus === 404 ? 'no-store' : 'must-revalidate';
   if (!cache.includes(expectedDirective)) {
     failures.push(`${target}: missing ${expectedDirective} on HTML`);
   }
   if (/<script\b[^>]*(?:static\.cloudflareinsights\.com\/beacon|data-cf-beacon)/i.test(r.body)) {
     failures.push(`${target}: Cloudflare analytics beacon present`);
+  }
+  const encoding = r.headers.get('content-encoding') ?? 'identity';
+  if (cache.includes('no-transform') || !/^(br|gzip)$/i.test(encoding)) {
+    failures.push(`${target}: expected compressed HTML, got ${encoding} (cache-control: ${cache.join(', ')})`);
+  }
+  if (!/<a\b[^>]*\shref=["']mailto:/i.test(r.body) || r.body.includes('/cdn-cgi/l/email-protection')) {
+    failures.push(`${target}: expected direct email links without JavaScript`);
   }
   const robots = /<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i.exec(r.body)?.[1] ?? '';
   const canonical = /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i.exec(r.body)?.[1] ?? null;
@@ -78,7 +89,7 @@ for (const c of checks) {
   } else {
     if (!robots.includes('noindex')) failures.push(`${target}: expected noindex on 404, got "${robots}"`);
   }
-  console.log(`${r.status} ${target} (robots="${robots}")`);
+  console.log(`${r.status} ${target} (robots="${robots}", encoding=${encoding})`);
 }
 
 const robotsRes = await checkUrl(`${origin}/robots.txt`);

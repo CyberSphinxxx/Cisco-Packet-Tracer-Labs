@@ -121,9 +121,9 @@ const depths = new Set(
     .filter((f) => f.endsWith(`${path.sep}index.html`))
     .map((f) => path.relative(dist, path.dirname(f)).split(path.sep).filter(Boolean).length),
 );
-// Opt HTML out of edge rewrites, including the Cloudflare analytics beacon.
-// Keep revalidation and the strict script policy even when analytics is off.
-const htmlCache = 'public, max-age=0, must-revalidate, no-transform';
+// Allow edge compression. The production hostname's Cloudflare rule disables
+// RUM even on missing URLs where Pages overrides this header with no-store.
+const htmlCache = 'public, max-age=0, must-revalidate';
 const htmlRules = [...depths]
   .sort((a, b) => a - b)
   .map((d) => {

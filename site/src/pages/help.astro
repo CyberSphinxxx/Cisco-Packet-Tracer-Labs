@@ -6,7 +6,8 @@ import { getPracticeRepository } from '../lib/practice/loader';
 import { IMPLEMENTED_TOOLS } from '../lib/tools/registry';
 import { networkScenarios } from '../lib/network-explorer';
 import { faqPageSchema } from '../lib/seo/schema';
-import { SITE_CONTACT_EMAIL, SITE_CONTACT_URL, SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
+import ContactEmail from '../components/ContactEmail.astro';
+import { SITE_MAINTAINER, SITE_NAME, url } from '../lib/site';
 
 const repo = getRepository();
 const practice = getPracticeRepository();
@@ -401,7 +402,7 @@ const helpFaqJsonLd = faqPageSchema([
           <summary>How do I report a copyright, privacy, or security concern?</summary>
           <div class="faq-body">
             <p>
-              Use the private contact channel by emailing <a href={SITE_CONTACT_URL}>{SITE_CONTACT_EMAIL}</a> (see <a href={url('/contact/#security-copyright')}>Contact &amp; Corrections</a> and the <a href={`${repoUrl}/blob/${sourceRef}/SECURITY.md`} rel="noopener noreferrer">Security Policy</a>).
+              Use the private contact channel by emailing <ContactEmail /> (see <a href={url('/contact/#security-copyright')}>Contact &amp; Corrections</a> and the <a href={`${repoUrl}/blob/${sourceRef}/SECURITY.md`} rel="noopener noreferrer">Security Policy</a>).
               Include the relevant page or file URL without sending credentials or identity documents in your initial message.
             </p>
           </div>
