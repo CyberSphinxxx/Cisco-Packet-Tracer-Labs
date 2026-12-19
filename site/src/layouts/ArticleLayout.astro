@@ -76,8 +76,10 @@ const {
     <div class="article-main">
       <div class="toc-inline-wrap"><Toc headings={toc} variant="inline" extra={tocExtra} /></div>
       <slot name="before" />
+      <!--email_off-->
       <article class="prose" set:html={html} />
       <slot name="after" />
+      <!--/email_off-->
       <p class="source-note" data-pagefind-ignore>
         This page is generated from <a href={sourceUrl} rel="noopener noreferrer"><code>{sourcePath}</code></a> in the repository.
         Corrections go there.

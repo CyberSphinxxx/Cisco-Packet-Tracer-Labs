@@ -73,6 +73,7 @@ describe('write-headers.mjs', () => {
     // Pages serves the explicit 404 asset at /404 without a trailing slash.
     expect(headers).toContain('\n/404\n  Cache-Control: public, max-age=0, must-revalidate\n');
     expect(headers).not.toContain('no-transform');
+    expect(headers).toContain('Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
     expect(headers).not.toContain('stale-while-revalidate');
     expect(headers).not.toMatch(/\/:[a-z]*\d/);
     // The catch-all rule never sets Cache-Control, so it cannot combine with the immutable asset rule.

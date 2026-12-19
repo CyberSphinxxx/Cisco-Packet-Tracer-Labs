@@ -48,6 +48,9 @@ const checks = [
   { path: '/practice/', expectStatus: 200, expectIndexable: true },
   { path: '/practice/ccna/', expectStatus: 200, expectIndexable: true },
   { path: '/labs/', expectStatus: 200, expectIndexable: true },
+  { path: '/labs/network-services/email-dns-mx-smtp-pop3-services/', expectStatus: 200, expectIndexable: true },
+  { path: '/labs/network-services/snmp-monitoring-and-event-observation/', expectStatus: 200, expectIndexable: true },
+  { path: '/labs/network-security/dynamic-arp-inspection-and-spoofing-defense/', expectStatus: 200, expectIndexable: true },
   { path: '/topics/subnetting/', expectStatus: 200, expectIndexable: true },
   { path: '/references/ipv4-subnet-mask-cheat-sheet/', expectStatus: 200, expectIndexable: true },
   { path: '/404', expectStatus: 200, expectIndexable: false },
@@ -79,7 +82,7 @@ for (const c of checks) {
     failures.push(`${target}: expected compressed HTML, got ${encoding} (cache-control: ${cache.join(', ')})`);
   }
   if (!/<a\b[^>]*\shref=["']mailto:/i.test(r.body) || r.body.includes('/cdn-cgi/l/email-protection')) {
-    failures.push(`${target}: expected direct email links without JavaScript`);
+    failures.push(`${target}: expected public contacts and lab addresses to work without JavaScript`);
   }
   const robots = /<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i.exec(r.body)?.[1] ?? '';
   const canonical = /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i.exec(r.body)?.[1] ?? null;
@@ -114,6 +117,7 @@ for (const legacy of legacyList) {
 
 if (failures.length) {
   for (const f of failures) console.error(`FAIL ${f}`);
-  process.exit(1);
+  process.exitCode = 1;
+} else {
+  console.log('seo-smoke: PASS');
 }
-console.log('seo-smoke: PASS');
