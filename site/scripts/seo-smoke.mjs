@@ -61,8 +61,10 @@ for (const c of checks) {
     failures.push(`${target}: expected HTTP ${c.expectStatus}, got ${r.status}`);
     continue;
   }
-  if (!/\bno-transform\b/i.test(r.headers.get('cache-control') ?? '')) {
-    failures.push(`${target}: missing no-transform on HTML`);
+  const cache = (r.headers.get('cache-control') ?? '').toLowerCase().split(',').map((v) => v.trim());
+  const expectedDirective = c.expectStatus === 404 ? 'no-store' : 'no-transform';
+  if (!cache.includes(expectedDirective)) {
+    failures.push(`${target}: missing ${expectedDirective} on HTML`);
   }
   if (/<script\b[^>]*(?:static\.cloudflareinsights\.com\/beacon|data-cf-beacon)/i.test(r.body)) {
     failures.push(`${target}: Cloudflare analytics beacon present`);

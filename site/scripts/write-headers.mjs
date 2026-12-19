@@ -124,6 +124,16 @@ const depths = new Set(
 // Opt HTML out of edge rewrites, including the Cloudflare analytics beacon.
 // Keep revalidation and the strict script policy even when analytics is off.
 const htmlCache = 'public, max-age=0, must-revalidate, no-transform';
+// Pages forces Cache-Control: no-store on missing URLs, overriding no-transform.
+// Only for the static error document, omit HTML's optional terminal tags so
+// the edge has no closing body tag at which to insert its analytics script.
+// https://html.spec.whatwg.org/multipage/syntax.html#optional-tags
+const errorFile = path.join(dist, '404.html');
+if (fs.existsSync(errorFile)) {
+  const html = fs.readFileSync(errorFile, 'utf8');
+  const compact = html.replace(/<\/body>\s*<\/html>\s*$/i, '');
+  if (compact !== html) fs.writeFileSync(errorFile, compact);
+}
 const htmlRules = [...depths]
   .sort((a, b) => a - b)
   .map((d) => {
