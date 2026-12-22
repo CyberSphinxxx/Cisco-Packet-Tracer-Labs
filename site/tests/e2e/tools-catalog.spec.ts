@@ -106,20 +106,25 @@ test('site search includes the hub and all engineering tool names', async ({ pag
   }
 });
 
-test('all tool links and category jumps remain available with scripts disabled', async ({ browser, baseURL }) => {
-  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 660 } });
-  try {
-    const page = await ctx.newPage();
+test.describe('Static tools catalog', () => {
+  // The Operations heading enters the viewport before the long anchor scroll
+  // settles. Exercise the native links without racing the next click against it.
+  test.use({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 320, height: 660 } });
+
+  test('all tool links and category jumps remain available with scripts disabled', async ({ page }) => {
     await page.goto('/tools/');
     await expect(page.locator('[data-tools-results] a[data-tool-card]')).toHaveCount(75);
     await expect(page.locator('[data-tools-search]')).toBeHidden();
     await page.locator('.tools-topics-static a[href="#cat-operations"]').click();
+    await expect(page).toHaveURL(/\/tools\/#cat-operations$/);
     await expect(page.locator('#cat-operations')).toBeInViewport();
-    await page.locator('[data-tools-group="operations"] a[data-tool-card]').first().click();
+    const card = page.locator('[data-tools-group="operations"] a[data-tool-card]').first();
+    await expect(card).toBeInViewport();
+    const destination = new URL(await card.getAttribute('href') ?? '', page.url());
+    await card.click();
+    await expect(page).toHaveURL(destination.href);
     await expect(page.locator('.tool-noscript')).toBeVisible();
     await expect(page.locator('.tool-worked-card')).toBeVisible();
     await expect(page.locator('.tool-head-actions a')).toHaveCount(3);
-  } finally {
-    await ctx.close();
-  }
+  });
 });
