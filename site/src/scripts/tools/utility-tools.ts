@@ -541,7 +541,7 @@ function mountT25TransferCalculator(root: HTMLElement): void {
     clearFieldErrors(form);
     clearStale(outPanel);
     const res = calculateBandwidthTransfer(
-      Number(sInp.value),
+      sInp.value.trim() ? Number(sInp.value) : NaN,
       suSel.value as SizeUnit,
       Number(bInp.value),
       buSel.value as BandwidthRateUnit,
@@ -564,15 +564,15 @@ function mountT25TransferCalculator(root: HTMLElement): void {
     }
 
     const d = res.data;
-    statusLine.textContent = `Estimated transfer time: ${d.humanDuration} (${d.seconds.toFixed(6).replace(/\.?0+$/, '')} s).`;
+    statusLine.textContent = `Estimated transfer time: ${d.humanDuration} (${d.seconds} s).`;
     clearEl(outBody);
     const wrap = el('div', 'tool-reveal');
     wrap.appendChild(
       renderKvGrid([
         { label: 'Human duration', value: d.humanDuration },
-        { label: 'Exact seconds', value: `${Number(d.seconds.toFixed(8))} s` },
+      { label: 'Seconds', value: `${d.seconds} s` },
         { label: 'Total data', value: `${d.totalBytes.toLocaleString()} bytes (${d.totalBits.toLocaleString()} bits)` },
-        { label: 'Effective throughput', value: `${(d.effectiveBps / 1e6).toFixed(3)} Mbps` },
+        { label: 'Effective throughput', value: `${Number((d.effectiveBps / 1e6).toPrecision(10))} Mbps` },
       ]),
     );
     wrap.appendChild(

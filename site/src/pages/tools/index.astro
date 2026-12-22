@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolCard from '../../components/tools/ToolCard.astro';
+import ToolsNetwork from '../../components/tools/ToolsNetwork.astro';
+import type { ToolCategory } from '../../lib/tools/types';
+import { TOOL_TYPES } from '../../lib/tools/catalog';
 import {
   IMPLEMENTED_TOOLS,
   featuredTools,
@@ -16,7 +19,8 @@ import '../../styles/tools.css';
 const total = IMPLEMENTED_TOOLS.length;
 const featured = featuredTools(IMPLEMENTED_TOOLS);
 const groups = toolsByCategory(IMPLEMENTED_TOOLS);
-const description = `Calculate, configure and practice networking right in your browser with ${total} interactive tools covering IPv4, IPv6, Cisco IOS templates, utilities, and subnetting practice.`;
+const compactLabels: Partial<Record<ToolCategory, string>> = { ipv4: 'IPv4', cisco: 'Cisco IOS' };
+const description = `Explore ${total} free networking tools for subnetting, Cisco IOS, BGP and OSPF simulation, TCP, packet analysis and network planning. Run examples in your browser.`;
 const policy = seoPolicy(process.env, Astro.site);
 const jsonLd = [
   collectionPageSchema({
@@ -24,44 +28,61 @@ const jsonLd = [
     description,
     pathname: url('/tools/'),
     site: policy.site,
-    items: IMPLEMENTED_TOOLS.map((t) => ({ name: t.name, path: url(`/tools/${t.slug}/`) })),
+    items: groups.flatMap(({ tools }) => tools.map((t) => ({ name: t.name, path: url(`/tools/${t.slug}/`) }))),
   }),
 ];
 ---
 <BaseLayout
   title="Networking tools"
-  seoTitle={`${total} Free Networking Tools — Subnet Calculators & Cisco IOS Generators | NetWaypoint`}
+  seoTitle={`${total} Free Networking Tools, Calculators & Simulators | NetWaypoint`}
   description={description}
   routeKind="hub"
   image={url('/og/tools.png')}
   imageAlt="Networking tools suite preview"
   jsonLd={jsonLd}
-  noSearchIndex
 >
-  <div class="wrap tools-hub" data-tools-hub>
+  <div class="wrap tools-hub" data-tools-hub id="tool-directory" tabindex="-1">
     <header class="tools-hub-head">
-      <Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Tools' }]} />
-      <h1>Networking tools</h1>
-      <p class="intro">Calculate, configure and practice networking right in your browser—no accounts or ad tracking; all calculations run locally.</p>
-    </header>
-
-    <section class="tools-controls js-only" aria-label="Filter networking tools">
-      <div class="tools-search-row">
-        <div class="tools-search-field">
-          <label for="tools-q">Find a tool</label>
+      <div>
+        <div data-pagefind-ignore><Breadcrumbs items={[{ label: 'Home', href: url('/') }, { label: 'Tools' }]} /></div>
+        <h1>Networking tools</h1>
+        <span data-pagefind-meta="title:Networking tools" aria-hidden="true"></span>
+        <p class="intro">{total} free calculators, simulators and other tools. Run them in your browser without an account.</p>
+        <div class="tools-picker js-only" role="search" aria-label="Networking tools" data-pagefind-ignore>
+          <div class="tools-search-field">
+          <label class="sr-only" for="tools-q">Find a tool</label>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.5" />
+            <path d="m16 16 5 5" />
+          </svg>
           <input
             id="tools-q"
             type="search"
             autocomplete="off"
             spellcheck="false"
             maxlength="80"
-            placeholder="Try subnet, VLSM, wildcard, IPv6, OSPF, ACL…"
+            placeholder="Search by name, topic or ID"
+            enterkeyhint="search"
+            aria-controls="tools-results"
+            aria-describedby="tools-search-hint"
             data-tools-search
           />
+          <span class="sr-only" id="tools-search-hint">Press Enter to focus the first match. Escape clears the search text.</span>
+          </div>
+          <select class="tools-topic-select" aria-label="Filter by topic" data-tools-topic aria-controls="tools-results">
+            <option value="all">All topics</option>
+            {groups.map(({ meta }) => <option value={meta.id}>{compactLabels[meta.id] ?? meta.label}</option>)}
+          </select>
+          <select aria-label="Filter by tool type" data-tools-type aria-controls="tools-results">
+            <option value="all">All types</option>
+            {Object.entries(TOOL_TYPES).map(([mode, label]) => <option value={mode}>{label}</option>)}
+          </select>
         </div>
-        <button type="button" class="btn tool-btn-sm" data-tools-reset hidden>Clear filter</button>
       </div>
+      <ToolsNetwork />
+    </header>
 
+    <section class="tools-controls js-only" aria-label="Filter networking tools" data-pagefind-ignore>
       <div class="tools-chips" role="group" aria-label="Filter by category">
         <button type="button" class="tools-chip" data-tools-chip="all" aria-pressed="true">
           <span>All</span>
@@ -69,45 +90,52 @@ const jsonLd = [
         </button>
         {groups.map(({ meta, tools }) => (
           <button type="button" class="tools-chip" data-tools-chip={meta.id} aria-pressed="false">
-            <span>{meta.label}</span>
+            <span class:list={{ 'tools-label-full': compactLabels[meta.id] }}>{meta.label}</span>
+            {compactLabels[meta.id] && <span class="tools-label-compact">{compactLabels[meta.id]}</span>}
             <span class="tools-chip-count">{tools.length}</span>
           </button>
         ))}
       </div>
+      <div class="tools-feedback">
+        <p class="tools-hub-status sr-only" role="status" data-tools-status></p>
+        <button type="button" class="tools-reset" data-tools-reset hidden>Clear filters</button>
+      </div>
     </section>
 
-    <p class="tools-hub-status" role="status" aria-live="polite" data-tools-status>
-      Showing all {total} networking {total === 1 ? 'tool' : 'tools'}
-    </p>
-
+    <noscript>
+      <nav class="tools-topics-static" aria-label="Browse by topic">
+        {groups.map(({ meta }) => <a href={`#cat-${meta.id}`}>{meta.label}</a>)}
+      </nav>
+    </noscript>
     {featured.length > 0 && (
-      <section class="tools-section" aria-labelledby="featured-tools-title" data-tools-featured>
-        <div class="tools-section-head">
-          <h2 id="featured-tools-title">Start here</h2>
-          <p>Core calculators and drills</p>
-        </div>
+      <section class="tools-section" aria-labelledby="featured-tools-title" data-tools-featured data-pagefind-ignore>
+        <h2 class="tools-section-head" id="featured-tools-title">Start here</h2>
         <div class="tools-grid">
-          {featured.map((tool) => <ToolCard tool={tool} headingLevel="h3" />)}
+          {featured.map((tool) => <ToolCard tool={tool} featured />)}
         </div>
       </section>
     )}
 
+    <div id="tools-results" data-tools-results>
     {groups.map(({ meta, tools }) => (
       <section class="tools-section" aria-labelledby={`cat-${meta.id}`} data-tools-group={meta.id}>
-        <div class="tools-section-head">
-          <h2 id={`cat-${meta.id}`}>{meta.label}</h2>
-          <p>{meta.description}</p>
+        <div class="tools-section-top">
+          <h2 class="tools-section-head" id={`cat-${meta.id}`} tabindex="-1">{meta.label}</h2>
+          <a class="tools-up" href="#tool-directory" data-pagefind-ignore>Back to top <span aria-hidden="true">↑</span></a>
         </div>
-        <div class="tools-grid">
-          {tools.map((tool) => <ToolCard tool={tool} headingLevel="h3" />)}
+        <div class="tools-grid" data-pagefind-ignore>
+          {tools.map((tool) => <ToolCard tool={tool} />)}
         </div>
       </section>
     ))}
+    </div>
 
-    <div class="tools-empty" data-tools-empty hidden>
-      <p><strong>No tools match that search or category.</strong> Clear the filters to browse every tool.</p>
+    <div class="tools-empty" data-tools-empty data-pagefind-ignore hidden>
+      <p><strong>No matching tools.</strong> Try another term or clear a filter.</p>
+      <button type="button" class="btn" data-tools-broaden hidden>Search all tools</button>
       <button type="button" class="btn" data-tools-empty-reset>Reset filters</button>
     </div>
+    <a class="tools-up tools-end" href="#tool-directory" data-tools-end data-pagefind-ignore>Back to top <span aria-hidden="true">↑</span></a>
 
     <AdSlot id="tools-hub-after-grid" size="leaderboard" routeKind="hub" pathname={Astro.url.pathname} />
   </div>

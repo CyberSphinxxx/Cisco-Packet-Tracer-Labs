@@ -15,10 +15,10 @@ describe('tools registry', () => {
   const repo = realRepo();
   const realLabIds = new Set(repo.labs.map((l) => l.id));
 
-  it('defines all 51 tools with unique IDs and slugs', () => {
-    expect(ALL_TOOLS).toHaveLength(51);
-    expect(new Set(ALL_TOOLS.map((t) => t.id)).size).toBe(51);
-    expect(new Set(ALL_TOOLS.map((t) => t.slug)).size).toBe(51);
+  it('defines all 75 tools with unique IDs and slugs', () => {
+    expect(ALL_TOOLS).toHaveLength(75);
+    expect(new Set(ALL_TOOLS.map((t) => t.id)).size).toBe(75);
+    expect(new Set(ALL_TOOLS.map((t) => t.slug)).size).toBe(75);
     for (const t of ALL_TOOLS) {
       expect(t.slug).toMatch(/^[a-z0-9-]+$/);
       expect(TOOL_CATEGORIES.some((c) => c.id === t.category)).toBe(true);
@@ -35,8 +35,8 @@ describe('tools registry', () => {
     }
   });
 
-  it('exposes all 51 implemented tools via toolBySlug and featuredTools', () => {
-    expect(IMPLEMENTED_TOOLS).toHaveLength(51);
+  it('exposes all 75 implemented tools via toolBySlug and featuredTools', () => {
+    expect(IMPLEMENTED_TOOLS).toHaveLength(75);
     for (const t of IMPLEMENTED_TOOLS) {
       expect(toolBySlug(t.slug)?.id).toBe(t.id);
     }

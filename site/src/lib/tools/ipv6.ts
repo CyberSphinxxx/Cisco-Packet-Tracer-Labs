@@ -524,7 +524,7 @@ export function generateEui64(macRaw: string, prefix64Raw?: string): ToolResult<
 
 // ---- T09 Dual-Stack Classifier + T10 Dual-Stack CIDR Parser ----------------
 
-const IANA_IPV6_SNAPSHOT_DATE = '2026-12-09 (IANA IPv6 Special-Purpose Address Registry snapshot)';
+const IANA_IPV6_SNAPSHOT_DATE = '2026-12-20 (IANA IPv6 Special-Purpose Address Registry snapshot)';
 
 interface IanaIpv6Entry {
   cidr: string;
@@ -542,6 +542,20 @@ const IANA_IPV6_RAW: Array<[string, string, string, IpClassification['globallyRe
   ['::ffff:0:0/96', 'IPv4-mapped IPv6 Address (RFC 4291)', 'IPv4-mapped', 'False', 'Represents an IPv4 address inside IPv6 dual-stack socket APIs; not sent on the wire.'],
   ['64:ff9b::/96', 'IPv4-IPv6 Translation / NAT64 (RFC 6052)', 'Translation', 'True', 'Well-known prefix for NAT64 algorithmic IPv4-embedded IPv6 translation.'],
   ['100::/64', 'Discard-Only Address Block (RFC 6666)', 'Discard', 'False', 'Reserved for blackhole/discard routing targets.'],
+  ['64:ff9b:1::/48', 'Local-use translation', 'Special purpose', 'False', 'A locally assigned IPv4 to IPv6 translation prefix.'],
+  ['100:0:0:1::/64', 'IPv6 dummy prefix', 'Special purpose', 'False', 'A special source prefix for messages without a usable address.'],
+  ['2001::/23', 'IETF protocol assignments', 'Special purpose', 'False', 'Individual protocols have more specific assignments within this reservation.'],
+  ['2001:1::1/128', 'Port Control Protocol anycast', 'Special purpose', 'True', 'Used for PCP server discovery.'],
+  ['2001:1::2/128', 'TURN anycast', 'Special purpose', 'True', 'A TURN server discovery address.'],
+  ['2001:1::3/128', 'DNS service registration anycast', 'Special purpose', 'True', 'Used to discover a service registration server.'],
+  ['2001:3::/32', 'Automatic Multicast Tunneling', 'Special purpose', 'True', 'Assigned to the AMT protocol.'],
+  ['2001:4:112::/48', 'AS112-v6', 'Special purpose', 'True', 'Anycast DNS service for selected reverse zones.'],
+  ['2001:10::/28', 'Deprecated ORCHID', 'Special purpose', 'N/A (depends on assignment)', 'The original ORCHID allocation expired.'],
+  ['2001:20::/28', 'ORCHIDv2', 'Special purpose', 'True', 'Overlay identifiers for hosts.'],
+  ['2001:30::/28', 'Drone remote ID entities', 'Special purpose', 'True', 'Identifiers used by the drone remote ID protocol.'],
+  ['2620:4f:8000::/48', 'AS112 direct delegation', 'Special purpose', 'True', 'Anycast DNS service for delegated reverse zones.'],
+  ['3fff::/20', 'Documentation (RFC 9637)', 'Documentation', 'False', 'Reserved for IPv6 examples and documentation.'],
+  ['5f00::/16', 'SRv6 segment identifiers', 'Special purpose', 'False', 'Segment routing identifiers within an SR domain.'],
   ['2001::/32', 'Teredo Tunneling (RFC 4380)', 'Transition / Tunnel', 'N/A (depends on assignment)', 'Legacy Teredo IPv6-over-UDP-IPv4 tunneling prefix.'],
   ['2001:2::/48', 'Benchmarking (RFC 5180)', 'Benchmarking', 'False', 'Reserved for laboratory device performance benchmarking.'],
   ['2001:db8::/32', 'Documentation (RFC 3849)', 'Documentation', 'False', 'Reserved exclusively for documentation, books, and lab examples.'],

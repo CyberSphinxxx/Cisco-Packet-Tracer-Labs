@@ -223,9 +223,10 @@ export interface VlanConfigInput {
   trunkPorts: TrunkPortInput[];
 }
 
-function parseVlanListString(raw: string): ToolResult<number[]> {
+export function parseVlanListString(raw: string): ToolResult<number[]> {
   const s = raw.trim();
   if (!s) return { ok: false, message: 'Specify allowed VLANs (e.g. 10,20,30 or 10-30).' };
+  if (/[\r\n]/.test(s) || s.length>2048) return {ok:false,message:'Use a single VLAN list up to 2048 characters.'};
   const ids = new Set<number>();
   for (const part of s.split(',')) {
     const p = part.trim();
@@ -272,7 +273,7 @@ export function generateVlanConfig(input: VlanConfigInput): ToolResult<CiscoConf
     if (v.vlanId === 1) {
       warnings.push('VLAN 1 is the default Cisco native/management VLAN; avoid carrying user data on VLAN 1.');
     } else if (v.vlanId >= 1002 && v.vlanId <= 1005) {
-      warnings.push(`VLAN ${v.vlanId} is historically reserved (FDDI/Token Ring) on Catalyst switches.`);
+      return {ok:false,field:v.id,message:'VLANs 1002–1005 are reserved on Catalyst switches.'};
     }
 
     const nameRes = validateCliToken(v.name, `VLAN ${v.vlanId} name`, 32);
@@ -327,7 +328,7 @@ export function generateVlanConfig(input: VlanConfigInput): ToolResult<CiscoConf
       if (nat === 1) warnings.push(`Trunk ${ifRes.data}: native VLAN 1 is the default; consider a dedicated unused native VLAN.`);
       commands.push(` switchport trunk native vlan ${nat}`);
     }
-    commands.push(` switchport trunk allowed vlan ${tp.allowedVlans.trim()}`, ' no shutdown', ' exit');
+    commands.push(` switchport trunk allowed vlan ${tp.allowedVlans.replace(/\s/g,'')}`, ' no shutdown', ' exit');
     commandNotes.push(`Configures ${ifRes.data} as an 802.1Q trunk. Note: "allowed vlan" replaces the existing allowed list unless "add" is used.`);
   }
 
@@ -413,6 +414,7 @@ export function generateDhcpConfig(input: DhcpGeneratorInput): ToolResult<CiscoC
 
   for (const ex of input.exclusions) {
     const sRaw = ex.startIp.trim();
+    if (!sRaw && ex.endIp?.trim()) return {ok:false,field:ex.id,message:'Provide an exclusion start address.'};
     if (!sRaw) continue;
     const sIp = parseIpv4(sRaw);
     if (!sIp.ok) return { ok: false, field: ex.id, message: `Exclusion start: ${sIp.message}` };
@@ -447,6 +449,7 @@ export function generateDhcpConfig(input: DhcpGeneratorInput): ToolResult<CiscoC
   let excludedUsableCount = 0n;
   for (const iv of mergedEx) excludedUsableCount += iv.end - iv.start + 1n;
   const remainingLeases = usableTotal - excludedUsableCount;
+  if (!mergedEx.some(r=>r.start<=gwRes.data && gwRes.data<=r.end)) warnings.push('The gateway is still in the lease pool. Exclude it to avoid assigning it to a client.');
   if (remainingLeases <= 0n) {
     return {
       ok: false,
@@ -561,6 +564,7 @@ export function generateStaticRoute(input: StaticRouteInput): ToolResult<CiscoCo
       return { ok: false, field: 'ad', message: 'Administrative distance must be an integer 1–255.' };
     }
     adSuffix = ` ${ad}`;
+    if (ad === '255') warnings.push('Administrative distance 255 prevents route installation.');
     commandNotes.push(`Sets Administrative Distance to ${ad} (floating static if > dynamic protocol AD).`);
   }
 
@@ -677,11 +681,7 @@ export interface OspfCostResult {
   warnings: string[];
 }
 
-export function calculateOspfCost(
-  refValue: number,
-  refUnit: BandwidthUnit,
-  hops: OspfHopInput[],
-): ToolResult<OspfCostResult> {
+export function calculateOspfCost(refValue: number, refUnit: BandwidthUnit, hops: OspfHopInput[]): ToolResult<OspfCostResult> {
   if (!Number.isFinite(refValue) || refValue <= 0) {
     return { ok: false, field: 'ref', message: 'Reference bandwidth must be a positive finite number.' };
   }
@@ -690,19 +690,24 @@ export function calculateOspfCost(
   }
 
   const refBps = refValue * UNIT_TO_BPS[refUnit];
+  if (!Number.isFinite(refBps)) return { ok: false, field: 'ref', message: 'Reference bandwidth is too large.' };
   const refMbps = refBps / 1_000_000;
   const warnings: string[] = [];
 
   if (refMbps === 100) {
     warnings.push('At the default 100 Mbps reference bandwidth, 100M, 1G, and 10G links all evaluate to cost 1.');
   }
-  warnings.push('Ensure "auto-cost reference-bandwidth" matches on every router in the OSPF domain to avoid asymmetric path costs.');
+  warnings.push(
+    'Ensure "auto-cost reference-bandwidth" matches on every router in the OSPF domain to avoid asymmetric path costs.',
+  );
 
   let autoCostCommand: string | null = null;
   if (Number.isInteger(refMbps) && refMbps >= 1 && refMbps <= 4_294_967) {
     autoCostCommand = `auto-cost reference-bandwidth ${refMbps}`;
   } else {
-    warnings.push(`Reference bandwidth (${refMbps} Mbps) cannot be expressed as a standard integer IOS "auto-cost reference-bandwidth" (1–4,294,967 Mbps).`);
+    warnings.push(
+      `Reference bandwidth (${refMbps} Mbps) cannot be expressed as a standard integer IOS "auto-cost reference-bandwidth" (1–4,294,967 Mbps).`,
+    );
   }
 
   const results: OspfHopResult[] = [];
@@ -715,10 +720,12 @@ export function calculateOspfCost(
     }
     const intBps = h.bandwidth * UNIT_TO_BPS[h.unit];
     const rawRatio = refBps / intBps;
+    if (!Number.isFinite(intBps) || !Number.isFinite(rawRatio))
+      return { ok: false, field: h.id, message: 'Bandwidth ratio is outside the supported range.' };
     const floored = Math.floor(rawRatio);
-    const cost = Math.max(1, floored);
-    if (cost > 65535) {
-      warnings.push(`Hop ${i + 1} cost (${cost}) exceeds 16-bit OSPFv2 link metric max (65535) on classic platforms.`);
+    const cost = Math.min(65535, Math.max(1, floored));
+    if (floored > 65535) {
+      warnings.push(`Hop ${i + 1} is capped at the 16-bit OSPFv2 metric limit of 65535. Check platform behavior.`);
     }
     results.push({
       label: h.label.trim() || `Interface ${i + 1}`,
@@ -794,6 +801,7 @@ export function calculateStpRoot(vlanId: number, switches: StpSwitchInput[]): To
     }
     const macRes = parseMacHex12(sw.mac);
     if (!macRes.ok) return { ok: false, field: sw.id, message: `${nameRes.data}: ${macRes.message}` };
+    if (macRes.data === '000000000000' || (parseInt(macRes.data.slice(0,2),16)&1)) return {ok:false,field:sw.id,message:'Use a nonzero unicast MAC for each bridge.'};
     const macVal = BigInt(`0x${macRes.data}`);
     const effPri = sw.basePriority + vlanId;
     const key = `${effPri}:${macRes.data}`;
@@ -882,6 +890,7 @@ export function generateRouterOnAStick(input: RoasGeneratorInput): ToolResult<Ci
     if (!Number.isInteger(s.vlanId) || s.vlanId < 1 || s.vlanId > 4094) {
       return { ok: false, field: s.id, message: `Row ${i + 1}: VLAN ID must be 1–4094.` };
     }
+    if (s.vlanId>=1002 && s.vlanId<=1005) return {ok:false,field:s.id,message:'VLANs 1002–1005 are reserved on Catalyst switches.'};
     if (seenVlans.has(s.vlanId)) {
       return { ok: false, field: s.id, message: `Duplicate VLAN ID ${s.vlanId}.` };
     }
@@ -940,7 +949,9 @@ export function generateRouterOnAStick(input: RoasGeneratorInput): ToolResult<Ci
     if (!swRes.ok) return { ...swRes, field: 'switchTrunk' };
     const vlanList = [...seenVlans].sort((a, b) => a - b).join(',');
     commands.push(
+      'end',
       '! --- Matching Switch Trunk Snippet ---',
+      'configure terminal',
       `interface ${swRes.data}`,
       ' switchport mode trunk',
       ...(nativeVlans.length === 1 ? [` switchport trunk native vlan ${nativeVlans[0].vlanId}`] : []),

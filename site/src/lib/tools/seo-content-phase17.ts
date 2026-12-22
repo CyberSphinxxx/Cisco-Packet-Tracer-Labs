@@ -56,7 +56,7 @@ export const PHASE17_TOOL_SEO: Record<string, ToolSeoContent> = {
       'Copy the generated fix CLI block, test it inside your lab topology, and verify with `show` commands.',
     ],
     workedExample: {
-      scenario: 'Load the faulty Edge-R1 sample. Identify the five errors before investigating the four warnings.',
+      scenario: 'Load the faulty Edge-R1 sample. Identify four errors and review the five warnings in context.',
       inputs: [
         { label: 'Gi0/0', value: 'IPv4 and IPv6 configured, interface shut down, missing NAT inside role' },
         { label: 'ACL 1', value: 'access-list 1 permit 192.168.10.0 255.255.255.0' },
@@ -68,12 +68,12 @@ export const PHASE17_TOOL_SEO: Record<string, ToolSeoContent> = {
         'Review the warnings separately. With `passive-interface default`, enable Hellos only on an interface where a neighbor is intended. Check `show ip ospf neighbor` in the lab.',
       ],
       expectedOutputs: [
-        { label: 'Faulty sample', value: '5 errors, 4 warnings, 0 notices' },
-        { label: 'Five errors', value: 'Two incorrect wildcards, one disabled interface, missing IPv6 routing and a missing NAT inside role' },
+        { label: 'Faulty sample', value: '4 errors, 5 warnings, 0 notices' },
+        { label: 'Four errors', value: 'An OSPF wildcard, a disabled interface, missing IPv6 routing and a missing NAT inside role' },
       ],
     },
     assumptionsAndEdgeCases: [
-      'Static rule inspection complements—not replaces—live forwarding checks such as `show ip route` and `show access-lists`.',
+      'Verify static findings with `show ip route` and `show access-lists`. A mask-shaped ACL wildcard can be intentional.',
       'Analysis executes 100% in your browser memory with zero backend upload.',
     ],
     faqs: [

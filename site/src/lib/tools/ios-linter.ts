@@ -19,7 +19,7 @@ export interface IosLintResult {
 
 function isValidWildcardOctets(octs: number[]): boolean {
   if (octs.length !== 4 || octs.some((o) => o < 0 || o > 255)) return false;
-  const val = (((octs[0] << 24) | (octs[1] << 16) | (octs[2] << 8) | octs[3]) >>> 0);
+  const val = ((octs[0] << 24) | (octs[1] << 16) | (octs[2] << 8) | octs[3]) >>> 0;
   // Contiguous prefix wildcard must look like 0*1* (inverse of 1*0* subnet mask), so (val + 1) & val === 0 unless val === 0
   return ((val + 1) & val) === 0;
 }
@@ -54,8 +54,7 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
   let hasPlainPassword = false;
   let hasDomainName = false;
   let inVty = false;
-  let vtyTelnetOnly = false;
-  let vtyHasTransportInput = false;
+  const vtyBlocks: { line: number; range: string; transport: string }[] = [];
   let inOspf = false;
   let ospfPassiveDefault = false;
   let ospfHasNoPassive = false;
@@ -85,6 +84,12 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
       continue;
     }
 
+    if (!/^\s/.test(rawLine)) {
+      flushIntf();
+      inVty = false;
+      inOspf = false;
+      inDhcpPool = false;
+    }
     const hostM = /^hostname\s+(\S+)/i.exec(line);
     if (hostM) hostname = hostM[1];
 
@@ -94,7 +99,7 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
     if (/^ip\s+dhcp\s+excluded-address\s+/i.test(line)) hasDhcpExcluded = true;
     if (/^ip\s+nat\s+inside\s+source\b/i.test(line)) hasNatRule = true;
 
-    if (/^(enable\s+password|username\s+\S+\s+password)\s+/i.test(line) && !/\b5\b|\b8\b|\b9\b/.test(line)) {
+    if (/^(?:enable\s+password|username\s+\S+(?:\s+privilege\s+\d+)?\s+password|password)\s+(?![5789]\s)/i.test(line)) {
       hasPlainPassword = true;
     }
 
@@ -119,12 +124,16 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
       if (/^ip\s+address\s+\d+/i.test(line)) currentIntf.hasIp = true;
       if (/^ipv6\s+address\s+/i.test(line)) hasIpv6Addr = true;
       if (/^shutdown\b/i.test(line)) currentIntf.hasShutdown = true;
+      if (/^no\s+shutdown\b/i.test(line)) currentIntf.hasShutdown = false;
+      if (/^no\s+ip\s+address$/i.test(line)) currentIntf.hasIp = false;
       if (/^ip\s+nat\s+inside\b/i.test(line)) hasNatInside = true;
       if (/^ip\s+nat\s+outside\b/i.test(line)) hasNatOutside = true;
       if (/^switchport\s+mode\s+trunk\b/i.test(line)) currentIntf.isTrunk = true;
       if (/^switchport\s+trunk\s+encapsulation\s+dot1q\b/i.test(line)) currentIntf.hasDot1qEncap = true;
       if (/^switchport\s+trunk\s+native\s+vlan\b/i.test(line)) currentIntf.hasNativeVlan = true;
-      const allowedNoAdd = /^switchport\s+trunk\s+allowed\s+vlan\s+(?!add\b|remove\b|except\b|none\b|all\b)(\d[\d,-]*)/i.exec(line);
+      const allowedNoAdd = /^switchport\s+trunk\s+allowed\s+vlan\s+(?!add\b|remove\b|except\b|none\b|all\b)(\d[\d,-]*)/i.exec(
+        line,
+      );
       if (allowedNoAdd) {
         findings.push({
           id: `trunk-allowed-${lineNum}`,
@@ -141,14 +150,14 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
     if (/^line\s+vty\b/i.test(line)) {
       flushIntf();
       inVty = true;
+      vtyBlocks.push({ line: lineNum, range: line, transport: '' });
       inOspf = false;
       inDhcpPool = false;
       continue;
     }
     if (inVty && /^\s+/.test(rawLine)) {
-      if (/^transport\s+input\b/i.test(line)) {
-        vtyHasTransportInput = true;
-        if (/\btelnet\b/i.test(line) && !/\bssh\b/i.test(line)) vtyTelnetOnly = true;
+      if (/^(?:(?:no|default)\s+)?transport\s+input\b/i.test(line)) {
+        vtyBlocks[vtyBlocks.length - 1].transport = line.toLowerCase().replace(/\s+/g, ' ');
       }
       continue;
     }
@@ -172,7 +181,8 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
             severity: 'error',
             line: lineNum,
             title: `Non-contiguous / invalid OSPF wildcard mask "${netM[1]}"`,
-            explanation: 'OSPF network statements require inverse wildcard bits (such as 0.0.0.255 for /24), NOT a subnet mask like 255.255.255.0.',
+            explanation:
+              'OSPF network statements require inverse wildcard bits (such as 0.0.0.255 for /24), NOT a subnet mask like 255.255.255.0.',
             fixCli: 'network <network-ip> <inverse-wildcard> area <area-id>',
           });
         }
@@ -200,11 +210,12 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
         if (octs[0] === 255 && octs[1] === 255 && octs[3] === 0) {
           findings.push({
             id: `acl-mask-${lineNum}`,
-            severity: 'error',
+            severity: 'warning',
             line: lineNum,
-            title: `Subnet mask "${wc}" used instead of wildcard mask in ACL`,
-            explanation: 'An ACL wildcard bit of 1 ignores that address bit. To match a /24 subnet, subtract 255.255.255.0 from 255.255.255.255 to get 0.0.0.255.',
-            fixCli: `Replace ${wc} with ${octs.map((o) => 255 - o).join('.')}`,
+            title: `ACL wildcard "${wc}" resembles a subnet mask`,
+            explanation:
+              'A wildcard can intentionally select scattered addresses. Check whether this rule should match a contiguous subnet before changing it.',
+            fixCli: `! If matching a subnet was intended, review ${octs.map((o) => 255 - o).join('.')} in place of ${wc}`,
           });
         }
       }
@@ -229,7 +240,8 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
         severity: 'info',
         line: intf.startLine,
         title: `Trunk ${intf.name} uses default Native VLAN 1`,
-        explanation: 'Use the same dedicated native VLAN on both trunk endpoints. Keep user access ports out of it and verify which VLANs the trunk allows.',
+        explanation:
+          'Use the same dedicated native VLAN on both trunk endpoints. Keep user access ports out of it and verify which VLANs the trunk allows.',
         fixCli: `interface ${intf.name}\n switchport trunk native vlan 99`,
       });
     }
@@ -241,7 +253,8 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
       severity: 'error',
       line: null,
       title: 'Missing global "ipv6 unicast-routing"',
-      explanation: 'Interfaces have IPv6 addresses assigned, but the router will neither forward IPv6 packets nor send SLAAC Router Advertisements until ipv6 unicast-routing is enabled.',
+      explanation:
+        'Interfaces have IPv6 addresses assigned, but the router will neither forward IPv6 packets nor send SLAAC Router Advertisements until ipv6 unicast-routing is enabled.',
       fixCli: 'configure terminal\n ipv6 unicast-routing',
     });
   }
@@ -263,7 +276,8 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
       severity: 'warning',
       line: null,
       title: `DHCP pool "${dhcpPoolName}" configured without "ip dhcp excluded-address"`,
-      explanation: 'Without excluded addresses, IOS may lease the router default-gateway IP to a host and trigger duplicate IP conflicts.',
+      explanation:
+        'Without excluded addresses, IOS may lease the router default-gateway IP to a host and trigger duplicate IP conflicts.',
       fixCli: 'ip dhcp excluded-address <first-static-ip> <last-static-ip>',
     });
   }
@@ -279,17 +293,16 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
     });
   }
 
-  if (vtyTelnetOnly || !vtyHasTransportInput) {
-    if (lines.some((l) => /^line\s+vty\b/i.test(l.trim()))) {
-      findings.push({
-        id: 'vty-ssh',
-        severity: 'warning',
-        line: null,
-        title: vtyTelnetOnly ? 'VTY allows unencrypted Telnet without SSH' : 'VTY missing explicit "transport input ssh"',
-        explanation: 'Unencrypted Telnet exposes administrative credentials in plaintext. Enforce SSHv2 on VTY lines.',
-        fixCli: `${hasDomainName ? '' : 'ip domain-name lab.local\n'}crypto key generate rsa modulus 2048\nline vty 0 15\n transport input ssh`,
-      });
-    }
+  for (const block of vtyBlocks) {
+    if (block.transport === 'transport input ssh' || block.transport === 'transport input none') continue;
+    findings.push({
+      id: `vty-ssh-${block.line}`,
+      severity: 'warning',
+      line: block.line,
+      title: block.range + (/\b(telnet|all)\b/.test(block.transport) ? ' allows Telnet' : ' needs a transport review'),
+      explanation: 'Check SSH reachability and local authentication before restricting remote access.',
+      fixCli: `${hasDomainName ? '' : '! Configure the lab domain and SSH keys first\n'}${block.range}\n transport input ssh`,
+    });
   }
 
   if (hasPlainPassword && !hasPasswordEnc) {
@@ -298,8 +311,9 @@ export function lintIosConfig(raw: string): { ok: true; data: IosLintResult } | 
       severity: 'warning',
       line: null,
       title: 'Cleartext passwords detected without "service password-encryption"',
-      explanation: 'Plaintext passwords can appear in configuration exports, screenshots and backups. Remove sensitive values before sharing a configuration.',
-      fixCli: 'service password-encryption',
+      explanation:
+        'Remove plaintext credentials from shared configurations. IOS service password-encryption only obscures supported values and does not secure an exported configuration.',
+      fixCli: '! Review credential storage locally. Replace exposed passwords before sharing any configuration.',
     });
   }
 

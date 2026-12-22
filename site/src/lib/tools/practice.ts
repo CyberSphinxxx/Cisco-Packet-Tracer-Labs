@@ -144,7 +144,8 @@ export function checkSubnetAnswer(q: SubnetQuestion, input: SubnetCheckInput): S
   const maskParsed = parsePrefixOrMask(input.mask);
   const maskNorm = maskParsed.ok ? formatIpv4(prefixToMask(maskParsed.data)) : null;
 
-  const hostsClean = input.usableHosts.trim().replace(/,/g, '');
+  const rawHosts = input.usableHosts.trim();
+  const hostsClean = /^\d{1,3}(?:,\d{3})+$/.test(rawHosts) ? rawHosts.replace(/,/g, '') : rawHosts;
   const fields: SubnetCheckResult['fields'] = {
     network: { correct: normIp(input.network) === e.network, expected: e.network },
     mask: { correct: maskNorm === e.mask, expected: e.mask },

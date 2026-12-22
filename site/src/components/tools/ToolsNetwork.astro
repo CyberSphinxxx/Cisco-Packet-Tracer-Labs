@@ -1,0 +1,49 @@
+---
+import NetworkDeviceIcon from '../NetworkDeviceIcon.astro';
+---
+<svg class="tools-network" viewBox="0 0 480 210" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="tools-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="var(--muted)" />
+    </pattern>
+    <radialGradient id="tools-fade">
+      <stop offset="40%" stop-color="white" />
+      <stop offset="100%" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="tools-grid-mask">
+      <rect width="480" height="210" fill="url(#tools-fade)" />
+    </mask>
+  </defs>
+  <rect width="480" height="210" fill="url(#tools-dots)" mask="url(#tools-grid-mask)" opacity=".35" />
+  <path d="M78 171 244 113 410 55M137 51 244 113 351 175" stroke="var(--muted)" stroke-width="2" opacity=".65" />
+  <g stroke="var(--bg)" stroke-width="2">
+    <rect x="148" y="139" width="10" height="10" rx="3" fill="var(--accent)" />
+    <rect x="329" y="77" width="10" height="10" rx="3" fill="var(--accent)" />
+    <rect x="173" y="70" width="10" height="10" rx="3" fill="var(--tag-blue)" />
+    <rect x="285" y="135" width="10" height="10" rx="3" fill="var(--tag-blue)" />
+  </g>
+  <g transform="translate(95 8) scale(.7)"><NetworkDeviceIcon kind="cloud" /></g>
+  <g transform="translate(356 2) scale(.9)"><NetworkDeviceIcon kind="server" /></g>
+  <g transform="translate(22 94)"><NetworkDeviceIcon kind="laptop" /></g>
+  <g transform="translate(178 38) scale(1.1)"><NetworkDeviceIcon kind="router" /></g>
+  <g transform="translate(297 108) scale(.9)"><NetworkDeviceIcon kind="switch" /></g>
+</svg>
+
+<style>
+  .tools-network {
+    display: none;
+  }
+
+  @media (min-width: 54rem) and (forced-colors: none) {
+    .tools-network {
+      display: block;
+      width: 100%;
+      max-height: 13rem;
+      pointer-events: none;
+    }
+  }
+
+  .tools-network :global(ellipse) {
+    opacity: .12;
+  }
+</style>

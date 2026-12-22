@@ -1,31 +1,38 @@
 ---
 import { categoryMeta } from '../../lib/tools/registry';
+import { TOOL_TYPES } from '../../lib/tools/catalog';
 import type { ToolDefinition } from '../../lib/tools/types';
 import { url } from '../../lib/site';
 import ToolIcon from './ToolIcon.astro';
 
 interface Props {
   tool: ToolDefinition;
-  headingLevel?: 'h2' | 'h3';
+  featured?: boolean;
 }
-const { tool, headingLevel = 'h3' } = Astro.props;
-const H = headingLevel;
+const { tool, featured = false } = Astro.props;
 const cat = categoryMeta(tool.category);
 const href = url(`/tools/${tool.slug}/`);
-const terms = [tool.name, tool.shortDescription, cat.label, ...tool.keywords].join(' ').toLowerCase();
+const terms = [tool.mode, tool.slug, tool.shortDescription, cat.label, tool.difficulty, ...tool.keywords].join(' ');
 ---
 <a
-  class="tool-card"
+  class:list={['tool-card', { 'tool-shortcut': featured }]}
   href={href}
   data-tool-card
+  data-tool-id={tool.id}
+  data-tool-mode={tool.mode}
   data-tool-category={tool.category}
-  data-tool-terms={terms}
+  data-tool-terms={featured ? undefined : terms}
 >
-  <div class="tool-card-top">
+  <span class="tool-card-meta">
     <span class="tool-card-icon"><ToolIcon icon={tool.icon} /></span>
-    <span class={`tag ${cat.tagClass}`}>{cat.label}</span>
-  </div>
-  <H class="tool-card-title">{tool.name}</H>
-  <p class="tool-card-desc">{tool.shortDescription}</p>
-  <span class="tool-card-go" aria-hidden="true">Open tool →</span>
+    {!featured && <span>{tool.id} · {TOOL_TYPES[tool.mode]}</span>}
+  </span>
+  <h3 class="tool-card-title">{tool.name}</h3>
+  {!featured && <p class="tool-card-desc">{tool.shortDescription}</p>}
+  <span class="tool-card-go" aria-hidden="true">
+    <span>Open tool</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </svg>
+  </span>
 </a>

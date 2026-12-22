@@ -193,7 +193,7 @@ function mountT49StpSimulator(root: HTMLElement): void {
   inPanel.append(topControls, nodesWrap, linksWrap, presetRow);
 
   const renderResult = () => {
-    vlanId = Math.max(1, Math.min(4094, Number(vlanInp.value) || 1));
+    vlanId = Number(vlanInp.value);
     standard = stdSel.value === 'long' ? 'long' : 'short';
     const res = simulateStpTopology(nodes, links, vlanId, standard);
     clearEl(outBody);
@@ -325,7 +325,7 @@ function mountT50IosLinter(root: HTMLElement): void {
     void copyTextWithFeedback(fixSummaryText, copyFixesBtn, statusLine);
   });
   outActions.appendChild(copyFixesBtn);
-  attachShareButton(outActions, () => ({ cfg: ta.value.slice(0, 180) }), statusLine);
+  inPanel.append(el('p', 'tool-help', 'Keep configurations local. Remove secrets before pasting. This tool never places your configuration in a share link.'));
 
   const runLint = () => {
     clearEl(outBody);

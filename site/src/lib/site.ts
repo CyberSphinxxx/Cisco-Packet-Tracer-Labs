@@ -11,6 +11,7 @@ import { TROUBLESHOOT_PLAYBOOKS } from './seo/troubleshoot-data';
 import { CERTIFICATION_TRACKS } from './seo/certifications-data';
 import { GLOSSARY_TERMS } from './seo/glossary-data';
 import { IMPLEMENTED_TOOLS, categoryMeta } from './tools/registry';
+import { TOOL_TYPES } from './tools/catalog';
 
 export const SITE_NAME = 'NetWaypoint';
 export const SITE_MAINTAINER = 'John Lemar Gonzales';
@@ -268,8 +269,8 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
     url: url('/tools/'),
     title: 'Networking tools',
     meta: `Tools hub · ${IMPLEMENTED_TOOLS.length} interactive tools`,
-    summary: 'Browser-based IPv4, IPv6, Cisco IOS configuration, utility, practice, and addressing planner tools.',
-    covers: ['Subnet calculators', 'Cisco IOS templates', 'Practice drills'],
+    summary: 'Browser tools for subnetting, Cisco IOS, routing simulations, packet analysis and network design.',
+    covers: ['Subnet calculators', 'Cisco IOS templates', 'Protocol simulators', 'Practice drills'],
     terms: 'networking tools subnet calculator vlsm flsm ipv4 ipv6 wildcard cidr cisco acl vlan dhcp practice planner',
   };
   const toolEntries: SearchEntry[] = IMPLEMENTED_TOOLS.map((t) => {
@@ -278,10 +279,10 @@ export function searchIndex(repo: Repository = getRepository()): SearchIndex {
       kind: 'tool',
       url: url(`/tools/${t.slug}/`),
       title: t.name,
-      meta: `${catLabel} · Tool`,
+      meta: `${catLabel} · ${TOOL_TYPES[t.mode]} · ${t.id}`,
       summary: t.shortDescription,
       covers: t.keywords.slice(0, 3),
-      terms: join(t.id, t.slug.replace(/-/g, ' '), t.name, t.shortDescription, catLabel, ...t.keywords),
+      terms: join(t.id, t.mode, t.slug.replace(/-/g, ' '), t.name, t.shortDescription, catLabel, ...t.keywords),
     };
   });
   const practiceRepo = getPracticeRepository();

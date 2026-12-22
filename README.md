@@ -13,7 +13,7 @@
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC_BY--SA_4.0-lightgrey.svg)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
-An open, free platform for learning computer networking through simulator-verified Cisco Packet Tracer labs, 51 interactive browser tools, a 1,480-item Practice Center, animated packet visualizations, structured learning paths, and technical reference guides — built for Bachelor of Science in Information Technology (BSIT) students, CCNA candidates, and independent networking learners.
+An open, free platform for learning computer networking through simulator-verified Cisco Packet Tracer labs, 75 interactive browser tools, a 1,480-item Practice Center, animated packet visualizations, structured learning paths, and technical reference guides — built for Bachelor of Science in Information Technology (BSIT) students, CCNA candidates, and independent networking learners.
 
 [Platform Overview](#platform-at-a-glance) · [Learning Paths](#curated-learning-paths) · [Lab Library](#packet-tracer-lab-library-ptl-0001ptl-0101) · [Browser Tools](#interactive-networking-tools-t01t51) · [Practice Center](#networking-practice-center) · [Network Explorer](#network-explorer) · [Docs & References](#reference-library-topic-hubs--cheat-sheets) · [Architecture & Dev](#architecture--local-development) · [Contributing](#contributing--validation)
 
@@ -26,7 +26,7 @@ An open, free platform for learning computer networking through simulator-verifi
 | **Packet Tracer Labs** | **101 labs** (`PTL-0001`–`PTL-0101`), starter/completed `.pkt` files, topology PNGs, device configs, and simulator logs | [netwaypoint.com/labs/](https://netwaypoint.com/labs/) | [`labs/`](labs/) & [`verification/simulator/`](verification/simulator/) |
 | **Capstone Projects** | **10 integrated capstone projects** spanning SOHO, USTP IT222, school/hotel LACP, clinic ACL/NAT, branch GRE/EIGRP, dual-stack OSPFv2/v3, and campus HSRPv2 | [netwaypoint.com/projects/](https://netwaypoint.com/projects/) | [`projects/`](projects/) |
 | **Learning Paths** | **15 curated sequences** for zero-experience beginners, BSIT degree tracks, and CCNA study | [netwaypoint.com/learning-paths/](https://netwaypoint.com/learning-paths/) | [`learning-paths/`](learning-paths/) |
-| **Browser Tools** | **51 client-side tools** (`T01`–`T51`) for IPv4/IPv6 subnetting, Cisco IOS generation, drills, and IP planning | [netwaypoint.com/tools/](https://netwaypoint.com/tools/) | [`site/src/lib/tools/`](site/src/lib/tools/) |
+| **Browser Tools** | **75 client-side tools** (`T01`–`T75`) for subnetting, Cisco IOS, routing simulations, network design, and traffic analysis | [netwaypoint.com/tools/](https://netwaypoint.com/tools/) | [`site/src/lib/tools/`](site/src/lib/tools/) |
 | **Practice Center** | **67 assessment sets / 1,480 items** across CCNA mocks, course exams, topic drills, skills, and troubleshooting | [netwaypoint.com/practice/](https://netwaypoint.com/practice/) | [`site/src/content/practice/sets/`](site/src/content/practice/sets/) |
 | **Network Explorer** | **30 guided packet conversations**, 13 component roles, and 8 logical network scenes | [netwaypoint.com/network-explorer/](https://netwaypoint.com/network-explorer/) | [`site/src/lib/network-explorer.ts`](site/src/lib/network-explorer.ts) |
 | **Reference Library** | **46 reference guides**, **24 topic hubs**, and **24 printable cheat sheets** | [netwaypoint.com/docs/](https://netwaypoint.com/docs/) | [`docs/`](docs/) & [`site/src/lib/seo/`](site/src/lib/seo/) |
@@ -112,9 +112,9 @@ For the full 101-lab table and CCNA/BSIT curriculum mapping, see **[docs/lab-ind
 
 ---
 
-## Interactive Networking Tools (`T01`–`T51`)
+## Interactive Networking Tools (`T01`–`T75`)
 
-The [51 browser tools](https://netwaypoint.com/tools/) run locally. Use a calculator to plan a configuration, then test it in a lab.
+The [75 browser tools](https://netwaypoint.com/tools/) run locally. Use a calculator to plan a configuration, then test it in a lab.
 
 | Category | Count | Examples |
 |---|---:|---|
@@ -123,7 +123,10 @@ The [51 browser tools](https://netwaypoint.com/tools/) run locally. Use a calcul
 | Cisco | 17 | ACL, VLAN, DHCP and static route configuration |
 | Utilities | 10 | Transfer time, MAC address and number base conversion |
 | Practice | 7 | Binary conversion, VLSM and wildcard ACL drills |
-| **Addressing Planner** | 1 | Multi-subnet IP Addressing Planner with VLAN/gateway conflict detection and OWASP CSV-safe / versioned JSON export |
+| Planning | 10 | IP addressing, VLANs, fiber link budget, racks, Wi-Fi, availability, VPCs, IPv6 migration, redundancy and capacity |
+| Routing | 7 | BGP paths and communities, OSPF SPF and LSDB, EIGRP DUAL, redistribution and HSRP/VRRP |
+| Traffic | 4 | QoS queues, TCP windows, Reno congestion control and VXLAN |
+| Operations | 4 | Classic Ethernet PCAP, syslog, IOS baseline checks and IOS/Junos command translation |
 
 ---
 
@@ -206,7 +209,7 @@ flowchart LR
 ├── learning-paths/           # 15 curated multi-lab learning sequences
 ├── docs/                     # Public networking guides & catalog indexes
 ├── verification/simulator/   # 110 Packet Tracer verification logs (101 labs + 9 capstones, excluded from dist/)
-├── site/                     # Astro + TypeScript website, 51 browser tools, Practice Center, Network Explorer
+├── site/                     # Astro + TypeScript website, 75 browser tools, Practice Center, Network Explorer
 ├── tools/                    # Python static schema/link validator, repo auditor, and hygiene scanner
 ├── tests/                    # Python unittest suite for validators and release hygiene
 ├── templates/                # Authoring templates (lab-README.md, simulator-evidence.md)

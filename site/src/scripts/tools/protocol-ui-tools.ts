@@ -2,7 +2,6 @@ import {
   PACKET_HEADERS,
   SYSLOG_LEVELS,
   calculateMtuMss,
-  convertJsonOrYaml,
   evaluateWifiChannelPlan,
   generateIpv6AclConfig,
   generateMonitoringConfig,
@@ -29,9 +28,6 @@ export function mountProtocolTool(root: HTMLElement, slug: string): void {
       return;
     case 'wifi-channel-planner':
       mountT39WifiPlanner(root);
-      return;
-    case 'json-yaml-rest-inspector':
-      mountT40JsonYaml(root);
       return;
     case 'syslog-ntp-snmp-generator':
       mountT41Monitoring(root);
@@ -120,8 +116,8 @@ function mountT37MtuMss(root: HTMLElement): void {
   ], '0');
   const ipsecSel = mkSelect('t37-sec', 'IPsec mode', [
     { value: 'none', label: 'None' },
-    { value: 'esp-tunnel', label: 'IPsec ESP Tunnel (+56B est.)' },
-    { value: 'esp-natt', label: 'IPsec ESP + NAT-T UDP 4500 (+64B est.)' },
+    { value: 'esp-tunnel', label: 'IPsec ESP Tunnel (AES-CBC, SHA-256-128)' },
+    { value: 'esp-natt', label: 'IPsec ESP + NAT-T UDP 4500 (AES-CBC, SHA-256-128)' },
   ], 'none');
   const pppoeCb = mkCheckbox('t37-ppp', 'PPPoE (+8B)', false);
   const greCb = mkCheckbox('t37-gre', 'GRE IPv4 (+24B)', true);
@@ -155,7 +151,8 @@ function mountT37MtuMss(root: HTMLElement): void {
     const wrap = el('div', 'tool-reveal');
     wrap.appendChild(renderKvGrid([
       { label: 'Effective IP MTU', value: `${res.data.effectiveIpMtu} bytes` },
-      { label: 'Max TCP MSS', value: `${res.data.effectiveTcpMss} bytes` },
+      { label: 'Advertised MSS', value: `${res.data.effectiveTcpMss} bytes` },
+      {label:'TCP data with selected options',value:`${res.data.tcpPayloadBytes} bytes`},
       { label: 'Tunnel Overhead', value: `${res.data.tunnelOverheadBytes} bytes` },
       { label: 'Fragmentation Risk', value: res.data.fragmentationRisk ? 'Adjust Tunnel MTU / MSS' : 'Standard' },
     ]));
@@ -183,7 +180,7 @@ function mountT37MtuMss(root: HTMLElement): void {
     wrap.append(el('h3', undefined, 'Recommended Cisco IOS tunnel values'), cli);
 
     outBody.appendChild(wrap);
-    statusLine.textContent = `Effective IP MTU: ${res.data.effectiveIpMtu} B · Recommended TCP MSS: ${res.data.effectiveTcpMss} B.`;
+    statusLine.textContent = `Effective IP MTU: ${res.data.effectiveIpMtu} B · Advertised TCP MSS: ${res.data.effectiveTcpMss} B.`;
   };
 
   for (const w of [mtuF.inp, ipSel.sel, dot1qSel.sel, ipsecSel.sel, pppoeCb.cb, greCb.cb, vxlanCb.cb, tsCb.cb]) {
@@ -275,7 +272,7 @@ function mountT39WifiPlanner(root: HTMLElement): void {
         { value: '5GHz', label: '5 GHz' },
         { value: '6GHz', label: '6 GHz' },
       ], ap.band);
-      const chF = mkField(`t39-ch-${ap.id}`, 'Channel #', String(ap.channel));
+      const chF = mkField(`t39-ch-${ap.id}`, 'Channel (center for 2.4 GHz / 40 MHz, primary otherwise)', String(ap.channel));
       const wSel = mkSelect(`t39-w-${ap.id}`, 'Width', [
         { value: '20', label: '20 MHz' },
         { value: '40', label: '40 MHz' },
@@ -338,6 +335,7 @@ function mountT39WifiPlanner(root: HTMLElement): void {
     syncMark();
   });
   const btn = el('button', 'btn btn-primary', 'Analyze channel plan');
+  inPanel.appendChild(el('p','tool-help','Enter the 20 MHz primary channel for 5 or 6 GHz. For 2.4 GHz at 40 MHz, enter the bonded center channel (3–11). This model compares nominal widths and flags DFS across the full bonded block. Verify local channel availability.'));
   btn.type = 'button';
   btn.addEventListener('click', compute);
   const actions = el('div', 'tool-actions');
@@ -349,8 +347,8 @@ function mountT39WifiPlanner(root: HTMLElement): void {
 
 // ---- T40: JSON / YAML / REST API Inspector & Converter ---------------------
 
-function mountT40JsonYaml(root: HTMLElement): void {
-  const { grid, inPanel, outPanel, statusLine, outBody } = makePanels('JSON or YAML input', 'Validated output & REST CRUD');
+export function mountT40JsonYaml(root: HTMLElement, convertJsonOrYaml: typeof import('../../lib/tools/structured-payload').convertJsonOrYaml): void {
+  const { grid, inPanel, outPanel, statusLine, outBody } = makePanels('JSON or YAML input', 'Validated output');
 
   const modeSel = mkSelect('t40-mode', 'Conversion direction', [
     { value: 'json-to-yaml', label: 'Validate JSON -> Convert to YAML' },
@@ -539,7 +537,12 @@ function mountT42Ipv6Acl(root: HTMLElement): void {
       const portF = mkField(`t42-pt-${idx}`, 'Dst Port (TCP/UDP)', r.dstPort ?? '');
 
       actSel.sel.addEventListener('change', () => { r.action = actSel.sel.value as 'permit' | 'deny'; syncMark(); });
-      protoSel.sel.addEventListener('change', () => { r.protocol = protoSel.sel.value as Ipv6AclRuleInput['protocol']; syncMark(); });
+      const updatePort = () => {
+        portF.inp.disabled = r.protocol !== 'tcp' && r.protocol !== 'udp';
+        if (portF.inp.disabled) r.dstPort = portF.inp.value = '';
+      };
+      updatePort();
+      protoSel.sel.addEventListener('change', () => { r.protocol = protoSel.sel.value as Ipv6AclRuleInput['protocol']; updatePort(); syncMark(); });
       srcF.inp.addEventListener('input', () => { r.sourceCidrOrAny = srcF.inp.value; syncMark(); });
       dstF.inp.addEventListener('input', () => { r.destCidrOrAny = dstF.inp.value; syncMark(); });
       portF.inp.addEventListener('input', () => { r.dstPort = portF.inp.value; syncMark(); });

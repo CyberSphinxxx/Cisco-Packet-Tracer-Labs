@@ -5,11 +5,12 @@ import AdSlot from '../AdSlot.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import RelatedLabs from './RelatedLabs.astro';
 import { categoryMeta } from '../../lib/tools/registry';
+import { TOOL_TYPES } from '../../lib/tools/catalog';
 import { toolSeoBySlug } from '../../lib/tools/seo-content';
 import type { ToolDefinition } from '../../lib/tools/types';
 import { getPracticeRepository } from '../../lib/practice/loader';
 import { seoPolicy } from '../../lib/seo';
-import { relatedForTool } from '../../lib/seo/graph';
+import { companionTools, relatedForTool } from '../../lib/seo/graph';
 import { webApplicationSchema } from '../../lib/seo/schema';
 import { url } from '../../lib/site';
 
@@ -24,15 +25,28 @@ const relatedSets = (seo?.relatedPracticeSlugs ?? [])
   .map((slug) => practiceRepo.catalog.sets.find((s) => s.slug === slug))
   .filter((s): s is NonNullable<typeof s> => Boolean(s));
 const relatedResources = relatedForTool(tool.slug, 4);
+const companions = companionTools(tool.id);
+const indexLesson = seo?.indexLesson === true;
 const policy = seoPolicy(process.env, Astro.site);
 const toolDescription = seo?.metaDescription ?? tool.shortDescription;
 const toolJsonLd = [
-  webApplicationSchema({
-    name: tool.name,
-    description: toolDescription,
-    pathname: url(`/tools/${tool.slug}/`),
-    site: policy.site,
-  }),
+  {
+    ...webApplicationSchema({
+      name: tool.name,
+      description: toolDescription,
+      pathname: url(`/tools/${tool.slug}/`),
+      site: policy.site,
+      ...(indexLesson ? { category: 'EducationalApplication' } : {}),
+    }),
+    ...(indexLesson && policy.site ? {
+      image: new URL(url(`/og/tool-${tool.slug}.png`), policy.site).href,
+      applicationSubCategory: cat.label,
+      isAccessibleForFree: true,
+      isPartOf: { '@id': new URL(url('/tools/'), policy.site).href + '#collection' },
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      featureList: tool.shortDescription,
+    } : {}),
+  },
 ];
 ---
 <BaseLayout
@@ -52,7 +66,7 @@ const toolJsonLd = [
         items={[
           { label: 'Home', href: url('/') },
           { label: 'Tools', href: url('/tools/') },
-          { label: cat.label, href: url(`/tools/?category=${tool.category}`) },
+          { label: cat.label, href: url('/tools/') + '#cat-' + tool.category },
           { label: tool.name },
         ]}
       />
@@ -62,15 +76,18 @@ const toolJsonLd = [
       <div class="tool-head-main">
         <p class="tool-head-tags" data-pagefind-ignore>
           <span class={`tag ${cat.tagClass}`}>{cat.label}</span>
-          <span class="tag">{tool.id}</span>
+          <span class="tag">{tool.id} · {TOOL_TYPES[tool.mode]}</span>
+          {tool.difficulty && <span class="tag">{tool.difficulty}</span>}
         </p>
-        <h1 data-pagefind-ignore>{tool.name}</h1>
+        <h1 data-pagefind-ignore={indexLesson ? undefined : true} data-pagefind-weight={indexLesson ? '2' : undefined}>{tool.name}</h1>
         <span data-pagefind-meta={`title:${tool.name}`} aria-hidden="true"></span>
         <p class="tool-lead" data-pagefind-weight="0.1"><InlineCode text={tool.shortDescription} /></p>
       </div>
-      <div class="tool-head-actions" data-pagefind-ignore>
-        <a class="btn" href={url('/tools/')}>All tools</a>
-      </div>
+      <nav class="tool-head-actions" data-pagefind-ignore aria-label="Tool shortcuts">
+        <a href={url('/tools/')}>All tools</a>
+        {seo && <a href="#worked-example-title">Example</a>}
+        {companions.length > 0 && <a href="#companion-tools">Related tools</a>}
+      </nav>
     </header>
 
     <noscript>
@@ -80,7 +97,10 @@ const toolJsonLd = [
     </noscript>
 
     <div
+      id="interactive-tool"
+      tabindex="-1"
       class="tool-workspace"
+      data-pagefind-ignore
       data-tool-workspace
       data-tool-slug={tool.slug}
       data-tool-category={tool.category}
@@ -89,7 +109,7 @@ const toolJsonLd = [
       <slot />
     </div>
 
-    <div class="tool-bottom-grid" data-pagefind-ignore>
+    <div class="tool-bottom-grid" data-pagefind-ignore={indexLesson ? undefined : true}>
       <div class="tool-edu-col">
         {seo && (
           <section class="tool-explain" aria-labelledby="when-to-use-title">
@@ -103,7 +123,7 @@ const toolJsonLd = [
 
         {seo && (
           <section class="tool-worked-card" aria-labelledby="worked-example-title">
-            <h2 id="worked-example-title">Worked example</h2>
+            <h2 id="worked-example-title" tabindex="-1">Worked example</h2>
             <p class="tool-edu-prose"><strong>Scenario:</strong> <InlineCode text={seo.workedExample.scenario} /></p>
             <dl class="tool-worked-dl">
               {seo.workedExample.inputs.map((inp) => (
@@ -124,6 +144,8 @@ const toolJsonLd = [
                 </div>
               ))}
             </dl>
+            {seo.workedExample.note && <p class="tool-edu-prose"><InlineCode text={seo.workedExample.note} /></p>}
+            <a class="tool-return js-only" data-pagefind-ignore href="#interactive-tool">Back to tool <span aria-hidden="true">↑</span></a>
           </section>
         )}
 
@@ -161,7 +183,7 @@ const toolJsonLd = [
               <ul>
                 {tool.sources.map((s) => (
                   <li>
-                    <a href={s.href} rel="noopener noreferrer">{s.label}</a>
+                    <a class={indexLesson ? 'eng-source' : undefined} href={s.href} rel="noopener noreferrer">{s.label}</a>
                   </li>
                 ))}
               </ul>
@@ -184,7 +206,24 @@ const toolJsonLd = [
         )}
       </div>
 
-      <div class="tool-side-col">
+      <div class="tool-side-col" data-pagefind-ignore>
+        {companions.length > 0 && (
+          <aside class="tool-related" aria-labelledby="companion-tools">
+            <h2 id="companion-tools" tabindex="-1">Related tools</h2>
+            <ul class="tool-related-list">
+              {companions.map((other) => (
+                <li>
+                  <a class="tool-related-link" href={url(`/tools/${other.slug}/`)}>
+                    <span class="tool-related-meta">{other.id} · {TOOL_TYPES[other.mode]}</span>
+                    <strong>{other.name}</strong>
+                    <span class="tool-related-meta">{other.shortDescription}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="tool-return" href={url('/tools/') + '#cat-' + tool.category}>More in {cat.label}</a>
+          </aside>
+        )}
         <RelatedLabs labIds={tool.relatedLabIds} includeCapstone={tool.includeCapstone} />
 
         {relatedSets.length > 0 && (

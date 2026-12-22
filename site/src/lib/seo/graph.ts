@@ -162,9 +162,55 @@ function makeGuideLink(docSlug: string): RelatedResourceLink | null {
   };
 }
 
+// Link both ways between a design decision, a simulation and its verification tool.
+const toolWorkflows = [
+  ['T52', 'T69', 'T34'],
+  ['T19', 'T53', 'T54', 'T31'],
+  ['T55', 'T56', 'T53'],
+  ['T36', 'T57', 'T58', 'T66'],
+  ['T59', 'T60', 'T61', 'T62'],
+  ['T63', 'T16', 'T30'],
+  ['T64', 'T65', 'T71'],
+  ['T67', 'T39', 'T71'],
+  ['T68', 'T13', 'T42'],
+  ['T70', 'T37', 'T38'],
+  ['T71', 'T58', 'T25'],
+  ['T25', 'T60', 'T61'],
+  ['T72', 'T41', 'T62'],
+  ['T73', 'T50', 'T43'],
+  ['T74', 'T04', 'T10'],
+  ['T75', 'T48', 'T73'],
+  ['T01', 'T06', 'T27', 'T51'],
+  ['T02', 'T03', 'T24', 'T29'],
+  ['T04', 'T05', 'T28', 'T51'],
+  ['T07', 'T08', 'T10', 'T30'],
+  ['T09', 'T01', 'T11'],
+  ['T11', 'T12', 'T13', 'T46'],
+  ['T14', 'T23', 'T46'],
+  ['T15', 'T33', 'T45', 'T06'],
+  ['T16', 'T21', 'T17', 'T35'],
+  ['T18', 'T34', 'T47'],
+  ['T20', 'T49', 'T35'],
+  ['T22', 'T44', 'T43'],
+  ['T26', 'T32', 'T33'],
+  ['T40', 'T41', 'T48'],
+];
+
+export function companionTools(id: string) {
+  const matches = new Set(toolWorkflows.filter(group => group.includes(id)).flat());
+  matches.delete(id);
+  return [...matches]
+    .map(key => IMPLEMENTED_TOOLS.find(t => t.id === key))
+    .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool))
+    .slice(0, 4);
+}
+
 export function relatedForTool(toolSlug: string, limit = 4): RelatedResourceLink[] {
   const clusterSlug = toolSeoBySlug(toolSlug)?.topicClusterSlug;
-  const matchingHubs = TOPIC_HUBS.filter((h) => h.toolSlugs.includes(toolSlug) || h.slug === clusterSlug);
+  // A popular tool may be linked from several hubs. Its own lesson topic
+  // must remain visible even when the first hub fills the four-link limit.
+  const matchingHubs = TOPIC_HUBS.filter((h) => h.toolSlugs.includes(toolSlug) || h.slug === clusterSlug)
+    .sort((a, b) => Number(b.slug === clusterSlug) - Number(a.slug === clusterSlug));
   const out: RelatedResourceLink[] = [];
   for (const h of matchingHubs) {
     const tLink = makeTopicLink(h.slug);

@@ -121,14 +121,22 @@ export function generatePasswords(
     };
   }
 
-  const bitsPerChar = Math.log2(alphabet.length);
+  // Count accepted strings by inclusion-exclusion over at most four
+  // disjoint groups. Requiring a character per group reduces the sample space.
+  const count = (index: number, size: number): bigint => {
+    if (!options.requireEachSelected || index === nonEmptyGroups.length)
+      return BigInt(size) ** BigInt(options.length);
+    return count(index + 1, size) - count(index + 1, size - nonEmptyGroups[index].length);
+  };
+  const entropy = Math.log2(Number(count(0, alphabet.length)));
+  const bitsPerChar = entropy / options.length;
   return {
     ok: true,
     data: {
       passwords,
       alphabetSize: alphabet.length,
       bitsPerChar: Number(bitsPerChar.toFixed(2)),
-      entropyEstimateBits: Math.round(bitsPerChar * options.length),
+      entropyEstimateBits: Number(entropy.toFixed(1)),
     },
   };
 }
@@ -289,8 +297,10 @@ export interface TransferTimeResult {
 }
 
 export function formatDuration(seconds: number): string {
+  if (seconds > 0 && seconds < 0.000000005) return '<0.01 µs';
   if (seconds < 0.001) return `${(seconds * 1_000_000).toFixed(2)} µs`;
   if (seconds < 1) return `${(seconds * 1000).toFixed(2)} ms`;
+  seconds = Math.round(seconds * 100) / 100;
   if (seconds < 60) return `${seconds.toFixed(2)} s`;
   const days = Math.floor(seconds / 86400);
   const remD = seconds % 86400;
@@ -329,7 +339,10 @@ export function calculateBandwidthTransfer(
   const effectiveBps = nominalBps * (efficiencyPercent / 100);
   const seconds = totalBits / effectiveBps;
 
-  if (!Number.isFinite(seconds)) {
+  if (
+    ![totalBytes, totalBits, nominalBps, effectiveBps, seconds, seconds * 100].every(Number.isFinite) ||
+    (size > 0 && seconds === 0)
+  ) {
     return { ok: false, message: 'Computed transfer time exceeds safe numeric range.' };
   }
 
@@ -432,7 +445,7 @@ export function evaluateAddressPlan(
     conflictIds.add(c.bId);
   }
 
-  let rowErrorCount = overlapCheck.data.conflicts.length;
+  let rowErrorCount = 0;
   const evaluated: PlannerRowEvaluated[] = [];
 
   for (let i = 0; i < rows.length; i++) {
@@ -500,7 +513,12 @@ export function evaluateAddressPlan(
         const gw6 = parseIpv6(gwStr);
         if (!gw6.ok) {
           issues.push(`Gateway: ${gw6.message}`);
-        } else if (gw6.data < norm.start || gw6.data > norm.end) {
+      } else if (gw6.data===0n || (gw6.data>>120n)===255n) {
+        issues.push('Use a unicast IPv6 gateway.');
+      } else if ((gw6.data >> 118n) === 0x3fan) {
+        gwDisplay = compressIpv6(gw6.data);
+        warnings.push(lblClean + ' uses a link-local next hop. Specify the outgoing interface.');
+      } else if (gw6.data < norm.start || gw6.data > norm.end) {
           issues.push(`Gateway ${compressIpv6(gw6.data)} is outside ${norm.normalizedCidr}.`);
         } else {
           gwDisplay = compressIpv6(gw6.data);

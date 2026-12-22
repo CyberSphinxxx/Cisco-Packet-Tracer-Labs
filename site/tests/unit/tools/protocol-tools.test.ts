@@ -36,8 +36,9 @@ describe('T37-T42 protocol, wireless, automation, and monitoring engines', () =>
       ipsec: 'esp-tunnel',
       vxlan: false,
     });
-    expect(greSec.ok && greSec.data.effectiveIpMtu).toBe(1420);
-    expect(greSec.ok && greSec.data.effectiveTcpMss).toBe(1368);
+    expect(greSec.ok && greSec.data.effectiveIpMtu).toBe(1414);
+    expect(greSec.ok && greSec.data.effectiveTcpMss).toBe(1374);
+    expect(greSec.ok && greSec.data.tcpPayloadBytes).toBe(1362);
   });
 
   it('T38 returns complete bit layouts for L2-L4 protocol headers', () => {

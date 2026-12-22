@@ -336,6 +336,7 @@ export function convertIpv4(raw: string, format: Ipv4InputFormat): ToolResult<Ip
     if (!/^(0|[1-9][0-9]*)$/.test(s)) {
       return { ok: false, field: 'value', message: 'Unsigned integer must be digits 0–4294967295 without signs, spaces, or scientific notation.' };
     }
+    if(s.length>10) return {ok:false,field:'value',message:'Use an unsigned 32-bit decimal value.'};
     const val = BigInt(s);
     if (val < 0n || val > IPV4_ALL) {
       return { ok: false, field: 'value', message: `Integer ${s} is outside the 32-bit range 0–4294967295.` };
@@ -545,7 +546,7 @@ interface IanaIpv4Entry {
   explanation: string;
 }
 
-const IANA_IPV4_SNAPSHOT_DATE = '2026-12-09 (IANA IPv4 Special-Purpose Address Registry snapshot)';
+const IANA_IPV4_SNAPSHOT_DATE = '2026-12-20 (IANA IPv4 Special-Purpose Address Registry snapshot)';
 
 const IANA_IPV4_RAW: Array<[string, string, string, IpClassification['globallyReachable'], string]> = [
   ['0.0.0.0/8', 'This host on this network (RFC 1122)', 'Host-local', 'False', 'Source-only unspecified/this-network block; 0.0.0.0/32 is the unspecified address.'],
@@ -556,6 +557,16 @@ const IANA_IPV4_RAW: Array<[string, string, string, IpClassification['globallyRe
   ['169.254.0.0/16', 'Link-Local (RFC 3927)', 'Link-local', 'False', 'Auto-configured when DHCP is unavailable (APIPA); routers must not forward link-local traffic.'],
   ['172.16.0.0/12', 'Private-Use (RFC 1918)', 'Private', 'False', 'Reserved for private internal networks (172.16.0.0 – 172.31.255.255).'],
   ['192.0.0.0/24', 'IETF Protocol Assignments (RFC 6890)', 'Reserved / Protocol', 'False', 'Reserved for IETF protocol assignments.'],
+  ['192.0.0.0/29', 'IPv4 service continuity', 'Special purpose', 'False', 'Transition mechanisms can use these addresses for a subscriber-side interface.'],
+  ['192.0.0.8/32', 'IPv4 dummy address', 'Special purpose', 'False', 'A placeholder source for specific translated control messages.'],
+  ['192.0.0.9/32', 'Port Control Protocol anycast', 'Special purpose', 'True', 'An anycast destination for discovering a PCP server.'],
+  ['192.0.0.10/32', 'TURN anycast', 'Special purpose', 'True', 'A TURN relay discovery address.'],
+  ['192.0.0.170/32', 'NAT64 discovery', 'Special purpose', 'False', 'Used with ipv4only.arpa to discover a translation prefix.'],
+  ['192.0.0.171/32', 'NAT64 discovery', 'Special purpose', 'False', 'Used with ipv4only.arpa to discover a translation prefix.'],
+  ['192.31.196.0/24', 'AS112-v4', 'Special purpose', 'True', 'AS112 servers answer selected reverse DNS queries.'],
+  ['192.52.193.0/24', 'Automatic Multicast Tunneling', 'Special purpose', 'True', 'Used for AMT relay discovery.'],
+  ['192.88.99.2/32', '6a44 relay anycast', 'Special purpose', 'False', 'A relay for the 6a44 transition mechanism.'],
+  ['192.175.48.0/24', 'AS112 direct delegation', 'Special purpose', 'True', 'Anycast DNS service for delegated reverse zones.'],
   ['192.0.2.0/24', 'Documentation TEST-NET-1 (RFC 5737)', 'Documentation', 'False', 'Reserved strictly for documentation, tutorials, and example configurations.'],
   ['192.88.99.0/24', 'Deprecated 6to4 Relay Anycast (RFC 7526)', 'Deprecated', 'False', 'Previously used for 6to4 relay anycast; deprecated and should not be routed.'],
   ['192.168.0.0/16', 'Private-Use (RFC 1918)', 'Private', 'False', 'Widely used for home, SOHO, and Packet Tracer lab LANs; not globally routable.'],

@@ -12,7 +12,7 @@ Every curriculum page is generated at build time from the canonical repository r
 | `projects/<slug>/README.md` (+ `verification.md`, `configs/`, `assets/`) | `/projects/<slug>/` (+ `/verification/`) |
 | `learning-paths/<slug>.md` | `/learning-paths/<slug>/` |
 | `docs/<slug>.md` | `/docs/<slug>/` |
-| `src/lib/tools/registry.ts` + tool modules (`src/lib/tools/*.ts`) | `/tools/` & `/tools/<slug>/` (`T01`–`T51`) |
+| `src/lib/tools/registry.ts` + tool modules (`src/lib/tools/*.ts`) | `/tools/` & `/tools/<slug>/` (`T01`–`T75`) |
 | `src/content/practice/sets/*.json` + `src/lib/practice/` | `/practice/` (+ `/ccna/`, `/courses/`, `/topics/`, `/skills/`, `/troubleshooting/`, `/sets/<slug>/`, `/session/`, `/results/`, `/progress/`, `catalog.json`, `data/<slug>.json`, `sw.js`) |
 | `src/lib/network-explorer.ts` + `src/lib/network-conversations.ts` | `/network-explorer/` |
 | `src/lib/seo/topics-data.ts` & `src/lib/seo/references-data.ts` | `/topics/<slug>/` (12 hubs) & `/references/<slug>/` (12 cheat sheets) |
@@ -93,12 +93,14 @@ python tools/scan_public_release_hygiene.py --root .
 ### Content Graph & Instant Search
 
 - [`src/lib/content/repository.ts`](src/lib/content/repository.ts) discovers labs, projects, learning paths, and docs read-only, validates `metadata.json` with Zod (`schema.ts`), resolves relative links and fragments (`resolver.ts`), and determines curated learning order from the order learning paths appear in the root [`README.md`](../README.md).
-- [`src/pages/search-index.json.ts`](src/pages/search-index.json.ts) compiles a unified client search index across labs, 10 capstone projects, learning paths, guides, Network Explorer, 51 tools, 67 Practice Center sets, 24 topic hubs and 24 printable cheat sheets, paired with full-text Pagefind search at `/search/`.
+- [`src/pages/search-index.json.ts`](src/pages/search-index.json.ts) compiles a unified client search index across labs, 10 capstone projects, learning paths, guides, Network Explorer, 75 tools, 67 Practice Center sets, 24 topic hubs and 24 printable cheat sheets, paired with full-text Pagefind search at `/search/`.
 
-### Interactive Networking Tools Suite (`T01`–`T51`)
+### Interactive Networking Tools Suite (`T01`–`T75`)
 
-- Defined in [`src/lib/tools/registry.ts`](src/lib/tools/registry.ts) across 6 categories: **IPv4 & subnetting** (12), **IPv6** (4), **Cisco configuration** (17), **Utilities** (10), **Practice** (7), and **Planning** (1).
+- Defined in [`src/lib/tools/registry.ts`](src/lib/tools/registry.ts) across 9 categories: **IPv4 & subnetting** (12), **IPv6** (4), **Cisco configuration** (17), **Utilities** (10), **Practice** (7), **Planning** (10), **Routing** (7), **Traffic** (4) and **Operations** (4).
 - All calculations run locally in the browser: `BigInt` 128-bit IPv6 arithmetic and 256-bit base conversion, RFC 5952 compression, RFC 3021 `/31` handling, `crypto.getRandomValues()` unbiased CSPRNG password generation (never persisted), and OWASP CSV-injection-safe export / schema-checked JSON import in the IP Addressing Planner.
+
+T52–T75 use the [engineering models](src/lib/tools/engineering/) and a [shared accessible controller](src/scripts/tools/engineering.ts). See the [research and verification guide](../maintenance/engineering-tools.md) for supported formats, assumptions and release checks.
 
 ### Networking Practice Center (`/practice/`)
 

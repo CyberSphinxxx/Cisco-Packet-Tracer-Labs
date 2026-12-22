@@ -304,6 +304,7 @@ function mountT45WildcardPractice(root: HTMLElement): void {
 
   const head = el('div', 'tool-actions');
   const diffSel = el('select') as HTMLSelectElement;
+    diffSel.setAttribute('aria-label','Question difficulty');
   for (const d of ['easy', 'medium', 'hard'] as const) {
     const o = el('option', undefined, `Difficulty: ${d}`);
     o.value = d;
@@ -329,6 +330,7 @@ function mountT45WildcardPractice(root: HTMLElement): void {
   const feedback = el('div');
 
   function loadQuestion(): void {
+    checkBtn.disabled = false;
     current = generateWildcardAclDrill(diff);
     promptEl.textContent = current.prompt;
     netWrap.hidden = current.kind !== 'subnet-acl-match';
@@ -347,6 +349,7 @@ function mountT45WildcardPractice(root: HTMLElement): void {
     for (const h of current.hints) feedback.appendChild(el('p', 'tool-banner', h));
   });
   checkBtn.addEventListener('click', () => {
+    checkBtn.disabled = true;
     const res = checkWildcardAclAnswer(current, wcIn.value, netIn.value);
     attempts++;
     if (res.allCorrect) score++;
@@ -393,6 +396,7 @@ function mountT46Ipv6Practice(root: HTMLElement): void {
   const feedback = el('div');
 
   function refresh(): void {
+    checkBtn.disabled = false;
     q = generateIpv6Drill();
     promptEl.textContent = q.prompt;
     ansIn.value = '';
@@ -405,6 +409,7 @@ function mountT46Ipv6Practice(root: HTMLElement): void {
     for (const h of q.hints) feedback.appendChild(el('p', 'tool-banner', h));
   });
   checkBtn.addEventListener('click', () => {
+    checkBtn.disabled = true;
     const res = checkIpv6DrillAnswer(q, ansIn.value);
     total++;
     if (res.correct) score++;
@@ -467,6 +472,7 @@ function mountT47RouteLookupPractice(root: HTMLElement): void {
       const pickBtn = el('button', 'btn', `Select ${r.id} (${r.prefixCidr})`);
       pickBtn.type = 'button';
       pickBtn.addEventListener('click', () => {
+    for (const btn of choicesWrap.querySelectorAll('button')) btn.disabled = true;
         total++;
         const ok = r.id === q.winnerId;
         if (ok) score++;
@@ -498,6 +504,7 @@ function mountT48CliRecallPractice(root: HTMLElement): void {
   let total = 0;
 
   const catSel = el('select') as HTMLSelectElement;
+    catSel.setAttribute('aria-label','Command category');
   for (const c of ['all', 'switching', 'routing', 'security', 'services', 'ipv6'] as const) {
     const o = el('option', undefined, `Domain: ${c}`);
     o.value = c;
@@ -521,6 +528,7 @@ function mountT48CliRecallPractice(root: HTMLElement): void {
   const feedback = el('div');
 
   function nextQ(): void {
+    checkBtn.disabled = false;
     q = generateCliRecallDrill(filter);
     promptEl.textContent = `[${q.category.toUpperCase()}] ${q.prompt}`;
     cmdIn.value = '';
@@ -533,11 +541,13 @@ function mountT48CliRecallPractice(root: HTMLElement): void {
   });
   nextBtn.addEventListener('click', nextQ);
   revealBtn.addEventListener('click', () => {
+    checkBtn.disabled = true;
     clearEl(feedback);
     feedback.appendChild(toolCode(q.canonicalCommand));
     feedback.appendChild(el('p', undefined, q.explanation));
   });
   checkBtn.addEventListener('click', () => {
+    checkBtn.disabled = true;
     const res = checkCliRecallAnswer(q, cmdIn.value);
     total++;
     if (res.correct) score++;

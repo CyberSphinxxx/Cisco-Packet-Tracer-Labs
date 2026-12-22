@@ -1,0 +1,628 @@
+import type { ToolSeoContent } from './seo-content';
+
+export const ENGINEERING_SEO: Record<string, ToolSeoContent> = {
+  'bgp-best-path-simulator': {
+    slug: 'bgp-best-path-simulator',
+    seoTitle: 'BGP best path simulator | NetWaypoint',
+    metaDescription: 'Simulate BGP best path selection with Cisco weight, local preference, AS path, origin, MED and IGP cost. Trace each elimination and inspect unresolved ties.',
+    whenToUse: 'Why does a router prefer the longer AS path to a branch?',
+    howToSteps: [
+      'Enter eligible routes for the same prefix. Represent each path as a sequence of AS numbers.',
+      'Step through the comparisons. Change the local preference before changing MED.',
+    ],
+    workedExample: {
+      scenario: 'West and East have equal weight. West traverses two ASes and East traverses one.',
+      inputs: [{ label: 'Local preferences', value: 'West 150, East 100' }],
+      steps: [
+        'Equal weights leave both candidates in play.',
+        'West wins on preference before the shorter East path can matter.',
+      ],
+      expectedOutputs: [{ label: 'Best path', value: 'West' }],
+    },
+    assumptionsAndEdgeCases: ['The model omits local origination, AS sets, confederations and late tie-breaks. A surviving tie is reported explicitly.'],
+    faqs: [{
+      q: 'Does a lower MED always win?',
+      a: 'No. A higher weight or local preference can eliminate a candidate first. For two otherwise equal paths from different neighboring ASes, the default grouping skips a direct MED comparison. Try the same AS number at the start of both paths and compare the result.',
+    }],
+    relatedPracticeSlugs: ['ccna-v1-1-domain-3'],
+    topicClusterSlug: 'routing',
+  },
+  'ospf-dijkstra-visualizer': {
+    slug: 'ospf-dijkstra-visualizer',
+    seoTitle: 'OSPF Dijkstra algorithm visualizer | NetWaypoint',
+    metaDescription: 'Visualize the OSPF shortest path first algorithm. Edit a weighted network, trace Dijkstra updates, compare equal-cost routes and remove a link.',
+    whenToUse: 'Which link should you investigate when an OSPF route takes an unexpected detour?',
+    howToSteps: [
+      'Enter positive costs for symmetric point-to-point links, then choose the endpoints.',
+      'Follow the settled routers. Remove a link and compare the new cost.',
+    ],
+    workedExample: {
+      scenario: 'The direct link from A to B costs 10. C provides another way to reach B.',
+      inputs: [{ label: 'Link costs', value: 'A–C 3, C–B 2, B–D 4' }],
+      steps: [
+        'C settles at 3 and improves B from 10 to 5.',
+        'B reaches D at 9, beating the tentative cost of 15 through C alone.',
+      ],
+      expectedOutputs: [{ label: 'Total cost', value: '9' }],
+    },
+    assumptionsAndEdgeCases: ['This is the router graph of a single area. Transit network vertices, asymmetric links and inter-area selection are excluded.'],
+    faqs: [{
+      q: 'Why can an OSPF route have two next hops?',
+      a: 'If A–B and A–C both cost 5, and B–D and C–D both cost 4, D has two equal-cost parents. The table keeps both. The diagram traces a single route so you can follow the additions.',
+    }],
+    relatedPracticeSlugs: ['topic-ospf'],
+    topicClusterSlug: 'ospf',
+  },
+  'ospf-lsdb-explorer': {
+    slug: 'ospf-lsdb-explorer',
+    seoTitle: 'OSPF link-state database (LSDB) explorer | NetWaypoint',
+    metaDescription: 'Explore an OSPFv2 link-state database, filter LSA types 1 through 5 and identify which advertisements survive sequence, checksum and age comparisons.',
+    whenToUse: 'How can two copies of the same LSA disagree about age and still have a clear winner?',
+    howToSteps: [
+      'Group advertisements by type, link-state ID and advertising router.',
+      'Filter by type, then compare sequence numbers, checksums and age in that order.',
+    ],
+    workedExample: {
+      scenario: 'Two router LSAs share an identity. An external default is also being flushed.',
+      inputs: [{ label: 'Router sequences', value: '80000005 and 80000006' }],
+      steps: [
+        'The larger signed sequence wins despite the older age. The network and summary keys are distinct.',
+        'The external at 3,600 seconds is a flush, leaving three live identities.',
+      ],
+      expectedOutputs: [{ label: 'Current keys', value: '3' }],
+    },
+    assumptionsAndEdgeCases: ['The explorer compares headers from one normal area. It does not validate body checksums or model flooding acknowledgments.'],
+    faqs: [{
+      q: 'Does a younger LSA always replace the current copy?',
+      a: 'Compare the signed sequence first and then the checksum. If both match and neither copy has reached MaxAge, a difference of exactly 900 seconds leaves the copies equivalent. A difference of 901 favors the younger copy.',
+    }],
+    relatedPracticeSlugs: ['troubleshoot-ospf'],
+    topicClusterSlug: 'ospf',
+  },
+  'eigrp-dual-simulator': {
+    slug: 'eigrp-dual-simulator',
+    seoTitle: 'EIGRP DUAL algorithm simulator | NetWaypoint',
+    metaDescription: 'Simulate EIGRP DUAL after a successor fails. Compare reported and feasible distance, find a feasible successor or trace an active query and reply cycle.',
+    whenToUse: 'Can the router replace a failed EIGRP successor without asking its neighbors?',
+    howToSteps: [
+      'Enter a reported distance and link cost for each peer. The cheapest initial path fails.',
+      'Raise the backup report to the initial feasible distance and watch the state transition.',
+    ],
+    workedExample: {
+      scenario: 'A fails after convergence. Both B and C still advertise the prefix.',
+      inputs: [{ label: 'Reported distances', value: 'A 10, B 15, C 20' }],
+      steps: [
+        'A sets the initial feasible distance to 10 + 10 = 20.',
+        'B reports 15, below 20. C reports exactly 20 and fails the strict comparison.',
+      ],
+      expectedOutputs: [{ label: 'New successor', value: 'B' }],
+    },
+    assumptionsAndEdgeCases: ['Distances here are additive classroom values. Query replies are supplied as a scenario and composite metric calculation is excluded.'],
+    faqs: [{
+      q: 'Can a feasible backup still lead to an EIGRP query?',
+      a: 'Yes. With FD 20, a remaining path of cost 21 reporting 20 fails the strict test. Another path of cost 30 reporting 15 passes, but it is more expensive. DUAL goes Active to resolve the least-cost path.',
+    }],
+    relatedPracticeSlugs: ['ensa-practice-1'],
+    topicClusterSlug: 'eigrp',
+  },
+  'route-redistribution-visualizer': {
+    slug: 'route-redistribution-visualizer',
+    seoTitle: 'OSPF and EIGRP route redistribution visualizer | NetWaypoint',
+    metaDescription: 'Trace redistribution between OSPF and EIGRP at two borders. Set the seed metric, change route tag policy and identify possible feedback into the source domain.',
+    whenToUse: 'Could a second border redistribute a route back into its original domain?',
+    howToSteps: [
+      'Choose the source protocol and a network-aligned prefix. Give the imported route a tag.',
+      'Compare a return deny against unrestricted redistribution at the second border.',
+    ],
+    workedExample: {
+      scenario: 'A campus OSPF prefix crosses into EIGRP at border A and reaches border B.',
+      inputs: [{ label: 'Tag', value: '100' }, {label:'Classic EIGRP seed',value:'100000 20 255 1 1500'}],
+      steps: [
+        'A attaches tag 100. With default K values, 100,000 kbps and 20 tens of microseconds give 256 × (100 + 20) = 30,720.',
+        'B matches the original tag and denies the return advertisement.',
+      ],
+      expectedOutputs: [{ label: 'Return to source', value: 'Blocked' }, {label:'Imported metric', value:'30720'}],
+    },
+    assumptionsAndEdgeCases: ['The EIGRP seed fixes reliability at 255, load at 1 and MTU at 1,500 bytes. The reverse direction uses OSPF E2. The simulation assumes preserved tags and shows policy eligibility without predicting installation or a forwarding loop.'],
+    faqs: [{
+      q: 'Can a route tag prevent redistribution on its own?',
+      a: 'A tag records origin. Blocking feedback requires a return rule that matches the tag. Try Permit all with the same tag and observe the decision at border B.',
+    }],
+    relatedPracticeSlugs: ['troubleshoot-route'],
+    topicClusterSlug: 'routing',
+  },
+  'hsrp-vrrp-failover-simulator': {
+    slug: 'hsrp-vrrp-failover-simulator',
+    seoTitle: 'HSRP and VRRP failover simulator | NetWaypoint',
+    metaDescription: 'Simulate HSRP and VRRPv3 gateway failure and recovery. Compare hold time, advertisement interval, backup priority and preemption on a step-by-step timeline.',
+    whenToUse: 'How long could a silent gateway failure interrupt a host using a virtual IP?',
+    howToSteps: [
+      'Choose a protocol and set the two priorities. Use hold seconds for HSRP or centiseconds for VRRP.',
+      'Change the recovery time and preemption policy. Read the event timeline in seconds.',
+    ],
+    workedExample: {
+      scenario: 'R1 fails just after a hello and returns after 20 seconds.',
+      inputs: [{ label: 'HSRP priorities', value: 'R1 110, R2 100' }],
+      steps: [
+        'R2 takes over at the 10-second hold expiry.',
+        'R1 has a higher priority and preemption is enabled, so it reclaims the role.',
+      ],
+      expectedOutputs: [{ label: 'Final active', value: 'R1' }],
+    },
+    assumptionsAndEdgeCases: ['The HSRP example omits startup delay. VRRP non-owners restart as Backup. The model excludes the address owner, graceful shutdown, tracking and data-plane learning.'],
+    faqs: [{
+      q: 'How does VRRP backup priority change failover time?',
+      a: 'With one-second advertisements, a backup at priority 100 waits 3.609375 seconds. Raise that priority to 108 and it waits 3.578125 seconds. Keep it below the initial active router to isolate the timer effect.',
+    }],
+    relatedPracticeSlugs: ['skills-ospf-fhrp'],
+    topicClusterSlug: 'fhrp-redundancy',
+  },
+  'network-redundancy-planner': {
+    slug: 'network-redundancy-planner',
+    seoTitle: 'Network redundancy planner | NetWaypoint',
+    metaDescription: 'Plan redundant paths by bandwidth and shared failure domain. Test loss of each link, power feed or provider and compare surviving capacity with demand.',
+    whenToUse: 'Will an entire branch still meet demand if two circuits use the same power feed?',
+    howToSteps: [
+      'List each path with its speed and the provider, conduit or power identifiers it depends on.',
+      'Reuse an identifier to represent shared risk. Compare the lowest surviving capacity with demand.',
+    ],
+    workedExample: {
+      scenario: 'Two independent links serve a branch that needs 700 Mbps.',
+      inputs: [{ label: 'Link capacities', value: '1,000 and 800 Mbps' }],
+      steps: [
+        'Losing the faster path leaves 800 Mbps.',
+        'Subtract 700 Mbps to find the worst spare capacity. Sharing a feed would reduce both paths to zero on its loss.',
+      ],
+      expectedOutputs: [{ label: 'N−1 margin', value: '100 Mbps' }],
+    },
+    assumptionsAndEdgeCases: ['Simultaneous independent failures, convergence delays, traffic hashing and congestion upstream can reduce delivered service.'],
+    faqs: [{
+      q: 'Can two providers still have a single point of failure?',
+      a: 'Yes. Give both paths the same conduit name, even with separate provider names. Losing that conduit removes both circuits together. The individual path failures alone cannot reveal this dependency.',
+    }],
+    relatedPracticeSlugs: ['troubleshoot-fhrp-wan'],
+    topicClusterSlug: 'fhrp-redundancy',
+  },
+  'qos-queue-simulator': {
+    slug: 'qos-queue-simulator',
+    seoTitle: 'QoS queue simulator for priority and weighted service | NetWaypoint',
+    metaDescription: 'Simulate two QoS queues with strict priority or weighted round robin. Change arrival rates, service capacity and buffers to inspect drops and backlog.',
+    whenToUse: 'How does a full data queue behave when voice always receives service first?',
+    howToSteps: [
+      'Set arrivals and buffer depth in equal-size packets. Pick the number served per tick.',
+      'Switch schedulers and follow the remaining backlog and drops across ticks.',
+    ],
+    workedExample: {
+      scenario: 'A link serves ten packets per tick while twelve arrive.',
+      inputs: [{ label: 'Voice and data', value: '4 and 8 per tick for 8 ticks' }],
+      steps: [
+        'Voice uses four slots each tick. Six remain for data, so backlog initially rises by two.',
+        'Of 96 arrivals, 80 depart and six remain queued. The other ten are dropped.',
+      ],
+      expectedOutputs: [{ label: 'Dropped', value: '10' }],
+    },
+    assumptionsAndEdgeCases: ['Arrivals precede service. There is no byte weighting, shaping, random early detection or real-time delay estimate.'],
+    faqs: [{
+      q: 'How can packets drop when there is still room at the end of a tick?',
+      a: 'The model admits a burst before serving the queues. With ten packets waiting, four arriving and a twelve-packet limit, two arrivals drop before service creates more space.',
+    }],
+    relatedPracticeSlugs: ['topic-wan-vpn-qos'],
+    topicClusterSlug: 'wan-vpn',
+  },
+  'tcp-sliding-window-visualizer': {
+    slug: 'tcp-sliding-window-visualizer',
+    seoTitle: 'TCP sliding window visualizer | NetWaypoint',
+    metaDescription: 'Visualize the TCP sliding window in bytes. Adjust receive window, MSS and ACK frequency to follow cumulative acknowledgments and outstanding data.',
+    whenToUse: 'Why does a sender pause before using the full congestion window?',
+    howToSteps: [
+      'Set the application bytes, maximum segment size and two window limits.',
+      'Step through each ACK and compare the first unacknowledged byte with the next byte to send.',
+    ],
+    workedExample: {
+      scenario: 'The receiver offers 4,000 bytes while the network window permits 6,000.',
+      inputs: [{ label: 'Segment size', value: '1,000 bytes' }],
+      steps: [
+        'Send bytes 1 through 4,000. ACK 2,001 frees the first two segments.',
+        'Send another 2,000 bytes while keeping the remaining 2,000 in flight.',
+      ],
+      expectedOutputs: [{ label: 'Send limit', value: '4000 B' }],
+    },
+    assumptionsAndEdgeCases: ['Sequence numbers are relative. The trace stops at 64 rounds and omits retransmissions, wraparound and zero-window probes.'],
+    faqs: [{
+      q: 'Does ACK 2001 acknowledge 2,001 bytes?',
+      a: 'With the first data byte numbered 1, ACK 2001 confirms bytes 1 through 2,000. Subtract the previous acknowledgment to count newly acknowledged bytes. A repeated ACK frees no additional space.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-1'],
+    topicClusterSlug: 'network-fundamentals',
+  },
+  'tcp-congestion-control-simulator': {
+    slug: 'tcp-congestion-control-simulator',
+    seoTitle: 'TCP Reno congestion control simulator | NetWaypoint',
+    metaDescription: 'Chart TCP Reno congestion control by round trip. Compare slow start, congestion avoidance, triple duplicate ACKs and timeout recovery in MSS units.',
+    whenToUse: 'What changes after duplicate acknowledgments compared with a retransmission timeout?',
+    howToSteps: [
+      'Choose a starting window and threshold in maximum-sized segments.',
+      'Inject a loss in one round and compare both recovery options at the same round.',
+    ],
+    workedExample: {
+      scenario: 'A full flight encounters three duplicate ACKs during round six.',
+      inputs: [{ label: 'Initial window and threshold', value: '2 and 8 MSS' }],
+      steps: [
+        'Slow start reaches 4 and then 8. Three additive increases bring the flight to 11 MSS.',
+        'Half of 11 rounds down to 5 MSS. Recovery ends there and the next six rounds add one each.',
+      ],
+      expectedOutputs: [{ label: 'Final cwnd', value: '11 MSS' }],
+    },
+    assumptionsAndEdgeCases: ['This round-level Reno model collapses fast recovery and deflation into one event. It does not model CUBIC or delayed ACKs.'],
+    faqs: [{
+      q: 'Why does the congestion window fall to one segment on timeout?',
+      a: 'This Reno model treats timeout as a stronger loss signal. It restarts slow start at one MSS. For triple duplicate ACKs the trace instead shows the window after the acknowledgment that ends fast recovery.',
+    }],
+    relatedPracticeSlugs: ['topic-wan-vpn-qos'],
+    topicClusterSlug: 'network-fundamentals',
+  },
+  'packet-capture-analyzer': {
+    slug: 'packet-capture-analyzer',
+    seoTitle: 'Packet capture analyzer for Ethernet PCAP and hex | NetWaypoint',
+    metaDescription: 'Analyze classic Ethernet PCAP files or pasted hex frames in your browser. Inspect IPv4 endpoints, TCP and UDP ports, lengths and relative timing locally.',
+    whenToUse: 'Which protocol and endpoints appear in a small capture you have permission to inspect?',
+    howToSteps: [
+      'Use the sample hex or open a sanitized classic Ethernet PCAP file locally.',
+      'Select a protocol, then compare the matching count with the frame lengths and relative times.',
+    ],
+    workedExample: {
+      scenario: 'Two synthetic records contain an IPv4 UDP datagram and a TCP segment.',
+      inputs: [{ label: 'Frame lengths', value: '42 and 54 bytes' }],
+      steps: [
+        'The 14-byte Ethernet header precedes a 20-byte IPv4 header. UDP adds eight bytes in the first frame.',
+        'The second record uses a 20-byte TCP header. Filtering UDP keeps only the 42-byte record.',
+      ],
+      expectedOutputs: [{ label: 'Matched frame bytes', value: '96' }],
+    },
+    assumptionsAndEdgeCases: ['Classic Ethernet PCAP 2.4 is limited to 4 MiB and 4,096 frames. Only the first 200 matches are listed. PCAPNG, reassembly and checksum verification are excluded.'],
+    faqs: [{
+      q: 'Why does a TCP fragment have no port numbers?',
+      a: 'The IPv4 protocol number appears in each fragment. The TCP ports are at the beginning of the TCP header, which is absent from later fragments. The reader suppresses ports there and checks captured length before reading them.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-5'],
+    topicClusterSlug: 'troubleshooting',
+  },
+  'vlan-architecture-planner': {
+    slug: 'vlan-architecture-planner',
+    seoTitle: 'VLAN architecture planner | NetWaypoint',
+    metaDescription: 'Design a VLAN addressing plan from an IPv4 pool. Allocate VLSM subnets by device count, reserve gateways, allow for growth and check remaining addresses.',
+    whenToUse: 'How much address space should each department receive before you configure its VLAN?',
+    howToSteps: [
+      'Supply a parent network and one ID, name and endpoint count per VLAN.',
+      'Add growth allowance and inspect the proposed subnet and first-host gateway for each LAN.',
+    ],
+    workedExample: {
+      scenario: 'Staff, voice and guest networks share a /24 pool.',
+      inputs: [{ label: 'Endpoint counts', value: '90, 45, 24 with 10% growth' }],
+      steps: [
+        'Allow for rounded endpoint growth and add a gateway to each segment.',
+        'A /25, /26 and /27 consume 128 + 64 + 32 addresses, leaving one /27.',
+      ],
+      expectedOutputs: [{ label: 'Free IPs', value: '32' }],
+    },
+    assumptionsAndEdgeCases: ['The design excludes VLAN 1 and legacy 1002–1005. Check platform support, trunks, access policy and gateway redundancy before rollout.'],
+    faqs: [{
+      q: 'How many endpoints fit in a /26 VLAN?',
+      a: 'A /26 contains 64 addresses. Remove the network, broadcast and one gateway to leave 61 endpoint addresses. With 10% growth, 55 existing endpoints fit and 56 need a larger subnet.',
+    }],
+    relatedPracticeSlugs: ['skills-vlan-trunk'],
+    topicClusterSlug: 'vlan',
+  },
+  'network-rack-designer': {
+    slug: 'network-rack-designer',
+    seoTitle: 'Network rack designer and power calculator | NetWaypoint',
+    metaDescription: 'Design a network rack elevation by unit position and device height. Detect equipment overlaps, count free units and calculate remaining power in watts.',
+    whenToUse: 'Will a new appliance fit into a partly occupied rack without exceeding the available power?',
+    howToSteps: [
+      'Set the rack height and load budget. List devices with bottom position, height and watts.',
+      'Check the elevation for contiguous free space before adding the server example.',
+    ],
+    workedExample: {
+      scenario: 'A 12U cabinet holds a UPS, router, switch and patch panel.',
+      inputs: [{ label: 'Device loads', value: '60, 90, 320 and 0 W' }],
+      steps: [
+        'The devices use seven rack units in total. Five remain free, some in separate gaps.',
+        'Subtract 470 W of load from the 1,200 W budget.',
+      ],
+      expectedOutputs: [{ label: 'Power remaining', value: '730 W' }],
+    },
+    assumptionsAndEdgeCases: ['Use incremental equipment loads to avoid double-counting UPS output. Confirm mechanical, thermal and electrical constraints with the equipment specifications.'],
+    faqs: [{
+      q: 'Why can a rack with five free units reject a 2U device?',
+      a: 'Height must be contiguous. A 2U device starting at U4 occupies U4 and U5, so a router at U5 blocks it even when there is space higher in the cabinet.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-2'],
+    topicClusterSlug: 'network-management',
+  },
+  'fiber-link-budget-calculator': {
+    slug: 'fiber-link-budget-calculator',
+    seoTitle: 'Fiber optic link budget calculator | NetWaypoint',
+    metaDescription: 'Calculate fiber optic link loss, receive power in dBm and usable margin in dB from cable length, attenuation, connector pairs, splices and reserve.',
+    whenToUse: 'How much optical margin remains after connectors, splices and a maintenance reserve?',
+    howToSteps: [
+      'Use the minimum transmitter output and receiver sensitivity for the same wavelength.',
+      'Enter route length, losses per mated pair and splice, and the desired spare budget.',
+    ],
+    workedExample: {
+      scenario: 'A 10 km span has four mated pairs and five splices.',
+      inputs: [{ label: 'Transmit and sensitivity', value: '−3 and −18 dBm' }],
+      steps: [
+        'Fiber costs 3.5 dB, pairs add 2 dB and splices add 0.5 dB. Receive power is −9 dBm.',
+        'The 15 dB budget covers 6 dB of losses and a 3 dB reserve.',
+      ],
+      expectedOutputs: [{ label: 'Usable margin', value: '6 dB' }],
+    },
+    assumptionsAndEdgeCases: ['Positive margin alone cannot rule out receiver overload, excessive dispersion, dirty connectors or wavelength mismatch.'],
+    faqs: [{
+      q: 'What is the difference between dBm and dB in a fiber budget?',
+      a: 'Use dBm for an absolute transmit or receive level. Use dB for the difference between levels and for losses. Subtracting 6 dB of path loss from −3 dBm gives −9 dBm at the receiver.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-2'],
+    topicClusterSlug: 'wan-vpn',
+  },
+  'network-availability-calculator': {
+    slug: 'network-availability-calculator',
+    seoTitle: 'Network availability and downtime calculator | NetWaypoint',
+    metaDescription: 'Calculate network availability and downtime over a chosen period. Compare independent redundant paths, required dependencies and shared failure risk.',
+    whenToUse: 'How much outage time can two independent circuits save during a year?',
+    howToSteps: [
+      'Enter path and shared dependency availability as percentages.',
+      'Compare the requirement for both paths with failover to either one. Check the downtime allowance.',
+    ],
+    workedExample: {
+      scenario: 'Two independent paths each deliver 99.9% availability over 365 days.',
+      inputs: [{ label: 'Shared component', value: '100% available' }],
+      steps: [
+        'Each path is unavailable for a fraction 0.001. Both fail together for an expected fraction 0.000001.',
+        'Multiply by 31,536,000 seconds in the period.',
+      ],
+      expectedOutputs: [{ label: 'Downtime', value: '31.536 s' }],
+    },
+    assumptionsAndEdgeCases: ['Failures must be independent after shared risks are separated. These are estimates and cannot establish actual SLA compliance.'],
+    faqs: [{
+      q: 'Does a second circuit remove the impact of a common power supply?',
+      a: 'No. Even perfect circuits cannot exceed the availability of a required shared supply. Set both paths to 100% and the common component to 99.95% to see that ceiling.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-3'],
+    topicClusterSlug: 'fhrp-redundancy',
+  },
+  'wifi-coverage-heatmap-designer': {
+    slug: 'wifi-coverage-heatmap-designer',
+    seoTitle: 'Wi-Fi coverage heatmap and RSSI designer | NetWaypoint',
+    metaDescription: 'Model indoor Wi-Fi coverage on a signal heatmap. Compare access point placement, estimated wall loss, path loss exponent and cells below a target RSSI.',
+    whenToUse: 'Where would a second access point improve the weakest part of a floor?',
+    howToSteps: [
+      'Enter floor dimensions and AP coordinates with measured one-metre signal levels.',
+      'Vary wall loss or move an AP. Inspect the weakest cells and the percentage meeting the target.',
+    ],
+    workedExample: {
+      scenario: 'Two APs cover opposite halves of a 30 by 20 metre floor.',
+      inputs: [{ label: 'Target and wall', value: '−67 dBm, 6 dB' }],
+      steps: [
+        'At each of 160 sample centers, subtract distance and partition losses from each AP reference.',
+        'The stronger AP reaches the target at 120 centers. Divide by 160 to find the estimated coverage.',
+      ],
+      expectedOutputs: [{ label: 'At target', value: '75%' }],
+    },
+    assumptionsAndEdgeCases: ['The grid uses equal-area samples and fixed display cells. Interference, antenna orientation, additional walls and roaming need a real survey.'],
+    faqs: [{
+      q: 'Why does the heatmap change when I adjust the RSSI target?',
+      a: 'The target changes which samples count as covered. The estimated signal at each position stays the same. The grid rounds down to whole dBm so a value just below the threshold is still marked below it.',
+    }],
+    relatedPracticeSlugs: ['topic-wireless-rf'],
+    topicClusterSlug: 'wireless',
+  },
+  'ipv6-migration-planner': {
+    slug: 'ipv6-migration-planner',
+    seoTitle: 'IPv6 migration planner | NetWaypoint',
+    metaDescription: 'Plan an IPv6 migration by sizing site blocks and /64 LANs. Compare dual stack with a NAT64 pilot and flag dependencies on literal IPv4 addresses.',
+    whenToUse: 'How large should each site allocation be before migrating branch LANs to IPv6?',
+    howToSteps: [
+      'Set the delegated prefix, site count and LANs per site. Examine the first and last /64 per site.',
+      'Choose a pilot strategy and review the impact of legacy applications that use IPv4 literals.',
+    ],
+    workedExample: {
+      scenario: 'Four sites each need 32 LANs within a documentation /48.',
+      inputs: [{ label: 'LAN size', value: 'One /64 per LAN' }],
+      steps: [
+        'Five subnet bits identify 32 LANs in each site. Subtract five from 64.',
+        'Allocate four successive /59 blocks and pilot the first site with monitoring in both families.',
+      ],
+      expectedOutputs: [{ label: 'Site prefix', value: '/59' }],
+    },
+    assumptionsAndEdgeCases: ['The pilot gate only flags declared dependencies. Verify DNS, routing, RA, access controls, address management and rollback before a cutover.'],
+    faqs: [{
+      q: 'Why do 33 LANs use a /58 when 32 fit in a /59?',
+      a: 'Each site receives a power-of-two block of /64s. A /59 holds 32. A /58 holds 64, leaving 31 additional /64s after assigning the first 33.',
+    }],
+    relatedPracticeSlugs: ['skills-dual-stack'],
+    topicClusterSlug: 'ipv6-routing',
+  },
+  'bgp-community-explorer': {
+    slug: 'bgp-community-explorer',
+    seoTitle: 'BGP community explorer | NetWaypoint',
+    metaDescription: 'Convert BGP communities between decimal, hexadecimal and high:low forms. Inspect large communities and compare NO_EXPORT and NO_ADVERTISE behavior.',
+    whenToUse: 'Why might a tagged route stay inside a network even when an external peer is up?',
+    howToSteps: [
+      'Enter a standard community in decimal, hexadecimal or two-field notation, or supply a three-field large community.',
+      'Change the destination peer and compare the export check for each boundary.',
+    ],
+    workedExample: {
+      scenario: 'One learned route carries an ordinary operator value, NO_EXPORT and a large community.',
+      inputs: [{ label: 'Standard value', value: '65535:65281' }],
+      steps: [
+        'Combining the two 16-bit fields gives 0xFFFFFF01, the NO_EXPORT value.',
+        'An advertisement outside the confederation boundary is blocked even if other tags are present.',
+      ],
+      expectedOutputs: [{ label: 'Export check', value: 'Blocked' }],
+    },
+    assumptionsAndEdgeCases: ['Only three RFC 1997 restrictions are enforced here. Other registrations, extended communities and provider-specific policies require separate review.'],
+    faqs: [{
+      q: 'How do NO_EXPORT and NO_ADVERTISE differ?',
+      a: 'NO_EXPORT permits internal propagation and stops advertisements beyond the confederation boundary. NO_ADVERTISE also blocks internal peers. Select iBGP and try each value on its own.',
+    }],
+    relatedPracticeSlugs: ['ccna-v2-0-domain-3'],
+    topicClusterSlug: 'routing',
+  },
+  'vxlan-encapsulation-visualizer': {
+    slug: 'vxlan-encapsulation-visualizer',
+    seoTitle: 'VXLAN encapsulation visualizer | NetWaypoint',
+    metaDescription: 'Visualize VXLAN headers and VNI encoding. Compare IPv4 and IPv6 overhead, inner VLAN tags and maximum tenant packet size for a given underlay MTU.',
+    whenToUse: 'Why can a tenant IP packet fit its local network but exceed the tunnel path MTU?',
+    howToSteps: [
+      'Enter the tenant packet size and network identifier. Select the outer IP family and inner tagging.',
+      'Compare outer IP size with the underlay MTU, then inspect the three VNI bytes.',
+    ],
+    workedExample: {
+      scenario: 'An untagged inner frame carries a 1,500-byte tenant IP packet over IPv4.',
+      inputs: [{ label: 'Underlay MTU', value: '1,500 bytes' }],
+      steps: [
+        'Add 14 bytes of inner Ethernet, eight of VXLAN, eight of UDP and 20 of IPv4.',
+        'The underlay must carry 1,550 bytes at IP level. Keeping a 1,500-byte MTU limits tenant IP to 1,450 bytes.',
+      ],
+      expectedOutputs: [{ label: 'Outer IP size', value: '1550 B' }],
+    },
+    assumptionsAndEdgeCases: ['The model assumes base headers and no IP options, extensions or extra tunnels. Validate actual VTEP behavior and path MTU.'],
+    faqs: [{
+      q: 'Is the usual VXLAN overhead always 50 bytes?',
+      a: 'For untagged inner Ethernet and outer IPv4, allow 14 + 8 + 8 + 20 bytes over the inner IP size. Outer IPv6 raises this to 70. Retaining the inner 802.1Q tag adds another four bytes.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-1'],
+    topicClusterSlug: 'vlan',
+  },
+  'network-capacity-planner': {
+    slug: 'network-capacity-planner',
+    seoTitle: 'Network capacity planner | NetWaypoint',
+    metaDescription: 'Forecast bandwidth by year from peak traffic and compound growth. Size uplinks for a utilization ceiling and reserve extra capacity for link failures.',
+    whenToUse: 'When will a growing site need another uplink to preserve capacity after a failure?',
+    howToSteps: [
+      'Enter measured peak traffic, yearly growth and a utilization target.',
+      'Set per-link capacity and the number held in reserve. Read the first year when link count rises.',
+    ],
+    workedExample: {
+      scenario: 'A site carrying 420 Mbps grows 25% each year for three years.',
+      inputs: [{ label: 'Link and target', value: '1,000 Mbps at 70%, one spare' }],
+      steps: [
+        'Multiply 420 by 1.25 three times. The final peak is about 820.31 Mbps.',
+        'One link carries 700 Mbps at the target. Two active links plus the spare cover demand.',
+      ],
+      expectedOutputs: [{ label: 'Total links', value: '3' }],
+    },
+    assumptionsAndEdgeCases: ['Equal sharing is assumed. Check per-flow hashing, bursts, protocol overhead, seasonality and procurement lead time separately.'],
+    faqs: [{
+      q: 'When does a link count increase at a utilization limit?',
+      a: 'One 1,000 Mbps link at a 70% limit covers exactly 700 Mbps. Even a small increase beyond 700 requires two active links. The planner uses unrounded demand to make that decision before adding reserves.',
+    }],
+    relatedPracticeSlugs: ['topic-wan-vpn-qos'],
+    topicClusterSlug: 'wan-vpn',
+  },
+  'syslog-timeline-analyzer': {
+    slug: 'syslog-timeline-analyzer',
+    seoTitle: 'Syslog timeline analyzer | NetWaypoint',
+    metaDescription: 'Build a local RFC 5424 syslog timeline. Normalize time zones, decode priority into severity and facility, and group visible events by elapsed time.',
+    whenToUse: 'Did two devices report the same outage even though their clocks display different time zones?',
+    howToSteps: [
+      'Paste sanitized RFC 5424 headers with explicit UTC offsets and choose a severity ceiling.',
+      'Change the gap threshold to split or combine consecutive events. Compare the raw times in UTC.',
+    ],
+    workedExample: {
+      scenario: 'A router logs 11:00 at UTC+1. A neighbor logs 10:00:04 UTC and recovery follows at 10:02 UTC.',
+      inputs: [{ label: 'Grouping threshold', value: '60 seconds' }],
+      steps: [
+        'The first two events occur four seconds apart after UTC normalization.',
+        'The next gap is 116 seconds, which starts a second group.',
+      ],
+      expectedOutputs: [{ label: 'Groups', value: '2' }],
+    },
+    assumptionsAndEdgeCases: ['The parser requires version 1 headers with explicit time zones and accepts up to six fractional digits. It skips structured data bodies and message text. The timeline cannot establish causality or repair clock drift.'],
+    faqs: [{
+      q: 'How do I decode syslog priority 131?',
+      a: 'Divide 131 by eight. The integer quotient is facility 16 and the remainder is severity 3. A severity ceiling of 3 keeps this event and also includes more urgent events.',
+    }],
+    relatedPracticeSlugs: ['network-plus-domain-3'],
+    topicClusterSlug: 'network-management',
+  },
+  'network-config-compliance-checker': {
+    slug: 'network-config-compliance-checker',
+    seoTitle: 'Cisco IOS configuration compliance checker | NetWaypoint',
+    metaDescription: 'Check Cisco IOS configuration evidence for SSH, VTY transport, logging, timestamps and NTP locally. Identify controls that need manual review.',
+    whenToUse: 'What evidence of management and monitoring controls is present in a lab running configuration?',
+    howToSteps: [
+      'Remove secrets and banners, then paste an indented IOS snapshot and select the policy scope.',
+      'Review each VTY block and compare the monitoring findings against the intended baseline.',
+    ],
+    workedExample: {
+      scenario: 'The first VTY range permits only SSH. The second also permits Telnet.',
+      inputs: [{ label: 'Monitoring evidence', value: 'Logging host and NTP server' }],
+      steps: [
+        'Flag the second VTY block because it permits a second transport.',
+        'The expected log datetime directive is also absent. The other five checks find explicit evidence.',
+      ],
+      expectedOutputs: [{ label: 'Needs review', value: '2' }],
+    },
+    assumptionsAndEdgeCases: ['This is a teaching baseline. Partial snapshots, inherited defaults, banners and platform-specific syntax need human review. No formal certification is implied.'],
+    faqs: [{
+      q: 'Does a passing SSH check cover every VTY line?',
+      a: 'The version check looks at the global setting. Each included VTY range has its own transport test. Confirm that the snapshot includes every range and verify the operational state separately.',
+    }],
+    relatedPracticeSlugs: ['skills-device-ssh'],
+    topicClusterSlug: 'network-security',
+  },
+  'cloud-vpc-designer': {
+    slug: 'cloud-vpc-designer',
+    seoTitle: 'AWS VPC designer for public and private subnets | NetWaypoint',
+    metaDescription: 'Design an AWS IPv4 VPC with public and private subnets in each Availability Zone. Compare NAT routing choices and account for reserved addresses.',
+    whenToUse: 'How much private address space will remain after distributing two tiers across AWS zones?',
+    howToSteps: [
+      'Choose the VPC prefix, zone count and one subnet size for both tiers.',
+      'Set private IP demand and compare per-zone NAT with a shared gateway or isolated route table.',
+    ],
+    workedExample: {
+      scenario: 'Two zones each need one public and one private /24 subnet.',
+      inputs: [{ label: 'Private demand', value: '200 addresses per zone' }],
+      steps: [
+        'A standard AWS /24 reserves the first four addresses and the last one. This leaves 251 assignable addresses.',
+        'Subtract the 200 private allocations separately in each zone.',
+      ],
+      expectedOutputs: [{ label: 'Private spare per zone', value: '51' }],
+    },
+    assumptionsAndEdgeCases: ['This worksheet assumes standard AWS IPv4 reservations and one VPC CIDR. It creates no resources and omits BYOIP, security groups and route propagation.'],
+    faqs: [{
+      q: 'Why do I get 11 addresses from an AWS /28?',
+      a: 'There are 16 addresses in a /28. Standard AWS reservations consume five. For 10.0.0.0/28 the assignable interval is 10.0.0.4 through 10.0.0.14.',
+    }],
+    relatedPracticeSlugs: ['topic-flsm-vlsm'],
+    topicClusterSlug: 'subnetting',
+  },
+  'multi-vendor-command-translator': {
+    slug: 'multi-vendor-command-translator',
+    seoTitle: 'Cisco IOS and Junos command translator | NetWaypoint',
+    metaDescription: 'Translate supported Cisco IOS and Junos show commands in either direction. Compare interface, routing, neighbor and operations checks without running commands.',
+    whenToUse: 'Which operational command answers the same question on a switch running a different OS?',
+    howToSteps: [
+      'Choose a translation direction and enter complete show commands without prompts or pipes.',
+      'Browse supported pairs with a question mark. Compare the inspection intent before using a command.',
+    ],
+    workedExample: {
+      scenario: 'An operator wants an interface summary, an IPv4 route table and OSPF neighbor state on Junos.',
+      inputs: [{ label: 'First IOS request', value: 'show ip interface brief' }],
+      steps: [
+        'Match the first request to show interfaces terse. Compare addressing and state columns.',
+        'Map the other two requests to show route table inet.0 and show ospf neighbor.',
+      ],
+      expectedOutputs: [{ label: 'Matched', value: '3' }],
+    },
+    assumptionsAndEdgeCases: ['The commands describe similar tasks. Output, privileges, syntax and default routing instances vary. Configuration translation and command execution are excluded.'],
+    faqs: [{
+      q: 'Can I translate an entire IOS configuration to Junos?',
+      a: 'This tool pairs read-only operational commands by intent. Enter ? to see the supported commands in either direction. Prompts, filters and configuration changes stay unsupported so no syntax is guessed.',
+    }],
+    relatedPracticeSlugs: ['ccst-networking-domain-4'],
+    topicClusterSlug: 'ios-show-commands',
+  },
+};

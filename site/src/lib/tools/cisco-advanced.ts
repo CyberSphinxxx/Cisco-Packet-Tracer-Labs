@@ -1,11 +1,13 @@
 import {
   formatIpv4,
+  maskToPrefix,
   parseIpv4,
   parseIpv4Cidr,
   prefixToMask,
 } from './ipv4';
 import {
   validateCliToken,
+  parseVlanListString,
   validateInterfaceName,
   type CiscoConfigOutput,
 } from './cisco';
@@ -82,6 +84,9 @@ export function generateOspfConfig(input: OspfGeneratorInput): ToolResult<CiscoC
   const commands: string[] = [];
   const commandNotes: string[] = [];
   let hasBackbone = false;
+  const interfaces = input.networks.map(row=>row.interfaceName.trim().toLowerCase());
+  if(new Set(interfaces).size!==interfaces.length) return {ok:false,message:'Use a single OSPF area assignment per interface.'};
+  const prefixes = new Map<string,number>();
 
   if (input.version === 'ospfv2') {
     commands.push('configure terminal', `router ospf ${input.processId}`, ` router-id ${formatIpv4(rid.data)}`, ` auto-cost reference-bandwidth ${input.referenceBandwidthMbps}`);
@@ -105,6 +110,9 @@ export function generateOspfConfig(input: OspfGeneratorInput): ToolResult<CiscoC
       if (!cidrRes.ok) return { ok: false, message: `${label} subnet: ${cidrRes.message}` };
 
       const netAddr = formatIpv4(cidrRes.data.network);
+      const key = netAddr+'/'+cidrRes.data.prefix;
+      if(prefixes.has(key) && prefixes.get(key)!==row.area) return {ok:false,message:'Conflicting OSPF area assignments for '+key};
+      prefixes.set(key,row.area);
       const wcBigInt = 0xffffffffn ^ prefixToMask(cidrRes.data.prefix);
       const wcAddr = formatIpv4(wcBigInt);
       netStatements.push(` network ${netAddr} ${wcAddr} area ${row.area}`);
@@ -211,14 +219,14 @@ export function generateNatPatConfig(input: NatPatInput): ToolResult<CiscoConfig
   for (let i = 0; i < input.insideInterfaces.length; i++) {
     const res = validateIfOrSubif(input.insideInterfaces[i], `Inside interface #${i + 1}`);
     if (!res.ok) return res;
-    if (insideIfs.includes(res.data)) {
+    if (insideIfs.some(i => i.toLowerCase()===res.data.toLowerCase())) {
       return { ok: false, message: `Duplicate inside interface "${res.data}".` };
     }
     insideIfs.push(res.data);
   }
   const outIf = validateIfOrSubif(input.outsideInterface, 'Outside interface');
   if (!outIf.ok) return { ...outIf, field: 'outsideInterface' };
-  if (insideIfs.includes(outIf.data)) {
+  if (insideIfs.some(i => i.toLowerCase()===outIf.data.toLowerCase())) {
     return { ok: false, field: 'outsideInterface', message: `Interface "${outIf.data}" cannot be both inside and outside NAT.` };
   }
 
@@ -254,16 +262,30 @@ export function generateNatPatConfig(input: NatPatInput): ToolResult<CiscoConfig
       if (!eIp.ok) return { ok: false, field: 'poolEnd', message: `Pool end IP: ${eIp.message}` };
       if (!mIp.ok) return { ok: false, field: 'poolNetmask', message: `Pool netmask: ${mIp.message}` };
       if (eIp.data < sIp.data) return { ok: false, field: 'poolEnd', message: 'Pool end IP must be >= pool start IP.' };
+      const prefix = maskToPrefix(mIp.data);
+      if (!prefix.ok || (sIp.data & mIp.data) !== (eIp.data & mIp.data))
+        return {
+          ok: false,
+          field: 'poolNetmask',
+          message: 'Choose a contiguous mask that covers the entire NAT pool in one subnet.',
+        };
+      const hostMask = 0xffffffffn ^ mIp.data;
+      if (prefix.data <= 30 && ((sIp.data & hostMask) === 0n || (eIp.data & hostMask) === hostMask))
+        return { ok: false, field: 'poolStart', message: 'Keep network and broadcast addresses outside the NAT pool.' };
       const poolSize = eIp.data - sIp.data + 1n;
       if (poolSize < 4n) {
-        warnings.push(`Dynamic NAT pool has only ${poolSize} public address(es) without overload; concurrent internal hosts beyond ${poolSize} will drop until entries time out.`);
+        warnings.push(
+          `Dynamic NAT pool has only ${poolSize} public address(es) without overload; concurrent internal hosts beyond ${poolSize} will drop until entries time out.`,
+        );
       }
       commands.push(
         `ip nat pool PUB_POOL ${formatIpv4(sIp.data)} ${formatIpv4(eIp.data)} netmask ${formatIpv4(mIp.data)}`,
         `ip nat inside source list ${aclToken.data} pool PUB_POOL`,
         'end',
       );
-      commandNotes.push(`Dynamic NAT pool PUB_POOL maps hosts 1:1 across ${poolSize.toString()} public IP(s). Append "overload" if PAT multiplexing is desired.`);
+      commandNotes.push(
+        `Dynamic NAT pool PUB_POOL maps hosts 1:1 across ${poolSize.toString()} public IP(s). Append "overload" if PAT multiplexing is desired.`,
+      );
     }
   } else if (input.mode === 'static-1to1') {
     const loc = parseIpv4(input.staticInsideIp ?? '');
@@ -408,8 +430,8 @@ export function evaluateAclPacket(aclText: string, packet: AclTestPacket): ToolR
   if (!srcRes.ok) return { ok: false, field: 'srcIp', message: `Source IP: ${srcRes.message}` };
   const dstRes = parseIpv4(packet.dstIp);
   if (!dstRes.ok) return { ok: false, field: 'dstIp', message: `Destination IP: ${dstRes.message}` };
-  if ((packet.protocol === 'tcp' || packet.protocol === 'udp') && packet.dstPort !== undefined) {
-    if (!Number.isInteger(packet.dstPort) || packet.dstPort < 0 || packet.dstPort > 65535) {
+  if (packet.protocol === 'tcp' || packet.protocol === 'udp') {
+    if (packet.dstPort === undefined || !Number.isInteger(packet.dstPort) || packet.dstPort < 0 || packet.dstPort > 65535) {
       return { ok: false, field: 'dstPort', message: 'Destination port must be 0–65535.' };
     }
   }
@@ -451,7 +473,7 @@ export function evaluateAclPacket(aclText: string, packet: AclTestPacket): ToolR
     let dstWc = 0xffffffffn;
     let dstPort: number | null = null;
 
-    if (isExtended && idx < parts.length) {
+    if (isExtended) {
       const dst = parseAclEndpointTokens(parts, idx);
       if (!dst.ok) return { ok: false, field: 'aclText', message: `Line ${i + 1} destination: ${dst.message}` };
       dstIp = dst.data.ip;
@@ -459,16 +481,26 @@ export function evaluateAclPacket(aclText: string, packet: AclTestPacket): ToolR
       idx = dst.data.nextIdx;
 
       if (parts[idx]?.toLowerCase() === 'eq') {
+        if (protocol !== 'tcp' && protocol !== 'udp')
+          return { ok: false, field: 'aclText', message: `Line ${i + 1}: eq needs TCP or UDP.` };
         const portRaw = parts[idx + 1]?.toLowerCase();
         if (!portRaw) return { ok: false, field: 'aclText', message: `Line ${i + 1}: missing port after "eq".` };
         const pNum = /^\d+$/.test(portRaw) ? Number(portRaw) : WELL_KNOWN_PORT_NAMES[portRaw];
-        if (pNum === undefined || pNum < 0 || pNum > 65535) {
+        if (!Number.isInteger(pNum) || pNum < 0 || pNum > 65535) {
           return { ok: false, field: 'aclText', message: `Line ${i + 1}: unknown or out-of-range port "${parts[idx + 1]}".` };
         }
         dstPort = pNum;
+        idx += 2;
       }
     }
 
+    if (/^log(?:-input)?$/i.test(parts[idx] ?? '')) idx++;
+    if (idx !== parts.length)
+      return {
+        ok: false,
+        field: 'aclText',
+        message: `Line ${i + 1}: unsupported ACL syntax. Only destination eq and optional logging are modeled.`,
+      };
     entries.push({
       lineNumber: i + 1,
       raw,
@@ -510,7 +542,8 @@ export function evaluateAclPacket(aclText: string, packet: AclTestPacket): ToolR
     const protoOk = e.protocol === 'ip' || e.protocol === packet.protocol;
     const srcOk = ipMatches(srcRes.data, e.srcIp, e.srcWc);
     const dstOk = ipMatches(dstRes.data, e.dstIp, e.dstWc);
-    const portOk = e.dstPort === null || ((packet.protocol === 'tcp' || packet.protocol === 'udp') && packet.dstPort === e.dstPort);
+    const portOk =
+      e.dstPort === null || ((packet.protocol === 'tcp' || packet.protocol === 'udp') && packet.dstPort === e.dstPort);
 
     if (protoOk && srcOk && dstOk && portOk) {
       matchedLine = e.lineNumber;
@@ -595,7 +628,7 @@ export function simulateRouteLpm(targetIpRaw: string, routes: SimRouteInput[]): 
     if (!Number.isInteger(r.ad) || r.ad < 0 || r.ad > 255) {
       return { ok: false, message: `Route #${i + 1}: Administrative Distance must be 0–255.` };
     }
-    if (!Number.isInteger(r.metric) || r.metric < 0) {
+    if (!Number.isSafeInteger(r.metric) || r.metric < 0) {
       return { ok: false, message: `Route #${i + 1}: Metric must be >= 0.` };
     }
     const nh = validateCliToken(r.nextHop || 'connected', `Route #${i + 1} next-hop`, 40);
@@ -718,7 +751,11 @@ export function evaluateEtherChannelConfig(input: EtherChannelInput): ToolResult
   }
   const rawIfRange = (input.interfaces || 'GigabitEthernet0/1 - 2').trim();
   if (!/^[A-Za-z0-9/.\s,-]{2,48}$/.test(rawIfRange) || /[\r\n]/.test(rawIfRange)) {
-    return { ok: false, field: 'interfaces', message: 'Member interface range must look like GigabitEthernet0/1 - 2 or Fa0/1 - 2.' };
+    return {
+      ok: false,
+      field: 'interfaces',
+      message: 'Member interface range must look like GigabitEthernet0/1 - 2 or Fa0/1 - 2.',
+    };
   }
   const ifToken = { ok: true as const, data: rawIfRange };
 
@@ -729,10 +766,14 @@ export function evaluateEtherChannelConfig(input: EtherChannelInput): ToolResult
   let modeVerdict: 'ok' | 'passive-stall' | 'mismatch' = 'ok';
   if (pA !== pB) {
     modeVerdict = 'mismatch';
-    mismatches.push(`Protocol mismatch: Switch A uses ${pA} (${input.switchA.mode}) while Switch B uses ${pB} (${input.switchB.mode}).`);
+    mismatches.push(
+      `Protocol mismatch: Switch A uses ${pA} (${input.switchA.mode}) while Switch B uses ${pB} (${input.switchB.mode}).`,
+    );
   } else if (input.switchA.mode === 'passive' && input.switchB.mode === 'passive') {
     modeVerdict = 'passive-stall';
-    mismatches.push('LACP passive + passive: neither switch initiates LACP PDUs, leaving ports Standalone (I) instead of Bundled (P).');
+    mismatches.push(
+      'LACP passive + passive: neither switch initiates LACP PDUs, leaving ports Standalone (I) instead of Bundled (P).',
+    );
   } else if (input.switchA.mode === 'auto' && input.switchB.mode === 'auto') {
     modeVerdict = 'passive-stall';
     mismatches.push('PAgP auto + auto: neither switch initiates PAgP negotiation, so no Port-channel forms.');
@@ -746,15 +787,28 @@ export function evaluateEtherChannelConfig(input: EtherChannelInput): ToolResult
   }
 
   if (input.channelType === 'l2') {
+    const allowed: string[] = [];
+    for (const side of [input.switchA, input.switchB]) {
+      if (!Number.isInteger(side.vlanOrNative) || side.vlanOrNative < 1 || side.vlanOrNative > 4094)
+        return { ok: false, message: 'Use a VLAN from 1 to 4094.' };
+      if (side.portMode !== 'trunk') continue;
+      const list = side.allowedVlans.trim();
+      const vlans = parseVlanListString(!list || /^all$/i.test(list) ? '1-4094' : list);
+      if (!vlans.ok) return vlans;
+      allowed.push(vlans.data.join(','));
+    }
     if (input.switchA.portMode !== input.switchB.portMode) {
-      mismatches.push(`Switchport mode mismatch: Switch A is ${input.switchA.portMode} while Switch B is ${input.switchB.portMode}.`);
+      mismatches.push(
+        `Switchport mode mismatch: Switch A is ${input.switchA.portMode} while Switch B is ${input.switchB.portMode}.`,
+      );
     } else if (input.switchA.vlanOrNative !== input.switchB.vlanOrNative) {
       const label = input.switchA.portMode === 'trunk' ? 'Native VLAN' : 'Access VLAN';
-      mismatches.push(`${label} mismatch: Switch A has VLAN ${input.switchA.vlanOrNative} vs Switch B VLAN ${input.switchB.vlanOrNative}.`);
+      mismatches.push(
+        `${label} mismatch: Switch A has VLAN ${input.switchA.vlanOrNative} vs Switch B VLAN ${input.switchB.vlanOrNative}.`,
+      );
     }
     if (input.switchA.portMode === 'trunk' && input.switchB.portMode === 'trunk') {
-      const aNorm = input.switchA.allowedVlans.replace(/\s+/g, '');
-      const bNorm = input.switchB.allowedVlans.replace(/\s+/g, '');
+      const [aNorm, bNorm] = allowed;
       if (aNorm !== bNorm) {
         mismatches.push(`Allowed VLAN list difference: Switch A (${aNorm}) vs Switch B (${bNorm}).`);
       }
@@ -778,7 +832,7 @@ export function evaluateEtherChannelConfig(input: EtherChannelInput): ToolResult
     } else {
       if (side.portMode === 'trunk') {
         out.push(' switchport mode trunk', ` switchport trunk native vlan ${side.vlanOrNative}`);
-        if (side.allowedVlans.trim()) out.push(` switchport trunk allowed vlan ${side.allowedVlans.trim()}`);
+        if (side.allowedVlans.trim()) out.push(` switchport trunk allowed vlan ${side.allowedVlans.replace(/\s/g,'').toLowerCase()}`);
       } else {
         out.push(' switchport mode access', ` switchport access vlan ${side.vlanOrNative}`);
       }
@@ -801,6 +855,11 @@ export function evaluateEtherChannelConfig(input: EtherChannelInput): ToolResult
     const rB = parseIpv4(input.routedIpB ?? ipB);
     if (!rA.ok) return { ok: false, field: 'routedIpA', message: `Switch A IP: ${rA.message}` };
     if (!rB.ok) return { ok: false, field: 'routedIpB', message: `Switch B IP: ${rB.message}` };
+    const p = input.routedPrefix ?? 30;
+    if (!Number.isInteger(p) || p<0 || p>31) return {ok:false,message:'Choose a routed link prefix from /0 to /31.'};
+    const mask=prefixToMask(p), net=rA.data & mask, end=net+(0xffffffffn ^ mask);
+    if (rA.data===rB.data || (rB.data & mask)!==net || (p<31 && [rA.data,rB.data].some(ip=>ip===net || ip===end)))
+      return {ok:false,message:'Use two distinct usable addresses in the same routed link subnet.'};
     ipA = formatIpv4(rA.data);
     ipB = formatIpv4(rB.data);
   }
@@ -865,8 +924,9 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
   if (!ifRes.ok) return { ...ifRes, field: 'interfaceName' };
 
   const maxGrp = input.protocol === 'hsrpv2' ? 4095 : 255;
-  if (!Number.isInteger(input.groupId) || input.groupId < 0 || input.groupId > maxGrp) {
-    return { ok: false, field: 'groupId', message: `Group ID for ${input.protocol.toUpperCase()} must be 0–${maxGrp}.` };
+  const minGrp = input.protocol === 'vrrp' ? 1 : 0;
+  if (!Number.isInteger(input.groupId) || input.groupId < minGrp || input.groupId > maxGrp) {
+    return { ok: false, field: 'groupId', message: `Group ID for ${input.protocol.toUpperCase()} must be ${minGrp}–${maxGrp}.` };
   }
   const cidr = parseIpv4Cidr(input.subnetCidr);
   if (!cidr.ok) return { ok: false, field: 'subnetCidr', message: `Subnet CIDR: ${cidr.message}` };
@@ -880,7 +940,13 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
   if (!ipA.ok) return { ok: false, field: 'routerAIp', message: `Router-A IP: ${ipA.message}` };
   if (!ipB.ok) return { ok: false, field: 'routerBIp', message: `Router-B IP: ${ipB.message}` };
 
-  for (const [lbl, val] of [['Virtual IP', vip.data], ['Router-A IP', ipA.data], ['Router-B IP', ipB.data]] as const) {
+  for (const [lbl, val] of [
+    ['Virtual IP', vip.data],
+    ['Router-A IP', ipA.data],
+    ['Router-B IP', ipB.data],
+  ] as const) {
+    if (val === net || val === (net | (0xffffffffn ^ mask)))
+      return { ok: false, message: lbl + ' must be a usable host address.' };
     if ((val & mask) !== net) {
       return { ok: false, message: `${lbl} (${formatIpv4(val)}) does not belong to ${formatIpv4(net)}/${cidr.data.prefix}.` };
     }
@@ -888,6 +954,8 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
   if (vip.data === ipA.data || vip.data === ipB.data || ipA.data === ipB.data) {
     return { ok: false, message: 'Virtual IP, Router-A IP, and Router-B IP must all be distinct addresses.' };
   }
+  if (input.protocol === 'vrrp' && [input.routerAPriority, input.routerBPriority].some((p) => p < 1 || p > 254))
+    return { ok: false, message: 'VRRP priorities for non-owners must be 1–254.' };
   if (!Number.isInteger(input.routerAPriority) || input.routerAPriority < 0 || input.routerAPriority > 255) {
     return { ok: false, field: 'routerAPriority', message: 'Router-A priority must be 0–255.' };
   }
@@ -906,9 +974,7 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
   }
 
   const aWins =
-    input.routerAPriority !== input.routerBPriority
-      ? input.routerAPriority > input.routerBPriority
-      : ipA.data > ipB.data;
+    input.routerAPriority !== input.routerBPriority ? input.routerAPriority > input.routerBPriority : ipA.data > ipB.data;
   const initialWinner: 'Router-A' | 'Router-B' = aWins ? 'Router-A' : 'Router-B';
   const initialReason =
     input.routerAPriority !== input.routerBPriority
@@ -918,7 +984,9 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
   const warnings: string[] = [];
   if (input.protocol !== 'vrrp') {
     if ((aWins && !input.routerAPreempt) || (!aWins && !input.routerBPreempt)) {
-      warnings.push(`Preemption is disabled on ${initialWinner}. If it fails and recovers later, it will NOT reclaim the Active role automatically.`);
+      warnings.push(
+        `Preemption is disabled on ${initialWinner}. If it fails and recovers later, it will NOT reclaim the Active role automatically.`,
+      );
     }
   }
 
@@ -927,23 +995,39 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
   if (input.trackWanInterface && input.trackWanInterface.trim()) {
     const trRes = validateInterfaceName(input.trackWanInterface, 'Tracked WAN interface');
     if (!trRes.ok) return { ...trRes, field: 'trackWanInterface' };
+    if (!Number.isInteger(trackDec) || trackDec < 1 || trackDec > 255)
+      return { ok: false, message: 'Use an integer track decrement from 1 to 255.' };
     trackWan = trRes.data;
   }
 
   let failoverBehavior = 'If Active router interface goes down, Standby takes over the shared VIP/Virtual MAC transparently.';
   if (trackWan) {
-    const droppedPri = Math.max(0, (aWins ? input.routerAPriority : input.routerBPriority) - trackDec);
-    const otherPri = aWins ? input.routerBPriority : input.routerAPriority;
-    failoverBehavior =
-      droppedPri < otherPri
-        ? `If ${trackWan} fails, ${initialWinner} priority drops by ${trackDec} to ${droppedPri} (< ${otherPri}), triggering failover cleanly.`
-        : `Warning: decrement of ${trackDec} lowers priority to ${droppedPri}, which is still >= ${otherPri}! Increase track decrement above ${(aWins ? input.routerAPriority : input.routerBPriority) - otherPri}.`;
-    if (droppedPri >= otherPri) warnings.push(failoverBehavior);
+    const droppedPri = Math.max(0, input.routerAPriority - trackDec);
+    const otherPri = input.routerBPriority;
+    const effect = !aWins
+      ? 'Router-B already owns the gateway.'
+      : droppedPri >= otherPri
+        ? 'Router-B has no priority advantage. Router-A stays active.'
+        : input.routerBPreempt
+          ? 'Router-B can preempt after the tracking change.'
+          : 'Router-B has preemption disabled. A priority decrease alone cannot trigger takeover.';
+    failoverBehavior = `If ${trackWan} fails on Router-A, its priority changes to ${droppedPri}. ${effect}`;
+    if (aWins && (droppedPri >= otherPri || !input.routerBPreempt)) warnings.push(failoverBehavior);
+    if (input.protocol === 'vrrp')
+      warnings.push('The example uses object 1. Check the available tracking IDs before applying it.');
   }
 
   const maskStr = formatIpv4(mask);
   const buildRouter = (label: string, ip: bigint, pri: number, preempt: boolean, withTrack: boolean) => {
-    const lines = [`! === ${label} ===`, 'configure terminal', `interface ${ifRes.data}`, ` ip address ${formatIpv4(ip)} ${maskStr}`, ' no shutdown'];
+    const lines = [
+      `! === ${label} ===`,
+      'configure terminal',
+      `interface ${ifRes.data}`,
+      ` ip address ${formatIpv4(ip)} ${maskStr}`,
+      ' no shutdown',
+    ];
+    if (input.protocol === 'vrrp' && withTrack && trackWan)
+      lines.splice(2, 0, `track 1 interface ${trackWan} line-protocol`, ' exit');
     if (input.protocol !== 'vrrp') {
       if (input.protocol === 'hsrpv2') lines.push(' standby version 2');
       lines.push(` standby ${input.groupId} ip ${formatIpv4(vip.data)}`, ` standby ${input.groupId} priority ${pri}`);
@@ -952,15 +1036,16 @@ export function generateFhrpConfig(input: FhrpInput): ToolResult<FhrpOutput> {
     } else {
       lines.push(` vrrp ${input.groupId} ip ${formatIpv4(vip.data)}`, ` vrrp ${input.groupId} priority ${pri}`);
       if (!preempt) lines.push(` no vrrp ${input.groupId} preempt`);
+      if (withTrack && trackWan) lines.push(` vrrp ${input.groupId} track 1 decrement ${trackDec}`);
     }
     lines.push(' exit', 'end');
     return lines;
   };
 
   const commands = [
-    ...buildRouter('Router-A', ipA.data, input.routerAPriority, input.routerAPreempt, aWins),
+    ...buildRouter('Router-A', ipA.data, input.routerAPriority, input.routerAPreempt, true),
     '',
-    ...buildRouter('Router-B', ipB.data, input.routerBPriority, input.routerBPreempt, !aWins),
+    ...buildRouter('Router-B', ipB.data, input.routerBPriority, input.routerBPreempt, false),
   ];
 
   return {

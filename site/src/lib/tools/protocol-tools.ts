@@ -28,6 +28,7 @@ export interface MtuOutput {
   l2EncapExtraBytes: number;
   effectiveIpMtu: number;
   effectiveTcpMss: number;
+  tcpPayloadBytes: number;
   fragmentationRisk: boolean;
   breakdown: MtuLayerBreakdown[];
   iosSnippets: string[];
@@ -44,57 +45,98 @@ export function calculateMtuMss(input: MtuInput): ToolResult<MtuOutput> {
 
   if (input.dot1qCount === 1) {
     l2EncapExtraBytes += 4;
-    breakdown.push({ layer: 'IEEE 802.1Q VLAN Tag', overheadBytes: 4, notes: 'Adds 4B Ethernet frame tag (standard switches tolerate 1500B payload cleanly).' });
+    breakdown.push({
+      layer: 'IEEE 802.1Q VLAN Tag',
+      overheadBytes: 4,
+      notes: 'Adds 4B Ethernet frame tag (standard switches tolerate 1500B payload cleanly).',
+    });
   } else if (input.dot1qCount === 2) {
     l2EncapExtraBytes += 8;
-    breakdown.push({ layer: '802.1ad Q-in-Q Double Tag', overheadBytes: 8, notes: 'Ensure switchports enable system jumbo/baby-giant MTU (>= 1508).' });
+    breakdown.push({
+      layer: '802.1ad Q-in-Q Double Tag',
+      overheadBytes: 8,
+      notes: 'Ensure switchports enable system jumbo/baby-giant MTU (>= 1508).',
+    });
   }
 
   if (input.pppoe) {
     tunnelOverheadBytes += 8;
-    breakdown.push({ layer: 'PPPoE Header (RFC 2516)', overheadBytes: 8, notes: '6B PPPoE + 2B PPP protocol ID inside Ethernet payload.' });
+    breakdown.push({
+      layer: 'PPPoE Header (RFC 2516)',
+      overheadBytes: 8,
+      notes: '6B PPPoE + 2B PPP protocol ID inside Ethernet payload.',
+    });
   }
   if (input.gre) {
     tunnelOverheadBytes += 24;
     breakdown.push({ layer: 'GRE IPv4 Encapsulation', overheadBytes: 24, notes: '20B outer IPv4 header + 4B GRE header.' });
   }
-  if (input.ipsec === 'esp-tunnel') {
-    tunnelOverheadBytes += 56;
-    breakdown.push({ layer: 'IPsec ESP (AES-CBC / SHA-256 conservative)', overheadBytes: 56, notes: 'Outer IPv4 (20B) + ESP HDR/SPI/Seq (8B) + IV (16B) + typical trailer/ICV (~12B).' });
-  } else if (input.ipsec === 'esp-natt') {
-    tunnelOverheadBytes += 64;
-    breakdown.push({ layer: 'IPsec ESP + NAT-T UDP 4500', overheadBytes: 64, notes: 'Includes additional 8B UDP NAT-Traversal encapsulation header.' });
+  if (input.ipsec !== 'none') {
+    // IPv4 ESP tunnel using AES-CBC and HMAC-SHA-256-128. PPPoE is
+    // outside the tunnel. GRE and VXLAN are inside its encrypted payload.
+    const outer = 20 + 8 + 16 + 16 + (input.ipsec === 'esp-natt' ? 8 : 0);
+    const budget = input.linkMtu - (input.pppoe ? 8 : 0) - outer;
+    const slack = budget % 16;
+    const cost = outer + 2 + slack;
+    tunnelOverheadBytes += cost;
+    breakdown.push({
+      layer: input.ipsec === 'esp-natt' ? 'ESP tunnel with UDP NAT-T' : 'ESP tunnel',
+      overheadBytes: cost,
+      notes: `IPv4, ESP header, IV and 16-byte ICV${input.ipsec === 'esp-natt' ? ' plus UDP' : ''} use ${outer} B. Two trailer bytes and ${slack} B unused underlay capacity account for 16-byte block alignment.`,
+    });
   }
   if (input.vxlan) {
     tunnelOverheadBytes += 50;
-    breakdown.push({ layer: 'VXLAN Overlay Encapsulation', overheadBytes: 50, notes: '14B inner Ethernet + 8B VXLAN + 8B UDP + 20B outer IPv4.' });
+    breakdown.push({
+      layer: 'VXLAN Overlay Encapsulation',
+      overheadBytes: 50,
+      notes: '14B inner Ethernet + 8B VXLAN + 8B UDP + 20B outer IPv4.',
+    });
   }
 
   const innerIpBytes = input.innerIpVersion === 'ipv6' ? 40 : 20;
   const tcpBytes = input.tcpTimestamps ? 32 : 20;
   breakdown.push(
-    { layer: `Inner ${input.innerIpVersion.toUpperCase()} Header`, overheadBytes: innerIpBytes, notes: input.innerIpVersion === 'ipv6' ? 'Fixed 40-byte IPv6 base header.' : 'Minimum 20-byte IPv4 header.' },
-    { layer: input.tcpTimestamps ? 'TCP Header + Timestamps Option' : 'Standard TCP Header', overheadBytes: tcpBytes, notes: input.tcpTimestamps ? '20B TCP + 12B RFC 7323 TS option.' : 'Minimum 20-byte TCP header.' },
+    {
+      layer: `Inner ${input.innerIpVersion.toUpperCase()} Header`,
+      overheadBytes: innerIpBytes,
+      notes: input.innerIpVersion === 'ipv6' ? 'Fixed 40-byte IPv6 base header.' : 'Minimum 20-byte IPv4 header.',
+    },
+    {
+      layer: input.tcpTimestamps ? 'TCP Header + Timestamps Option' : 'Standard TCP Header',
+      overheadBytes: tcpBytes,
+      notes: input.tcpTimestamps ? '20B TCP + 12B RFC 7323 TS option.' : 'Minimum 20-byte TCP header.',
+    },
   );
 
   const effectiveIpMtu = input.linkMtu - tunnelOverheadBytes;
-  const effectiveTcpMss = effectiveIpMtu - innerIpBytes - tcpBytes;
+  // RFC 6691: the advertised MSS excludes fixed headers only.
+  const effectiveTcpMss = effectiveIpMtu - innerIpBytes - 20;
+  const tcpPayloadBytes = effectiveIpMtu - innerIpBytes - tcpBytes;
+  if (input.innerIpVersion === 'ipv6' && effectiveIpMtu < 1280)
+    return {
+      ok: false,
+      message: `Effective IPv6 MTU is ${effectiveIpMtu} bytes. At least 1280 bytes are needed without lower-layer fragmentation.`,
+    };
 
   if (effectiveTcpMss < 200) {
-    return { ok: false, message: `Combined encapsulation overhead leaves invalid TCP MSS (${effectiveTcpMss} bytes). Increase underlay MTU.` };
+    return {
+      ok: false,
+      message: `Combined encapsulation overhead leaves invalid TCP MSS (${effectiveTcpMss} bytes). Increase underlay MTU.`,
+    };
   }
 
-  const fragmentationRisk = tunnelOverheadBytes > 0 || (input.innerIpVersion === 'ipv6' && effectiveIpMtu < 1280);
+  const fragmentationRisk = tunnelOverheadBytes > 0;
+  const family = input.innerIpVersion === 'ipv6' ? 'ipv6' : 'ip';
   const iosSnippets =
-    tunnelOverheadBytes > 0
+    tunnelOverheadBytes > 0 && input.gre
       ? [
+          '! Example GRE tunnel. Confirm platform support and path MTU.',
           'interface Tunnel0',
-          ` ip mtu ${effectiveIpMtu}`,
-          ` ip tcp adjust-mss ${effectiveTcpMss}`,
+          ` ${family} mtu ${effectiveIpMtu}`,
+          ` ${family} tcp adjust-mss ${effectiveTcpMss}`,
         ]
-      : [
-          `! Native Ethernet link: IP MTU ${effectiveIpMtu}, recommended max TCP MSS ${effectiveTcpMss}`,
-        ];
+      : [`! Maximum IP packet ${effectiveIpMtu} B, advertised MSS ${effectiveTcpMss} B`];
 
   return {
     ok: true,
@@ -104,6 +146,7 @@ export function calculateMtuMss(input: MtuInput): ToolResult<MtuOutput> {
       l2EncapExtraBytes,
       effectiveIpMtu,
       effectiveTcpMss,
+      tcpPayloadBytes,
       fragmentationRisk,
       breakdown,
       iosSnippets,
@@ -136,15 +179,15 @@ export const PACKET_HEADERS: Record<HeaderProtocolId, HeaderProtocolSpec> = {
   ethernet2: {
     id: 'ethernet2',
     name: 'Ethernet II Frame (Layer 2)',
-    minBytes: 18,
+    minBytes: 64,
     rfc: 'IEEE 802.3',
-    summary: 'Carries Data Link framing across switches and local links (14B header + 4B FCS trailer, excluding 8B preamble/SFD).',
+    summary: 'Untagged Ethernet II includes a 14-byte header, at least 46 bytes of payload and padding, and a 4-byte FCS. An optional VLAN tag adds 4 bytes before EtherType. Offsets below use the untagged layout.',
     fields: [
       { name: 'Destination MAC', bits: 48, offsetRange: 'Bytes 0–5', typicalValues: 'FF:FF:FF:FF:FF:FF / unicast', purpose: 'Identifies the next-hop physical NIC or router MAC on the local link.' },
       { name: 'Source MAC', bits: 48, offsetRange: 'Bytes 6–11', typicalValues: '00:1A:2B:3C:4D:5E', purpose: 'Used by switches to dynamically learn entries into the CAM table.' },
       { name: '802.1Q Tag (Optional)', bits: 32, offsetRange: 'Inserted before EtherType', typicalValues: 'TPID 0x8100 + 12-bit VID', purpose: 'Inserted on 802.1Q trunk ports (except Native VLAN) to multiplex VLANs.' },
       { name: 'EtherType', bits: 16, offsetRange: 'Bytes 12–13', typicalValues: '0x0800 IPv4 · 0x0806 ARP · 0x86DD IPv6', purpose: 'Identifies which Layer 3 protocol sits inside the payload.' },
-      { name: 'Payload + Padding', bits: 368, offsetRange: 'Bytes 14–(N-4) (46–1500B)', typicalValues: 'IPv4 / IPv6 / ARP payload', purpose: 'Minimum 46 bytes (64-byte min Ethernet frame including FCS).' },
+      { name: 'Payload + Padding', bits: 368, offsetRange: 'Bytes 14–(N-5) (46–1500B)', typicalValues: 'IPv4 / IPv6 / ARP payload', purpose: 'Minimum 46 bytes (64-byte min Ethernet frame including FCS).' },
       { name: 'FCS (CRC-32)', bits: 32, offsetRange: 'Trailing 4 Bytes', typicalValues: '32-bit CRC checksum', purpose: 'Detects physical bit corruption; bad FCS frames are silently discarded.' },
     ],
   },
@@ -257,6 +300,7 @@ const VALID_5GHZ_CHANNELS = new Set([36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 1
 const DFS_5GHZ_CHANNELS = new Set([52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144]);
 
 function channelRangeMhz(ap: WifiApCellInput): ToolResult<{ low: number; high: number; center: number; dfs: boolean }> {
+  if (![20, 40, 80, 160].includes(ap.widthMhz)) return { ok: false, message: 'Select 20, 40, 80 or 160 MHz.' };
   if (ap.band === '2.4GHz') {
     if (!Number.isInteger(ap.channel) || ap.channel < 1 || ap.channel > 13) {
       return { ok: false, message: `${ap.label}: 2.4 GHz channel must be 1–13.` };
@@ -264,24 +308,42 @@ function channelRangeMhz(ap: WifiApCellInput): ToolResult<{ low: number; high: n
     if (ap.widthMhz > 40) {
       return { ok: false, message: `${ap.label}: 2.4 GHz supports only 20 MHz or 40 MHz widths.` };
     }
-    const center = 2412 + (ap.channel - 1) * 5;
-    const half = ap.widthMhz === 40 ? 20 : 11;
+    // For 40 MHz the user supplies the bonded center channel, not a primary.
+    if (ap.widthMhz === 40 && (ap.channel < 3 || ap.channel > 11))
+      return { ok: false, message: ap.label + ': choose a 2.4 GHz 40 MHz center channel from 3 to 11.' };
+    const center = 2407 + ap.channel * 5;
+    const half = ap.widthMhz / 2;
     return { ok: true, data: { low: center - half, high: center + half, center, dfs: false } };
   }
   if (ap.band === '5GHz') {
     if (!VALID_5GHZ_CHANNELS.has(ap.channel)) {
-      return { ok: false, message: `${ap.label}: Invalid 5 GHz 20 MHz channel number (${ap.channel}). Try 36, 40, 44, 48, 149, 153, 157, 161.` };
+      return {
+        ok: false,
+        message: `${ap.label}: Invalid 5 GHz 20 MHz channel number (${ap.channel}). Try 36, 40, 44, 48, 149, 153, 157, 161.`,
+      };
     }
-    const center = 5000 + ap.channel * 5;
-    const half = ap.widthMhz / 2;
-    return { ok: true, data: { low: center - half, high: center + half, center, dfs: DFS_5GHZ_CHANNELS.has(ap.channel) } };
+  } else if (!Number.isInteger(ap.channel) || ap.channel < 1 || ap.channel > 233 || (ap.channel - 1) % 4) {
+    return { ok: false, message: ap.label + ': choose a 6 GHz 20 MHz primary (1, 5, 9, …, 233).' };
   }
-  // 6GHz simple PSC check: channels 1..233 stepping by 4
-  if (!Number.isInteger(ap.channel) || ap.channel < 1 || ap.channel > 233) {
-    return { ok: false, message: `${ap.label}: 6 GHz channel must be 1–233.` };
-  }
-  const center = 5955 + (ap.channel - 1) * 5;
-  return { ok: true, data: { low: center - ap.widthMhz / 2, high: center + ap.widthMhz / 2, center, dfs: false } };
+  // Map the primary to its aligned group of 20 MHz channels. A group
+  // cannot cross a band gap or extend past the last supported channel.
+  const is5 = ap.band === '5GHz';
+  const base = is5 ? (ap.channel < 100 ? 36 : ap.channel < 149 ? 100 : 149) : 1;
+  const count = ap.widthMhz / 20;
+  const first = base + Math.floor((ap.channel - base) / (4 * count)) * 4 * count;
+  const members = Array.from({ length: count }, (_, i) => first + 4 * i);
+  if (members.some((ch) => (is5 ? !VALID_5GHZ_CHANNELS.has(ch) : ch > 233)))
+    return { ok: false, message: ap.label + ': this bonded block exceeds the supported band. Change the primary or width.' };
+  const low = (is5 ? 5000 : 5950) + first * 5 - 10;
+  return {
+    ok: true,
+    data: {
+      low,
+      high: low + ap.widthMhz,
+      center: low + ap.widthMhz / 2,
+      dfs: is5 && members.some((ch) => DFS_5GHZ_CHANNELS.has(ch)),
+    },
+  };
 }
 
 export function evaluateWifiChannelPlan(aps: WifiApCellInput[]): ToolResult<WifiPlanOutput> {
@@ -299,10 +361,10 @@ export function evaluateWifiChannelPlan(aps: WifiApCellInput[]): ToolResult<Wifi
     if (!r.ok) return r;
     ranges.push({ ap, ...r.data });
     if (ap.band === '2.4GHz' && ap.widthMhz === 40) {
-      warnings.push(`${ap.label} uses 40 MHz bonding on 2.4 GHz, which consumes nearly 2/3 of the entire band and breaks 1/6/11 cell separation.`);
+      warnings.push(`${ap.label} uses 40 MHz bonding on 2.4 GHz. Verify both constituent channels and local regulations.`);
     }
     if (ap.band === '2.4GHz' && ap.widthMhz === 20 && ![1, 6, 11].includes(ap.channel)) {
-      warnings.push(`${ap.label} sits on 2.4 GHz Channel ${ap.channel}; adjacent-channel interference occurs against 1/6/11 neighbors.`);
+      warnings.push(`${ap.label} is outside the common 1/6/11 reuse plan. Check neighboring cells.`);
     }
     if (r.data.dfs) {
       dfsApLabels.push(`${ap.label} (ch ${ap.channel})`);
@@ -330,7 +392,7 @@ export function evaluateWifiChannelPlan(aps: WifiApCellInput[]): ToolResult<Wifi
 
   const summary =
     conflicts.length === 0
-      ? `Clean channel plan: 0 overlapping ${aps[0]?.band ?? ''} neighbor pairs across ${aps.length} AP cell(s).`
+      ? `No overlapping nominal channel ranges across ${aps.length} AP cell(s). Check actual RF conditions.`
       : `Detected ${conflicts.length} co-channel or adjacent-channel overlap(s) across ${aps.length} AP cell(s).`;
 
   return { ok: true, warnings, data: { cellCount: aps.length, dfsApLabels, conflicts, warnings, summary } };
@@ -338,192 +400,7 @@ export function evaluateWifiChannelPlan(aps: WifiApCellInput[]): ToolResult<Wifi
 
 // ---- T40: JSON / YAML / REST API Inspector & Converter ---------------------
 
-export interface JsonYamlConvertResult {
-  formattedJson: string;
-  yaml: string;
-  rootType: string;
-  warnings: string[];
-}
-
-function toYamlValue(val: unknown, indent = 0): string {
-  const pad = '  '.repeat(indent);
-  if (val === null) return 'null';
-  if (typeof val === 'boolean' || typeof val === 'number') return String(val);
-  if (typeof val === 'string') {
-    if (val === '' || /[:#\[\]{},&*!|>'"%@`\n]|^\s|\s$|^(true|false|null|yes|no)$/i.test(val)) {
-      return JSON.stringify(val);
-    }
-    return val;
-  }
-  if (Array.isArray(val)) {
-    if (val.length === 0) return '[]';
-    return val
-      .map((item) => {
-        if (item !== null && typeof item === 'object' && !Array.isArray(item) && Object.keys(item as object).length > 0) {
-          const entries = Object.entries(item as Record<string, unknown>);
-          const [firstK, firstV] = entries[0];
-          const head = `${pad}- ${firstK}: ${isPrimitiveOrEmpty(firstV) ? toYamlValue(firstV) : '\n' + toYamlValue(firstV, indent + 2)}`;
-          const rest = entries.slice(1).map(([k, v]) =>
-            `${pad}  ${k}:${isPrimitiveOrEmpty(v) ? ' ' + toYamlValue(v) : '\n' + toYamlValue(v, indent + 2)}`,
-          );
-          return [head, ...rest].join('\n');
-        }
-        return `${pad}- ${isPrimitiveOrEmpty(item) ? toYamlValue(item) : '\n' + toYamlValue(item, indent + 1)}`;
-      })
-      .join('\n');
-  }
-  if (typeof val === 'object') {
-    const entries = Object.entries(val as Record<string, unknown>);
-    if (entries.length === 0) return '{}';
-    return entries
-      .map(([k, v]) => `${pad}${k}:${isPrimitiveOrEmpty(v) ? ' ' + toYamlValue(v) : '\n' + toYamlValue(v, indent + 1)}`)
-      .join('\n');
-  }
-  return String(val);
-}
-
-function isPrimitiveOrEmpty(v: unknown): boolean {
-  if (v === null || typeof v !== 'object') return true;
-  if (Array.isArray(v)) return v.length === 0;
-  return Object.keys(v as object).length === 0;
-}
-
-function parseSimpleYamlScalar(raw: string): unknown {
-  const s = raw.trim();
-  if (s === '' || s === 'null' || s === '~') return null;
-  if (s === 'true') return true;
-  if (s === 'false') return false;
-  if (s === '[]') return [];
-  if (s === '{}') return {};
-  if (/^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/.test(s)) return Number(s);
-  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
-    return s.slice(1, -1);
-  }
-  return s;
-}
-
-/** Strict safe YAML subset parser (blocks tabs, anchors, custom tags; handles clean Ansible/config YAML). */
-export function convertJsonOrYaml(mode: 'json-to-yaml' | 'yaml-to-json', inputRaw: string): ToolResult<JsonYamlConvertResult> {
-  const raw = inputRaw.trim();
-  if (!raw) return { ok: false, message: 'Paste JSON or YAML payload to validate and convert.' };
-  if (raw.length > 32_000) return { ok: false, message: 'Input exceeds 32,000 characters.' };
-
-  if (mode === 'json-to-yaml') {
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(raw);
-    } catch (err) {
-      return { ok: false, message: `Invalid JSON: ${(err as Error).message}` };
-    }
-    const yaml = `---\n${toYamlValue(parsed, 0)}`;
-    const rootType = Array.isArray(parsed) ? 'Array' : parsed === null ? 'null' : typeof parsed;
-    return {
-      ok: true,
-      data: {
-        formattedJson: JSON.stringify(parsed, null, 2),
-        yaml,
-        rootType,
-        warnings: [],
-      },
-    };
-  }
-
-  // YAML -> JSON safe subset parser
-  const lines = inputRaw.split(/\r?\n/);
-  for (let i = 0; i < lines.length; i++) {
-    if (/^\t/.test(lines[i])) {
-      return { ok: false, message: `Line ${i + 1}: YAML forbids leading TAB characters—use spaces for indentation.` };
-    }
-  }
-  const cleanLines = lines
-    .map((l, idx) => ({ raw: l, stripped: l.replace(/#.*$/, '').trimEnd(), lineNo: idx + 1 }))
-    .filter((l) => l.stripped.trim() !== '' && l.stripped.trim() !== '---' && l.stripped.trim() !== '...');
-
-  if (cleanLines.length === 0) return { ok: false, message: 'No YAML keys or list items found.' };
-
-  let pos = 0;
-  function parseBlock(minIndent: number): unknown {
-    const first = cleanLines[pos];
-    if (!first) return {};
-    const firstTrim = first.stripped.trimStart();
-    if (firstTrim.startsWith('- ')) {
-      const arr: unknown[] = [];
-      while (pos < cleanLines.length) {
-        const cur = cleanLines[pos];
-        const indent = cur.stripped.length - cur.stripped.trimStart().length;
-        if (indent < minIndent || !cur.stripped.trimStart().startsWith('- ')) break;
-        const afterDash = cur.stripped.trimStart().slice(2).trim();
-        pos++;
-        const colonIdx = afterDash.indexOf(':');
-        if (colonIdx > 0 && !afterDash.startsWith('"') && !afterDash.startsWith("'")) {
-          // Inline mapping inside list item (e.g. "- id: 10")
-          const obj: Record<string, unknown> = {};
-          const k = afterDash.slice(0, colonIdx).trim();
-          const vStr = afterDash.slice(colonIdx + 1).trim();
-          obj[k] = vStr ? parseSimpleYamlScalar(vStr) : parseBlock(indent + 3);
-          while (pos < cleanLines.length) {
-            const nxt = cleanLines[pos];
-            const nInd = nxt.stripped.length - nxt.stripped.trimStart().length;
-            const nTrim = nxt.stripped.trimStart();
-            if (nInd <= indent || nTrim.startsWith('- ')) break;
-            const c2 = nTrim.indexOf(':');
-            if (c2 === -1) break;
-            const k2 = nTrim.slice(0, c2).trim();
-            const v2 = nTrim.slice(c2 + 1).trim();
-            pos++;
-            obj[k2] = v2 ? parseSimpleYamlScalar(v2) : parseBlock(nInd + 1);
-          }
-          arr.push(obj);
-        } else if (afterDash === '') {
-          arr.push(parseBlock(indent + 1));
-        } else {
-          arr.push(parseSimpleYamlScalar(afterDash));
-        }
-      }
-      return arr;
-    }
-
-    const obj: Record<string, unknown> = {};
-    while (pos < cleanLines.length) {
-      const cur = cleanLines[pos];
-      const indent = cur.stripped.length - cur.stripped.trimStart().length;
-      if (indent < minIndent) break;
-      const trim = cur.stripped.trimStart();
-      if (trim.startsWith('- ')) break;
-      const colonIdx = trim.indexOf(':');
-      if (colonIdx <= 0) {
-        throw new Error(`Line ${cur.lineNo}: Expected "key: value", got "${trim}".`);
-      }
-      const key = trim.slice(0, colonIdx).trim();
-      const valPart = trim.slice(colonIdx + 1).trim();
-      pos++;
-      if (valPart === '') {
-        obj[key] = pos < cleanLines.length && (cleanLines[pos].stripped.length - cleanLines[pos].stripped.trimStart().length) > indent
-          ? parseBlock(indent + 1)
-          : null;
-      } else {
-        obj[key] = parseSimpleYamlScalar(valPart);
-      }
-    }
-    return obj;
-  }
-
-  try {
-    const parsed = parseBlock(0);
-    const rootType = Array.isArray(parsed) ? 'Array' : parsed === null ? 'null' : typeof parsed;
-    return {
-      ok: true,
-      data: {
-        formattedJson: JSON.stringify(parsed, null, 2),
-        yaml: inputRaw.trim(),
-        rootType,
-        warnings: [],
-      },
-    };
-  } catch (err) {
-    return { ok: false, message: (err as Error).message };
-  }
-}
+export { convertJsonOrYaml, type JsonYamlConvertResult } from './structured-payload';
 
 // ---- T41: Syslog Severity, NTP & SNMPv3 Config Generator -------------------
 
@@ -586,14 +463,14 @@ export function generateMonitoringConfig(input: MonitoringGenInput): ToolResult<
   const commands: string[] = [
     'configure terminal',
     'service timestamps log datetime msec',
-    `ntp server ${formatIpv4(ntpIp.data)}`,
   ];
 
   if (input.ntpAuthKey && input.ntpAuthKey.trim()) {
     const k = validateCliToken(input.ntpAuthKey, 'NTP key', 24);
     if (!k.ok) return { ...k, field: 'ntpAuthKey' };
     commands.push('ntp authenticate', `ntp authentication-key 1 md5 ${k.data}`, 'ntp trusted-key 1');
-  }
+    commands.push(`ntp server ${formatIpv4(ntpIp.data)} key 1`);
+  } else commands.push(`ntp server ${formatIpv4(ntpIp.data)}`);
 
   commands.push(`logging host ${formatIpv4(logIp.data)}`, `logging trap ${SYSLOG_LEVELS[input.trapLevel].keyword}`);
   if (srcIf) commands.push(`logging source-interface ${srcIf}`);
@@ -658,7 +535,8 @@ export interface Ipv6AclInput {
 
 function formatV6Endpoint(raw: string, label: string): ToolResult<string> {
   const s = raw.trim().toLowerCase();
-  if (!s || s === 'any') return { ok: true, data: 'any' };
+  if (!s) return {ok:false,message:label+' cannot be blank. Enter any explicitly to match every address.'};
+  if (s === 'any') return { ok: true, data: 'any' };
   if (s.includes('/')) {
     const c = parseIpv6Cidr(s);
     if (!c.ok) return { ok: false, message: `${label}: ${c.message}` };
@@ -683,7 +561,7 @@ export function generateIpv6AclConfig(input: Ipv6AclInput): ToolResult<CiscoConf
 
   const warnings: string[] = [];
   if (!input.includeNdpGuardrails) {
-    warnings.push('NDP Guardrails OFF: Without explicit nd-ns and nd-na permits (or permit icmp), the implicit deny ipv6 any any will drop Neighbor Discovery and break IPv6 forwarding!');
+    warnings.push('Explicit Neighbor Discovery permits are off. Check platform defaults and rule order. A broad deny can block neighbor solicitations and advertisements.');
   }
 
   const commands: string[] = ['configure terminal', `ipv6 access-list ${nameRes.data}`];
@@ -699,9 +577,11 @@ export function generateIpv6AclConfig(input: Ipv6AclInput): ToolResult<CiscoConf
     if (!dst.ok) return dst;
 
     let portPart = '';
+    if (r.dstPort?.trim() && r.protocol !== 'tcp' && r.protocol !== 'udp')
+      return { ok: false, message: 'A destination port requires TCP or UDP.' };
     if ((r.protocol === 'tcp' || r.protocol === 'udp') && r.dstPort && r.dstPort.trim()) {
       const pNum = Number(r.dstPort.trim());
-      if (!Number.isInteger(pNum) || pNum < 1 || pNum > 65535) {
+      if (!/^\d+$/.test(r.dstPort.trim()) || !Number.isInteger(pNum) || pNum < 1 || pNum > 65535) {
         return { ok: false, message: `Rule #${i + 1}: port must be 1–65535.` };
       }
       portPart = ` eq ${pNum}`;

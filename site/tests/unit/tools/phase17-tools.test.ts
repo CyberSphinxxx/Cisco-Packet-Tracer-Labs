@@ -50,7 +50,8 @@ access-list 1 permit 192.168.10.0 255.255.255.0
     expect(res.ok).toBe(true);
     if (!res.ok) return;
     expect(res.data.hostname).toBe('R1');
-    expect(res.data.errorCount).toBeGreaterThanOrEqual(4);
+    expect(res.data.errorCount).toBeGreaterThanOrEqual(3);
+    expect(res.data.findings.some(f=>f.id.startsWith('acl-mask') && f.severity==='warning')).toBe(true);
     expect(res.data.findings.some((f) => f.id === 'ipv6-unicast')).toBe(true);
     expect(res.data.findings.some((f) => f.id === 'nat-roles')).toBe(true);
   });

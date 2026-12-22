@@ -68,12 +68,12 @@ function isDocOrRfc1918Ipv4(ipStr: string): boolean {
 const IOS_SECRET_RULES: Array<{ kind: string; pattern: RegExp; replacement: string }> = [
   {
     kind: 'Enable secret/password',
-    pattern: /^(\s*enable\s+(?:secret|password)(?:\s+(?:algorithm-type\s+\S+|\d+))?\s+)\S+.*$/gim,
+    pattern: /^(\s*enable\s+(?:algorithm-type\s+\S+\s+)?(?:secret|password)(?:\s+(?:level\s+\d+\s+)?\d+)?\s+)\S+.*$/gim,
     replacement: '$1<REDACTED_ENABLE_SECRET>',
   },
   {
     kind: 'Username credential',
-    pattern: /^(\s*username\s+\S+(?:\s+privilege\s+\d+)?(?:\s+algorithm-type\s+\S+)?\s+(?:secret|password)(?:\s+\d+)?\s+)\S+.*$/gim,
+    pattern: /^(\s*username\s+\S+\s+.*?\b(?:secret|password)(?:\s+\d+)?\s+)\S+.*$/gim,
     replacement: '$1<REDACTED_USER_SECRET>',
   },
   {
@@ -83,29 +83,41 @@ const IOS_SECRET_RULES: Array<{ kind: string; pattern: RegExp; replacement: stri
   },
   {
     kind: 'SNMP community',
-    pattern: /^(\s*snmp-server\s+community\s+)\S+(.*)$/gim,
-    replacement: '$1<REDACTED_COMMUNITY>$2',
+    pattern: /^(\s*snmp-server\s+community\s+).+$/gim,
+    replacement: '$1<REDACTED_COMMUNITY>',
   },
   {
     kind: 'Pre-shared / crypto key',
-    pattern: /^(\s*(?:crypto\s+isakmp\s+key|pre-shared-key(?:\s+ascii|\s+hex)?|key-string|tacacs-server\s+key|radius-server\s+key|server-private.*key|wpa-psk\s+ascii)\s+(?:\d+\s+)?)\S+(.*)$/gim,
-    replacement: '$1<REDACTED_KEY>$2',
+    pattern:
+      /^(\s*(?:crypto\s+isakmp\s+key|pre-shared-key|key-string|key|tacacs-server\s+key|radius-server\s+key|server-private.*key|wpa-psk|ip\s+ospf\s+(?:message-digest-key|authentication-key)|standby\s+\d+\s+authentication|neighbor\s+\S+\s+password)\s+).+$/gim,
+    replacement: '$1<REDACTED_KEY>',
   },
   {
     kind: 'Key-chain / NTP auth key',
-    pattern: /^(\s*ntp\s+authentication-key\s+\d+\s+md5\s+)\S+(.*)$/gim,
-    replacement: '$1<REDACTED_NTP_KEY>$2',
+    pattern: /^(\s*ntp\s+authentication-key\s+\d+\s+).+$/gim,
+    replacement: '$1<REDACTED_NTP_KEY>',
+  },
+  {
+    kind: 'SNMP user or destination',
+    pattern: /^(\s*snmp-server\s+(?:user|host)\s+).+$/gim,
+    replacement: '$1<REDACTED_SNMP>',
   },
 ];
 
 function sanitizeSingleConfig(raw: string, redactPublicIps: boolean, counts: Map<string, number>): string {
-  let out = raw.replace(/\r\n/g, '\n');
+  let out = raw.replace(/\r\n?/g, '\n');
   for (const rule of IOS_SECRET_RULES) {
-    out = out.replace(rule.pattern, (...args: string[]) => {
-      counts.set(rule.kind, (counts.get(rule.kind) ?? 0) + 1);
-      const match = args[0];
-      return match.replace(new RegExp(rule.pattern.source, 'i'), rule.replacement);
-    });
+    // Match one physical line at a time. A missing value must never consume the next line.
+    out = out
+      .split('\n')
+      .map((line) =>
+        line.replace(rule.pattern, (...args: string[]) => {
+          counts.set(rule.kind, (counts.get(rule.kind) ?? 0) + 1);
+          const match = args[0];
+          return match.replace(new RegExp(rule.pattern.source, 'i'), rule.replacement);
+        }),
+      )
+      .join('\n');
   }
   if (redactPublicIps) {
     out = out.replace(/\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, (ipStr) => {
@@ -119,12 +131,18 @@ function sanitizeSingleConfig(raw: string, redactPublicIps: boolean, counts: Map
 }
 
 function computeLineDiff(beforeText: string, afterText: string): DiffLine[] {
-  const a = beforeText.split('\n').map((l) => l.trimEnd()).filter((l) => l.trim() !== '');
-  const b = afterText.split('\n').map((l) => l.trimEnd()).filter((l) => l.trim() !== '');
+  const a = beforeText
+    .split('\n')
+    .map((l) => l.trimEnd())
+    .filter((l) => l.trim() !== '');
+  const b = afterText
+    .split('\n')
+    .map((l) => l.trimEnd())
+    .filter((l) => l.trim() !== '');
   const m = a.length;
   const n = b.length;
-  // Longest common subsequence matrix (small IOS configs <= 500 lines)
-  const dp: number[][] = Array.from({ length: m + 1 }, () => Array<number>(n + 1).fill(0));
+  // Both dimensions are bounded by the 2,000-line input limit.
+  const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
   for (let i = m - 1; i >= 0; i--) {
     for (let j = n - 1; j >= 0; j--) {
       dp[i][j] = a[i] === b[j] ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
@@ -154,7 +172,11 @@ export function sanitizeAndDiffIosConfig(input: SanitizeDiffInput): ToolResult<S
   if (!runningTrim) {
     return { ok: false, field: 'runningConfig', message: 'Paste a Cisco IOS configuration snippet to sanitize.' };
   }
-  if (runningTrim.length > 25000) {
+  if ([input.runningConfig, input.targetConfig ?? ''].some((text) => text.split(/\r\n?|\n/).length > 2000))
+    return { ok: false, message: 'Limit each snippet to 2,000 lines.' };
+  if ((input.targetConfig ?? '').length > 25000)
+    return { ok: false, field: 'targetConfig', message: 'Target snippet exceeds 25,000 characters.' };
+  if (input.runningConfig.length > 25000) {
     return { ok: false, field: 'runningConfig', message: 'Configuration snippet exceeds 25,000 characters.' };
   }
 
@@ -213,7 +235,10 @@ function validatePortRange(raw: string, label: string): ToolResult<string> {
       message: `${label} ("${s}") must match Cisco range syntax such as Fa0/1-12 or Gi0/1-2.`,
     };
   }
-  return { ok: true, data: s };
+  const [start, end] = s.split('/')[1].split('-').map(Number);
+  if (!start || !Number.isSafeInteger(start) || (end !== undefined && (!Number.isSafeInteger(end) || end < start)))
+    return { ok: false, message: 'Use a positive ascending port range.' };
+  return { ok: true, data: s.replace('-', ' - ') };
 }
 
 export function generateSwitchHardeningConfig(input: SwitchHardeningInput): ToolResult<CiscoConfigOutput> {
@@ -221,6 +246,7 @@ export function generateSwitchHardeningConfig(input: SwitchHardeningInput): Tool
   if (!host.ok) return { ...host, field: 'hostname' };
   const domain = validateCliToken(input.domainName, 'IP domain name', 64);
   if (!domain.ok) return { ...domain, field: 'domainName' };
+  if (!domain.data) return { ok: false, field: 'domainName', message: 'Supply the domain for the SSH key configuration.' };
   const user = validateCliToken(input.adminUsername, 'Admin username', 32);
   if (!user.ok) return { ...user, field: 'adminUsername' };
 
@@ -237,7 +263,11 @@ export function generateSwitchHardeningConfig(input: SwitchHardeningInput): Tool
   const mgmtCidr = parseIpv4Cidr(input.managementIpCidr);
   if (!mgmtCidr.ok) return { ...mgmtCidr, field: 'managementIpCidr' };
   if (mgmtCidr.data.prefix >= 31) {
-    return { ok: false, field: 'managementIpCidr', message: 'Management SVI subnet must allow a gateway and switch IP (/30 or larger).' };
+    return {
+      ok: false,
+      field: 'managementIpCidr',
+      message: 'Management SVI subnet must allow a gateway and switch IP (/30 or larger).',
+    };
   }
   const gwRes = parseIpv4(input.defaultGateway);
   if (!gwRes.ok) return { ...gwRes, field: 'defaultGateway' };
@@ -251,8 +281,20 @@ export function generateSwitchHardeningConfig(input: SwitchHardeningInput): Tool
     const ur = validatePortRange(unusedTrim, 'Unused port range');
     if (!ur.ok) return { ...ur, field: 'unusedPortRange' };
     unusedRange = ur.data;
+    const parse = (range: string) => {
+      const [slot, ports] = range.toLowerCase().replace('fastethernet', 'fa').replace('gigabitethernet', 'gi').split('/');
+      const [start, end = start] = ports.split('-').map(Number);
+      return { slot, start, end };
+    };
+    const a = parse(accessRange.data),
+      b = parse(unusedRange);
+    if (a.slot === b.slot && a.start <= b.end && b.start <= a.end)
+      return { ok: false, field: 'unusedPortRange', message: 'An access port cannot also be shut down as unused.' };
+    if ([input.managementVlan, input.accessVlan].includes(999))
+      return { ok: false, message: 'Choose a different VLAN. VLAN 999 is reserved for unused ports in this template.' };
   }
 
+  if (/[\r\n]/.test(input.bannerText)) return { ok: false, message: 'Use a single-line banner.' };
   const bannerClean = input.bannerText.trim().replace(/#/g, '*') || 'Authorized Lab Access Only';
   const maskStr = formatIpv4(prefixToMask(mgmtCidr.data.prefix));
   const mgmtIpStr = formatIpv4(mgmtCidr.data.ip);
@@ -262,11 +304,20 @@ export function generateSwitchHardeningConfig(input: SwitchHardeningInput): Tool
   const warnings: string[] = [
     'Replace <ENABLE_SECRET> and <ADMIN_SECRET> placeholders with lab-specific passwords before pasting.',
   ];
-  if (gwNet !== mgmtCidr.data.network) {
-    warnings.push(`Default gateway ${gwStr} does not reside inside management subnet ${formatIpv4(mgmtCidr.data.network)}/${mgmtCidr.data.prefix}.`);
-  }
+  const network = mgmtCidr.data.network,
+    broadcast = network + (1n << BigInt(32 - mgmtCidr.data.prefix)) - 1n;
+  if (
+    gwNet !== network ||
+    gwRes.data === mgmtCidr.data.ip ||
+    [gwRes.data, mgmtCidr.data.ip].some((ip) => ip === network || ip === broadcast)
+  )
+    return { ok: false, message: 'Choose distinct usable switch and gateway addresses in the management subnet.' };
+  if ([input.managementVlan, input.accessVlan].some((v) => v >= 1002 && v <= 1005))
+    return { ok: false, message: 'VLANs 1002–1005 are reserved on Catalyst switches.' };
   if (input.managementVlan === 1) {
-    warnings.push('Management VLAN is set to VLAN 1; production campuses typically dedicate a non-default management VLAN (e.g. VLAN 99).');
+    warnings.push(
+      'Management VLAN is set to VLAN 1; production campuses typically dedicate a non-default management VLAN (e.g. VLAN 99).',
+    );
   }
   if (input.rsaModulus < 2048) {
     warnings.push('1024-bit RSA keys are legacy-only; prefer 2048 bits or higher where hardware supports SSHv2.');
@@ -285,21 +336,25 @@ export function generateSwitchHardeningConfig(input: SwitchHardeningInput): Tool
     'ip ssh time-out 60',
     'ip ssh authentication-retries 3',
     `banner motd #${bannerClean}#`,
-    `vlan ${input.managementVlan}`,
-    ' name MGMT',
+    ...(input.managementVlan === 1 ? [] : [`vlan ${input.managementVlan}`, ' name MGMT', ' exit']),
+    ...(input.accessVlan === 1 || input.accessVlan === input.managementVlan ? [] : [`vlan ${input.accessVlan}`, ' exit']),
+    ...(unusedRange ? ['vlan 999', ' exit'] : []),
     `interface Vlan${input.managementVlan}`,
     ` ip address ${mgmtIpStr} ${maskStr}`,
     ' no shutdown',
+    ' exit',
     `ip default-gateway ${gwStr}`,
     'line con 0',
     ' login local',
     ` exec-timeout ${input.execTimeoutMinutes} 0`,
     ' logging synchronous',
+    ' exit',
     'line vty 0 15',
     ' login local',
     ' transport input ssh',
     ` exec-timeout ${input.execTimeoutMinutes} 0`,
     ' logging synchronous',
+    ' exit',
     `interface range ${accessRange.data}`,
     ' switchport mode access',
     ` switchport access vlan ${input.accessVlan}`,
@@ -312,6 +367,7 @@ export function generateSwitchHardeningConfig(input: SwitchHardeningInput): Tool
           ' switchport port-security violation restrict',
         ]
       : []),
+    ' exit',
     ...(unusedRange
       ? [`interface range ${unusedRange}`, ' switchport mode access', ' switchport access vlan 999', ' shutdown']
       : []),
@@ -376,7 +432,7 @@ export function generateWildcardAclDrill(difficulty: 'easy' | 'medium' | 'hard',
   const kind: WildcardDrillKind = pick(rng, ['mask-to-wildcard', 'cidr-to-wildcard', 'subnet-acl-match']);
   const prompt =
     kind === 'mask-to-wildcard'
-      ? `Convert dotted subnet mask ${maskStr} into its Cisco ACL wildcard mask (plus network base if matching ${formatIpv4(hostBig)}).`
+      ? `Convert dotted subnet mask ${maskStr} into its Cisco ACL wildcard mask.`
       : kind === 'cidr-to-wildcard'
         ? `Compute the Cisco OSPF / ACL wildcard mask for prefix /${prefix}.`
         : `Write the exact Cisco ACL match pair (network IP + wildcard) covering ${formatIpv4(hostBig)}/${prefix}.`;
@@ -511,7 +567,7 @@ export function checkIpv6DrillAnswer(q: Ipv6DrillQuestion, userRaw: string): { c
   if (!uParsed.ok || !eParsed.ok) {
     return { correct: false, normalizedExpected: q.expectedAnswer };
   }
-  const exactFormatMatch = q.kind === 'expand' ? clean === q.expectedAnswer.toLowerCase() : true;
+  const exactFormatMatch = q.kind === 'compress' ? userRaw.trim() === q.expectedAnswer : q.kind !== 'expand' || clean === q.expectedAnswer.toLowerCase();
   return { correct: uParsed.data === eParsed.data && exactFormatMatch, normalizedExpected: q.expectedAnswer };
 }
 
@@ -623,7 +679,7 @@ export function generateRouteLookupDrill(rng: Rng = Math.random): RouteLookupQue
   const reason =
     winner.id === 'R-MORE-SPECIFIC'
       ? `Longest Prefix Match wins: ${winner.prefixCidr} (/${winner.prefixLen}) is more specific than /24 despite OSPF AD 110.`
-      : `After /27 does not cover .${targetHost}, /24 matches best; floating static (${winner.ad}) beats OSPF (110) on Administrative Distance.`;
+      : `After /27 does not cover .${targetHost}, /24 matches best; static route (${winner.ad}) beats OSPF (110) on Administrative Distance.`;
 
   return {
     targetIp,

@@ -56,9 +56,9 @@ const cards = [
   {
     outPath: path.join(ogDir, 'tools.png'),
     kicker: 'BROWSER SUITE',
-    title: '51 Interactive Networking Tools & Calculators',
-    chip: 'IPv4 · IPv6 · Cisco IOS · Drills',
-    note: 'Subnetting, VLSM, route summarization, ACL/VLAN/DHCP templates, and local Web Crypto utilities.',
+    title: '75 Interactive Networking Tools',
+    chip: 'IPv4 · IPv6 · Cisco IOS · Routing · Traffic · Planning',
+    note: 'Calculate subnets, simulate BGP and OSPF, analyze packets and design networks in your browser.',
     accent: '#1554a1',
     chipBg: '#e8f1fd',
   },
@@ -229,7 +229,7 @@ const cards = [
   },
 ];
 
-// Read 30 tools from registry.ts
+// Read the published tools from registry.ts
 const registrySrc = fs.readFileSync(path.join(root, 'src', 'lib', 'tools', 'registry.ts'), 'utf8');
 for (const block of registrySrc.split(/\{\s*\n\s*id:\s*'/g).slice(1)) {
   const id = block.slice(0, block.indexOf("'"));
@@ -287,10 +287,12 @@ for (const block of refsSrc.split(/\{\s*\n\s*slug:\s*'/g).slice(1)) {
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-for (const c of cards) {
+const requested = new Set(process.argv.slice(2));
+const selected = requested.size ? cards.filter(c => requested.has(path.basename(c.outPath))) : cards;
+for (const c of selected) {
   await page.setContent(renderHtml(c), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: c.outPath });
 }
 await browser.close();
-console.log(`Generated ${cards.length} social preview PNGs in public/ and public/og/`);
+console.log(`Generated ${selected.length} social preview PNGs in public/ and public/og/`);

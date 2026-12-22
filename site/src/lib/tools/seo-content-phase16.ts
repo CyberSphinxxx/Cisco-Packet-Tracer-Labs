@@ -201,8 +201,8 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
       ],
     },
     assumptionsAndEdgeCases: [
-      'Group IDs span 0–255 in HSRPv1/VRRP and 0–4095 in HSRPv2.',
-      'Warns if WAN track decrement leaves priority higher than the standby router.',
+      'Group IDs span 0–255 for HSRPv1, 0–4095 for HSRPv2 and 1–255 for VRRP. The VRRP example uses two non-owners.',
+      'A tracking decrement can change the priority order. Whether the peer takes over also depends on preemption.',
     ],
     relatedPracticeSlugs: ['srwe-practice-2', 'ccna-v1-1-domain-3', 'ccna-v2-0-domain-3'],
     topicClusterSlug: 'fhrp-redundancy',
@@ -211,31 +211,31 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     slug: 'mtu-mss-overhead-calculator',
     seoTitle: 'MTU, TCP MSS & Tunnel Overhead Calculator — GRE & IPsec | NetWaypoint',
     metaDescription:
-      'Calculate exact GRE, IPsec ESP, 802.1Q, and VXLAN tunnel header overhead, effective IP MTU, and safe TCP MSS clamping values for Cisco WAN interfaces.',
+      'Calculate effective IP MTU, advertised TCP MSS and data per segment over GRE, IPsec ESP, PPPoE or VXLAN. Inspect padding and TCP timestamp overhead.',
     whenToUse:
       'Use when deploying GRE, IPsec, VXLAN, or PPPoE links so fragmented packets and PMTUD blackholes do not stall TCP applications.',
     howToSteps: [
       'Enter the underlying physical link MTU (typically 1500 bytes for Ethernet).',
-      'Select encapsulation layers such as 802.1Q, PPPoE, GRE, IPsec AES-GCM/CBC, or VXLAN.',
-      'Apply the generated ip mtu and ip tcp adjust-mss commands to the Cisco Tunnel interface.',
+      'Select the headers on your path. The ESP model uses IPv4 tunnel mode with AES-CBC and a 16-byte authentication tag.',
+      'Compare the GRE example commands with your measured path MTU and platform syntax.',
     ],
     workedExample: {
       scenario: 'Determine effective IP MTU and TCP MSS for GRE over IPsec AES-128-CBC (HMAC-SHA256) on a 1500-byte Ethernet WAN link.',
       inputs: [
         { label: 'Physical MTU', value: '1500 bytes' },
-        { label: 'Encapsulation', value: 'GRE (24 B) + IPsec ESP AES-CBC/SHA256 (~56 B)' },
+        { label: 'Encapsulation', value: 'GRE (24 B) inside ESP with AES-CBC and HMAC-SHA-256-128' },
       ],
       steps: [
-        'Subtract GRE + IPsec worst-case overhead (80 bytes) from the 1500-byte underlay MTU.',
-        'Subtract 40 bytes (20 B IPv4 + 20 B TCP header) to derive safe TCP MSS clamping.',
+        'Reserve 60 bytes for outer IPv4, ESP header, IV and authentication tag. The remaining 1440 bytes fit 90 complete AES blocks.',
+        'Subtract the two ESP trailer fields and 24 GRE tunnel bytes for 1414 bytes. Subtract 40 more for the advertised IPv4 TCP MSS.',
       ],
       expectedOutputs: [
-        { label: 'Effective IP MTU / TCP MSS', value: '1420 bytes / 1380 bytes' },
+        { label: 'Effective IP MTU / TCP MSS', value: '1414 bytes / 1374 bytes' },
       ],
     },
     assumptionsAndEdgeCases: [
-      'IPsec ESP padding depends on payload length modulo block size (16 bytes for AES-CBC, 4 bytes for AES-GCM).',
-      'Always clamp MSS ~40 bytes (IPv4) below effective tunnel IP MTU to avoid Path MTU Discovery silent drops.',
+      'A partial 16-byte block cannot be used. NAT traversal adds an outer UDP header before block rounding.',
+      'With 12 bytes of TCP timestamp options the example carries 1362 data bytes. The advertised MSS still uses the fixed headers.',
     ],
     relatedPracticeSlugs: ['ensa-practice-1', 'ccna-v2-0-domain-4', 'ccna-v1-1-domain-5'],
     topicClusterSlug: 'wan-vpn',
@@ -248,8 +248,8 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     whenToUse:
       'Use while studying OSI encapsulation, Wireshark captures, or CCNA header field offset and flag bit questions.',
     howToSteps: [
-      'Choose Ethernet II, 802.1Q Tag, IPv4, IPv6, TCP, UDP, or ICMPv4 from the protocol selector.',
-      'Click any header field in the bit-aligned diagram to inspect its exact bit width, offset, and RFC purpose.',
+      'Choose a protocol from the header selector.',
+      'Read each field in the table to inspect its width, location and purpose.',
       'Compare fixed-length IPv6 (40-byte) vs variable IPv4/TCP header overhead directly.',
     ],
     workedExample: {
@@ -274,14 +274,14 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
   },
   'wifi-channel-planner': {
     slug: 'wifi-channel-planner',
-    seoTitle: '802.11 Wi-Fi Channel Planner — 2.4 & 5 GHz Reuse Matrix | NetWaypoint',
+    seoTitle: 'Wi-Fi Channel Planner for 2.4, 5 and 6 GHz | NetWaypoint',
     metaDescription:
-      'Design non-overlapping 2.4 GHz (1/6/11) and 5 GHz UNII channels with 20/40/80 MHz bonding checks, EIRP limits, and co-channel interference flags.',
+      'Compare nearby access points for channel overlap across 2.4, 5 and 6 GHz. Check bonded channel widths, shared spectrum and potential DFS conflicts.',
     whenToUse:
       'Use when assigning Wi-Fi channels across multi-AP offices or verifying why 40 MHz bonding on 2.4 GHz causes adjacent-channel interference.',
     howToSteps: [
-      'Select the 2.4 GHz or 5 GHz frequency band and regulatory domain (FCC or ETSI).',
-      'Pick channel width (20, 40, or 80 MHz) and assign channels to nearby APs.',
+      'Select the frequency band for each access point. Check permitted frequencies for your country separately.',
+      'Pick a width and channel. For bonded 5 and 6 GHz channels, enter a primary 20 MHz channel.',
       'Review overlap and DFS warnings before applying radio settings on your WLC or APs.',
     ],
     workedExample: {
@@ -299,41 +299,41 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
       ],
     },
     assumptionsAndEdgeCases: [
-      '40 MHz bonding on 2.4 GHz consumes nearly two-thirds of the entire band and breaks 3-channel reuse.',
-      '5 GHz UNII-2 and UNII-2e channels (52–144) require Dynamic Frequency Selection (DFS) radar detection.',
+      'Widths model nominal spectrum. At 2.4 GHz a 40 MHz channel leaves less room to reuse spectrum.',
+      'The 5 GHz DFS flags are planning hints. Check local rules, hardware and radar requirements before deployment.',
     ],
     relatedPracticeSlugs: ['topic-automation-wireless', 'srwe-practice-2', 'ccna-v2-0-domain-1'],
     topicClusterSlug: 'wireless',
   },
   'json-yaml-rest-inspector': {
     slug: 'json-yaml-rest-inspector',
-    seoTitle: 'JSON / YAML Inspector & RESTCONF Payload Checker | NetWaypoint',
+    seoTitle: 'JSON to YAML Converter and Syntax Checker | NetWaypoint',
     metaDescription:
-      'Inspect, validate, and convert network automation JSON and YAML payloads cleanly while generating RESTCONF and curl request skeletons for CCNA Automation.',
+      'Validate JSON or YAML and convert network automation examples in your browser. Inspect nested lists, quoted identifiers, booleans and syntax errors.',
     whenToUse:
-      'Use when verifying RESTCONF payloads, converting Ansible YAML variables to JSON, or practicing structured data syntax.',
+      'Check the structure and types of device variables before using them with an automation client.',
     howToSteps: [
-      'Paste a JSON object or clean key-value/list YAML payload into the editor.',
-      'Inspect parsed hierarchy types, syntax validation feedback, and formatted JSON output.',
-      'Generate a matching RESTCONF HTTPS curl command template for Cisco IOS-XE.',
+      'Choose a conversion direction and paste one document.',
+      'Convert the input and inspect the reported root type.',
+      'Check identifiers and strings in the result before copying it.',
     ],
     workedExample: {
-      scenario: 'Validate an IETF interface VLAN payload and format its RESTCONF PATCH request.',
+      scenario: 'Convert an inventory object while preserving a zero-padded identifier.',
       inputs: [
-        { label: 'Mode', value: 'JSON/YAML Validation + RESTCONF Skeleton' },
-        { label: 'Target URI', value: '/restconf/data/ietf-interfaces:interfaces/interface=Loopback10' },
+        { label: 'JSON', value: '{"device":"Branch-SW1","id":"010"}' },
       ],
       steps: [
-        'Parse key-value fields cleanly into normalized JSON arrays and objects.',
-        'Bind Accept and Content-Type headers to application/yang-data+json.',
+        'Choose JSON to YAML and convert the object.',
+        'Check that the switch name stays a string and the identifier remains quoted.',
       ],
       expectedOutputs: [
-        { label: 'Validation / Request', value: 'Valid YANG JSON + HTTPS PATCH command' },
+        { label: 'Device', value: 'device: Branch-SW1' },
+        { label: 'Identifier', value: 'id: "010"' },
       ],
     },
     assumptionsAndEdgeCases: [
-      'JSON strictly prohibits trailing commas, single quotes, and comments.',
-      'YAML relies on exact two-space indentation consistency; tabs cause parser errors.',
+      'Syntax validation cannot establish YANG schema compliance or whether a REST request will succeed.',
+      'Use one JSON-compatible document with unique string keys. Omit YAML anchors, aliases and explicit tags. Quote large numeric identifiers.',
     ],
     relatedPracticeSlugs: ['topic-automation-wireless', 'ccna-v1-1-domain-6', 'ensa-practice-2'],
     topicClusterSlug: 'network-automation',
@@ -346,9 +346,9 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     whenToUse:
       'Use when standardizing switch management telemetry, NTP time sync, Syslog severity levels, and encrypted SNMPv3 polling.',
     howToSteps: [
-      'Set your NTP server IP, timezone offset, and optional NTP MD5 authentication key.',
-      'Choose Syslog collector IP and minimum severity level (0–7) with millisecond timestamps.',
-      'Enter SNMPv3 group, auth/priv protocols (SHA/AES-128), and source interface.',
+      'Set the NTP server IP. Use test values for the optional legacy NTP authentication example.',
+      'Choose a syslog collector and threshold. Lower severity numbers indicate more urgent events.',
+      'Enter the SNMPv3 group and test user for the SHA/AES-128 example. Select the logging source interface.',
     ],
     workedExample: {
       scenario: 'Generate baseline telemetry config with NTP 10.10.0.5, Syslog Informational (6), and SNMPv3 authPriv.',
@@ -358,10 +358,11 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
       ],
       steps: [
         'Emit service timestamps log datetime msec and logging trap informational.',
-        'Create snmp-server group NETOPS v3 priv with read/write view and snmp-server user credentials.',
+        'Check that the SNMPv3 user references the same group as the v3 priv configuration.',
       ],
       expectedOutputs: [
-        { label: 'IOS Config Lines', value: '12+ validated telemetry CLI statements' },
+        { label: 'NTP association', value: 'ntp server 10.10.0.5' },
+        { label: 'Syslog threshold', value: 'logging trap informational' },
       ],
     },
     assumptionsAndEdgeCases: [
@@ -381,7 +382,7 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     howToSteps: [
       'Enter the ACL name, target interface, and traffic direction (in or out).',
       'Add ordered permit or deny rules specifying protocol (tcp, udp, icmp, ipv6), prefixes, and ports.',
-      'Review automatic implicit-rule notices including Neighbor Solicitation/Advertisement visibility.',
+      'Review the explicit Neighbor Discovery permits and check the final catch-all setting.',
     ],
     workedExample: {
       scenario: 'Permit HTTPS from 2001:db8:10::/64 to 2001:db8:50::10/128 while allowing NDP and denying other traffic.',
@@ -391,14 +392,15 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
       ],
       steps: [
         'Validate IPv6 prefixes and emit Cisco IOS ipv6 access-list syntax without wildcard masks.',
-        'Include IOS implicit permits (nd-na / nd-ns) note alongside explicit deny ipv6 any any log.',
+        'Enable both Neighbor Discovery permits. Disable the optional permit for remaining traffic and add deny ipv6 any any last.',
       ],
       expectedOutputs: [
-        { label: 'CLI Output', value: 'ipv6 access-list EDGE_V6_IN + ipv6 traffic-filter Gi0/0 in' },
+        { label: 'ACL definition', value: 'ipv6 access-list EDGE_V6_IN' },
+        { label: 'Under interface Gi0/0', value: 'ipv6 traffic-filter EDGE_V6_IN in' },
       ],
     },
     assumptionsAndEdgeCases: [
-      'Cisco IOS IPv6 ACLs automatically include implicit permit icmp any any nd-na and nd-ns before the final implicit deny ipv6 any any.',
+      'Neighbor Discovery defaults vary by platform. Check explicit permit rules and their position relative to any deny before applying an IPv6 ACL.',
       'Apply IPv6 ACLs with ipv6 traffic-filter <NAME> <in|out>, not ip access-group.',
     ],
     relatedPracticeSlugs: ['skills-dual-stack', 'topic-ipv6-addressing', 'ccna-v2-0-domain-3'],
@@ -410,16 +412,16 @@ export const PHASE16_TOOL_SEO: Record<string, ToolSeoContent> = {
     metaDescription:
       'Sanitize Cisco IOS secrets, pre-shared keys, and SNMP communities locally before sharing configs, and generate clean running-vs-target line diffs.',
     whenToUse:
-      'Use before pasting switch or router configurations into bug tickets, AI assistants, or lab documentation so credentials stay protected.',
+      'Prepare a redacted copy for review before sharing a configuration excerpt. Use test data when learning the patterns.',
     howToSteps: [
       'Paste your running configuration into the input box (optionally toggle public IP masking).',
-      'Optionally paste a proposed target configuration to compute an exact line-by-line diff.',
-      'Copy or download the redacted output once all secrets are replaced cleanly.',
+      'Optionally paste a target configuration. The comparison uses redacted lines and ignores blank lines and trailing whitespace.',
+      'Review every line for unrecognized credentials, addresses and identifying text before sharing the result.',
     ],
     workedExample: {
       scenario: 'Sanitize a switch config containing enable secret, username secret, password 7, and SNMP community lines.',
       inputs: [
-        { label: 'Running Config Lines', value: 'enable secret 9 ..., snmp-server community SecretRO RO' },
+        { label: 'Running config', value: 'One line each for enable secret, username secret, VTY password and snmp-server community' },
       ],
       steps: [
         'Redact secret/password hashes, VTY line passwords, and SNMP communities offline in the browser.',

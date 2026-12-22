@@ -76,7 +76,7 @@ npm run verify:dist
 npm run test:e2e
 ```
 
-Playwright verifies desktop (`1280x900`) and mobile (`390x844`) layouts, light/dark themes, `@axe-core/playwright` WCAG 2.2 AA scans, Pagefind search ranking, a sample of the 51 networking tools, Practice Center offline caching/storage/backups, Network Explorer, trust pages, CSP isolation, and 404 blocking for internal files.
+Playwright verifies desktop (`1280x900`) and mobile (`390x844`) layouts, light/dark themes, `@axe-core/playwright` WCAG 2.2 AA scans, Pagefind search ranking, a sample of the 75 networking tools, Practice Center offline caching/storage/backups, Network Explorer, trust pages, CSP isolation, and 404 blocking for internal files.
 
 ### Narrow screen checks
 

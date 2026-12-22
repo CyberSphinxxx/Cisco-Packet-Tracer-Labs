@@ -39,7 +39,7 @@ const TOOL_SLUGS = [
 const SCREENSHOT_DIR = process.env.TOOL_SCREENSHOT_DIR || '';
 
 test.describe('Tools hub and navigation integration', () => {
-  test('reachable from header, homepage, and footer; lists all 51 tools and filters accurately', async ({ page, request }, info) => {
+  test('reachable from header, homepage, and footer; lists all 75 tools and filters accurately', async ({ page, request }, info) => {
     await page.goto('/');
     if (info.project.name === 'mobile') {
       await page.locator('.menu-toggle').click();
@@ -49,15 +49,17 @@ test.describe('Tools hub and navigation integration', () => {
       await expect(page.locator('#site-nav a', { hasText: 'Tools' })).toBeVisible();
     }
 
-    await expect(page.locator('.tools-invitation a', { hasText: 'View all 51 tools' })).toBeVisible();
+    await expect(page.locator('.tools-invitation a', { hasText: 'View all 75 tools' })).toBeVisible();
     await expect(page.locator('.site-footer a', { hasText: 'Networking tools' })).toBeVisible();
 
     await page.goto('/tools/');
     const cards = page.locator('[data-tools-group] [data-tool-card]');
-    await expect(cards).toHaveCount(51);
+    await expect(cards).toHaveCount(75);
 
     // Search + category filter composition
-    await page.locator('[data-tools-chip="ipv6"]').click();
+    const topic = page.locator('[data-tools-topic]');
+    if (await topic.isVisible()) await topic.selectOption('ipv6');
+    else await page.locator('[data-tools-chip="ipv6"]').click();
     await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(4);
     await page.locator('[data-tools-search]').fill('eui');
     await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(1);
@@ -66,12 +68,41 @@ test.describe('Tools hub and navigation integration', () => {
     await page.locator('[data-tools-search]').fill('zzzznotfound');
     await expect(page.locator('[data-tools-empty]')).toBeVisible();
     await page.locator('[data-tools-empty-reset]').click();
-    await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(51);
+    await expect(page.locator('[data-tools-group] [data-tool-card]:visible')).toHaveCount(75);
 
     for (const slug of TOOL_SLUGS) {
       const res = await request.get(`/tools/${slug}/`);
       expect(res.status(), slug).toBe(200);
     }
+  });
+
+  test('tool links reveal their action without shifting and work with a single tap or Enter', async ({ page }, info) => {
+    await page.goto('/tools/');
+    const shortcut = page.locator('[data-tools-featured] [data-tool-card]').first();
+    const card = page.locator('[data-tools-group] [data-tool-card]').first();
+    const action = card.getByText('Open tool');
+    await expect(action).toHaveCSS('opacity', '0');
+    await expect(shortcut.getByText('Open tool')).toHaveCSS('opacity', '0');
+
+    if (info.project.name === 'mobile') {
+      await card.tap();
+    } else {
+      await page.evaluate(() => document.fonts.ready);
+      const title = card.getByRole('heading');
+      const before = await title.boundingBox();
+      await card.hover();
+      await expect(action).toHaveCSS('opacity', '1');
+      expect(await title.boundingBox()).toEqual(before);
+      await page.mouse.move(0, 0);
+      await expect(action).toHaveCSS('opacity', '0');
+
+      await page.locator('[data-tools-chip]').last().focus();
+      await page.keyboard.press('Tab');
+      await expect(shortcut).toBeFocused();
+      await expect(shortcut.getByText('Open tool')).toHaveCSS('opacity', '1');
+      await page.keyboard.press('Enter');
+    }
+    await expect(page).toHaveURL(/\/tools\/ipv4-subnet-calculator\/$/);
   });
 
   test('site-wide search dialog and Pagefind discover VLSM, IPv6, wildcard, and labs', async ({ page }) => {
@@ -216,7 +247,7 @@ test.describe('Deep interactive tool checks', () => {
     await page.goto('/tools/ios-config-fault-linter/');
     await expect(page.locator('[data-tool-workspace]')).toContainText('ipv6 unicast-routing');
     await page.getByRole('button', { name: 'Load faulty sample' }).click();
-    const totals = '5 errors, 4 warnings, 0 notices';
+    const totals = '4 errors, 5 warnings, 0 notices';
     await expect(page.locator('[data-tool-workspace]')).toContainText(totals);
     const example = page.locator('.tool-worked-card');
     await expect(example).toContainText(totals);

@@ -99,6 +99,12 @@ export function bindSearch(view: SearchView) {
     const res = await pf.search(query);
     if (mine !== seq || !res) return;
     const datas = await Promise.all(res.results.slice(0, limit).map((r) => r.data()));
+    // Exact tool names indicate a navigational search. Keep the remaining
+    // Pagefind hits in order, including labs about the same protocol.
+    const exactTool = datas.findIndex(d =>
+      d.url.includes('/tools/') && d.meta.title?.toLowerCase() === query.toLowerCase(),
+    );
+    if (exactTool > 0) datas.unshift(...datas.splice(exactTool, 1));
     // Keep fault-specific searches in Pagefind order. For broad terms, lead with
     // a relevant starting point only if Pagefind can supply a real result for it.
     const guide = startingPoints.get(query.toLowerCase());

@@ -409,7 +409,7 @@ function mountT33AclEval(root: HTMLElement): void {
       protocol: proto,
       srcIp: srcF.inp.value.trim(),
       dstIp: dstF.inp.value.trim(),
-      dstPort: proto === 'icmp' ? undefined : Number(portF.inp.value.trim()),
+      dstPort: proto === 'icmp' || !portF.inp.value.trim() ? undefined : Number(portF.inp.value.trim()),
     });
     if (!res.ok) {
       errBox.textContent = res.message;
@@ -732,17 +732,17 @@ function mountT36Fhrp(root: HTMLElement): void {
     const res = generateFhrpConfig({
       protocol: protoSel.sel.value as 'hsrpv2' | 'hsrpv1' | 'vrrp',
       interfaceName: ifF.inp.value.trim(),
-      groupId: Number(grpF.inp.value.trim()),
+      groupId: Number(grpF.inp.value.trim() || NaN),
       subnetCidr: cidrF.inp.value.trim(),
       virtualIp: vipF.inp.value.trim(),
       routerAIp: aIpF.inp.value.trim(),
-      routerAPriority: Number(aPriF.inp.value.trim()),
+      routerAPriority: Number(aPriF.inp.value.trim() || NaN),
       routerAPreempt: aPreCb.cb.checked,
       routerBIp: bIpF.inp.value.trim(),
-      routerBPriority: Number(bPriF.inp.value.trim()),
+      routerBPriority: Number(bPriF.inp.value.trim() || NaN),
       routerBPreempt: bPreCb.cb.checked,
       trackWanInterface: trkIfF.inp.value.trim(),
-      trackDecrement: Number(trkDecF.inp.value.trim()) || 20,
+      trackDecrement: Number(trkDecF.inp.value.trim()),
     });
     if (!res.ok) {
       errBox.textContent = res.message;

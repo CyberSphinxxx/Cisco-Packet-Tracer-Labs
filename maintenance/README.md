@@ -4,6 +4,10 @@ Internal operational documentation for **NetWaypoint** (`https://netwaypoint.com
 
 ## Contents
 
+- [Tools catalog audit](tools-catalog-audit.md) — Directory navigation, cross-links and combined tests for all 75 tools.
+- [Original tools audit](original-tools-audit.md) — Calculation checks, model limits and examples for T01–T51.
+- [Engineering tools](engineering-tools.md) — Primary references, model assumptions, testing and search checks for T52–T75.
+
 - [deployment.md](deployment.md) — Cloudflare Pages configuration, build variables, preview isolation, Search Console/IndexNow workflows, and rollback procedures.
 - [release-checklist.md](release-checklist.md) — Required local, build, SEO, AdSense, and browser verification gates before release.
 - [performance.md](performance.md) — Navigation architecture (`PTL_NAV_MODE=native`), Speculation Rules & `_headers` caching policy, local benchmark harness (`perf:assets`, `perf:nav`), rollback, and post-deploy checks.

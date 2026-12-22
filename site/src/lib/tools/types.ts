@@ -8,6 +8,9 @@ export type ToolCategory =
   | 'cisco'
   | 'utilities'
   | 'practice'
+  | 'routing'
+  | 'traffic'
+  | 'operations'
   | 'planning';
 
 export type ToolMode =
@@ -15,6 +18,9 @@ export type ToolMode =
   | 'converter'
   | 'generator'
   | 'reference'
+  | 'simulator'
+  | 'analyzer'
+  | 'visualizer'
   | 'practice'
   | 'planner';
 
@@ -24,8 +30,9 @@ export interface ToolSource {
 }
 
 export interface ToolDefinition {
-  /** Stable identifier T01..T30. */
+  /** Stable identifier across categories and routes. */
   id: string;
+  difficulty?: 'Intermediate' | 'Advanced' | 'Expert';
   /** Route segment under /tools/<slug>/. */
   slug: string;
   /** Display title. */

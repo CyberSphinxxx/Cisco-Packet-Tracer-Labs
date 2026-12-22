@@ -9,14 +9,14 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
     whenToUse:
       'Use this generator when creating lab enable secrets, local SSH user passwords, or WPA2 passphrases without sending characters over the network.',
     howToSteps: [
-      'Choose password length (8 to 64 characters) and character sets (uppercase, lowercase, digits, symbols).',
+      'Choose a length from 8 to 128 characters and select the character groups.',
       'Optionally exclude visually ambiguous characters (0, O, l, 1, I) and require at least one character from each selected class.',
       'Click Generate and copy directly from page memory—nothing is saved to disk or URLs.',
     ],
     workedExample: {
       scenario: 'Estimate entropy for a 16-character password drawn from 62 alphanumeric characters.',
       inputs: [
-        { label: 'Length', value: '16 characters' },
+        { label: 'Length', value: '16 characters, with ambiguous characters allowed and no required groups' },
         { label: 'Alphabet', value: 'Upper (26) + Lower (26) + Digits (10) = 62 symbols' },
       ],
       steps: [
@@ -285,7 +285,7 @@ export const UTIL_PRACTICE_TOOL_SEO: Record<string, ToolSeoContent> = {
       ],
       expectedOutputs: [
         { label: 'Validation status', value: '0 errors, 0 overlaps, 2 valid rows' },
-        { label: 'Total hosts capacity', value: '508 usable IPv4 hosts' },
+        { label: 'Capacity per row', value: '254 usable addresses, including each gateway. Together the rows leave 506 addresses for other hosts.' },
       ],
     },
     assumptionsAndEdgeCases: [
