@@ -107,6 +107,12 @@ const homeJsonLd = [websiteSchema(policy.site, import.meta.env.BASE_URL, descrip
   </section>
 
   {toolCount > 0 && (
+    <section class="wrap explorer-invitation" aria-labelledby="studio-heading">
+      <div class="explorer-invitation-inner">
+        <div><span class="tag tag-green">Network Design Studio</span><h2 id="studio-heading">Can your design survive an outage?</h2><p>Choose a business brief, budget for equipment and test what happens when a provider goes offline.</p></div>
+        <a class="btn btn-primary" href={url('/design-studio/')}>Open Design Studio</a>
+      </div>
+    </section>
     <section class="wrap tools-invitation" aria-labelledby="tools-invitation-title">
       <div class="tools-invitation-head">
         <div>

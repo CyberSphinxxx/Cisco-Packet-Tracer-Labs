@@ -9,6 +9,8 @@ import { normalizeBase } from './policy-core.mjs';
  * explicitly detached (`! Speculation-Rules`) on Cloudflare Pages.
  */
 export const PROTECTED_HEADER_PATHS = [
+  'design-studio/',
+  'design-studio/*',
   'sandbox/',
   'sandbox/*',
   'search/',
@@ -27,6 +29,7 @@ export const PROTECTED_HEADER_PATHS = [
  * Path prefixes under `base` that must never be prefetched or prerendered.
  */
 export const PROTECTED_ROUTE_PATTERNS = [
+  'design-studio/*',
   'sandbox/*',
   'search/*',
   'pagefind/*',
@@ -50,6 +53,7 @@ export const PROTECTED_ROUTE_PATTERNS = [
 export function buildSpeculationRules(base = '/') {
   const b = normalizeBase(base);
   const prerenderExcludes = [
+    `${b}design-studio/*`,
     `${b}sandbox/*`,
     `${b}search/*`,
     `${b}pagefind/*`,

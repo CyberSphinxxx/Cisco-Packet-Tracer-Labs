@@ -124,6 +124,7 @@ if (fs.existsSync(sitemapPath)) {
 // 4. Protected routes & allowlisted routes checks
 const PROTECTED_ROUTE_RE = [
   /^sandbox\/index\.html$/,
+  /^design-studio\/index\.html$/,
   /^practice\/session\/index\.html$/,
   /^practice\/results\/index\.html$/,
   /^practice\/progress\/index\.html$/,

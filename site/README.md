@@ -117,6 +117,14 @@ T52–T75 use the [engineering models](src/lib/tools/engineering/) and a [shared
 - Playback starts only on request, pauses when hidden or off-screen, and gives reduced-motion users manual stepping with static routes. Focus the player for `Space` and arrow-key shortcuts. Server-rendered transcripts and component references work without JavaScript, with zero external asset requests.
 - Verified by `tests/unit/network-explorer.test.ts` and `tests/e2e/network-explorer.spec.ts` (playback, device selection, seeking, broadcasts/denial, reduced motion, no-JS reading, keyboard focus, reflow, both themes, and generated CSP).
 
+### Network Design Studio (`/design-studio/`)
+
+Choose a business brief, then edit each site’s equipment, WAN strategy, subnets, VLANs and guest policy. The scorecard and fault scenarios update locally. The proposal uses the browser’s print dialog for PDF export. **Files** manages versioned submissions, five revisions per brief and a Sandbox project download. **Classroom** imports and exports briefs and compares up to 30 matching submissions locally.
+
+**Open in Sandbox** converts a design into a temporary free-practice project. The example host in each subnet uses the second usable address. The first usable address is its gateway. Test a staff PC and guest PC against the server at HQ. The model collapses switches, redundant equipment and carrier paths. Studio keeps the budget, fault and capacity checks. Changes in Sandbox are separate.
+
+See the [model and audit notes](../maintenance/design-studio.md). Run `npx vitest run tests/unit/design-studio.test.ts` and, after building, `npx playwright test tests/e2e/design-studio.spec.ts`.
+
 ### Network Sandbox (`/sandbox/`)
 
 Open a lab or capstone with **Launch in Sandbox**. **Switch lab** searches titles, lab IDs and modes. The default remains PTL-0009. Simulated traffic stays in the browser.

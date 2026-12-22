@@ -468,6 +468,21 @@ async function boot() {
   let project = free ? emptyProject() : start(activity);
   if (query.get('lab') && !free && query.get('lab') !== activity.id)
     notice('Unknown lab. Showing ' + activity.id + '.');
+  if (free && temporary && query.has('studio')) {
+    try {
+      const raw = JSON.parse(sessionStorage.getItem('netwaypoint-studio:handoff') ?? 'null');
+      const { designSchema } = await import('../../lib/studio/design');
+      const { projectFor } = await import('../../lib/studio/sandbox');
+      project = projectFor(designSchema.parse(raw));
+      sessionStorage.removeItem('netwaypoint-studio:handoff');
+      const server = project.devices.find(d => d.role === 'Server');
+      notice('Design Studio · Temporary LAN and WAN model. Ping ' +
+        (server?.type === 'pc' ? server.address.ip : 'HQ-server') +
+        ' from staff and guest PCs. Save a copy before leaving. Carrier capacity and redundant units stay in Studio.');
+    } catch {
+      notice('This temporary handoff is unavailable. Return to Design Studio and open Sandbox again.', true);
+    }
+  }
   if (!temporary) {
     try {
       const db = await DraftStore.open(draftKey(project));

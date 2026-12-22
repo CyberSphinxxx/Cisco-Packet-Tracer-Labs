@@ -47,6 +47,7 @@ export function classifyPath(pathname, base = '/') {
   if (
     normalizedRel.startsWith('search/') ||
     normalizedRel.startsWith('sandbox/') ||
+    normalizedRel.startsWith('design-studio/') ||
     normalizedRel.startsWith('pagefind/') ||
     normalizedRel.startsWith('practice/session/') ||
     normalizedRel.startsWith('practice/results/') ||

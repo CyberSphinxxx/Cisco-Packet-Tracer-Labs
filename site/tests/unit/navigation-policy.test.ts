@@ -20,6 +20,7 @@ describe('navigation policy', () => {
     expect(classifyPath('/practice/results/')).toBe('protected');
     expect(classifyPath('/practice/progress/')).toBe('protected');
     expect(classifyPath('/sandbox/')).toBe('protected');
+    expect(classifyPath('/design-studio/')).toBe('protected');
     expect(classifyPath('/practice/sw.js')).toBe('protected');
     expect(classifyPath('/practice/data/ccna-v1-1-domain-1.json')).toBe('protected');
     expect(classifyPath('/practice/catalog.json')).toBe('protected');

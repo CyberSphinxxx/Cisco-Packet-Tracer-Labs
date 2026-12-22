@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NetworkDeviceIcon from '../components/NetworkDeviceIcon.astro';
+import {url} from '../lib/site';
+import '../styles/design-studio.css';
+---
+<BaseLayout title="Network Design Studio" description="Plan a business network, compare equipment costs, test outages and export your design proposal in NetWaypoint’s interactive studio." routeKind="session" noIndex noSearchIndex>
+  <div class="ds" id="studio" data-sandbox={url('/sandbox/')}>
+    <svg width="0" height="0" aria-hidden="true" class="ds-defs">
+      {(['cloud','router','switch','server','client','laptop'] as const).map(kind =>
+        <symbol id={'ds-'+kind} viewBox="0 0 120 100"><NetworkDeviceIcon kind={kind}/></symbol>
+      )}
+    </svg>
+    <header class="ds-row ds-head">
+      <div>
+        <h1>Network Design Studio</h1>
+        <span id="ds-save" role="status">Loading your workspace… JavaScript is required.</span>
+      </div>
+      <div class="ds-actions">
+        <button data-action="files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h7l2 3h9v4M3 19l3-8h16l-3 8Z"/></svg>Files</button>
+        <button data-action="sandbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM7 9l4 3-4 3m6 0h4"/></svg>Open in Sandbox</button>
+        <button class="ds-primary" data-tab="Review">Evaluate <span aria-hidden="true">→</span></button>
+      </div>
+    </header>
+    <div id="ds-message" role="alert"></div>
+    <section class="ds-brief ds-row" aria-label="Challenge">
+      <label>Design challenge<select id="ds-choose"></select></label>
+      <div id="ds-story"></div>
+      <button data-action="brief">Requirements</button>
+    </section>
+    <div id="ds-metrics"></div>
+    <nav id="ds-tabs" aria-label="Design workspace"></nav>
+    <div id="ds-work"></div>
+    <div id="ds-paper"></div>
+    <dialog id="ds-modal" aria-labelledby="ds-title">
+      <div class="ds-row"><h2 id="ds-title"></h2><button data-action="close" aria-label="Close dialog">×</button></div>
+      <div id="ds-dialog"></div>
+      <p id="ds-error" role="alert"></p>
+    </dialog>
+  </div>
+  <script>
+    import '../scripts/studio/app';
+  </script>
+</BaseLayout>
