@@ -49,6 +49,22 @@ export default defineConfig({
   integrations: [sitemap({ indexable })],
   vite: {
     server: { fs: { allow: ['..'] } },
+    // The sandbox uses the same project validator in the page and its worker.
+    optimizeDeps: { include: ['astro/zod'] },
+    plugins: [{
+      name: 'netwaypoint-dev-lab-files',
+      // Astro dev applies trailingSlash to the dynamic [...file] endpoint.
+      // Keep download URLs identical to the static build. The existing
+      // endpoint still handles the allowlist and serves the original bytes.
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url) req.url = req.url.replace(
+            /^(\/(?:[^/?]+\/)*labs\/[^/?]+\/[^/?]+\/(?:assets|configs)\/[^/?]+\.(?:pkt|png|txt))(?=\?|$)/i, '$1/',
+          );
+          next();
+        });
+      },
+    }],
     // Emit every bundled script as a file (never inlined) so the CSP only has
     // to trust the single explicitly marked inline theme script.
     // Phase 02 A/B confirmed shared stylesheet (20.5 KB br) beats cssCodeSplit:true:

@@ -76,6 +76,7 @@ for (const f of fs.readdirSync(path.join(repoRoot, 'docs')).filter((f) => f.ends
 }
 expected.push('about/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html', 'help/index.html');
 expected.push('tools/index.html');
+expected.push('sandbox/index.html');
 const registrySrc = fs.readFileSync(path.join(siteRoot, 'src/lib/tools/registry.ts'), 'utf8');
 for (const m of registrySrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)) {
   expected.push(`tools/${m[1]}/index.html`);

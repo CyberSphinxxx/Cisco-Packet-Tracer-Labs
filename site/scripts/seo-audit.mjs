@@ -238,6 +238,7 @@ if (!fs.existsSync(headersPath)) {
 
 // 2. Parse all HTML pages
 const NON_INDEXABLE_ROUTES = new Set([
+  `${base}sandbox/`,
   `${base}404/`,
   `${base}search/`,
   `${base}practice/session/`,

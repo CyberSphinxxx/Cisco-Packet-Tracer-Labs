@@ -1,0 +1,46 @@
+{
+  "id": "PTL-0016",
+  "revision": 1,
+  "kind": "mac-learning",
+  "title": "MAC learning and ARP",
+  "mask": "255.255.255.0",
+  "router": {
+    "name": "R1",
+    "x": 82,
+    "y": 25
+  },
+  "unused": "192.168.1.99",
+  "lans": [
+    {
+      "gateway": "192.168.1.1",
+      "switch": {
+        "name": "S1",
+        "x": 50,
+        "y": 50
+      },
+      "hosts": [
+        {
+          "name": "PC-A",
+          "x": 18,
+          "y": 25,
+          "ip": "192.168.1.10",
+          "port": 1
+        },
+        {
+          "name": "PC-B",
+          "x": 18,
+          "y": 75,
+          "ip": "192.168.1.20",
+          "port": 2
+        },
+        {
+          "name": "PC-C",
+          "x": 82,
+          "y": 75,
+          "ip": "192.168.1.30",
+          "port": 3
+        }
+      ]
+    }
+  ]
+}

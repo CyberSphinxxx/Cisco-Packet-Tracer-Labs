@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import ConfigFiles from '../../../components/ConfigFiles.astro';
 import DownloadPanel from '../../../components/DownloadPanel.astro';
+import { workshops } from '../../../lib/sandbox/workshops/catalog';
 import RelatedResources from '../../../components/RelatedResources.astro';
 import { getRepository, type Project } from '../../../lib/content/repository';
 import { relatedForProject } from '../../../lib/seo/graph';
@@ -58,6 +59,12 @@ const tocExtra = [
     <span hidden data-pagefind-filter="type">Capstone</span>
   </header>
   <Fragment slot="before">
+    {workshops.has(project.slug) && (
+      <section class="sandbox-launch" data-pagefind-ignore>
+        <a class="btn" data-no-prefetch data-astro-reload href={url('/sandbox/') + '?lab=' + project.slug}>Launch in Sandbox</a>
+        <p>Edit the topology and test selected project scenarios in your browser. Download the starter for the full Packet Tracer project.</p>
+      </section>
+    )}
     <DownloadPanel starter={project.starter} completed={project.completed} installUrl={install?.route} label={project.title} />
     {prereqs.length > 0 && (
       <section class="prereqs" aria-labelledby="prereq-title" data-pagefind-ignore>
@@ -83,6 +90,8 @@ const tocExtra = [
   </Fragment>
 </ArticleLayout>
 <style>
+  .sandbox-launch { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: 1rem 0; max-width: var(--measure); }
+  .sandbox-launch p { flex: 1 1 16rem; margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
   .proj-header { margin-top: var(--sp-4); }
   .kicker { margin: 0; }
   .proj-header h1 { margin-top: var(--sp-3); max-width: 24ch; }

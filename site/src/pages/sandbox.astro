@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NetworkDeviceIcon from '../components/NetworkDeviceIcon.astro';
+import { getRepository } from '../lib/content/repository';
+import { scriptJson } from '../lib/json';
+import { url } from '../lib/site';
+import '../styles/sandbox.css';
+import { workshops } from '../lib/sandbox/workshops/catalog';
+
+const repo = getRepository();
+const exercises = [...repo.labs, ...repo.projects].flatMap(item => {
+  const id = 'id' in item ? item.id : item.slug;
+  if (!workshops.has(id)) return [];
+  return [{ id, title: item.title, guide: item.route, starter: item.starter?.url, topology: item.topology?.url }];
+}).sort((a,b) => a.id.localeCompare(b.id));
+
+const catalog = getRepository().labs.flatMap(lab => lab.sandbox ?
+  [{ activity: lab.sandbox, guide: lab.route, starter: lab.starter?.url }] : [])
+  .sort((a,b)=>Number(b.activity.id==='PTL-0009')-Number(a.activity.id==='PTL-0009'));
+const icons = {
+  plus: 'M12 5v14M5 12h14',
+  open: 'M3 18V5h7l3 3h7v3M3 19l3-8h16l-3 8Z',
+  save: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  cable: 'M5 9V3h5v6H5Zm10 12v-6h5v6h-5ZM7.5 9v2q0 3 3 3h4q3 0 3 1M6 6h3m7 12h3',
+  ping: 'M2 12h5l3-8 4 16 3-8h5',
+  undo: 'M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-2',
+  redo: 'm16 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12h2',
+  check: 'm5 12 5 5 9-10',
+  arrow: 'M6 12h13m-6-6 6 6-6 6',
+};
+---
+<BaseLayout title="Network Sandbox" description="Build and test networks, configure switches and routers, and follow simulated packets in the NetWaypoint browser sandbox." routeKind="session" noIndex noSearchIndex>
+  <div class="sb" id="sandbox" dir="ltr">
+    <script is:inline type="application/json" id="sb-catalog" set:html={scriptJson(catalog)} />
+    <script is:inline type="application/json" id="sb-exercises" set:html={scriptJson(exercises)} />
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      {Object.entries(icons).map(([id, d]) => <symbol id={'sb-' + id} viewBox="0 0 24 24"><path d={d} /></symbol>)}
+    </svg>
+    <template id="art-switch"><NetworkDeviceIcon kind="switch" /></template>
+    <template id="art-pc"><NetworkDeviceIcon kind="client" /></template>
+    <template id="art-router"><NetworkDeviceIcon kind="router" /></template>
+    <template id="art-Server"><NetworkDeviceIcon kind="server" /></template>
+    <template id="art-Wireless-client"><NetworkDeviceIcon kind="laptop" /></template>
+    <template id="art-Access-point"><NetworkDeviceIcon kind="access-point" /></template>
+    <template id="art-Firewall"><NetworkDeviceIcon kind="firewall" /></template>
+    <header class="sb-head">
+      <div>
+        <div class="sb-crumb"><span>Network sandbox</span><span aria-hidden="true">/</span><a id="lab-id" href={catalog[0]?.guide ?? url('/labs/')}>Loading…</a><a class="sb-jump" href="#lab-guide">Tasks ↓</a></div>
+        <h1 id="project-title">{catalog[0]?.activity.title ?? 'Free practice'}</h1>
+        <button id="choose-lab" disabled>Switch lab ▾</button>
+      </div>
+      <div class="sb-actions">
+        <button id="new" disabled><svg class="glyph" aria-hidden="true"><use href="#sb-plus" /></svg>New</button>
+        <button id="open" disabled><svg class="glyph" aria-hidden="true"><use href="#sb-open" /></svg>Open</button>
+        <input type="file" id="upload" accept=".nwp,application/json" hidden />
+        <button class="primary" id="save" disabled><svg class="glyph" aria-hidden="true"><use href="#sb-save" /></svg>Save copy</button>
+      </div>
+    </header>
+    <p id="boot">Loading the simulator… JavaScript is required. <a href={catalog[0]?.guide ?? url('/labs/')}>Return to the lab guide</a> for the Packet Tracer download.</p>
+    <div id="notice" role="status" hidden></div>
+    <template id="workshop">
+      <p id="goal"></p>
+      <div class="sb-controls" id="parameters"></div>
+      <p id="physical" aria-live="polite"></p>
+      <details class="sb-reference">
+        <summary>Wiring and addressing plan</summary>
+        <pre id="equipment"></pre>
+      </details>
+      <p class="sb-muted">Select a device to edit it. Open <strong>Protocols</strong> to inspect live tables and send test traffic. Use <code>show lab</code> and <code>lab set</code> for the settings above.</p>
+      <details>
+        <summary>Protocol commands and limits</summary>
+        <p>Try these commands in the device console. Use <code>enable</code> first on a router or switch. Device commands can override the lab settings. Check the live tables after making changes.</p>
+        <pre>show ip route
+show ip ospf neighbor
+show ip eigrp neighbors
+show ip bgp summary
+show standby brief
+show spanning-tree
+show etherchannel summary
+show ip nat translations
+show ip dhcp binding
+show ipv6 neighbors
+show vtp status
+show sessions
+show crypto isakmp sa
+show crypto ipsec sa</pre>
+        <p>Choose <strong>Protocols → Start timers</strong> to restart convergence. Advance the project clock to watch neighbors form and leases renew. On a router or switch, try these sandbox commands to interrupt and restore OSPF. <strong>Stop timers</strong> returns to immediate convergence.</p>
+        <pre>show timers
+simulation pause ospf
+simulation advance 40
+simulation resume ospf
+simulation advance 5</pre>
+        <p>Choose <strong>Wireless</strong> on a switch or end device. Select Auto for roaming, then move the client on the canvas. Under <strong>Services</strong>, set the client's resolver or configure a server's listeners, DNS records, pages, mail accounts and DHCP pool. Use fictional identities and key profiles. Never enter real credentials.</p>
+        <p>On a PC, use the addresses and names in your guide. Services depend on the selected network.</p>
+        <pre>ipconfig /renew
+ipconfig /renew6
+nslookup &lt;name&gt;
+http &lt;host&gt;
+tcp &lt;address&gt; &lt;port&gt;
+udp &lt;address&gt; &lt;port&gt;
+mail &lt;recipient&gt; &lt;message&gt;
+pop3
+wifi scan
+wifi status
+netstat
+ipconfig /displaydns
+https &lt;host&gt;/&lt;path&gt;
+ssh -l &lt;user&gt; &lt;address&gt;
+ftp &lt;address&gt; dir
+tftp &lt;address&gt; get &lt;file&gt;
+register
+call &lt;extension&gt;
+answer
+hangup
+iot register &lt;address&gt;
+iot on &lt;address&gt;</pre>
+        <p>Traffic stays in this project. The sandbox models selected IOS commands, protocol events and authentication decisions. It uses approximate radio signals and simulated keys. Use the Packet Tracer starter for device-specific work or a required .pkt submission.</p>
+      </details>
+      <div class="sb-guide-top"><h3 id="score" aria-live="polite"></h3><button id="mark">Set baseline</button></div>
+      <p id="changes"></p>
+      <div id="observations"></div>
+      <details id="comparison"><summary>Compare with baseline</summary><div id="comparison-body"></div></details>
+      <details><summary>Lab notes</summary><label>Notes saved with this network<textarea id="journal" rows="5" maxlength="4000"></textarea></label></details>
+      <div id="diagram">
+        <a id="expand" target="_blank" rel="noopener">Guide topology ↗<img id="topology" alt="Topology from the full Packet Tracer guide" /></a>
+      </div>
+    </template>
+    <div id="workspace" hidden>
+      <div class="sb-layout">
+        <div class="sb-desk">
+          <section aria-label="Logical network" class="sb-canvas">
+            <div class="sb-tools">
+              <button id="add"><svg class="glyph" aria-hidden="true"><use href="#sb-plus" /></svg>Add device</button>
+              <button id="wire"><svg class="glyph" aria-hidden="true"><use href="#sb-cable" /></svg>Cables</button>
+              <button id="ping"><svg class="glyph" aria-hidden="true"><use href="#sb-ping" /></svg>Ping</button>
+              <button id="protocols" hidden>Protocols</button>
+              <div class="sb-spacer"></div>
+              <button id="undo" aria-label="Undo" title="Undo" disabled><svg class="glyph" aria-hidden="true"><use href="#sb-undo" /></svg></button>
+              <button id="redo" aria-label="Redo" title="Redo" disabled><svg class="glyph" aria-hidden="true"><use href="#sb-redo" /></svg></button>
+            </div>
+            <div class="sb-viewport">
+              <div id="board" aria-label="Network devices" role="group">
+                <svg id="wires" aria-hidden="true"></svg>
+                <div id="port-tags" aria-hidden="true"></div>
+                <div id="nodes"></div>
+                <div id="packet" aria-hidden="true" hidden></div>
+                <div id="empty" hidden><strong>Build a network</strong><p>Add a switch and two PCs to get started.</p></div>
+              </div>
+            </div>
+            <div class="sb-strip">
+              <span id="network-status"></span>
+              <button id="move" title="Move the selected device">Move</button>
+              <button id="zoom-out" aria-label="Zoom out">−</button>
+              <button id="fit" title="Reset zoom">100%</button>
+              <button id="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </section>
+          <section class="sb-panel" aria-label="Device inspector">
+            <div class="sb-tabs">
+              <select id="device" aria-label="Selected device"></select>
+              <button id="console-tab" aria-controls="console" aria-pressed="true">CLI</button>
+              <button id="settings-tab" aria-controls="settings" aria-pressed="false">Settings</button>
+              <button id="trace-tab" aria-controls="trace" aria-pressed="false">Trace</button>
+            </div>
+            <div class="sb-session" id="serial-panel" hidden>
+              <button id="serial-open">Open serial terminal</button><span id="serial-state"></span>
+            </div>
+            <div class="sb-session" id="time-panel" hidden>
+              <button id="age">Advance 5 min</button><span id="time-state" role="status"></span>
+            </div>
+            <div id="console">
+              <pre id="log" tabindex="0" aria-label="Console history" role="log"></pre>
+              <form id="line" autocomplete="off">
+                <label id="prompt" for="command"></label>
+                <input id="command" aria-label="CLI command" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" maxlength="256" />
+                <button type="button" id="help" title="Supported commands" aria-label="Command help">?</button>
+                <button type="submit" aria-label="Run command" id="enter"><svg class="glyph" aria-hidden="true"><use href="#sb-arrow" /></svg></button>
+              </form>
+            </div>
+            <div id="settings" hidden></div>
+            <div id="trace" hidden>
+              <div class="sb-actions">
+                <button id="previous">Back</button><button id="play">Play</button><button id="next">Step</button>
+                <span id="counter"></span>
+              </div>
+              <div id="event" aria-live="polite"></div>
+            </div>
+          </section>
+        </div>
+        <aside class="sb-guide" id="lab-guide" aria-label="Lab instructions" tabindex="-1">
+          <div class="sb-guide-top"><h2 id="guide-title">Lab tasks</h2><a id="guide" target="_blank" rel="noopener">Full guide ↗</a></div>
+          <div id="tasks"></div>
+          <div id="results" hidden tabindex="-1"></div>
+          <div class="sb-check">
+            <button id="check" class="primary"><svg class="glyph" aria-hidden="true"><use href="#sb-check" /></svg>Check results</button>
+            <button id="back" hidden>Back to tasks</button>
+            <a class="sb-jump" href="#sandbox">Back to network ↑</a>
+          </div>
+        </aside>
+      </div>
+      <div class="sb-foot">
+        <button id="storage">Temporary session</button>
+        <span>Simulated Ethernet · Connected and static IPv4 routes</span>
+        <button id="notes">Download setup notes (.txt)</button>
+        <a id="starter" download>Packet Tracer starter (.pkt)</a>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="sb-guide-top"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div>
+      <div id="body"></div>
+      <p id="dialog-error" role="alert"></p>
+    </dialog>
+  </div>
+  <script>
+    const boot = import('../scripts/sandbox/app');
+    boot.catch(() => {
+      document.getElementById('boot')!.textContent = 'Unable to start the sandbox. Reload the page to try again.';
+    });
+  </script>
+</BaseLayout>

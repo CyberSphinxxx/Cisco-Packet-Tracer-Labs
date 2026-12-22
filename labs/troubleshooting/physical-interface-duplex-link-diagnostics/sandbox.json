@@ -1,0 +1,48 @@
+{
+  "id": "PTL-0057",
+  "revision": 1,
+  "kind": "link-diagnostics",
+  "title": "Diagnose speed, duplex and link state",
+  "mask": "255.255.255.0",
+  "router": {
+    "name": "R1",
+    "x": 50,
+    "y": 15
+  },
+  "lans": [
+    {
+      "gateway": "172.16.10.1",
+      "switch": {
+        "name": "SW-Access",
+        "x": 23,
+        "y": 43
+      },
+      "hosts": [
+        {
+          "name": "PC-A",
+          "x": 23,
+          "y": 76,
+          "ip": "172.16.10.10",
+          "port": 1
+        }
+      ]
+    },
+    {
+      "gateway": "172.16.20.1",
+      "switch": {
+        "name": "SW-Dist",
+        "x": 77,
+        "y": 43
+      },
+      "hosts": [
+        {
+          "name": "PC-B",
+          "x": 77,
+          "y": 76,
+          "ip": "172.16.20.10",
+          "port": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "PTL-0009",
+  "revision": 1,
+  "kind": "access-vlans",
+  "title": "VLAN segmentation",
+  "switchName": "S1",
+  "mask": "255.255.255.0",
+  "groups": [
+    {
+      "vlan": 10, "name": "Faculty", "first": 1, "last": 10,
+      "hosts": [
+        { "name": "PC-Faculty-1", "port": 1, "ip": "192.168.10.11", "x": 18, "y": 25 },
+        { "name": "PC-Faculty-2", "port": 2, "ip": "192.168.10.12", "x": 18, "y": 75 }
+      ]
+    },
+    {
+      "vlan": 20, "name": "Students", "first": 11, "last": 20,
+      "hosts": [
+        { "name": "PC-Student-1", "port": 11, "ip": "192.168.20.11", "x": 82, "y": 25 },
+        { "name": "PC-Student-2", "port": 12, "ip": "192.168.20.12", "x": 82, "y": 75 }
+      ]
+    }
+  ],
+  "management": { "vlan": 99, "name": "Management", "ip": "192.168.99.2" }
+}

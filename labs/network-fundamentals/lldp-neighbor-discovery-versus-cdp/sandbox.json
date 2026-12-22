@@ -1,0 +1,64 @@
+{
+  "id": "PTL-0058",
+  "revision": 1,
+  "kind": "discovery",
+  "title": "Compare LLDP and CDP",
+  "mask": "255.255.255.0",
+  "protocol": "lldp",
+  "nodes": [
+    {
+      "type": "router",
+      "name": "R1-Core",
+      "x": 50,
+      "y": 20,
+      "ip": "10.10.1.1",
+      "other": "10.10.2.1"
+    },
+    {
+      "type": "switch",
+      "name": "SW1-East",
+      "x": 22,
+      "y": 72,
+      "ip": "10.10.1.2"
+    },
+    {
+      "type": "switch",
+      "name": "SW2-West",
+      "x": 78,
+      "y": 72,
+      "ip": "10.10.2.2"
+    }
+  ],
+  "cables": [
+    {
+      "a": {
+        "device": 1,
+        "port": 0
+      },
+      "b": {
+        "device": 2,
+        "port": 24
+      }
+    },
+    {
+      "a": {
+        "device": 1,
+        "port": 1
+      },
+      "b": {
+        "device": 3,
+        "port": 24
+      }
+    },
+    {
+      "a": {
+        "device": 2,
+        "port": 23
+      },
+      "b": {
+        "device": 3,
+        "port": 23
+      }
+    }
+  ]
+}

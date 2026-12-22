@@ -22,6 +22,7 @@ import { collectHeadings, renderMarkdown, type HeadingInfo } from './markdown';
 import { exists, isFile, listDirs, listFiles, readText, toOs } from './paths';
 import { createResolver, githubUrl, joinBase, pngSize, publishedFileUrl, type IndexedDocument, type ResolverEnv } from './resolver';
 import { formatIssues, labMetadataSchema, type LabMetadata } from './schema';
+import { activitySchema, type Activity } from '../sandbox/model';
 
 export interface PublishedFile {
   /** Repository-relative POSIX path; also the URL path under the site base. */
@@ -65,6 +66,7 @@ export interface VerificationPage extends RenderedDoc {
 }
 
 export interface Lab {
+  sandbox?: Activity;
   id: string;
   title: string;
   slug: string;
@@ -355,6 +357,12 @@ export function loadRepository(options: LoadOptions = {}): Repository {
   for (const id of unordered) learningOrder.set(id, learningOrder.size + 1);
 
   const labs: Lab[] = labSources.map(({ dir, meta }) => {
+    const sandboxFile = `${dir}/sandbox.json`;
+    let sandbox: Activity | undefined;
+    if (isFile(root, sandboxFile)) {
+      sandbox = activitySchema.parse(JSON.parse(readText(root, sandboxFile)));
+      if (sandbox.id !== meta.id) throw new ContentError('sandbox ID differs from metadata', sandboxFile);
+    }
     const readmeRel = `${dir}/README.md`;
     const doc = render(readmeRel);
     const r = sources.get(readmeRel)!.route;
@@ -369,6 +377,7 @@ export function loadRepository(options: LoadOptions = {}): Repository {
       throw new ContentError('tested_pass requires simulator_evidence', `${dir}/metadata.json`);
     }
     return {
+      sandbox,
       id: meta.id,
       title: meta.title,
       slug: meta.slug,

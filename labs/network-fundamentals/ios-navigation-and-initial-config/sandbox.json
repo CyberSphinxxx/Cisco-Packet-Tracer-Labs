@@ -1,0 +1,21 @@
+{
+  "id": "PTL-0008",
+  "revision": 1,
+  "kind": "ios-console",
+  "title": "IOS and console setup",
+  "mask": "255.255.255.0",
+  "switch": {
+    "name": "S1",
+    "x": 75,
+    "y": 45,
+    "ip": "192.168.1.5"
+  },
+  "admin": {
+    "name": "PC-Admin",
+    "x": 25,
+    "y": 45,
+    "ip": "192.168.1.10",
+    "port": 1
+  },
+  "gateway": "192.168.1.1"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "PTL-0024",
+  "revision": 1,
+  "kind": "discovery",
+  "title": "Audit CDP neighbors",
+  "mask": "255.255.255.0",
+  "protocol": "cdp",
+  "nodes": [
+    {
+      "type": "router",
+      "name": "R1",
+      "x": 50,
+      "y": 11,
+      "ip": "192.168.1.1"
+    },
+    {
+      "type": "switch",
+      "name": "S1",
+      "x": 50,
+      "y": 35,
+      "ip": "192.168.1.2"
+    },
+    {
+      "type": "switch",
+      "name": "S2",
+      "x": 15,
+      "y": 54,
+      "ip": "192.168.1.3"
+    },
+    {
+      "type": "switch",
+      "name": "S3",
+      "x": 85,
+      "y": 54,
+      "ip": "192.168.1.4"
+    },
+    {
+      "type": "pc",
+      "name": "PC-Admin",
+      "x": 35,
+      "y": 78,
+      "ip": "192.168.1.50"
+    }
+  ],
+  "cables": [
+    {
+      "a": {
+        "device": 1,
+        "port": 0
+      },
+      "b": {
+        "device": 2,
+        "port": 24
+      }
+    },
+    {
+      "a": {
+        "device": 2,
+        "port": 0
+      },
+      "b": {
+        "device": 3,
+        "port": 0
+      }
+    },
+    {
+      "a": {
+        "device": 2,
+        "port": 1
+      },
+      "b": {
+        "device": 4,
+        "port": 0
+      }
+    },
+    {
+      "a": {
+        "device": 3,
+        "port": 9
+      },
+      "b": {
+        "device": 5,
+        "port": 0
+      }
+    }
+  ]
+}

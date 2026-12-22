@@ -1,0 +1,129 @@
+{
+  "version": "9.0.1.0858",
+  "sentPerRound": 4,
+  "captures": {
+    "PTL-0046 starter": {
+      "sha256": "f19f9ab4a3d4811047e4eb8519b2e54d6ce25a0eefc087bacf69d2fb46f443a0",
+      "rounds": [
+        "2026-12-20T07:51:06+00:00",
+        "2026-12-20T07:51:07+00:00",
+        "2026-12-20T07:51:09+00:00"
+      ],
+      "probes": [
+        {
+          "source": "PC-1",
+          "target": "192.168.20.20",
+          "received": [0, 0, 0],
+          "timeouts": [4, 4, 4],
+          "unreachable": [0, 0, 0]
+        },
+        {
+          "source": "PC-2",
+          "target": "192.168.20.20",
+          "received": [0, 4, 4],
+          "timeouts": [4, 0, 0],
+          "unreachable": [0, 0, 0]
+        }
+      ]
+    },
+    "PTL-0050 completed": {
+      "sha256": "ae908bef748c40b737b5d4f15a28a29b4a9d05e3094e642f47ed993f857d1c8c",
+      "rounds": [
+        "2026-12-20T07:51:26+00:00",
+        "2026-12-20T07:51:28+00:00",
+        "2026-12-20T07:51:30+00:00"
+      ],
+      "probes": [
+        {
+          "source": "PC-Faculty",
+          "target": "203.0.113.53",
+          "received": [0, 0, 0],
+          "timeouts": [2, 2, 2],
+          "unreachable": [2, 2, 2]
+        },
+        {
+          "source": "PC-Student",
+          "target": "203.0.113.53",
+          "received": [0, 0, 0],
+          "timeouts": [2, 2, 2],
+          "unreachable": [2, 2, 2]
+        }
+      ]
+    },
+    "PTL-0050 starter": {
+      "sha256": "c4e5e297f8136b85834602a41428c316b715883c2ac221446f1c2b890ee12a73",
+      "rounds": [
+        "2026-12-20T07:51:15+00:00",
+        "2026-12-20T07:51:18+00:00",
+        "2026-12-20T07:51:19+00:00"
+      ],
+      "probes": [
+        {
+          "source": "PC-Faculty",
+          "target": "203.0.113.53",
+          "received": [0, 0, 0],
+          "timeouts": [0, 2, 1],
+          "unreachable": [4, 2, 3]
+        },
+        {
+          "source": "PC-Student",
+          "target": "203.0.113.53",
+          "received": [0, 0, 0],
+          "timeouts": [2, 2, 2],
+          "unreachable": [2, 2, 2]
+        }
+      ]
+    },
+    "PTL-0074 completed": {
+      "sha256": "d6b52f4da50500e8488aaea9c8407b5c46e7d1dcf2cc20a0992be34d4193fd6b",
+      "rounds": [
+        "2026-12-20T07:51:35+00:00",
+        "2026-12-20T07:51:36+00:00",
+        "2026-12-20T07:51:37+00:00"
+      ],
+      "probes": [
+        {
+          "source": "PC-HQ",
+          "target": "192.168.20.10",
+          "received": [0, 4, 4],
+          "timeouts": [4, 0, 0],
+          "unreachable": [0, 0, 0]
+        }
+      ]
+    },
+    "PTL-0076 completed": {
+      "sha256": "df0a45273b20104d49ed05478a64abb99a23e9f3d61b42b3e5525eb177f5e67c",
+      "rounds": [
+        "2026-12-20T07:51:41+00:00",
+        "2026-12-20T07:51:42+00:00",
+        "2026-12-20T07:51:43+00:00"
+      ],
+      "probes": [
+        {
+          "source": "PC-HQ",
+          "target": "192.168.200.10",
+          "received": [0, 2, 4],
+          "timeouts": [4, 2, 0],
+          "unreachable": [0, 0, 0]
+        }
+      ]
+    },
+    "PTL-0091 completed": {
+      "sha256": "03ae6a45bd8b97c942b47a32f9dc437fc7027b53ef632a9367a59e5fa4c9cd56",
+      "rounds": [
+        "2026-12-20T07:51:46+00:00",
+        "2026-12-20T07:51:48+00:00",
+        "2026-12-20T07:51:49+00:00"
+      ],
+      "probes": [
+        {
+          "source": "PC1",
+          "target": "2001:DB8:20::53",
+          "received": [0, 4, 4],
+          "timeouts": [0, 0, 0],
+          "unreachable": [4, 0, 0]
+        }
+      ]
+    }
+  }
+}

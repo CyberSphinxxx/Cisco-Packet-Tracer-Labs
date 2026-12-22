@@ -5,6 +5,7 @@ import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
 import AdSlot from '../../../../components/AdSlot.astro';
 import ConfigFiles from '../../../../components/ConfigFiles.astro';
 import DownloadPanel from '../../../../components/DownloadPanel.astro';
+import { workshops } from '../../../../lib/sandbox/workshops/catalog';
 import PrevNext from '../../../../components/PrevNext.astro';
 import RelatedResources from '../../../../components/RelatedResources.astro';
 import StatusIndicator from '../../../../components/StatusIndicator.astro';
@@ -95,6 +96,12 @@ const tocExtra = [
       </div>
       <button type="button" class="btn tool-btn-sm" data-print-worksheet>Print worksheet</button>
     </div>
+    {(lab.sandbox || workshops.has(lab.id)) && (
+      <section class="sandbox-launch" data-pagefind-ignore>
+        <a class="btn" data-no-prefetch data-astro-reload href={url('/sandbox/') + '?lab=' + lab.id}>Launch in Sandbox</a>
+        <p>Edit the network, test connections and save a .nwp project in your browser. For a .pkt submission, download the Packet Tracer starter below.</p>
+      </section>
+    )}
     <DownloadPanel starter={lab.starter} completed={lab.completed} ptVersion={lab.packetTracerVersion} installUrl={install?.route} label={lab.title} />
     {inPaths.length > 0 && (
       <p class="in-paths" data-pagefind-ignore>
@@ -161,6 +168,8 @@ const tocExtra = [
 </script>
 
 <style>
+  .sandbox-launch { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: 1rem 0; max-width: var(--measure); }
+  .sandbox-launch p { flex: 1 1 16rem; margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
   .lab-header { margin-top: var(--sp-5); max-width: 64rem; }
   .lab-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0; font-size: var(--fs-sm); color: var(--muted); }
   .cat { color: var(--ink-2); font-weight: 500; }
